@@ -2757,6 +2757,12 @@ Window CLOSED: check_window.py is_open=false, current_time 2026-12-03 07:46:53 C
 
 ---
 
+## 37. FINAL CLOSE VERDICT (2026-12-04T06:46Z, authoritative)
+
+`check_window.py` → `is_open: false` (Paris 07:46, next boundary 18:10). `tmp/521_close_protocol.sh` executed EXACTLY twice (06:45:46Z, 06:46:17Z): `VRAM_CLEAN=true`, zero watchers, `git status lines: 0`, `CLOSE PROTOCOL COMPLETE` marker. Final live Top-3 snapshot `0.825 / 0.816 / 0.813` (`captured_at_utc 2026-12-04T06:46:16+00:00`). **Newly scored at close (authoritative Kaggle CLI, `SubmissionStatus.COMPLETE`): v45 `59319792` publicScore **0.693**, v46 `59320965` publicScore **0.695** — both below BASELINE 0.696, NO promotion.** v43 `0.694`, v44 `0.691`, v42 `0.692` remain the other scored calibrations; v47 `59324681`, v48 `59328197`, v49 `59332251` remain PENDING (no public score). Ledger `docs/SUBMISSIONS.md` updated v45/v46 from `submitted` to `scored` with exact LB values; BASELINE stays the single v8 row (ref `58520656`, CV `0.751648`, LB `0.696`). All four verification commands green at close. **Final outcome: 4 scored calibration submissions (0.692/0.693/0.694/0.695) all below BASELINE 0.696; CV-to-LB overstatement confirmed empirically; live Top-3 0.813 never beaten. No submission promoted; task objective NOT achieved.** Next window: re-read CLI/Top-3; promote only a real scored LB >0.696 via `--set-baseline`; centered7/λ=3 need Kaggle runtime artifacts first.
+
+---
+
 ## 36. Wrap-up at DSI close (2026-12-04 06:20Z)
 
 **Authoritative state (Kaggle CLI / lb_target.py, 06:13:20Z):** one BASELINE row — v8 `58520656`, CV `0.751648`, scored LB `0.696`. Scored calibrations v42 `0.692`, v43 `0.694`, v44 `0.691` — none beat it. v45 `59319792`, v46 `59320965`, v47 `59324681`, v48 `59328197`, v49 `59332251` all `SubmissionStatus.PENDING` (no public score). Live Top-3 `0.825 / 0.816 / 0.813` (timestamped `assets/outputs/lb_target.json`). 2 submissions remain today. No new notebook passed preflight after v49 (v49 re-run correctly BLOCKED as duplicate hash `f8ffe8e9…`).
