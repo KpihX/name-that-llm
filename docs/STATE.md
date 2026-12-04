@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 125. FULL DECISION-PATH COMPARISON VS PUBLIC 0.728 CONFIRMED (2026-12-04T22:48Z)
+
+Completed the line-by-line audit of every remaining decision-path element between our v51 kernel and `asteriospanoras/0-728`: `decide_scores()` (sinkhorn + prior) byte-identical (601 chars), all `blend()` call sites identical, and the only differing flag remains `comp_w` (now 0.0 in v51, matching the public kernel). No additional config change is justified. This closes the "missing deployable switch" hypothesis definitively — v51 is the sole evidence-backed difference. Kernel v30 `RUNNING`, v50 score `PENDING`, quota resets midnight UTC.
+
+---
+
 ## 124. V51 BLEND BEHAVIOUR SMOKE-TESTED (2026-12-04T22:47Z)
 
 Extracted `blend()` from v51 notebook and ran it on synthetic logits with `comp_w=0.0`, `COMP_P=None`: the comp branch is skipped and the posterior is **bit-identical** to the plain sk_div softmax blend (row sums 1) — exactly the public 0.728 kernel behaviour. This validates that the one-line change removes the weaker family-gate component without altering the rest of the decision path. No state change; kernel v30 `RUNNING`, v50 score `PENDING`.
