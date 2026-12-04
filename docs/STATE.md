@@ -2763,7 +2763,16 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
-## 71. V50 KERNEL PUSHED — v28 RUNNING (2026-12-04T19:38Z)
+## 74. V50 SUBMITTED — DUAL-CHANNEL PENDING VERIFIED (2026-12-04T19:50Z)
+
+Kernel v28 reached `KernelWorkerStatus.COMPLETE`; `tmp/577_v50_auto_submit.py` re-ran window/lb-Top-3/preflight (ALLOWED, hash `1e65d839…`) and submitted with **real ref `59360654`** (CLI `SubmissionStatus.PENDING`, 1 quota left today). Rule 3 dual verification: (a) `kaggle competitions submissions name-that-llm` shows ref `59360654` PENDING; (b) live browser-proxy page `…/submissions`, logged-in, shows `Name That LLM - Version 28 · Notebook Running · Calibration v50 - lambda=3 class-prior bias, k2 CV 0.761885`. Both agree → status `submitted`, score **not yet posted**. Ledger row v50 updated with the ref, status `submitted`, LB `-` — **NOT promoted**: BASELINE stays v8 (scored 0.696). The browser tab was restored to its original leaderboard URL. Marker `assets/outputs/v50_auto_submit_marker.json` = `submitted` (anti-duplicate); the 15-min retry automation now prints `already_submitted`.
+
+---
+
+## 73. LOGIT-CLUSTER GROUP INFERENCE + HIERARCHICAL DECODER REFUTED (2026-12-04, local CPU)
+
+Two new label-free decision-layer ideas, both refuted on the 2699 official rows. (1) `tmp/578_logit_group_inference.py`: average-linkage clustering of rows by cosine distance of OOF logit signatures recovers the true `prompt_id` partition with ARI ≈ −0.0025 at k=150/180, vs TF-IDF word+char ARI 0.9248/0.9664; k=2 BA under logit groups drops ~0.10 (0.637 vs 0.747 at k=150). Text clustering stays the only deployable group inference. (2) Hierarchical family→model decoding (pick family by mean/max/sum of member logits, then argmax within family) on the v49/v50 mix collapses to outer0 0.0538 with degenerate argmax (guard fails). No artifact, notebook, ledger or submission changed by either.
+
 
 Kaggle auth recovered. `tmp/577_v50_auto_submit.py` re-read live Top-3 (`0.825/0.816/0.813` at 19:37:54Z), re-ran preflight calibration (ALLOWED, hash `1e65d839…`) and pushed the private kernel: **version 28 successfully pushed**. `kaggle kernels status` → `KernelWorkerStatus.RUNNING`. Marker `assets/outputs/v50_auto_submit_marker.json` = `pushed`, `kernel_version: 28`. The recurring 15-min automation plus a dedicated one-off at 19:50Z (`aut_2429064de001CRwbSK1r8NbdKW`) will submit once COMPLETE with message `Calibration v50 - lambda=3 class-prior bias, k2 CV 0.761885`. Ledger row v50 remains `local_best` (ref `-`, LB `-`) until an actual ref is recorded. No score claim yet.
 
