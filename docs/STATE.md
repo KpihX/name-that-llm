@@ -2757,6 +2757,12 @@ Window CLOSED: check_window.py is_open=false, current_time 2026-12-03 07:46:53 C
 
 ---
 
+## 62. LOGIT CLIPPING REFUTED (2026-12-04T19:08Z, inline gate)
+
+Fixed-weight deployable mix clipped to [-c, c] was gated: c=1 outer0 0.4045 / corr 0.961 / F3 +0.00185; c=2 outer0 0.7737 / corr 0.993 / F3 +0.00131; c=3/5 outer0 0.7699 / corr 0.994 / F3 +0.00036. All fail guards (F1 and F2 and/or F3). No deployable gain; no promotion.
+
+---
+
 ## 61. V50 AUTO-RETRY CONFIRMED ACTIVE (2026-12-04T19:06Z)
 
 `automation.list` confirms four active automations: three close triggers for 2026-12-07 06:44/06:46/06:47Z and `ntl-v50-auto-submit-retry` every 15 min until 06:40Z. The retry marker is `auth_blocked` with the exact OAuth 404; dry-run correctly refused to push. No score claim, no promotion. Kaggle CLI still raises the 404 at token refresh; campus fleet still unreachable.
