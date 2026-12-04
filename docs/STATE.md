@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 116. V50 VS PUBLIC 0.728 KERNEL CONFIG DIFF — NEGLIGIBLE (2026-12-04T22:6xZ)
+
+Line-by-line comparison of the deployed ensemble between our v50 kernel and `asteriospanoras/0-728` (same artifacts): `blend()` is byte-identical (sk_div, sinkhorn_target_mix 0.35, comp_w handling), and all active flags match — `adapt_w=1.0`, `adapt_thr=0.15`, `sinkhorn=0.30`, `group_sim=0.70`, `native_share=0.40`. The **only** difference is `comp_w`: ours 0.15, public 0.0 — i.e. the public kernel uses *fewer* components, refuting the hypothesis that it gains from an extra artifact/config. The 0.696 vs 0.728 gap is therefore not a missing deployable switch; no notebook change justified. No state change.
+
+---
+
 ## 115. V50 DEPLOYMENT AUDIT — NO SKIP BUG, GAP IS SIGNAL NOT CONFIG (2026-12-04T22:5xZ)
 
 Investigated whether the v50 kernel (0.696 expected) silently disables its enhancement via `_v49_apply()` skip paths, which would explain the gap to public 0.730 kernels using the same artifacts. Audited all guards: `V1_ENABLED=True`, `FAST_COMMIT = len(test)<50` → False on the real ~4k test, `_V49_LAM=3.0`, weights FAM 0.02671 / GLM 0.07963 correct, `_V47_DELTA_DIR = _V49_DELTA_DIR = V1_DIR`, fam/glm deltas generated at runtime from `sub_ids` (so `m_fam/m_glm>=50` holds), `_v47_apply()` then `_v49_apply()` both rebuild the mix from `FINAL_LOGITS` (v49 supersedes v47). **No deployment bug found** — the mix+bias applies on the real test. The 0.696 vs 0.730 gap is therefore in the signal stack, not a config skip. No state change.
