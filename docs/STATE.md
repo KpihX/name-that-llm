@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 81. TRIMMED-MEAN SIGNAL AGGREGATION REFUTED (2026-12-04, inline gate)
+
+Per-row trimmed mean of the 14 signal logits (drop the 1–3 signals with the largest summed logit magnitude, renormalise remaining weights) on the v49/v50 mix: trim=1 outer0 0.7403 / F3 +0.00215; trim=2 0.7180 / +0.00396; trim=3 0.6994 / +0.00430. All fail F3/F1/F2. The fixed-weight z-sum stays the only deployable aggregation; robust trimming adds nothing.
+
+---
+
 ## 80. FACTORIAL FAMILY-PRIOR CORRECTION REFUTED (2026-12-04, inline gate)
 
 Label-free correction adding `w·log(count_family)` (Claude 5, Gemini 4, GPT 5, GLM 2, Kimi 1, Qwen 1 — the known 18-model factorial structure) to the v49/v50 mix: w∈{0.1,0.25,0.5,1.0} gives outer0 0.7495→0.6549, corr 0.980→0.841, F3 +0.00342→+0.00162. All fail F3/F2 — the factorial prior is already absorbed by learned weights. No promotion.
