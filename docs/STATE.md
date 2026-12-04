@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 122. KERNEL v30 SOURCE HASH VERIFIED (2026-12-04T22:45Z)
+
+End-to-end deployment check: `kaggle kernels pull` of the current kernel (v30) then `notebook_code_hash` gives `865f02fc4a9b20a1834c1d926d1f316bed6db371d6e0504aa908ac87870402cc`, bit-identical to the local `nbs/Name_That_LLM_v51_nocomp.ipynb`. The corrected one-line notebook (comp_w 0.15→0.0, adapt_thr intact) is exactly what will be submitted. Kernel still `RUNNING`; quota resets at midnight UTC. No state change.
+
+---
+
 ## 121. V51 PATCH BUG CORRECTED AND RE-PUSHED (KERNEL v30) (2026-12-04T22:43Z)
 
 Rigorous diff verification of v50→v51 caught a patch bug: the naive `replace("0.15","0.0")` had also changed `--adapt_thr` from 0.15 to 0.0 (a different hyperparameter), invalidating the "v50 except one line" claim. Restored `adapt_thr=0.15`; the code diff is now **exactly one line** (`--comp_w` 0.15→0.0). New unique hash `865f02fc…` (vs buggy `353fa258…`), preflight calibration ALLOWED, ledger/README hash updated. Kernel v29 (buggy) had been pushed; re-pushed corrected notebook as **version 30**, marker `pushed` v30. Automation `ntl-v51-auto-submit` will submit v30 (not v29) once COMPLETE + quota resets. No score claim; no promotion.
