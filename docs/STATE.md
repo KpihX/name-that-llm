@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 85. ENTROPY-CONFIDENCE SIGNAL WEIGHTING REFUTED (2026-12-04, inline gate)
+
+Per-row signal weights `W0 · (1 − H(softmax(s))/log K)^γ` (γ∈{0.5,1,2}, label-free confidence) on the 14-signal stack: outer0 0.7440→0.7570, corr 0.980→0.967, F3 +0.00395→+0.00239. All fail F3/F2 — entropy-based confidence does not beat the frozen weights. No promotion.
+
+---
+
 ## 84. CROSS-FITTED PER-CLASS SIGNAL RELIABILITY REFUTED (2026-12-04, inline gate)
 
 Per-signal, per-class weights `W0 · (recall_class_foldfit / mean_recall)^λ` (λ∈{0.2,0.5,1.0}, recalls fitted only on the other 4 prompt folds) on the 14-signal stack: outer0 0.7514→0.7699, corr 0.979, F3 +0.00395→+0.00492. All fail F3 (< +0.005) and F2 — cross-fitted class-conditional reliability does not beat the frozen weights. No promotion.
