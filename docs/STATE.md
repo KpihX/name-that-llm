@@ -2757,6 +2757,12 @@ Window CLOSED: check_window.py is_open=false, current_time 2026-12-03 07:46:53 C
 
 ---
 
+## 39. SKEWED CLASS PRIOR ROBUSTNESS (2026-12-04T17:15Z, `tmp/570_skewed_class_prior.py`, `skewed_class_prior_meta.json`)
+
+All local proxies used train's balanced 18-way factorial; the hidden test has unequal per-model counts. Dirichlet-skewed class sampling (alpha 0.05–10, 128 seeds, 600 rows/sample) confirms v48+ENS is robustly better than every deployed rule at EVERY prior skew: v48_ens 0.7678–0.7694, v49_ens 0.7662–0.7682, v49 0.7448–0.7484, v48 0.7443–0.7501. Centered7 remains the strongest deployable research rule, but all 8 scored calibrations landed 0.691–0.695, so only a Kaggle-runtime backbone change can move LB.
+
+---
+
 ## 38. WINDOW REOPENED — ALL CALIBRATIONS SCORED BELOW BASELINE (2026-12-04T17:11Z)
 
 `check_window.py` → `is_open: true`, 61.56 h to 2026-12-07 07:45 CET (weekend window). Authoritative Kaggle CLI re-read at 17:11Z: v47 `59324681`, v48 `59328197`, v49 `59332251` all flip PENDING → `SubmissionStatus.COMPLETE` publicScore **0.692 each**. Combined with v45 `0.693`, v46 `0.695`, v44 `0.691`, v43 `0.694`, v42 `0.692`: **all eight scored calibrations land in 0.691–0.695, every one below BASELINE v8 0.696.** Most decisive: v49 CV `0.770988` → LB `0.692` (gap −0.079), despite F1/F2/F3 all PASS and kernel v27 COMPLETE. This empirically closes the decision-layer path — the `gate_nm` metric re-optimizes weights on fit rows while deployed notebooks use fixed weights, so gate gains do not transfer. Ledger v47/v48/v49 updated to `scored` 0.692; BASELINE remains the single v8 row (LB `0.696`), no promotion. Live Top-3 `0.825/0.816/0.813` unchanged. Next window strategy must target a stronger Kaggle-runtime backbone (e.g. reproduce the centered7 halley fold-held readouts inside `nbs/kernel-metadata.json`), NOT another decision-layer tweak.
