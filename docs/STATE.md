@@ -2757,6 +2757,12 @@ Window CLOSED: check_window.py is_open=false, current_time 2026-12-03 07:46:53 C
 
 ---
 
+## 65. DELTA-STAGE STATIC AUDIT (2026-12-04T19:14Z)
+
+Inspected v49/v50 notebook code cells: `fam_delta_ids.npy`/`fam_delta.npy` are generated in-cell by the v43 stage, `glm_delta_ids.npy`/`glm_delta.npy` by v46; v48/v49/v50 load them from the same `V1_DIR` in the same kernel run. The flat LB 0.691–0.695 across eight calibrations is therefore NOT explained by missing delta artifacts or a no-op from absent files. The remaining mechanism is the documented fixed-weight deployment gap. v50 report path corrected to `v50_report.json`, hash `1e65d839…`, preflight calibration still ALLOWED.
+
+---
+
 ## 64. V50 AUTO-RESUME LOGIC VERIFIED (2026-12-04T19:10Z)
 
 Simulated Kaggle recovery (fake `run()` only; no real push/submit) drove `tmp/577_v50_auto_submit.py` through four cycles: `pushed version=28` → `submitted ref=59999999` → `already_submitted` twice; final marker status `submitted`. This proves the atomic marker prevents duplicates and the guarded chain executes when auth returns. No real ref/score claimed; the simulation marker was removed from `/tmp/opencode/`.
