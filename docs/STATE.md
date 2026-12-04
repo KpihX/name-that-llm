@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 89. ROBUST MEDIAN-OF-MARGINS REFUTED (2026-12-04, inline gate)
+
+Per-class median of the 14 signal logits blended with deviation-based robust weights c∈{1,2,3}: outer0 0.6623→0.6827, corr 0.908, F3 +0.00298→+0.00165. All fail F3/F1 — robust median fusion destroys the decision structure, like the geometric median (§76). No promotion.
+
+---
+
 ## 88. WEIGHT-BAGGING (DIRICHLET) REFUTED (2026-12-04, inline gate)
 
 Averaging softmax posteriors over 64 Dirichlet draws around the frozen signal weights (α∈{50,20,10}, label-free) on the 14-signal stack: argmax BA 0.731, outer0 0.731–0.733, corr 0.902, F3 −0.00007→+0.00047. All fail — signal-weight uncertainty adds nothing beyond the fixed z-sum. No promotion.
