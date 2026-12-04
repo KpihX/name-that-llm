@@ -24,6 +24,15 @@ bests are recorded with status `local_best` (LOCAL_BEST), kept separate.
 This script does not call Kaggle. It prints ALLOWED/BLOCKED with explicit reasons
 and exits 0 (allowed), 3 (blocked) or 2 (bad input / bad ledger). Offline-safe:
 use --lb-target/--csv fixtures in tests; --skip-top3 is push-smoke only.
+
+Examples::
+
+    $ OMP_NUM_THREADS=1 .venv/bin/python scripts/preflight_kaggle.py --notebook nbs/Name_That_LLM_v49_biasglm.ipynb --cv-score 0.770988 --tier calibration --skip-top3
+    BLOCKED push: notebook code hash already submitted/registered: v49
+    {"allowed": false, "reasons": {"already_registered": ["v49"]}}
+
+    $ OMP_NUM_THREADS=1 .venv/bin/python scripts/preflight_kaggle.py --notebook nbs/Name_That_LLM_vNN_new.ipynb --cv-score 0.775 --tier calibration
+    ALLOWED push: unique hash, CV 0.775 > baseline 0.751648 and > last scored LB 0.696
 """
 
 from __future__ import annotations

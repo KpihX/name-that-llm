@@ -10,6 +10,18 @@ and DST transitions). Mixing naive and aware datetimes was the original bug.
 
 Outputs JSON and exits with 0 if the window is OPEN, 1 if CLOSED.
 Accepts an optional aware datetime via ``check_window(now=...)`` for tests.
+
+Examples::
+
+    $ OMP_NUM_THREADS=1 .venv/bin/python scripts/check_window.py
+    { "is_open": true, "current_time": "2026-12-04 07:35:00",
+      "timezone": "Europe/Paris", "next_boundary": "2026-12-04 07:45:00",
+      "seconds_remaining": 600, "hours_remaining": 0.17 }
+
+    $ OMP_NUM_THREADS=1 .venv/bin/python scripts/check_window.py   # outside window
+    { "is_open": false, "current_time": "2026-12-04 12:00:00",
+      "next_boundary": "2026-12-04 18:10:00",
+      "seconds_remaining": 22200, "hours_remaining": 6.17 }
 """
 
 from __future__ import annotations

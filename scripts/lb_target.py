@@ -10,6 +10,14 @@ The bar is a *live reading*, never a remembered number. Any CLI error (missing
 prints the exact CLI output to stderr, exits non-zero and does NOT touch the
 output file. Use ``--csv PATH`` to parse an already-captured CSV offline (used
 by the smoke checks); no Kaggle CLI call is made in that mode.
+
+Examples::
+
+    $ OMP_NUM_THREADS=1 .venv/bin/python scripts/lb_target.py
+    lb_target: top1=0.825 top2=0.816 top3=0.813 captured_at_utc=2026-12-04T06:35:00+00:00 -> .../assets/outputs/lb_target.json
+
+    $ OMP_NUM_THREADS=1 .venv/bin/python scripts/lb_target.py --csv tests/fixtures/leaderboard.csv
+    lb_target: top1=0.770 top2=0.765 top3=0.760 ... (offline, no Kaggle CLI)
 """
 
 from __future__ import annotations
