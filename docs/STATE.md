@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 127. PROMOTION BOUNDARY VERIFIED — SCORE == BASELINE REFUSED (2026-12-04T22:50Z)
+
+Edge case of `scripts/promote_submission.py`: a dual-verified score exactly equal to the current BASELINE LB (0.696) is **refused** (`REFUSED: score 0.696 does not beat BASELINE 0.696`, exit 2), with the ledger copy unchanged (exactly one BASELINE row). Combined with §113 (mismatch refused, >baseline promoted), the promotion operator's decision boundaries are fully smoke-tested. No state change; real marker v51 `pushed` v30, v50 score `PENDING`.
+
+---
+
 ## 126. V51 QUOTA-EXHAUSTION RETRY VERIFIED (2026-12-04T22:49Z)
 
 Edge case of the v51 auto-submit path: the kernel will likely reach COMPLETE before midnight UTC while the daily quota is still exhausted by v50. Mock-tested `tmp/396_v51_auto_submit.py` with a quota-exceeded submit error: it writes `submit_failed` (preserving `kernel_version=30`) and **retries on every subsequent cycle** (2 submit attempts across 2 cycles, no terminal state). Once the quota resets at midnight, the next 15-min cycle will submit v30 successfully with preflight re-verified. No real submission made; mock marker deleted. No state change.
