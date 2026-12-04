@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 130. V51 FULL SUBMIT PATH SMOKE-TESTED END-TO-END (2026-12-04T22:54Z)
+
+Combined test of the complete critical path with mocked kaggle responses and a ledger copy: one `tmp/396` cycle from marker `pushed` v30 → successful submit produced marker `submitted` ref 59999999 v30 **and** ledger row v51 `submitted` ref 59999999, with exactly one BASELINE row unchanged. This closes the marker/ledger divergence gap end-to-end (§129 + §123). No real submission made; mocks deleted. Kernel v30 `COMPLETE`, v50 score `PENDING`, quota resets midnight UTC.
+
+---
+
 ## 129. V51 LEDGER-REF GAP CLOSED; KERNEL v30 COMPLETE (2026-12-04T22:52Z)
 
 Kernel v30 reached `KernelWorkerStatus.COMPLETE`. Found a gap in the promotion path: `tmp/396_v51_auto_submit.py` wrote the ref only to its marker, leaving the v51 ledger row `local_best` with ref `-` — `promote_submission.py` would refuse to promote such a row later (requires `status == submitted`). Fixed by adding `record_ref()` (reusing shared `load_ledger`/`save_ledger`) called on successful submit; smoke-tested on a ledger copy (v51 row → `submitted` + ref, true ledger untouched). The running 15-min automation loads the script fresh each cycle, so it will use the corrected version. Quota still resets at midnight UTC (~1 h). No state change.
