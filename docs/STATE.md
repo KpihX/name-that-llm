@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 137. V1 EXECUTION-ROBUSTNESS DIFFERENCE FOUND (2026-12-04T23:32Z)
+
+Last runtime-level comparison vs public 0.728 kernel: `RUN_LIMIT_S` is 7.5 h (ours) vs 7.0 h (public) with identical `V1_DEADLINE_H=8.8`, and the public sets `V1_ROBUST=True` (`--priority-order --shrink` — a slow model keeps the top texts instead of losing V1) while ours has no such flag. This is an execution-robustness difference, not a signal: under a slow V1 run the public retains partial votes while ours may lose the stage. Recorded as a concrete candidate for a future v52 **only if** v51 fails to beat BASELINE; no notebook built now (both v50/v51 pending, no evidence V1 timed out). No state change.
+
+---
+
 ## 136. SCORE WATCHER RELAUNCHED WITH 3h WINDOW (2026-12-04T23:25Z)
 
 The first `tmp/398` instance was killed by the native shell's 20-min timeout, not by a score — both refs remained `PENDING` at 23:25Z. Relaunched with a 3 h background timeout (PID 3578385) to cover the typical ~13 h scoring window across successive cycles; the two 30-min automations remain the authoritative periodic markers. Verified the corrected close protocol's PID pattern matches the relaunched watcher (and nothing else), so `on_close` will terminate it. No score, no promotion, no state change.
