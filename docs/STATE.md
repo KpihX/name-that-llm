@@ -2757,6 +2757,12 @@ Window CLOSED: check_window.py is_open=false, current_time 2026-12-03 07:46:53 C
 
 ---
 
+## 44. DEPLOYABLE RIDGE DISTILLATION REFUTED (2026-12-04T17:35Z, `tmp/572_distill_head.py`, `distill_head_meta.json`)
+
+The feasibility subagent claimed a compact cross-fitted Ridge head over existing runtime logits (12 base signals + FAM + GLM) reproduces ~1/3 of the corrected ENS gain and is deployable with no new Kaggle datasets. **Independent verification refutes it**: 5-fold cross-fitted Ridge over the full 14-signal feature stack, alpha ∈ {1,10,100}, added to base at w ∈ {0.05,0.10,0.20} — correlations 0.7394/0.7431/0.7502 to corrected ENS, but **all 9 settings have guards=False**, F3 +0.00137/−0.00032/+0.00189 (need >+0.005), gates 0.768949–0.770606, every one below v49 0.770988. No deployable path from distillation; the claim is recorded only as a rejected finding. v48/v49 remain the best deployable rules but all eight scored calibrations are 0.691–0.695 < BASELINE 0.696. No submission, no promotion.
+
+---
+
 ## 43. OTHER FLAGGED ARTIFACTS RE-GATED CORRECT (2026-12-04T17:31Z)
 
 Permutation-corrected re-gate of the remaining flagged signals: `491_triple_full` F3 −0.000960 FAIL / gate49 0.767118; `glm9b_p4_centered_pref` F3 −0.001390 FAIL / 0.757832; `q27b_p2x_centered_pref` F3 −0.009160 FAIL / 0.764078; `gemma9b_v1_centered_group` F3 −0.005010 FAIL / 0.762692; `lora14b_v1_centered_group` F3 +0.002000 FAIL / 0.765790. Only `lora14b_p2x_g1_centered_group` passes (F3 +0.011290, outer0 0.688, corr 0.614, gate49 0.771564) — marginally above v49 0.770988 but still not Kaggle-deployable. Earlier rejections of the F3-negative ones were correct even under the old misalignment; the corrected e2/all7 centered family remains the only strong signal.
