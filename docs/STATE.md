@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 78. STOCHASTIC GUMBEL ARGMAX — GUARD-PASS BUT NO DEPLOYABLE GAIN (2026-12-04)
+
+Gumbel-noise argmax (128 draws, modal class) on the v49/v50 mix at τ∈{0.1,0.3,0.5}: the count matrix passes F1/F2/F3 (outer0 0.7365/0.7477/0.7403, corr 0.596/0.696/0.779, F3 +0.01179/+0.01046/+0.01250) — but this is an artefact of scoring the smoothed count matrix, not the deployed rule. The actual modal-argmax global BA DROPS (0.7353/0.7312/0.7261 vs base 0.732), and the only deployment-relevant metric — k=2 BA with TF-IDF-inferred groups — gains just +0.0023 (g150/g0.1) to +0.0062 (g180/g0.1), below the stability floor. No promotion: the guard-passing F3 is not a real decision gain, confirming F3-alone is insufficient.
+
+---
+
 ## 77. NONLINEAR META-STACKERS REJECTED BY F1 (2026-12-04, inline gate)
 
 Cross-fitted (prompt 5-fold) nonlinear decoders on the exact 14-signal deployable stack: RBF-SVC C=1 outer0 0.7774 / corr 0.689 / F3 +0.02850; C=5 0.7755 / 0.688 / +0.03081; HistGradientBoosting 0.7941 / 0.586 / +0.04110; RandomForest 0.7774 / 0.756 / +0.02213. All show attractive F3 but fail the blocking F1 guard (outer0 ≥ 0.75; clean reference 0.4838). Decisive probe: permuting outer0 features collapses accuracy 0.75→0.067 (not row-order memorisation), yet accuracy is a uniform 0.729–0.765 on all five folds — the 14-signal stack carries label information that only a nonlinear decoder extracts (at least one component has unverified full-fit provenance per §§39/43/75); the fixed-weight linear z-sum cannot exploit it. F1 correctly rejects; no promotion, no notebook.
