@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Watch v50 submission ref 59360654 for a posted public score (marker only).
+"""Watch any submission ref for a posted public score (marker only).
 
-Checks the authoritative Kaggle CLI for the v50 submission and writes an
+Checks the authoritative Kaggle CLI for ``--ref`` (default v50) and writes an
 atomic marker with the exact status/score string. This script NEVER promotes
 BASELINE and NEVER claims a score: promotion requires an independent browser
-page read and the ``preflight_kaggle.py --set-baseline`` gate in a separate
-agent turn (project rule 3 / AGENTS.md §6).
+page read and the promotion operator in a separate agent turn (rule 3).
 
 Prints one short machine-readable status line per cycle.
 
@@ -13,18 +12,22 @@ Examples::
 
     >>> OMP_NUM_THREADS=1 .venv/bin/python tmp/580_v50_score_watch.py  # doctest: +SKIP
     pending
+    >>> # v51: --ref 59365124 --marker v51_score_watch.json
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import subprocess
 from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MARK = ROOT / "assets" / "outputs" / "v50_score_watch.json"
-REF = "59360654"
+DEFAULT_MARK = ROOT / "assets" / "outputs" / "v50_score_watch.json"
+DEFAULT_REF = "59360654"
+MARK = DEFAULT_MARK
+REF = DEFAULT_REF
 
 
 def write(status: str, **kw: object) -> None:
@@ -48,17 +51,28 @@ def write(status: str, **kw: object) -> None:
     tmp.replace(MARK)
 
 
-def main() -> None:
-    """Query the CLI once and persist the observed v50 score state.
+def main(argv: list[str] | None = None) -> None:
+    """Query the CLI once and persist the observed score state for ``--ref``.
+
+    Args:
+        argv: CLI args with optional ``--ref`` and ``--marker``; defaults to
+            the v50 ref/marker so existing automations keep working.
 
     Returns:
         None; prints ``pending``, ``scored <value>`` or ``check_failed``.
 
     Examples::
 
-        >>> main()  # doctest: +SKIP
+        >>> main([])  # doctest: +SKIP
         pending
     """
+    global MARK, REF
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--ref", default=DEFAULT_REF)
+    ap.add_argument("--marker", default=DEFAULT_MARK.name)
+    args = ap.parse_args(argv)
+    REF = args.ref
+    MARK = ROOT / "assets" / "outputs" / args.marker
     p = subprocess.run(
         "kaggle competitions submissions name-that-llm",
         shell=True, capture_output=True, text=True, cwd=ROOT,  # noqa: S602

@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 133. SCORE-WATCH GENERALIZED AND ARMED FOR v51 (2026-12-04T23:03Z)
+
+Refuted the "duplicate watcher" temptation: `tmp/580_v50_score_watch.py` now accepts `--ref`/`--marker` with v50 defaults, so one source of truth serves both refs (existing v50 automation unchanged). Smoke-tested: default v50 `pending`, explicit v51 `pending`, mocked COMPLETE records `0.701` (not the CV). Restored v51 marker to real `pending` after the mock. New automation `ntl-v51-score-watch` (30 min, expires 12-07 06:40Z) polls ref 59365124 into `assets/outputs/v51_score_watch.json`. Both watches only record markers — promotion still requires rule-3 dual verification + `promote_submission.py`. No state change.
+
+---
+
 ## 132. V51 SUBMITTED — DUAL-VERIFIED PENDING (2026-12-04T23:01Z)
 
 The midnight-UTC quota reset fired and `ntl-v51-auto-submit` submitted kernel **version 30** with real ref **`59365124`** (`SubmissionStatus.PENDING`, "0 submissions remaining today"). Rule-3 dual verification: CLI shows ref 59365124 PENDING and the live submissions page shows "Version 30 · Notebook Running · 1m ago · Calibration v51 - drop weaker comp blend" — both agree. The `record_ref()` fix worked in production: ledger row v51 is `submitted` with ref 59365124 (not local_best), so `promote_submission.py` will accept a future score. v50 (ref 59360654) also still "Version 28 · Notebook Running" — no score posted. BASELINE remains v8 LB 0.696. No promotion.
