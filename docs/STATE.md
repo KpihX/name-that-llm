@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 106. Q35__OUTER CACHE SWEEP CLOSED — 0/30 PASS (2026-12-04T22:3xZ)
+
+Distinct artifact `q35__outer{0..4}.npz` (539 ids × 10 variants × 3 scenarios × 18 logits), assembled to full (2699,18) OOF by id. All 30 variant/scenario matrices gated: best F3 +0.00116 (`center_geometric_1`, outer0 0.4731, corr 0.630), most negative −0.00116 — **0 pass**. This is the per-fold cache counterpart of the q35 component sweep (§100); both independently confirm q35 is clean but non-additive. q35 family fully closed. No promotion.
+
+---
+
 ## 105. DEBERTA_FT OOF CACHE REJECTED (2026-12-04T22:2xZ)
 
 Distinct family `deberta_ft__outer{0..4}.npz` (41 KB/fold, single `proba` 539×18 — unlike the `last/early/joint` DeBERTa cache of §104), assembled to full (2699,18) OOF by id: outer0 0.2672 (F1 PASS, clean), corr 0.678, F3 −0.00042. Rejected — fine-tuned DeBERTa adds nothing. No promotion.
