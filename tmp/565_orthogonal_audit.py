@@ -10,6 +10,10 @@ delta at pre-declared w=0.10. Output is a shortlist for full gating.
 Examples::
 
     >>> OMP_NUM_THREADS=1 .venv/bin/python tmp/565_orthogonal_audit.py  # doctest: +SKIP
+    Observed output (2026-12-04Z)::
+
+        base=0.751367 orthogonal_positive=31
+          lora14b_e2_centered_group_oof.npy  maxcorr=0.133 o0=0.174 delta=+0.017794
 """
 
 from __future__ import annotations
