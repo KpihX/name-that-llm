@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 123. V51 SUBMIT PATH MOCK-TESTED — CORRECT VERSION 30 (2026-12-04T22:46Z)
+
+Smoke-tested `tmp/396_v51_auto_submit.py`'s submit branch with mocked kaggle responses (window open, COMPLETE kernel, preflight ALLOWED): it issues `kaggle competitions submit ... -v 30 -f submission.parquet -m 'Calibration v51 - drop weaker comp blend, k2 CV 0.761885'` and records the ref atomically. This confirms the automation will submit the **corrected v30**, not the buggy v29. No real submission made; mock marker deleted. v50 score still `PENDING`, kernel v30 `RUNNING`, quota resets midnight UTC.
+
+---
+
 ## 122. KERNEL v30 SOURCE HASH VERIFIED (2026-12-04T22:45Z)
 
 End-to-end deployment check: `kaggle kernels pull` of the current kernel (v30) then `notebook_code_hash` gives `865f02fc4a9b20a1834c1d926d1f316bed6db371d6e0504aa908ac87870402cc`, bit-identical to the local `nbs/Name_That_LLM_v51_nocomp.ipynb`. The corrected one-line notebook (comp_w 0.15→0.0, adapt_thr intact) is exactly what will be submitted. Kernel still `RUNNING`; quota resets at midnight UTC. No state change.
