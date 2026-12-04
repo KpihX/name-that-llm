@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 82. INVERSE-VARIANCE SIGNAL WEIGHTING REFUTED (2026-12-04, inline gate)
+
+Per-signal weights `1/variance` of the argmax-class indicator across the 5 prompt folds (label-free, replacing the frozen learned weights) on the 14-signal stack: outer0 0.6790, corr 0.914, F3 +0.00191 — guards FAIL. Cross-fold dispersion is not a usable proxy for signal reliability. No promotion.
+
+---
+
 ## 81. TRIMMED-MEAN SIGNAL AGGREGATION REFUTED (2026-12-04, inline gate)
 
 Per-row trimmed mean of the 14 signal logits (drop the 1–3 signals with the largest summed logit magnitude, renormalise remaining weights) on the v49/v50 mix: trim=1 outer0 0.7403 / F3 +0.00215; trim=2 0.7180 / +0.00396; trim=3 0.6994 / +0.00430. All fail F3/F1/F2. The fixed-weight z-sum stays the only deployable aggregation; robust trimming adds nothing.
