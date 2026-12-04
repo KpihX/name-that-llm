@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 77. NONLINEAR META-STACKERS REJECTED BY F1 (2026-12-04, inline gate)
+
+Cross-fitted (prompt 5-fold) nonlinear decoders on the exact 14-signal deployable stack: RBF-SVC C=1 outer0 0.7774 / corr 0.689 / F3 +0.02850; C=5 0.7755 / 0.688 / +0.03081; HistGradientBoosting 0.7941 / 0.586 / +0.04110; RandomForest 0.7774 / 0.756 / +0.02213. All show attractive F3 but fail the blocking F1 guard (outer0 ≥ 0.75; clean reference 0.4838). Decisive probe: permuting outer0 features collapses accuracy 0.75→0.067 (not row-order memorisation), yet accuracy is a uniform 0.729–0.765 on all five folds — the 14-signal stack carries label information that only a nonlinear decoder extracts (at least one component has unverified full-fit provenance per §§39/43/75); the fixed-weight linear z-sum cannot exploit it. F1 correctly rejects; no promotion, no notebook.
+
+---
+
 ## 76. POWER-MEAN / GEOMETRIC-MEDIAN AGGREGATION REFUTED (2026-12-04, inline gate)
 
 Generalised (power) mean of the 12+2 signal softmax probabilities with p∈{0.5,2,4} (PoE p→0 and arithmetic p=1 were already closed), plus Weiszfeld geometric median, on the v49/v50 mix with λ=3-equivalent bias: p=0.5 outer0 0.7384 / F3 +0.00093; p=2.0 0.7458 / +0.00207; p=4.0 0.7273 / +0.00260; geomedian 0.6289 / +0.00152. All fail F3 and/or F1/F2; no promotion. Weighted z-sum remains the only deployable aggregation.
