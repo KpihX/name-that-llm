@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 132. V51 SUBMITTED — DUAL-VERIFIED PENDING (2026-12-04T23:01Z)
+
+The midnight-UTC quota reset fired and `ntl-v51-auto-submit` submitted kernel **version 30** with real ref **`59365124`** (`SubmissionStatus.PENDING`, "0 submissions remaining today"). Rule-3 dual verification: CLI shows ref 59365124 PENDING and the live submissions page shows "Version 30 · Notebook Running · 1m ago · Calibration v51 - drop weaker comp blend" — both agree. The `record_ref()` fix worked in production: ledger row v51 is `submitted` with ref 59365124 (not local_best), so `promote_submission.py` will accept a future score. v50 (ref 59360654) also still "Version 28 · Notebook Running" — no score posted. BASELINE remains v8 LB 0.696. No promotion.
+
+---
+
 ## 131. LAST CODE-AUDIT ANGLE: V1 SECONDARY ENGINE (2026-12-04T22:56Z)
 
 Compared the ~280 KB of extra code in `asteriospanoras/0-728` vs our kernel: same LP keys (`distort`, `svc4`, `tfidf`), same adapters (`ll8v5`, `q14v5`, `q8v5`), same 16 weight constants. The public kernel additionally uses `prefix-votes.npz` + `prefix_decisions.py::fable_return` + `read_confirmation` as a secondary V1 decision stage (≈40% coverage, `P_final[sel_mask] = _pp[sel_mask]`); our embedded V1 tar has only `v1_stage.py` and never calls those. However these exact mechanisms were already gated and refuted locally (§817/829: fable_return + sibling residual; §88: V1 status skipped in our runs), so no new notebook is justified. This closes the code-comparison angle. No state change.
