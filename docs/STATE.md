@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 87. COSINE-SIMILARITY SIGNAL MERGE REFUTED (2026-12-04, inline gate)
+
+Per-row L2-normalised shifted signals averaged with frozen weights (cosine-space merge instead of z-sum): eps∈{0.1,1,10} gives outer0 0.6122→0.1818, corr 0.918→0.357, F3 +0.00139→−0.00305. All fail — cosine merging destroys the decision structure. No promotion.
+
+---
+
 ## 86. D04 GATE CHAIN SMOKE-TESTED (2026-12-04T20:4xZ)
 
 With the D04 OOF not yet landed, the three tools behind `tmp/385_d04_gate.sh` were smoke-tested on an existing OOF redirected to `/tmp/opencode` (ledger/artifacts untouched): `canonical_gate.py --signal` (exit 0, guards reported), `tmp/379_signal_stability.py` (exit 0, `WINNERS=[]`), `tmp/381_d04_combo.py` (exit 0, control FAM+GLM 0.768474711 reproduced exactly). No execution errors await the real D04 OOF; all smoke artifacts were deleted. Parallel shard-2 download at 2.61/3.96 GB.
