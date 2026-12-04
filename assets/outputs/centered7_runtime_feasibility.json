@@ -1,0 +1,179 @@
+{
+  "task": "centered7 Kaggle-runtime feasibility (research only; no push, no submit)",
+  "checked_at_utc": "2026-12-04T18:13:44+00:00",
+  "window": {"is_open": true, "hours_remaining": 61.52, "next_boundary": "2026-12-07T07:45:00+01:00"},
+  "source_of_truth": {
+    "oof_dir": "assets/outputs/",
+    "build_scripts": ["tmp/187_download.sh", "tmp/166_halley_rebuild_generic.py", "tmp/188_rebuild_local.py", "tmp/214_loo_rebuild.py", "tmp/216_q27b_rebuild.py", "tmp/218_family_rebuild.py"],
+    "provenance_docs": ["docs/STATE.md sections 3b/34/§-halley", "tmp/159_orthogonal_oof_mining.md"],
+    "verify_artifacts": ["assets/outputs/lora14b_foldhead_provenance_verify.json", "assets/outputs/halley10_provenance_verify.json"]
+  },
+  "source_dataset": {
+    "ref": "halley1812/name-that-llm-artifacts",
+    "host": "Hugging Face (NOT Kaggle)",
+    "url": "https://huggingface.co/datasets/halley1812/name-that-llm-artifacts",
+    "size": "~91 GB",
+    "per_fold_files": ["adapter/adapter_model.safetensors", "heads.pt", "val_feats.npy", "val_idx.npy", "val_logp.npy"],
+    "fold_layout": "GroupKFold(5) by prompt_id; val sizes 540/540/540/540/539; union=2699; zero prompt overlap",
+    "readout_recipe": "centered_evidence(F,prompt_groups,W=heads.pt['centered.weight'],b=heads.pt['centered.bias']); group variant Fc[m]=F[m]-mean(F[m],axis=0); LOO variant scale n/(n-1); plain-head reproduction of published val_logp verified align_err <=1e-5 on every fold",
+    "kaggle_mirror_found": false,
+    "kaggle_evidence": [
+      "kaggle datasets list -s halley1812 -> No datasets found",
+      "kaggle datasets list -s halley -> only unrelated astronomy/other datasets",
+      "kaggle datasets files lightningv08/ntl-olmo2-native24-final-inference-assets (ALL ~1060 files, 6 pages, page-size 200) -> zero halley/val_feats/centered/heads.pt/lora14b/q27b/olmo13b paths",
+      "kaggle datasets list -s name-that-llm-artifacts -> no halley mirror; sadamtorres/nam-that-llm-artifacts and tryh4rd26/name-that-llm-artifacts contain unrelated adapters only"
+    ]
+  },
+  "signals": {
+    "lora14b_e2_centered_group_oof": {
+      "dataset_ref": "halley1812/name-that-llm-artifacts :: artifacts/models/lora14b_e2/fold{k}/{adapter,heads.pt,val_feats.npy,val_idx.npy,val_logp.npy}",
+      "base_model": "Qwen/Qwen3-14B-Base",
+      "fold_adapter": "lora14b_e2/fold{k}/adapter (r=16, alpha=32, dropout=0.05, seed=0, 2 epochs, max_len=447, eos_id=151643), 173456688 B/fold",
+      "layer_config": "n_layers=27, pool_layers[9]=2,4,6,8,12,16,20,24,27 -> 9x5120=46080-d",
+      "readout": "heads.pt centered.weight/bias, prompt-group centering; OOF assembled by val_idx scatter (tmp/188), plain-head align_err<=9.54e-6",
+      "available_on_kaggle": false,
+      "already_in_metadata": false,
+      "runtime_reproducible": false,
+      "blockers": [
+        "HF-only fold adapters + heads; no Kaggle dataset mirror; enable_internet=false at scoring",
+        "notebook cell 28 uses q14v5/n14b_clean (nuridudak v4/v5-style) adapters, NOT halley lora14b_e2",
+        "no fold assignment rule for unseen test rows (source publishes no test fold manifest)",
+        "test.csv has no prompt_id, so group centering must use inferred groups (TF-IDF k~120-180)"
+      ],
+      "size_note": "5 adapters ~867 MB + 5 val_feats 249 MB + 5 heads 35 MB"
+    },
+    "lora14b_e2_centered_loo_oof": {
+      "dataset_ref": "halley1812/name-that-llm-artifacts :: artifacts/models/lora14b_e2/fold{k} (same adapter/heads as group variant)",
+      "base_model": "Qwen/Qwen3-14B-Base",
+      "fold_adapter": "lora14b_e2 fold adapters (same as group variant)",
+      "layer_config": "n_layers=27, pool_layers[9]=2,4,6,8,12,16,20,24,27 -> 46080-d",
+      "readout": "LOO centering Fc[m]=(F[m]-mean(F[m],0))*n/(n-1), tmp/214; redundant under argmax after permutation-invariant transforms but distinct artifact",
+      "available_on_kaggle": false,
+      "already_in_metadata": false,
+      "runtime_reproducible": false,
+      "blockers": ["identical artifact blockers to lora14b_e2 group variant", "adds no new backbone; LOO vs group differ only by per-group scalar"]
+    },
+    "lora14b_p9_centered_group_oof": {
+      "dataset_ref": "halley1812/name-that-llm-artifacts :: artifacts/models/lora14b_p9/fold{k}",
+      "base_model": "Qwen/Qwen3-14B-Base",
+      "fold_adapter": "lora14b_p9 fold adapters, 173456688 B/fold (5x ~867 MB)",
+      "layer_config": "n_layers=27, pool_layers[9]=2,4,6,8,12,16,20,24,27 -> 46080-d",
+      "readout": "centered.weight/bias, group centering; align_err<=7.63e-6 all folds",
+      "available_on_kaggle": false,
+      "already_in_metadata": false,
+      "runtime_reproducible": false,
+      "blockers": ["HF-only fold adapters+heads; absent from kernel-metadata.json", "same family/base as e2 -> F2 redundancy; standalone F3 historically +0.003 (fail)"]
+    },
+    "lora14b_p10_centered_group_oof": {
+      "dataset_ref": "halley1812/name-that-llm-artifacts :: artifacts/models/lora14b_p10/fold{k}",
+      "base_model": "Qwen/Qwen3-14B-Base",
+      "fold_adapter": "lora14b_p10 fold adapters, 173456688 B/fold",
+      "layer_config": "n_layers=27, pool_layers[9]=2,4,6,8,12,16,20,24,27 -> 46080-d",
+      "readout": "centered.weight/bias, group centering; align_err<=5.72e-6 all folds",
+      "available_on_kaggle": false,
+      "already_in_metadata": false,
+      "runtime_reproducible": false,
+      "blockers": ["HF-only fold adapters+heads; absent from kernel-metadata.json", "historically non-additive alone (F3 +0.0023)"]
+    },
+    "glm9b_p4_centered_group_oof": {
+      "dataset_ref": "halley1812/name-that-llm-artifacts :: artifacts/models/glm9b_p4/fold{k}",
+      "base_model": "zai-org/GLM-4-9B-0414",
+      "fold_adapter": "glm9b_p4 fold adapters (r=16, alpha=32, 2 epochs, max_len=447); local heads.pt 5609449 B/fold, val_feats 39813248 B/fold",
+      "layer_config": "n_layers=25, pool_layers[9]=2,4,6,8,12,16,20,24,25 -> 9x4096=36864-d",
+      "readout": "centered.weight/bias, group centering (tmp/218)",
+      "available_on_kaggle": false,
+      "already_in_metadata": false,
+      "runtime_reproducible": false,
+      "blockers": [
+        "HF-only fold adapters+heads; no Kaggle mirror",
+        "GLM-4-9B-0414 base NOT in nbs/kernel-metadata.json model_sources (only a trunc25 GLM model source exists)",
+        "adds marginal k=2 gain in corrected-order local proxy; not worth ~1 GB of extra runtime assets alone"
+      ]
+    },
+    "olmo13b_p5_centered_group_oof": {
+      "dataset_ref": "halley1812/name-that-llm-artifacts :: artifacts/models/olmo13b_p5/fold{k}",
+      "base_model": "allenai/OLMo-2-1124-13B",
+      "fold_adapter": "olmo13b_p5 fold adapters; local heads.pt 7010281 B/fold, val_feats 49766528 B/fold",
+      "layer_config": "n_layers=27, pool_layers[9]=2,4,6,8,12,16,20,24,27 -> 46080-d",
+      "readout": "centered.weight/bias, group centering (tmp/218)",
+      "available_on_kaggle": false,
+      "already_in_metadata": false,
+      "runtime_reproducible": false,
+      "blockers": ["HF-only fold adapters+heads; no Kaggle mirror", "OLMo-2-13B base NOT in nbs/kernel-metadata.json (only OLMo2-7B/native24 assets)"]
+    },
+    "q27b_p2x_centered_group_oof": {
+      "dataset_ref": "halley1812/name-that-llm-artifacts :: artifacts/models/q27b_p2x/fold{k}",
+      "base_model": "greghavens/Qwen3.8-27B-bnb-4bit",
+      "fold_adapter": "q27b_p2x fold adapters (r=16, alpha=32, max_len=447, eos_id=248046), 239124352 B/fold -> ~1.2 GB for 5 folds",
+      "layer_config": "n_layers=48, pool_layers[9]=4,8,12,16,24,32,40,44,48 -> 46080-d",
+      "readout": "centered.weight/bias, group centering (tmp/216); plain-head align_err=0 all folds",
+      "available_on_kaggle": false,
+      "already_in_metadata": false,
+      "runtime_reproducible": false,
+      "blockers": [
+        "HF-only fold adapters+heads; no Kaggle mirror",
+        "exact bnb-4bit 27B base not declared; Kaggle has Qwen3.8-27B mirrors (BF16/FP8/GGUF) but not the same quantization recipe",
+        "largest runtime cost; in corrected-order subset probe it slightly HURTS fresh-seed k=2 (all7 0.7815 vs all-except-q27 0.7851 on v49 base) -> drop first"
+      ]
+    }
+  },
+  "current_notebook_state": {
+    "code_file": "Name_That_LLM_v49_biasglm.ipynb",
+    "cell_28_models": ["q14v5", "q8v5", "ll8v5", "n14b_clean", "q25_14", "deb"],
+    "extracts_halley_val_feats_or_centered_heads": false,
+    "declares_any_halley_dataset": false,
+    "metadata_declared_related_but_not_identical": ["nuridudak/ntl-q14-lora", "nuridudak/ntl-q14-lora-v4", "nuridudak/ntl-two-stage-encoders", "lightningv08/ntl-olmo2-native24-final-inference-assets"],
+    "internet_at_scoring": false,
+    "machine_shape": "NvidiaTeslaT4"
+  },
+  "critical_finding_label_order": {
+    "status": "finding_only_no_artifact_changed",
+    "detail": "assets/outputs/centered7_ensemble_oof.npy is exactly z(mean(z(raw OOF softmax probabilities in HALLEY column order))) (max_abs_diff 6.95e-7). Raw HALLEY files score ~0.17 vs CLASSES-indexed y and ~0.68 vs HALLEY-permuted y. tmp/565, tmp/566, tmp/567, tmp/570 add this HALLEY-order matrix directly to CLASSES-order base logits - a label permutation mismatch, so the recorded LOCAL_BEST understates the signal.",
+    "corrected_order_probe_k2": {
+      "v49_base_canon": 0.770997, "v49_base_fresh": 0.753957,
+      "v49_plus_all7_wrong_order_canon": 0.772992, "v49_plus_all7_wrong_order_fresh": 0.754049,
+      "v49_plus_all7_correct_order_canon": 0.798482, "v49_plus_all7_correct_order_fresh": 0.781535,
+      "v48_plus_all7_correct_order_canon": 0.788139, "v48_plus_all7_correct_order_fresh": 0.774383
+    },
+    "caveat": "Probe reuses cg.baseline/cg.sample/cg.k2_groups with 16 canonical + 64 fresh seeds, oracle prompt groups, w=0.10; NOT a canonical-harness claim, NOT promoted, NOT submitted. Requires independent re-verification before any use."
+  },
+  "minimal_signal_set": {
+    "recommendation": "lora14b_e2 alone (one Qwen3-14B fold adapter set) retains most of the corrected-order gain; add glm9b_p4 + olmo13b_p5 for a small canonical-seed gain; drop q27b_p2x first.",
+    "corrected_order_probe_k2": {
+      "e2_only": {"v48": [0.789099, 0.773553], "v49": [0.792116, 0.781568]},
+      "e2+p9+p10": {"v48": [0.780689, 0.77044], "v49": [0.792395, 0.779433]},
+      "e2+p9+p10+glm9b_p4": {"v48": [0.783724, 0.76933], "v49": [0.796927, 0.782649]},
+      "e2+p9+p10+olmo13b_p5": {"v48": [0.788369, 0.773853], "v49": [0.798321, 0.781961]},
+      "e2+p9+p10+glm9b_p4+olmo13b_p5": {"v48": [0.788806, 0.773277], "v49": [0.801369, 0.782311]},
+      "all_except_q27b": {"v48": [0.789317, 0.776494], "v49": [0.801154, 0.785062]},
+      "all7": {"v48": [0.788139, 0.774383], "v49": [0.798482, 0.781535]}
+    },
+    "format": "[canonical seeds 0-15, fresh seeds 20000-20063] k=2 BA, w=0.10, CLASSES-order ens",
+    "runtime_implication": "Even the 1-signal minimal set needs 5x173 MB halley e2 adapters + 5x7 MB heads + Qwen3-14B base; none declared on Kaggle."
+  },
+  "distillation_alternative": {
+    "idea": "Fit compact cross-fitted Ridge head from existing runtime logits (12 base signals + famspec + glm) to the correctly permuted ENS target; ship as JSON like pb115/famspec heads, no new datasets.",
+    "result": "Best corr 0.744 to true ENS; v49+fitted head canon 0.7807 / fresh 0.7636 vs true ENS canon 0.7985 / fresh 0.7815 and v49 base canon 0.7710 / fresh 0.7540. Recovers only about one third of the ENS gain.",
+    "verdict": "Partial, not a faithful reproduction; and all 8 recent decision-layer submissions scored 0.691-0.695 < BASELINE 0.696, so another calibrated head is unlikely to move LB."
+  },
+  "verdict": {
+    "reproducible_at_kaggle_runtime_today": false,
+    "reason": "No Kaggle mirror of the 7 halley fold artifacts exists; they are HF-only, internet is disabled at scoring, and kernel-metadata.json declares none of them. The notebook extracts completely different adapters. OOF matrices alone are train-only and cannot produce test predictions.",
+    "what_would_be_required": [
+      "Publish each needed halley model's 5 fold adapters + heads.pt (+ val_feats/idx/logp for CV) as a Kaggle dataset and add refs to nbs/kernel-metadata.json dataset_sources/model_sources",
+      "Declare exact bases (Qwen3-14B-Base already present; GLM-4-9B-0414, OLMo-2-1124-13B, Qwen3.8-27B-bnb-4bit absent)",
+      "Implement test-time feature extraction at the identical pool layers plus label-free group inference (k~120-180) and a defensible fold-adapter choice for unseen rows",
+      "Stay inside the 9h / 2xT4 budget: ~1.2 GB extra adapters for all7, ~0.9 GB for e2 only, plus multi-GB base loading",
+      "Fix the HALLEY->CLASSES permutation issue and re-verify stability before any submission claim",
+      "Beat live Top-3 (last snapshot 0.825/0.816/0.813) or produce a scored LB >0.696 before promotion"
+    ],
+    "action_taken": "research-only; no notebook/metadata/ledger change, no push, no submit"
+  },
+  "verification": {
+    "window_checked": "is_open=true, 61.52 h to 2026-12-07T07:45+01:00",
+    "ruff": "uv run ruff check scripts tests -> All checks passed!",
+    "smoke_scripts": "make smoke-scripts -> 28 tests OK, smoke-scripts passed",
+    "opencode_task_doctor": "all rows ok (tasksDir, opencode.jsonc, tasks, windows, stale-runs Clean, systemd-timer active)",
+    "no_push_no_submit": true
+  }
+}

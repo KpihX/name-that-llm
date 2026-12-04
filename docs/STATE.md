@@ -2757,6 +2757,14 @@ Window CLOSED: check_window.py is_open=false, current_time 2026-12-03 07:46:53 C
 
 ---
 
+## 40. CORRECTION — CENTERED7 WAS COLUMN-MISALIGNED (2026-12-04T17:20Z)
+
+**⚠️ FALSEHOOD CORRECTED:** `assets/outputs/centered7_ensemble_oof.npy` is in HALLEY column order, but every earlier experiment (§563–570, v48+ENS "LOCAL_BEST") added it directly to CLASSES-order base logits. Independent verification: raw ENS argmax BA **0.181484** as-is vs **0.722051** after `ens[:, [HALLEY.index(c) for c in CLASSES]]` (outer0 0.174074 → 0.705556). All prior centered7 gate numbers (0.770427 etc.) and dual-base/k/all-k/inferred-half/skewed-prior claims are **INVALID** as deployable evidence.
+
+**Corrected signal** (`assets/outputs/centered7_ensemble_cls_oof.npy`): guarded_accept F1 outer0 **0.740260 PASS** (<0.75), F2 corr 0.676039 PASS, F3 **+0.018292 PASS**, all_guards_pass=true. gate_nm v48+ENS **0.785859**, v49+ENS 0.783249 (final-tier threshold 0.776648 cleared on CV). Fixed-weight k=2 argmax: zsum v48 0.746935→**0.776202**, v49 0.746557→**0.779906**; stack v48 0.670875→**0.727216**, v49 0.670129→**0.728693**. Strict `379` still `WINNERS=[]` (outer8k 0.752389, 2/4). **Not promoted / not submitted**: Kaggle runtime infeasible (all 7 signals come from HF `halley1812/name-that-llm-artifacts`, no Kaggle mirror, no fold manifest for test rows); 8 scored calibrations remain 0.691–0.695 < BASELINE 0.696. Feasibility subagent verdict and minimal-set analysis in `assets/outputs/centered7_runtime_feasibility.json`.
+
+---
+
 ## 39. SKEWED CLASS PRIOR ROBUSTNESS (2026-12-04T17:15Z, `tmp/570_skewed_class_prior.py`, `skewed_class_prior_meta.json`)
 
 All local proxies used train's balanced 18-way factorial; the hidden test has unequal per-model counts. Dirichlet-skewed class sampling (alpha 0.05–10, 128 seeds, 600 rows/sample) confirms v48+ENS is robustly better than every deployed rule at EVERY prior skew: v48_ens 0.7678–0.7694, v49_ens 0.7662–0.7682, v49 0.7448–0.7484, v48 0.7443–0.7501. Centered7 remains the strongest deployable research rule, but all 8 scored calibrations landed 0.691–0.695, so only a Kaggle-runtime backbone change can move LB.
@@ -2791,6 +2799,18 @@ VRAM still allocated on brochet (8762 MiB), rouloul (16888 MiB), murene (16954 M
 **Verification:** the full project verification suite (project check target, ruff, 28 smoke tests, opencode-task doctor) is green. Workspace root clean; experiments in `tmp/`, results in `assets/`.
 
 **Precise next step for the next window:** re-read `scripts/check_window.py`, `scripts/lb_target.py`, `kaggle competitions submissions name-that-llm`; if v45–v49 have scored, record exact publicScore and promote ONLY via `--set-baseline` when > `0.696`. Only a real scored LB > `0.696` or a live Top-3 beat (currently `0.813`) justifies another submission; the research candidates (centered7 / λ=3) need their Kaggle runtime artifacts added to `nbs/kernel-metadata.json` and stability confirmation first.
+
+---
+
+## CENTERED7 RUNTIME FEASIBILITY — research verdict (2026-12-04, window open 61.5 h)
+
+**Verdict: NOT reproducible at Kaggle runtime today; no artifact, notebook, ledger or submission changed.** Full per-signal report: `assets/outputs/centered7_runtime_feasibility.json`.
+
+- All 7 readouts come from **HF-only** `halley1812/name-that-llm-artifacts` (`artifacts/models/<name>/fold{k}/` = adapter + `heads.pt` + `val_feats/idx/logp`, GroupKFold 540/540/540/540/539). `kaggle datasets list -s halley1812` → none; all ~1060 files of the declared `lightningv08/...` dataset scanned → zero halley paths. `enable_internet=false` at scoring; `nbs/kernel-metadata.json` declares none of the 7. `Name_That_LLM_v49_biasglm.ipynb` cell 28 extracts q14v5/q8v5/ll8v5/n14b_clean/q25_14/deb — **no halley val_feats or centered heads**. Exact bases confirmed from HF `meta.json`: e2/p9/p10 = Qwen3-14B-Base (n_layers 27, pool 2/4/6/8/12/16/20/24/27, 46080-d, adapters 173 MB ×5); glm9b_p4 = GLM-4-9B-0414 (pool 2/4/6/8/12/16/20/24/25, 36864-d); olmo13b_p5 = OLMo-2-1124-13B; q27b_p2x = greghavens/Qwen3.8-27B-bnb-4bit (pool 4/8/12/16/24/32/40/44/48, 239 MB adapter ×5). Only Qwen3-14B-Base is in metadata; the other three bases and every halley adapter are absent. OOF matrices are train-only (2699 rows) and cannot produce test predictions.
+
+- **Critical finding, finding-only:** `assets/outputs/centered7_ensemble_oof.npy` is exactly `z(mean(z(raw OOF probs)))` in **HALLEY column order** (max_abs_diff 6.95e-7); raw files score ~0.17 against CLASSES-indexed y but ~0.68 against HALLEY-permuted y. `tmp/565/566/567/570` add this matrix directly to **CLASSES-order** base logits — a label-permutation mismatch, so the recorded LOCAL_BEST **understates** it. A light cg-based probe (oracle k=2, 16 canonical + 64 fresh seeds, w=0.10) gives v49 base canon 0.7710 / fresh 0.7540; wrong-order all7 0.7730 / 0.7540; **correct-order all7 0.7985 / 0.7815**; correct-order v48 0.7881 / 0.7744. This is NOT a canonical-harness claim, not promoted, not submitted — needs independent re-verification.
+
+- **Minimal set:** e2 alone keeps most of the corrected gain (v49 0.7921 / 0.7816 canon/fresh; v48 0.7891 / 0.7736) vs all7 (0.7985 / 0.7815; 0.7881 / 0.7744). Best 6-signal subset drops q27b_p2x (v49 fresh 0.7851). Runtime still needs 5×173 MB e2 adapters + 5×7 MB heads + Qwen3-14B base. Distilling ENS into a cross-fitted Ridge head over existing 14 runtime logits recovers corr 0.744 and only canon 0.7807 / fresh 0.7636 — about one third of the gain, and all 8 recent decision-layer submissions scored 0.691–0.695 < BASELINE 0.696. No push/submit/question tool.
 
 ---
 
