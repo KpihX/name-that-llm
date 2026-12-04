@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 76. POWER-MEAN / GEOMETRIC-MEDIAN AGGREGATION REFUTED (2026-12-04, inline gate)
+
+Generalised (power) mean of the 12+2 signal softmax probabilities with p∈{0.5,2,4} (PoE p→0 and arithmetic p=1 were already closed), plus Weiszfeld geometric median, on the v49/v50 mix with λ=3-equivalent bias: p=0.5 outer0 0.7384 / F3 +0.00093; p=2.0 0.7458 / +0.00207; p=4.0 0.7273 / +0.00260; geomedian 0.6289 / +0.00152. All fail F3 and/or F1/F2; no promotion. Weighted z-sum remains the only deployable aggregation.
+
+---
+
 ## 75. SOFT INTRA-FAMILY LOGIT SMOOTHING REFUTED (2026-12-04, inline gate)
 
 Soft averaging of each class logit with its family mean (weights w∈{0.05,0.10,0.20,0.35}) on the v49/v50 deployable mix: outer0 0.7347→0.7106, corr 0.979→0.965, F3 +0.00361→+0.00371 (all < +0.005), guards FAIL. Together with §73 hard hierarchical decoding, the intra-family decision layer is exhausted; no promotion.
