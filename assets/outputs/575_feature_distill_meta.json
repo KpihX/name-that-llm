@@ -1,0 +1,126 @@
+{
+  "task": "feature-level distillation of corrected centered7 ENS (research only)",
+  "window": "open ~60h, DSI 2026-12-07 07:45 boundary (verified via check_window.py)",
+  "inventory": {
+    "exact_5_reader_hidden_features_available": false,
+    "reason": "cell 28 readers q14v5/q8v5/ll8v5/n14b_clean/q25_14 have no cached train-OOF hidden-state features; adapters/bases absent; only leak-free log-probs for q14v5/q8v5/ll8v5 (kaushik honest dump).",
+    "deployable_feature_sets": {
+      "l24": [
+        2699,
+        54
+      ],
+      "all": [
+        2699,
+        306
+      ]
+    }
+  },
+  "control_base_FAM_GLM": 0.768475,
+  "reference": 0.7436545527933395,
+  "candidates": {
+    "ridge_l24_a1": {
+      "feature_set": "l24",
+      "ens_corr": 0.744983,
+      "outer0": 0.660482,
+      "F1": true,
+      "corr_to_gate": 0.849337,
+      "F2": true,
+      "F3_gain": -0.001249,
+      "F3": false,
+      "all_guards_pass": false,
+      "combo_FAM_GLM_DIST_gate": 0.759011,
+      "beats_control": false
+    },
+    "ridge_l24_a10": {
+      "feature_set": "l24",
+      "ens_corr": 0.746129,
+      "outer0": 0.667904,
+      "F1": true,
+      "corr_to_gate": 0.855309,
+      "F2": true,
+      "F3_gain": 8.1e-05,
+      "F3": false,
+      "all_guards_pass": false,
+      "combo_FAM_GLM_DIST_gate": 0.762372,
+      "beats_control": false
+    },
+    "ridge_l24_a100": {
+      "feature_set": "l24",
+      "ens_corr": 0.744099,
+      "outer0": 0.671614,
+      "F1": true,
+      "corr_to_gate": 0.876431,
+      "F2": true,
+      "F3_gain": 0.001185,
+      "F3": false,
+      "all_guards_pass": false,
+      "combo_FAM_GLM_DIST_gate": 0.756631,
+      "beats_control": false
+    },
+    "mlp_l24_h32": {
+      "feature_set": "l24",
+      "ens_corr": 0.849813,
+      "outer0": 0.653061,
+      "F1": true,
+      "corr_to_gate": 0.739452,
+      "F2": true,
+      "F3_gain": -0.000482,
+      "F3": false,
+      "all_guards_pass": false,
+      "combo_FAM_GLM_DIST_gate": 0.759629,
+      "beats_control": false
+    },
+    "mlp_l24_h64": {
+      "feature_set": "l24",
+      "ens_corr": 0.852939,
+      "outer0": 0.640074,
+      "F1": true,
+      "corr_to_gate": 0.726993,
+      "F2": true,
+      "F3_gain": -0.002265,
+      "F3": false,
+      "all_guards_pass": false,
+      "combo_FAM_GLM_DIST_gate": 0.753814,
+      "beats_control": false
+    },
+    "ridge_all_a10": {
+      "feature_set": "all",
+      "ens_corr": 0.76932,
+      "outer0": 0.723562,
+      "F1": true,
+      "corr_to_gate": 0.827383,
+      "F2": true,
+      "F3_gain": 0.001087,
+      "F3": false,
+      "all_guards_pass": false,
+      "combo_FAM_GLM_DIST_gate": 0.769344,
+      "beats_control": true
+    }
+  },
+  "non_deployable_diagnostic_ens_component_corr": {
+    "lora14b_e2": 0.884692,
+    "lora14b_p9": 0.888203,
+    "lora14b_p10": 0.886951,
+    "pub_q14v5": 0.854079,
+    "pub_q8v5": 0.839386,
+    "pub_ll8v5": 0.819836
+  },
+  "best": {
+    "tag": "ridge_all_a10",
+    "gate": 0.7693440267889563,
+    "rec": {
+      "feature_set": "all",
+      "ens_corr": 0.76932,
+      "outer0": 0.723562,
+      "F1": true,
+      "corr_to_gate": 0.827383,
+      "F2": true,
+      "F3_gain": 0.001087,
+      "F3": false,
+      "all_guards_pass": false,
+      "combo_FAM_GLM_DIST_gate": 0.769344,
+      "beats_control": true
+    }
+  },
+  "verdict": "Family blocked at inventory: exact 5-reader hidden-state features unavailable. Closest deployable feature distillation (honest L24 reader outputs) evaluated; see per-candidate F1/F2/F3 and combo gate vs 0.768475 control. No notebook/push/submit; no new Kaggle dataset."
+}

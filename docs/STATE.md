@@ -2904,3 +2904,22 @@ VRAM still allocated on brochet (8762 MiB), rouloul (16888 MiB), murene (16954 M
 
 ---
 
+## FEATURE-LEVEL DISTILLATION OF CORRECTED ENS — family closed, F3 fails (2026-12-04, window open 60.6 h)
+
+**Verdict: INFEASIBLE as literally specified; closest deployable variant tested and fails F3. No artifact promotion, no notebook, no push/submit, no new Kaggle dataset.** Script `tmp/575_feature_distill.py`; full meta `assets/outputs/575_feature_distill_meta.json`; CLI gates `assets/outputs/canonical_gate_575_ridge_all_a10.json` and `canonical_gate_575_mlp_l24_h64.json`.
+
+- **Inventory blocker (step 1):** the exact train-OOF hidden-state features for the five v49 kernel readers (`q14v5/q8v5/ll8v5/n14b_clean/q25_14`, notebook cell 28) are **not cached locally** and their adapters/bases (Qwen3-14B, Qwen2.5-14B) are absent (`plocate` 0 hits). The only clean OOF for those readers is leak-free **log-probs** for q14v5/q8v5/ll8v5 (`kaushik` honest dump → `assets/outputs/{q14v5,q8v5,ll8v5}_honest_oof.npy`, 2699×18); nothing at all for n14b_clean/q25_14. Local feature matrices are for *other* readers: lora24-s7 (`heads_fast/.../valid_features.npz`, 32768-d), lora_heads/lora_instyle (claude-head/in-style, outer0 only), second_split lora24 (32768-d), halley_rebuild (46080/36864/32256-d, e2/p9/p10/glm9b/olmo13b/… = the ENS sources, HF-only), modernBERT (`449_official_features.npy`, 1024-d), contaminated `llama_oof_features_f*` (outer0 0.82, exp143). Extracting the true 5-reader features needs forbidden multi-GB downloads → no xssh dispatch justified; compute stayed local CPU (`OMP_NUM_THREADS=1`, tiny ≤2699×306 matrices).
+
+- **Closest deployable test:** cross-fitted (prompt-grouped 5-fold) Ridge (α 1/10/100) and small MLP (hidden 32/64) from the honest L24 reader outputs → corrected ENS target `assets/outputs/centered7_ensemble_cls_oof.npy`, plus a superset with the 12 base signals + FAM + GLM. Control `base+FAM+glm_marginal_0.50` = **0.768475** (reproduced exactly). Results (canonical F1 outer0 < 0.75 / F2 corr < 0.88 / F3 gain > +0.005):
+  - `ridge_l24_a1`: ENS-corr 0.7450, outer0 0.6605, F2corr 0.8493, F3 **−0.00125**, combo 0.759011 — FAIL.
+  - `ridge_l24_a10`: 0.7461, 0.6679, 0.8553, **+0.00008**, 0.762372 — FAIL.
+  - `ridge_l24_a100`: 0.7441, 0.6716, 0.8764, **+0.00119**, 0.756631 — FAIL.
+  - `mlp_l24_h32`: ENS-corr 0.8498, outer0 0.6531, F2corr 0.7395, F3 **−0.00048**, 0.759629 — FAIL.
+  - `mlp_l24_h64`: ENS-corr 0.8529, outer0 0.6401, F2corr 0.7270, F3 **−0.00226**, 0.753814 — FAIL.
+  - `ridge_all_a10` (best): ENS-corr 0.7693, outer0 0.7236, F2corr 0.8274, F3 **+0.001087**, combo **0.769344** (+0.00087 vs control) — **F1/F2 pass, F3 FAIL**; CLI gate `gate 0.744741` vs REF `0.743655`, `gain +0.001087`, `F3 false`.
+  - No candidate passes all three guards; **0/6 F3**. MLP reaches ENS-corr 0.85 yet its addition *lowers* the gate — the captured ENS direction is already represented in the base stack.
+
+- **Non-deployable diagnostic (proper HALLEY→CLASSES permutation, not a claim):** corrected ENS correlates 0.8847 (lora14b_e2), 0.8882 (p9), 0.8870 (p10), 0.8541 (pub_q14v5), 0.8394 (pub_q8v5), 0.8198 (pub_ll8v5). The ENS signal is a deterministic blend of halley reader outputs whose hidden features exist locally but are HF-only and **not computable at `enable_internet=false` Kaggle runtime**; the readers the kernel *does* compute yield a readout that fails F3. Confirms the earlier logit/text-distillation verdict: no compact deployable head recovers the corrected ENS gain. Family closed; no coefficient JSON embedded (would be non-deployable or non-additive).
+
+---
+
