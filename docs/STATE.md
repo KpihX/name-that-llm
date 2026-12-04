@@ -2757,6 +2757,12 @@ Window CLOSED: check_window.py is_open=false, current_time 2026-12-03 07:46:53 C
 
 ---
 
+## 67. KAGGLE CLI AUTH ROOT CAUSE (2026-12-04T19:20Z)
+
+Kaggle CLI 2.2.5 (latest via `uv tool upgrade kaggle`) still fails at OAuth refresh: `POST https://api.kaggle.com/v1/users.AccountService/GenerateAccessToken` returns 404. Clearing proxy/TLS env did not help. Unauthenticated curl to three endpoint shapes returned 404/404/302, so the endpoint is externally unavailable. SDK exposes only `KAGGLE_API_ENVIRONMENT`, no production endpoint override. No secret file was read; no local fix exists. Blocker parked with the 15-min auto-retry (`aut_242702fd…`).
+
+---
+
 ## 66. DEPLOYMENT-BASE ARTIFACT AUDIT (2026-12-04T19:16Z)
 
 Only local "FINAL_LOGITS" file is `/tmp/opencode/v47_smoke/final-logits.npz` (240 rows, ids `id00000..id00239`, finite logits) — created by `tmp/489_smoke_v47.py` as a local smoke fixture, NOT real Kaggle hidden-test output. All other base-like arrays are 3-row fast-commit stubs. Therefore the true v8 deployment base logits are unavailable locally; the fixed-weight gap cannot be measured or closed without Kaggle kernel output. No score claim; no promotion.
