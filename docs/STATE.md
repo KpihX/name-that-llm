@@ -2757,6 +2757,12 @@ Window CLOSED: check_window.py is_open=false, current_time 2026-12-03 07:46:53 C
 
 ---
 
+## 59. V50 AUTO-RESUME ARMED (2026-12-04T19:03Z)
+
+`tmp/577_v50_auto_submit.py` performs ONE guarded cycle: require open DSI window, verify Kaggle auth, re-read live Top-3 via `scripts/lb_target.py`, require `preflight_kaggle.py --tier calibration` ALLOWED for v50, push `nbs/` kernel, then submit once COMPLETE; an atomic marker (`assets/outputs/v50_auto_submit_marker.json`) prevents duplicates. Dry run reports `auth_blocked` with the OAuth 404. Recurring automation `aut_242702fd6001G4vLaKOFbwRiKo` fires `*/15 * * * *` UTC, expires 2026-12-07T06:40Z, appending to `/tmp/opencode/ntl_v50_auto_submit.log`. `nbs/kernel-metadata.json` now points to v50. No score claim from this automation; a real ref must still be verified by CLI + browser page.
+
+---
+
 ## 58. V50 NOTEBOOK BUILT — PREFLIGHT ALLOWED BUT PUSH BLOCKED (2026-12-04T19:56Z)
 
 `nbs/Name_That_LLM_v50_lam3bias.ipynb` = v49 verbatim except `_V49_LAM = 3.0`, matching λ=3 embedded fixed-bias fallback and version label v50. Canonical CLI gate of the folded-GLM artifact (`assets/outputs/canonical_gate_lam3_verify.json`): outer0 0.26345 / corr 0.24884 / F3 +0.013967, all guards PASS. Combo CV 0.761885 > BASELINE CV 0.751648 and last real LB 0.696. Code hash `ba8d9f09c79174005ebd3d2fc6d100645bc78160e38785a2c3fb07066c2847c7`, unique; `preflight_kaggle.py --tier calibration` → ALLOWED. Per the autonomous carte blanche I attempted push/submit, but Kaggle CLI fails at OAuth refresh with `404 GenerateAccessToken`; browser Kaggle tab unauthenticated. Recorded in `docs/SUBMISSIONS.md` as `local_best` v50 (ref `-`, LB `-`) — NOT promoted, NOT BASELINE. No true LB result exists for v50.
