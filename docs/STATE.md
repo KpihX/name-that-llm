@@ -2757,6 +2757,12 @@ Window CLOSED: check_window.py is_open=false, current_time 2026-12-03 07:46:53 C
 
 ---
 
+## 52. PUBLIC LEADERBOARD WEB-FETCH YIELDS NO DATA (2026-12-04T18:00Z)
+
+With Kaggle CLI and browser auth both blocked, `webfetch https://www.kaggle.com/competitions/name-that-llm/leaderboard` returned only a client-rendered HTML shell (`<div id="root"></div>` empty, `logged_in: false`, no score rows). No Top-3 can be extracted this way; rule 3 therefore leaves the last authoritative values unchanged (CLI 17:11Z: Top-3 `0.825/0.816/0.813`, v45–v49 scored `0.693/0.695/0.692/0.692/0.692`). No score claim from the empty page.
+
+---
+
 ## 51. LIVE-STATE VERIFICATION BLOCKED BY AUTH (2026-12-04T17:58Z)
 
 Kaggle CLI returns `Authentication required` for `kaggle competitions submissions name-that-llm` and `lb_target.py` fails (`Save the token to ~/.kaggle/access_token`). Browser-proxy read-only check of the only Kaggle tab (`targetId 28675E011D792B8D47D324B19FD21BAF`, URL `https://www.kaggle.com/`) returned `logged:false` and only the anonymous homepage. Both authoritative channels required by rule 3 are therefore unavailable — no new score/Top-3 claim is made; last verified values remain CLI `17:11Z` (v45–v49 COMPLETE 0.692/0.693/0.695/0.692/0.692; Top-3 0.825/0.816/0.813). Requires manual Kaggle re-login; no secrets touched, no score guessed. Local gating and the `cedricyux` GPU run are unaffected.
