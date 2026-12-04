@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 134. BACKGROUND SCORE WATCHER ARMED (2026-12-04T23:04Z)
+
+Added `tmp/398_wait_any_score.sh` (background, PID 3543596): polls the CLI every 30 s until either ref 59360654 (v50) or 59365124 (v51) reaches COMPLETE, then prints both rows and exits — the shell completion notification wakes the agent immediately, avoiding a missed score between 30-min automation cycles. The pre-existing `tmp/438` was ref-specific (v44) and not reusable. Both refs still `PENDING`, window open ~55.7 h, no promotion. No state change.
+
+---
+
 ## 133. SCORE-WATCH GENERALIZED AND ARMED FOR v51 (2026-12-04T23:03Z)
 
 Refuted the "duplicate watcher" temptation: `tmp/580_v50_score_watch.py` now accepts `--ref`/`--marker` with v50 defaults, so one source of truth serves both refs (existing v50 automation unchanged). Smoke-tested: default v50 `pending`, explicit v51 `pending`, mocked COMPLETE records `0.701` (not the CV). Restored v51 marker to real `pending` after the mock. New automation `ntl-v51-score-watch` (30 min, expires 12-07 06:40Z) polls ref 59365124 into `assets/outputs/v51_score_watch.json`. Both watches only record markers — promotion still requires rule-3 dual verification + `promote_submission.py`. No state change.
