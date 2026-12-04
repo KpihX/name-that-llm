@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 90. RANK-SOFTMAX FUSION REFUTED (2026-12-04, inline gate)
+
+Weighted rank-softmax fusion (per-signal class ranks 0..17, `W0·exp(-rank/T)` normalised per row, T∈{0.5,1,2}): outer0 0.7087→0.6809, corr 0.702→0.825, F3 +0.00001→+0.00129. All fail — rank-space fusion loses the margin information the z-sum carries. No promotion.
+
+---
+
 ## 89. ROBUST MEDIAN-OF-MARGINS REFUTED (2026-12-04, inline gate)
 
 Per-class median of the 14 signal logits blended with deviation-based robust weights c∈{1,2,3}: outer0 0.6623→0.6827, corr 0.908, F3 +0.00298→+0.00165. All fail F3/F1 — robust median fusion destroys the decision structure, like the geometric median (§76). No promotion.
