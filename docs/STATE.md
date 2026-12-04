@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 118. V50 LAMBDA VERIFIED ON DEPLOYABLE METRIC (2026-12-04T22:4xZ)
+
+First evaluation of the runtime class-prior λ on the *deployable* metric (k=2 argmax, TF-IDF-inferred groups) rather than the gate F3: λ=0 (no bias) 0.746646; λ=1 0.753133; λ=2 0.756582; **λ=3 0.757330 (best k2)**; λ=4 0.754952; λ=6 0.752881; λ=10 0.751217. Full argmax peaks at λ=1 (0.7595) but k2 — the deployment proxy — peaks at λ=3, confirming v50's choice is near-optimal. λ=2 is within noise (−0.0007 k2). No new notebook justified; no state change.
+
+---
+
 ## 117. TWO CRITICAL SCORE-DETECTION BUGS FIXED (2026-12-04T22:3xZ)
 
 Smoke-testing `tmp/580_v50_score_watch.py` on a simulated COMPLETE row exposed two bugs that would have **recorded the wrong score**: (1) the first-match regex `0\.\d{3,}` captured the CV value `0.761885` from the description instead of the trailing `publicScore`; (2) the status is a single CLI token `SubmissionStatus.COMPLETE`, so a split on bare `COMPLETE` fails. Fixed by locating the token ending in `COMPLETE` and reading the next field as a float in [0,1). End-to-end mock (real CLI row format): marker records `public_score=0.701`, not `0.761885`; live watcher still `pending`. This protects the §113 promotion path from acting on a fabricated score. No state change.
