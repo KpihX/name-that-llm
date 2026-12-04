@@ -7,20 +7,18 @@ cd /tmp/ntl/d04run || exit 1
 PY=/tmp/ntl/venv/bin/python
 log(){ echo "[$(date -u +%H:%M:%S)] $*"; }
 
-# 1. Wait for 384_d04_hf_download.py to finish (up to 90 min).
-for i in $(seq 1 540); do
-  if grep -q "DOWNLOADED" hf_download.log 2>/dev/null; then break; fi
-  if ! pgrep -f "384_d04_hf_download.py" >/dev/null 2>&1; then
-    if ! grep -q "DOWNLOADED" hf_download.log 2>/dev/null; then
-      log "HF DOWNLOAD ENDED WITHOUT SUCCESS"; tail -10 hf_download.log; exit 1
-    fi
+# 1. Wait for 386_d04_curl_shards.sh to finish (up to 240 min).
+for i in $(seq 1 1440); do
+  if grep -q "ALL SHARDS READY" curl_shards.log 2>/dev/null; then break; fi
+  if grep -q "FAIL " curl_shards.log 2>/dev/null; then
+    log "SHARD DOWNLOAD FAILED"; tail -10 curl_shards.log; exit 1
   fi
   sleep 10
 done
-if ! grep -q "DOWNLOADED" hf_download.log 2>/dev/null; then
-  log "HF DOWNLOAD TIMEOUT"; exit 1
+if ! grep -q "ALL SHARDS READY" curl_shards.log 2>/dev/null; then
+  log "SHARD DOWNLOAD TIMEOUT"; exit 1
 fi
-log "base download done"
+log "base download done (all 8 shards)"
 
 # 2. Verify all 8 shards load through safetensors (header + first tensor).
 if ! "$PY" - <<'PYEOF'
