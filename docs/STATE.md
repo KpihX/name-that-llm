@@ -2757,6 +2757,12 @@ Window CLOSED: check_window.py is_open=false, current_time 2026-12-03 07:46:53 C
 
 ---
 
+## 45. CORRECTED HALLEY SIGNALS — DEPLOYMENT SCREEN (2026-12-04T17:40Z)
+
+Fixed-weight k=2 argmax (100 fresh seeds, w=0.10, no bias) of each permutation-corrected halley signal added to v48 base: base zsum 0.749720; strongest singles `lora14b_e2_centered_group` zsum 0.776878 / stack 0.720812, `e2_centered_loo` 0.776758 / 0.722209; weaker p9/p10/p2x/olmo/q27b 0.763–0.765 / 0.716–0.720; glm9b 0.756482 / 0.706135. The corrected 7-signal ensemble remains best on the stack base (0.727216) and on zsum (0.779906 with v49 bias). All are LOCAL_BEST only — no Kaggle runtime artifacts for these fold-held adapters.
+
+---
+
 ## 44. DEPLOYABLE RIDGE DISTILLATION REFUTED (2026-12-04T17:35Z, `tmp/572_distill_head.py`, `distill_head_meta.json`)
 
 The feasibility subagent claimed a compact cross-fitted Ridge head over existing runtime logits (12 base signals + FAM + GLM) reproduces ~1/3 of the corrected ENS gain and is deployable with no new Kaggle datasets. **Independent verification refutes it**: 5-fold cross-fitted Ridge over the full 14-signal feature stack, alpha ∈ {1,10,100}, added to base at w ∈ {0.05,0.10,0.20} — correlations 0.7394/0.7431/0.7502 to corrected ENS, but **all 9 settings have guards=False**, F3 +0.00137/−0.00032/+0.00189 (need >+0.005), gates 0.768949–0.770606, every one below v49 0.770988. No deployable path from distillation; the claim is recorded only as a rejected finding. v48/v49 remain the best deployable rules but all eight scored calibrations are 0.691–0.695 < BASELINE 0.696. No submission, no promotion.
