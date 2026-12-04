@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 120. V51 BUILT, PREFLIGHT ALLOWED, KERNEL v29 PUSHED (2026-12-04T22:40Z)
+
+From §119's evidence (family-gate comp stack 0.645–0.658 vs base 0.692; public 0.728 kernel uses comp_w=0.0), built `nbs/Name_That_LLM_v51_nocomp.ipynb` = v50 verbatim except the runtime `--comp_w` flag 0.15→0.0. Unique code hash `353fa258…` (distinct from v50 `1e65d839…`, BASELINE `b9ad6d59…`), CV 0.761885, zero PII, title exact. Preflight calibration **ALLOWED**; recorded as unsubmitted LOCAL_BEST in ledger and `nbs/README.md`; `kernel-metadata.json` repointed to v51. `tmp/396_v51_auto_submit.py` (mirrors tmp/577 guard chain) pushed kernel **version 29** successfully (push does not consume quota); marker `pushed`, v29 `RUNNING`. Automation `ntl-v51-auto-submit` (15 min, expires 12-07 06:40Z) will re-read Top-3, re-run preflight, and submit once v29 is COMPLETE and the daily quota resets at midnight UTC. No score claim; no promotion.
+
+---
+
 ## 119. COMPONENT `comp_w=0.15` IDENTIFIED AS DEPLOYABLE DRAG (2026-12-04T22:5xZ)
 
 Following §116's single config diff, the `comp_w=0.15` component (a 15% blend of the family-gate stack into the final posterior) was traced to `assets/outputs/family_gate_stack_meta.json`: the family-gate stack alone scores 0.6452–0.6584 across weights {0.3,0.6,1.0,1.5}, vs base 0.6924 — it is strictly weaker at every weight. Our v50 kernel generates `comp_logit.npy` at runtime and blends 15% of this weaker stack; the public 0.728 kernel uses `comp_w=0.0` (no blend). This is the first concrete, deployable, evidence-backed difference that could explain part of the 0.696 vs 0.728 gap. A v51 with `comp_w=0.0` is justified as a new versioned notebook (unique hash, real diff) for a calibration-tier resubmission when quota resets. No state changed yet.
