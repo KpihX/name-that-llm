@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 96. MARGIN-BASED SIGNAL WEIGHTING REFUTED BY F2 (2026-12-04, inline gate)
+
+Per-row signal weights `W0·exp(γ·zscore(top1−top2 margin))` (label-free confidence from each signal's own margin): γ∈{0.2,0.5,1.0} gives outer0 0.7477/0.7625/0.7495, corr 0.976/0.964/0.915, F3 +0.00246/+0.00828/+0.01417. F3 passes at γ≥0.5 but F2 fails (corr ≥ 0.88, circular — derived from the base itself). Same rejection signature as §§61/82/85. No promotion.
+
+---
+
 ## 95. D04 PER-FOLD EXTRACTION PROGRESSING (2026-12-04T21:08Z)
 
 After the guard fix (§94), the per-fold runner is producing valid fold matrices: fold0 DONE (540,18) acc=0.4185 (3.8 s from cache), fold1 DONE (540,18) acc=0.5019 (86.7 s full compute), fold2 onwards running. Both accuracies are realistic for a non-contaminated 18-class head — far from the 0.75+ F1 guard threshold and well above chance. OOF not yet assembled; no gate result.
