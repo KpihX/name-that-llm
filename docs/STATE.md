@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 113. PROMOTION OPERATOR BUILT AND SMOKE-TESTED (2026-12-04T22:3xZ)
+
+Closed the gap found in §112 at the root: `scripts/promote_submission.py` promotes an already-registered submission row to BASELINE in place (preflight `--set-baseline` cannot, since it appends a new row and blocks duplicate hashes). The operator **requires** identical CLI and live-page scores (`--cli-score`/`--page-score`), requires the score to strictly beat the current BASELINE, requires the target row to be `submitted` with no existing LB, preserves the old BASELINE as `superseded`, and asserts exactly one BASELINE row before atomic save. Smoke-tested on a **copy** of the ledger: mismatched channels refused (exit 2), hypothetical 0.701 promoted (exit 0, exactly one baseline, v50 row updated). Real ledger untouched (1 baseline, v50 `submitted`). When v50 truly scores, run: `.venv/bin/python scripts/promote_submission.py --ref 59360654 --cli-score <CLI> --page-score <PAGE>` after rule-3 dual verification.
+
+---
+
 ## 112. V50 PROMOTION PROCEDURE VERIFIED — PREFLIGHT BLOCKS DUPLICATE HASH (2026-12-04T22:2xZ)
 
 Proactive check of the promotion path ahead of v50's score: `preflight_kaggle.py --notebook nbs/Name_That_LLM_v50_lam3bias.ipynb --cv-score 0.761885 --tier calibration` returns **BLOCKED** (`notebook code hash already submitted/registered: v50`) — the hash is already in the ledger, so `--record --set-baseline` cannot be used for v50. When (and only if) a dual-verified real scored LB > 0.696 appears for ref 59360654, promote by **direct ledger edit** of `docs/SUBMISSIONS.md`: set the existing v50 row's `lb_score` to the exact CLI value and its `status` to `baseline`, mark the current v8 row `superseded` (preserving its history verbatim per zero-deletion), keeping exactly one `baseline` row. Do NOT append a duplicate row and do NOT fabricate a score. No state changed this cycle — v50 remains `PENDING`.
