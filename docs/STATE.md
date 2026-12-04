@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 126. V51 QUOTA-EXHAUSTION RETRY VERIFIED (2026-12-04T22:49Z)
+
+Edge case of the v51 auto-submit path: the kernel will likely reach COMPLETE before midnight UTC while the daily quota is still exhausted by v50. Mock-tested `tmp/396_v51_auto_submit.py` with a quota-exceeded submit error: it writes `submit_failed` (preserving `kernel_version=30`) and **retries on every subsequent cycle** (2 submit attempts across 2 cycles, no terminal state). Once the quota resets at midnight, the next 15-min cycle will submit v30 successfully with preflight re-verified. No real submission made; mock marker deleted. No state change.
+
+---
+
 ## 125. FULL DECISION-PATH COMPARISON VS PUBLIC 0.728 CONFIRMED (2026-12-04T22:48Z)
 
 Completed the line-by-line audit of every remaining decision-path element between our v51 kernel and `asteriospanoras/0-728`: `decide_scores()` (sinkhorn + prior) byte-identical (601 chars), all `blend()` call sites identical, and the only differing flag remains `comp_w` (now 0.0 in v51, matching the public kernel). No additional config change is justified. This closes the "missing deployable switch" hypothesis definitively — v51 is the sole evidence-backed difference. Kernel v30 `RUNNING`, v50 score `PENDING`, quota resets midnight UTC.
