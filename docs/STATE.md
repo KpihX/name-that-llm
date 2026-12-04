@@ -2757,6 +2757,12 @@ Window CLOSED: check_window.py is_open=false, current_time 2026-12-03 07:46:53 C
 
 ---
 
+## 49. FABLE-GUARD PROXY REFUTED (2026-12-04T17:50Z, `tmp/573_fable_guard.py`, `fable_guard_meta.json`)
+
+The unexamined public 0.721 kernel's distinctive `fable_return` rule (keep claude-fable-5 when likelihood raises its lead over GLM by >=0.30 logit and final lead >=0.25) was tested as a proxy on v49 deployable logits with corrected ENS as `post`. It changed only 4 of 2699 rows and k=2 BA stayed 0.779513 → 0.779513 (delta 0.0). No gain; the sibling-residual/fable-guard family remains closed. No promotion, no submission.
+
+---
+
 ## 48. CLOSE GUARANTEE REBUILT FOR REOPENED WINDOW (2026-12-04T17:45Z)
 
 `automation.list` returned empty after the window reopened (all prior close triggers spent/removed), so three fresh one-offs were armed for the new boundary 2026-12-07 06:45 UTC: `aut_242285854001GnbN9soJTJsy3i` (06:44Z prompt), `aut_24228585e001Kk8Hibo5y00iD1` (06:46Z prompt), `aut_24228586a001WMo01kYvdTnOtE` (06:47Z shell executing `tmp/521_close_protocol.sh` to `/tmp/opencode/ntl_close_20261207.log`). They re-check `check_window.py`, run the protocol only at `is_open=false`, and stop at scheduler on_close.
