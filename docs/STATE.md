@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 98. NEW PUBLIC KERNEL/HEAD AUDIT — NO PORTABLE SIGNAL (2026-12-04T22:2xZ)
+
+Two unaudited kernels pulled: `asteriospanoras/0-728-which-llms-look-alike-error-map` (121 cells, 0.728) and `dimitriostsiakoulias/s6e12-attrition-17-model-oof-bank` (13 cells) — all their dataset refs are already-mined artifacts (lightningv08, dhruvtibarewal, kirilltym, jinghengwu, nuridudak). New candidate `nuridudak/ntl-q14-lora-v4` (167 MB) downloaded locally: `heads.safetensors` holds `plain` + `centered` readouts (18×40960, keep 27, pooling 2/4/6/9/13/17/22/27) with OOF plain BA 0.6361 — but `meta.json` states **stage 2 full official train**, so the head saw every outer0 label → contamination by construction (exp83/143 signature). No folded variant exists. Rejected on provenance without GPU extraction; no promotion, no notebook, no submission.
+
+---
+
 ## 97. D04 SIGNAL DEFINITIVELY REJECTED — NO ADDITIVE GAIN (2026-12-04T21:16Z)
 
 The full D04 OOF (2699×18) landed and was gated end-to-end (`tmp/385`). Canonical guard: outer0 **0.430427** (F1 PASS, far below the 0.75 contamination threshold — the signal is clean), corr **0.769513** (F2 PASS), gate 0.743021 vs REF 0.743655, **gain −0.000633 (F3 FAIL)**. Strict stability (`tmp/379`): standalone canon 0.743021 / fresh8k 0.726395 / fresh16k 0.726872 / outer8k 0.719843 (0/4); all five templates `stable=False`, `WINNERS=[]`. Combo (`tmp/381`): FAM+GLM+D04 gate 0.757745 (gain vs REF +0.014091, guards PASS) but **delta vs the FAM+GLM control −0.010729** — `BEATS_CONTROL=[]`, so D04 *lowers* the deployable stack. Verdict: the layer-folded Qwen3-14B adapters are leakage-free but carry no portable signal beyond the existing bank; no promotion, no LOCAL_BEST row (it fails F3), no notebook, no submission. The D04 family is exhausted.
