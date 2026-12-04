@@ -2757,6 +2757,12 @@ Window CLOSED: check_window.py is_open=false, current_time 2026-12-03 07:46:53 C
 
 ---
 
+## 46. PUBLIC KERNEL SWEEP — NO NEW DEPLOYABLE SIGNAL (2026-12-04T18:40Z)
+
+`kaggle kernels list -s 'name that llm'` / `-s 'ntl'` surfaced two public kernels scored 0.730 (`lightningv08/0-730-qwen3-8-27b-pb115-54-feature-glm-vote`, `ozertuu/0-730-residual-sibling-gating-pb115-hybrid`) and `goodpjw2008/...paired-lb-ablations-lb-0-730`, all already covered in prior sections. The only genuinely unexamined one, `zayd88903/0-721-name-that-llm` (1.02 MB, 57 cells, last run 2026-11-23), was pulled to `/tmp/opencode/zayd721/`. Its distinctive `prefix_decisions.fable_return` guard (keep Fable when likelihood raises its lead over GLM by >=0.30 logit, final >=0.25) and `pngy_residual` mass-preserving sibling residual are the SAME mechanism already tested and falsified at §817/829 ("sibling-residual/sibling-odds rule is not a portable orthogonal signal on this OOF stack: ~94% correlated with base; residual gain +0.00004"). No new signal; no action. Note: kernel is a fork of `ranjeet258/name-that-llm-sibling-odds` (already covered).
+
+---
+
 ## 45. CORRECTED HALLEY SIGNALS — DEPLOYMENT SCREEN (2026-12-04T17:40Z)
 
 Fixed-weight k=2 argmax (100 fresh seeds, w=0.10, no bias) of each permutation-corrected halley signal added to v48 base: base zsum 0.749720; strongest singles `lora14b_e2_centered_group` zsum 0.776878 / stack 0.720812, `e2_centered_loo` 0.776758 / 0.722209; weaker p9/p10/p2x/olmo/q27b 0.763–0.765 / 0.716–0.720; glm9b 0.756482 / 0.706135. The corrected 7-signal ensemble remains best on the stack base (0.727216) and on zsum (0.779906 with v49 bias). All are LOCAL_BEST only — no Kaggle runtime artifacts for these fold-held adapters.
