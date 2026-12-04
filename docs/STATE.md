@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 71. V50 KERNEL PUSHED — v28 RUNNING (2026-12-04T19:38Z)
+
+Kaggle auth recovered. `tmp/577_v50_auto_submit.py` re-read live Top-3 (`0.825/0.816/0.813` at 19:37:54Z), re-ran preflight calibration (ALLOWED, hash `1e65d839…`) and pushed the private kernel: **version 28 successfully pushed**. `kaggle kernels status` → `KernelWorkerStatus.RUNNING`. Marker `assets/outputs/v50_auto_submit_marker.json` = `pushed`, `kernel_version: 28`. The recurring 15-min automation plus a dedicated one-off at 19:50Z (`aut_2429064de001CRwbSK1r8NbdKW`) will submit once COMPLETE with message `Calibration v50 - lambda=3 class-prior bias, k2 CV 0.761885`. Ledger row v50 remains `local_best` (ref `-`, LB `-`) until an actual ref is recorded. No score claim yet.
+
+---
+
 ## 70. CONFIDENCE-GATED BIAS REFUTED (2026-12-04, inline gate)
 
 Applying the label-free class-prior bias only to low-confidence rows (softmax max below quantile q) on the v48 deployable mix: q=0.25 outer0 0.7514 / corr 0.990 / F3 −0.00005; q=0.5 0.7328 / 0.986 / +0.00137; q=0.75 0.7328 / 0.983 / +0.00303. All fail guards; no deployable gain, no promotion.
