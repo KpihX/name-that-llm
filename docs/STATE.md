@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 104. DEBERTA OOF CACHE REJECTED — CLEAN BUT NEGATIVE (2026-12-04T22:1xZ)
+
+New artifact family: `lightningv08/.../ntl-oof-validation-cache/deberta__outer{0..4}.npz` (0 prior mentions), each 539 ids × 3 scenarios × 18 logits. Assembled to a full aligned (2699,18) OOF and gated all 3 scenarios × 3 variants: all identical within scenario — `last` outer0 0.3785 / F3 −0.00714, `early` 0.3822 / −0.00448, `joint` 0.3896 / −0.00610. All F1-pass (clean, no contamination) but F3 strongly negative — the DeBERTa document-encoder signal is redundant/harmful against the deployed stack. Rejected; no promotion, no notebook.
+
+---
+
 ## 103. GSQ120K GAUSSIAN HEADS REJECTED — IN-SAMPLE ONLY, NO OOF (2026-12-04T22:0xZ)
 
 New family `lightningv08/gsq120k-trained` (q14v5/q8v5 Gaussian heads, 42/34 MB) audited: metadata states `probe: "roundtrip only, in-sample official rows, not OOF"`, `independent_backbone_gpu_parity: False`, `admission_proof.status: ADMITTED_SCOPED_CPU_READOUT_AND_SOURCE_CONTRACT`. Features require the already-mined `nlm-l24-adapters-v5` on GPU and no OOF matrix is shipped — the head cannot be gated leak-free. Rejected on provenance; no promotion, no notebook, no submission.
