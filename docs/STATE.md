@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 83. PER-SIGNAL LOGIT CLIPPING REFUTED (2026-12-04, inline gate)
+
+Clipping each of the 14 signal logits individually to [-c,c] before the weighted sum (distinct from §62 which clipped the final mix): c∈{2,3,4} gives outer0 0.7013–0.7347, corr 0.974–0.979, F3 +0.00127–+0.00395. All fail F3/F1 — per-signal clipping adds nothing beyond the frozen z-sum. No promotion.
+
+---
+
 ## 82. INVERSE-VARIANCE SIGNAL WEIGHTING REFUTED (2026-12-04, inline gate)
 
 Per-signal weights `1/variance` of the argmax-class indicator across the 5 prompt folds (label-free, replacing the frozen learned weights) on the 14-signal stack: outer0 0.6790, corr 0.914, F3 +0.00191 — guards FAIL. Cross-fold dispersion is not a usable proxy for signal reliability. No promotion.
