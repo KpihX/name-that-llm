@@ -18,7 +18,6 @@ Examples::
 from __future__ import annotations
 
 import json
-import re
 import subprocess
 from datetime import UTC, datetime
 from pathlib import Path
@@ -74,9 +73,21 @@ def main() -> None:
         print("check_failed")
         return
     row = rows[0]
-    m_score = re.search(r"\b(0\.\d{3,})\b", row)
-    if "COMPLETE" in row and m_score:
-        score = float(m_score.group(1))
+    # The description itself contains a decimal CV score (e.g. "k2 CV 0.761885"),
+    # so a first-match regex would record the WRONG value. Parse whitespace
+    # columns and take the token immediately after the status token instead.
+    parts = row.split()
+    score: float | None = None
+    # Status is a single CLI token, e.g. "SubmissionStatus.COMPLETE".
+    status_idx = next((i for i, tok in enumerate(parts) if tok.endswith("COMPLETE")), None)
+    if status_idx is not None and status_idx + 1 < len(parts):
+        try:
+            candidate = float(parts[status_idx + 1])
+        except ValueError:
+            candidate = None
+        if candidate is not None and 0.0 <= candidate < 1.0:
+            score = candidate
+    if score is not None:
         write("scored", public_score=score, cli_row=row.strip())
         print(f"scored {score}")
         return

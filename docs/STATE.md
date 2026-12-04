@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 117. TWO CRITICAL SCORE-DETECTION BUGS FIXED (2026-12-04T22:3xZ)
+
+Smoke-testing `tmp/580_v50_score_watch.py` on a simulated COMPLETE row exposed two bugs that would have **recorded the wrong score**: (1) the first-match regex `0\.\d{3,}` captured the CV value `0.761885` from the description instead of the trailing `publicScore`; (2) the status is a single CLI token `SubmissionStatus.COMPLETE`, so a split on bare `COMPLETE` fails. Fixed by locating the token ending in `COMPLETE` and reading the next field as a float in [0,1). End-to-end mock (real CLI row format): marker records `public_score=0.701`, not `0.761885`; live watcher still `pending`. This protects the §113 promotion path from acting on a fabricated score. No state change.
+
+---
+
 ## 116. V50 VS PUBLIC 0.728 KERNEL CONFIG DIFF — NEGLIGIBLE (2026-12-04T22:6xZ)
 
 Line-by-line comparison of the deployed ensemble between our v50 kernel and `asteriospanoras/0-728` (same artifacts): `blend()` is byte-identical (sk_div, sinkhorn_target_mix 0.35, comp_w handling), and all active flags match — `adapt_w=1.0`, `adapt_thr=0.15`, `sinkhorn=0.30`, `group_sim=0.70`, `native_share=0.40`. The **only** difference is `comp_w`: ours 0.15, public 0.0 — i.e. the public kernel uses *fewer* components, refuting the hypothesis that it gains from an extra artifact/config. The 0.696 vs 0.728 gap is therefore not a missing deployable switch; no notebook change justified. No state change.
