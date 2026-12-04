@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 75. SOFT INTRA-FAMILY LOGIT SMOOTHING REFUTED (2026-12-04, inline gate)
+
+Soft averaging of each class logit with its family mean (weights w∈{0.05,0.10,0.20,0.35}) on the v49/v50 deployable mix: outer0 0.7347→0.7106, corr 0.979→0.965, F3 +0.00361→+0.00371 (all < +0.005), guards FAIL. Together with §73 hard hierarchical decoding, the intra-family decision layer is exhausted; no promotion.
+
+---
+
 ## 74. V50 SUBMITTED — DUAL-CHANNEL PENDING VERIFIED (2026-12-04T19:50Z)
 
 Kernel v28 reached `KernelWorkerStatus.COMPLETE`; `tmp/577_v50_auto_submit.py` re-ran window/lb-Top-3/preflight (ALLOWED, hash `1e65d839…`) and submitted with **real ref `59360654`** (CLI `SubmissionStatus.PENDING`, 1 quota left today). Rule 3 dual verification: (a) `kaggle competitions submissions name-that-llm` shows ref `59360654` PENDING; (b) live browser-proxy page `…/submissions`, logged-in, shows `Name That LLM - Version 28 · Notebook Running · Calibration v50 - lambda=3 class-prior bias, k2 CV 0.761885`. Both agree → status `submitted`, score **not yet posted**. Ledger row v50 updated with the ref, status `submitted`, LB `-` — **NOT promoted**: BASELINE stays v8 (scored 0.696). The browser tab was restored to its original leaderboard URL. Marker `assets/outputs/v50_auto_submit_marker.json` = `submitted` (anti-duplicate); the 15-min retry automation now prints `already_submitted`.
