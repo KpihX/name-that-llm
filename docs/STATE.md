@@ -2757,6 +2757,12 @@ Window CLOSED: check_window.py is_open=false, current_time 2026-12-03 07:46:53 C
 
 ---
 
+## 58. V50 NOTEBOOK BUILT — PREFLIGHT ALLOWED BUT PUSH BLOCKED (2026-12-04T19:56Z)
+
+`nbs/Name_That_LLM_v50_lam3bias.ipynb` = v49 verbatim except `_V49_LAM = 3.0`, matching λ=3 embedded fixed-bias fallback and version label v50. Canonical CLI gate of the folded-GLM artifact (`assets/outputs/canonical_gate_lam3_verify.json`): outer0 0.26345 / corr 0.24884 / F3 +0.013967, all guards PASS. Combo CV 0.761885 > BASELINE CV 0.751648 and last real LB 0.696. Code hash `ba8d9f09c79174005ebd3d2fc6d100645bc78160e38785a2c3fb07066c2847c7`, unique; `preflight_kaggle.py --tier calibration` → ALLOWED. Per the autonomous carte blanche I attempted push/submit, but Kaggle CLI fails at OAuth refresh with `404 GenerateAccessToken`; browser Kaggle tab unauthenticated. Recorded in `docs/SUBMISSIONS.md` as `local_best` v50 (ref `-`, LB `-`) — NOT promoted, NOT BASELINE. No true LB result exists for v50.
+
+---
+
 ## 57. PUBLIC-KERNEL WEB TRACK EXHAUSTED (2026-12-04T18:53Z)
 
 Recent public kernels not previously covered (`heliosli/name-that-llm-lv683-a15`, `mzishran/...when-token-scores-change-the-call`, `dhananjayk2609/...style-fingerprints-llm-ensemble`) could not be read: `kaggle kernels pull` fails with the same OAuth 404 (`GenerateAccessToken`), `webfetch` returned no output, and `web search` returned only degraded partial results with opaque redirect URLs and no kernel code. No new signal or score claim. Campus fleet still unreachable; D04 OOF absent. All external-content tracks are parked, not stopped.
