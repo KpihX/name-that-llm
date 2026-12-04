@@ -19,6 +19,9 @@ import os
 from pathlib import Path
 
 os.environ["HF_HUB_ENABLE_HF_TRANSFER"] = "1"
+# Direct huggingface.co has collapsed to ~25 KB/s from this host; the mirror
+# delivers ~2 MB in the same window. HF_ENDPOINT is the official hub override.
+os.environ["HF_ENDPOINT"] = "https://hf-mirror.com"
 
 from huggingface_hub import snapshot_download  # noqa: E402
 
