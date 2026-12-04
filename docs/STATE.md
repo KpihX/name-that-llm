@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 121. V51 PATCH BUG CORRECTED AND RE-PUSHED (KERNEL v30) (2026-12-04T22:43Z)
+
+Rigorous diff verification of v50→v51 caught a patch bug: the naive `replace("0.15","0.0")` had also changed `--adapt_thr` from 0.15 to 0.0 (a different hyperparameter), invalidating the "v50 except one line" claim. Restored `adapt_thr=0.15`; the code diff is now **exactly one line** (`--comp_w` 0.15→0.0). New unique hash `865f02fc…` (vs buggy `353fa258…`), preflight calibration ALLOWED, ledger/README hash updated. Kernel v29 (buggy) had been pushed; re-pushed corrected notebook as **version 30**, marker `pushed` v30. Automation `ntl-v51-auto-submit` will submit v30 (not v29) once COMPLETE + quota resets. No score claim; no promotion.
+
+---
+
 ## 120. V51 BUILT, PREFLIGHT ALLOWED, KERNEL v29 PUSHED (2026-12-04T22:40Z)
 
 From §119's evidence (family-gate comp stack 0.645–0.658 vs base 0.692; public 0.728 kernel uses comp_w=0.0), built `nbs/Name_That_LLM_v51_nocomp.ipynb` = v50 verbatim except the runtime `--comp_w` flag 0.15→0.0. Unique code hash `353fa258…` (distinct from v50 `1e65d839…`, BASELINE `b9ad6d59…`), CV 0.761885, zero PII, title exact. Preflight calibration **ALLOWED**; recorded as unsubmitted LOCAL_BEST in ledger and `nbs/README.md`; `kernel-metadata.json` repointed to v51. `tmp/396_v51_auto_submit.py` (mirrors tmp/577 guard chain) pushed kernel **version 29** successfully (push does not consume quota); marker `pushed`, v29 `RUNNING`. Automation `ntl-v51-auto-submit` (15 min, expires 12-07 06:40Z) will re-read Top-3, re-run preflight, and submit once v29 is COMPLETE and the daily quota resets at midnight UTC. No score claim; no promotion.
