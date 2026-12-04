@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 108. TAIL32 OOF CACHE SWEEP CLOSED — 0/24 PASS (2026-12-04T22:5xZ)
+
+Last never-mentioned OOF family in the lightning validation cache: `tail32__outer{0..4}.npz` (869 KB/fold, 8 variants × 3 scenarios × 539 ids × 18 logits), assembled to full (2699,18) OOF by id. All 24 matrices gated: best F3 +0.00162 (`center_joint_1`, outer0 0.3544, corr 0.538), most −0.00321 — **0 pass**. Clean (outer0 0.34–0.42) but non-additive. With this, every OOF family shipped in lightningv08 is gated and rejected. No promotion.
+
+---
+
 ## 107. ASTERIOS 0.728 KERNEL DECISION AUDIT + TEXT-LENGTH BIAS REFUTED (2026-12-04T22:4xZ)
 
 Decision logic of `asteriospanoras/0-728...` inspected (cells 51-62): final prediction uses typographic masks (`_SPACED_FORBIDDEN`, `_NO_CURLY`, `_NO_GEMINI`) and a family update — all previously tested and refuted (§typography, §sibling). No new deployable rule. New local hypothesis: cross-fitted bias from per-class fitted text length, scaled by each row's length deviation (w∈{0.1,0.3,0.5}) — outer0 0.7421/0.7087/0.6401, corr 0.972/0.929/0.866, F3 +0.00169/+0.00078/−0.00026: all fail. Text length carries no orthogonal class signal. No promotion.
