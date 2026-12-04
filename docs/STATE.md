@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 109. K=2 DISTINCT-FAMILY CONSTRAINT REFUTED (2026-12-04T22:6xZ)
+
+New structural rule: on each k=2 pair from TF-IDF-inferred groups (k=150), if both argmax predictions belong to the same model family, force the second passage to its best class in a different family. Deployment-relevant k=2 BA collapses from 0.73239 to 0.55876 — same failure as exp111's constraint clustering: two passages of one prompt can legitimately be sibling models, so a hard distinct-family rule splits true groups. No promotion.
+
+---
+
 ## 108. TAIL32 OOF CACHE SWEEP CLOSED — 0/24 PASS (2026-12-04T22:5xZ)
 
 Last never-mentioned OOF family in the lightning validation cache: `tail32__outer{0..4}.npz` (869 KB/fold, 8 variants × 3 scenarios × 539 ids × 18 logits), assembled to full (2699,18) OOF by id. All 24 matrices gated: best F3 +0.00162 (`center_joint_1`, outer0 0.3544, corr 0.538), most −0.00321 — **0 pass**. Clean (outer0 0.34–0.42) but non-additive. With this, every OOF family shipped in lightningv08 is gated and rejected. No promotion.
