@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 95. D04 PER-FOLD EXTRACTION PROGRESSING (2026-12-04T21:08Z)
+
+After the guard fix (§94), the per-fold runner is producing valid fold matrices: fold0 DONE (540,18) acc=0.4185 (3.8 s from cache), fold1 DONE (540,18) acc=0.5019 (86.7 s full compute), fold2 onwards running. Both accuracies are realistic for a non-contaminated 18-class head — far from the 0.75+ F1 guard threshold and well above chance. OOF not yet assembled; no gate result.
+
+---
+
 ## 94. D04 EXTRACTION GUARD BUG FIXED — FOLD0 DONE (2026-12-04T21:07Z)
 
 The first per-fold run stalled after fold0: the guard `len(Zs) < n_batches` was wrong because newly computed batches are written to cache but never appended to `Zs` — with only the 4 probe batches in `Zs`, it printed `INCOMPLETE` and `continue`d without writing the fold file. Fixed to check that every `z_{s}.npy` cache file exists (and added a shape assert). Runner relaunched: **fold0 DONE (540,18) acc=0.4185** (realistic full-fold accuracy, consistent with a non-contaminated signal), fold1 onwards running. No OOF or gate result yet.
