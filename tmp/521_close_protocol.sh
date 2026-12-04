@@ -18,7 +18,9 @@ env -u SSL_CERT_FILE -u REQUESTS_CA_BUNDLE -u CURL_CA_BUNDLE -u HTTPS_PROXY \
     kaggle competitions submissions name-that-llm | head -8
 
 echo "=== WATCHERS STILL ALIVE (terminated below, at close only) ==="
-WATCH_PIDS=$(ps -eo pid,cmd | grep -E '418_watch|480_pending|438_v44|507_watch|finalize|submit_watch' | grep -v grep | awk '{print $1}')
+# Cover every watcher/auto-submit spawned during this dynamic loop (v50/v51).
+# Exclude this script itself so the close protocol never kills its own shell.
+WATCH_PIDS=$(ps -eo pid,cmd | grep -E 'tmp/(396_v51_auto_submit|397_wait_v51_submit|398_wait_any_score|580_v50_score_watch|577_v50_auto_submit|392_d04_watch_gate)\.py|bash tmp/(397_wait_v51_submit|398_wait_any_score|392_d04_watch_gate)\.sh|418_watch|480_pending|438_v44|507_watch|finalize|submit_watch' | grep -v grep | grep -v '521_close_protocol' | awk '{print $1}')
 if [ -n "$WATCH_PIDS" ]; then
   echo "terminating: $WATCH_PIDS"
   kill $WATCH_PIDS 2>/dev/null || true

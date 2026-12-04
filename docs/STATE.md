@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 135. CLOSE PROTOCOL WATCHER LIST UPDATED (2026-12-04T23:06Z)
+
+Obligatory terminal condition audited: `tmp/521_close_protocol.sh` (run only at `is_open=false`) had a watcher-termination pattern covering only old scripts (418/438/480/507) — it would have left the new v50/v51 watchers alive at close. Updated the pattern to cover `396`, `397`, `398`, `580`, `577`, `392` and excluded `521_close_protocol` itself to avoid self-kill. `bash -n` OK; dry-run of the pattern correctly lists the single live watcher (PID 3543596, `398_wait_any_score.sh`) and nothing else. VRAM-clean check, ledger checks and verification suite in the protocol unchanged. No state change.
+
+---
+
 ## 134. BACKGROUND SCORE WATCHER ARMED (2026-12-04T23:04Z)
 
 Added `tmp/398_wait_any_score.sh` (background, PID 3543596): polls the CLI every 30 s until either ref 59360654 (v50) or 59365124 (v51) reaches COMPLETE, then prints both rows and exits — the shell completion notification wakes the agent immediately, avoiding a missed score between 30-min automation cycles. The pre-existing `tmp/438` was ref-specific (v44) and not reusable. Both refs still `PENDING`, window open ~55.7 h, no promotion. No state change.
