@@ -1,24 +1,26 @@
 #!/bin/bash
-# D04 pipeline on murene: wait for shard repair, validate geometry via probe,
-# then run the full 5-fold OOF extraction with atomic checkpoints.
-# Runs entirely on the remote host under /tmp/ntl/d04run/. No local compute.
+# D04 pipeline on murene: wait for the hf_transfer base download, validate all
+# 8 shards via safetensors, run the geometry probe, then full 5-fold OOF
+# extraction. Runs entirely on the remote host under /tmp/ntl/d04run/.
 set -uo pipefail
 cd /tmp/ntl/d04run || exit 1
 PY=/tmp/ntl/venv/bin/python
 log(){ echo "[$(date -u +%H:%M:%S)] $*"; }
 
-# 1. Wait for the shard-repair script to finish (up to 90 min).
+# 1. Wait for 384_d04_hf_download.py to finish (up to 90 min).
 for i in $(seq 1 540); do
-  if grep -q "ALL SHARDS REPAIRED" repair_shards.log 2>/dev/null; then break; fi
-  if grep -q "ERROR fetching" repair_shards.log 2>/dev/null; then
-    log "SHARD REPAIR FAILED"; exit 1
+  if grep -q "DOWNLOADED" hf_download.log 2>/dev/null; then break; fi
+  if ! pgrep -f "384_d04_hf_download.py" >/dev/null 2>&1; then
+    if ! grep -q "DOWNLOADED" hf_download.log 2>/dev/null; then
+      log "HF DOWNLOAD ENDED WITHOUT SUCCESS"; tail -10 hf_download.log; exit 1
+    fi
   fi
   sleep 10
 done
-if ! grep -q "ALL SHARDS REPAIRED" repair_shards.log 2>/dev/null; then
-  log "SHARD REPAIR TIMEOUT"; exit 1
+if ! grep -q "DOWNLOADED" hf_download.log 2>/dev/null; then
+  log "HF DOWNLOAD TIMEOUT"; exit 1
 fi
-log "shards repaired"
+log "base download done"
 
 # 2. Verify all 8 shards load through safetensors (header + first tensor).
 if ! "$PY" - <<'PYEOF'
@@ -41,7 +43,7 @@ D04_PROBE=1 "$PY" 380_d04_extract_gpu.py > probe.log 2>&1 || { log "PROBE FAILED
 log "probe done"
 grep -E "loaded|DONE|coverage|acc=" probe.log | tail -12
 
-# 4. Full extraction (resumes from any cache_ shards; atomic per-batch files).
+# 4. Full extraction (resumes from cache; atomic per-batch files).
 "$PY" 380_d04_extract_gpu.py > extract.log 2>&1
 log "extraction finished"
 grep -E "DONE|ALL SAVED|coverage" extract.log | tail -10
