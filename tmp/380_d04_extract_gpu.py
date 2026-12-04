@@ -66,8 +66,8 @@ texts = train["text"].astype(str).tolist()
 N = len(texts)
 folds = np.load(ROOT / "assets/inputs/utkarsh/ntl_lora_v3/folds.npy")
 assert folds.shape == (N,)
-POOL = [2, 4, 6, 8, 12, 16, 20, 24]
-KEEP = 27
+POOL = [1, 3, 5, 7, 11, 15, 19, 23]
+KEEP = 24
 PROBE = os.environ.get("D04_PROBE", "") == "1"
 BS = 2 if not PROBE else 2
 MAXLEN = 447
