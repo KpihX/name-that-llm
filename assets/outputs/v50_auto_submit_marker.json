@@ -1,6 +1,6 @@
 {
   "version": "v50",
   "status": "auth_blocked",
-  "utc": "2026-12-04T19:02:46.824086+00:00",
+  "utc": "2026-12-04T19:15:00.976928+00:00",
   "error": "pihx/.local/share/uv/tools/kaggle/lib/python3.12/site-packages/requests/models.py\", line 1167, in raise_for_status\n    raise HTTPError(http_error_msg, response=self)\nrequests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://api.kaggle.com/v1/users.AccountService/GenerateAccessToken"
 }
