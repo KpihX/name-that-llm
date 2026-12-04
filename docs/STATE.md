@@ -2757,6 +2757,12 @@ Window CLOSED: check_window.py is_open=false, current_time 2026-12-03 07:46:53 C
 
 ---
 
+## 66. DEPLOYMENT-BASE ARTIFACT AUDIT (2026-12-04T19:16Z)
+
+Only local "FINAL_LOGITS" file is `/tmp/opencode/v47_smoke/final-logits.npz` (240 rows, ids `id00000..id00239`, finite logits) — created by `tmp/489_smoke_v47.py` as a local smoke fixture, NOT real Kaggle hidden-test output. All other base-like arrays are 3-row fast-commit stubs. Therefore the true v8 deployment base logits are unavailable locally; the fixed-weight gap cannot be measured or closed without Kaggle kernel output. No score claim; no promotion.
+
+---
+
 ## 65. DELTA-STAGE STATIC AUDIT (2026-12-04T19:14Z)
 
 Inspected v49/v50 notebook code cells: `fam_delta_ids.npy`/`fam_delta.npy` are generated in-cell by the v43 stage, `glm_delta_ids.npy`/`glm_delta.npy` by v46; v48/v49/v50 load them from the same `V1_DIR` in the same kernel run. The flat LB 0.691–0.695 across eight calibrations is therefore NOT explained by missing delta artifacts or a no-op from absent files. The remaining mechanism is the documented fixed-weight deployment gap. v50 report path corrected to `v50_report.json`, hash `1e65d839…`, preflight calibration still ALLOWED.
