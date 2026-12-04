@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 97. D04 SIGNAL DEFINITIVELY REJECTED — NO ADDITIVE GAIN (2026-12-04T21:16Z)
+
+The full D04 OOF (2699×18) landed and was gated end-to-end (`tmp/385`). Canonical guard: outer0 **0.430427** (F1 PASS, far below the 0.75 contamination threshold — the signal is clean), corr **0.769513** (F2 PASS), gate 0.743021 vs REF 0.743655, **gain −0.000633 (F3 FAIL)**. Strict stability (`tmp/379`): standalone canon 0.743021 / fresh8k 0.726395 / fresh16k 0.726872 / outer8k 0.719843 (0/4); all five templates `stable=False`, `WINNERS=[]`. Combo (`tmp/381`): FAM+GLM+D04 gate 0.757745 (gain vs REF +0.014091, guards PASS) but **delta vs the FAM+GLM control −0.010729** — `BEATS_CONTROL=[]`, so D04 *lowers* the deployable stack. Verdict: the layer-folded Qwen3-14B adapters are leakage-free but carry no portable signal beyond the existing bank; no promotion, no LOCAL_BEST row (it fails F3), no notebook, no submission. The D04 family is exhausted.
+
+---
+
 ## 96. MARGIN-BASED SIGNAL WEIGHTING REFUTED BY F2 (2026-12-04, inline gate)
 
 Per-row signal weights `W0·exp(γ·zscore(top1−top2 margin))` (label-free confidence from each signal's own margin): γ∈{0.2,0.5,1.0} gives outer0 0.7477/0.7625/0.7495, corr 0.976/0.964/0.915, F3 +0.00246/+0.00828/+0.01417. F3 passes at γ≥0.5 but F2 fails (corr ≥ 0.88, circular — derived from the base itself). Same rejection signature as §§61/82/85. No promotion.

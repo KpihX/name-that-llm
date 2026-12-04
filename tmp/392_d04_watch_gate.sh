@@ -14,14 +14,14 @@ log(){ echo "[$(date -u +%H:%M:%S)] $*" | tee -a "$LOG"; }
 log "WATCH START"
 for i in $(seq 1 120); do
   sz=$(ssh -o BatchMode=yes -o ConnectTimeout=10 "$HOST" "stat -c %s $REMOTE 2>/dev/null || echo 0")
-  if [[ "$sz" -eq 388656 ]]; then
+  if [[ "$sz" -eq 388784 ]]; then
     log "OOF READY ($sz bytes) after $i checks"
     break
   fi
   sleep 30
 done
 sz=$(ssh -o BatchMode=yes -o ConnectTimeout=10 "$HOST" "stat -c %s $REMOTE 2>/dev/null || echo 0")
-if [[ "$sz" -ne 388656 ]]; then
+if [[ "$sz" -ne 388784 ]]; then
   log "TIMEOUT waiting for OOF (last size=$sz)"; exit 1
 fi
 

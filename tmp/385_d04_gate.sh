@@ -13,8 +13,9 @@ log(){ echo "[$(date -u +%H:%M:%S)] $*"; }
 
 # 1. Check remote OOF exists and is complete (2699 x 18 float64 = 388,656 B).
 SZ=$(ssh -o BatchMode=yes "$HOST" "stat -c %s $REMOTE 2>/dev/null || echo 0")
-if [[ "$SZ" -ne 388656 ]]; then
-  log "REMOTE OOF NOT READY size=$SZ (want 388656)"; exit 1
+# 2699*18*8 = 388656 data bytes + 128-byte numpy header = 388784 on disk.
+if [[ "$SZ" -ne 388784 ]]; then
+  log "REMOTE OOF NOT READY size=$SZ (want 388784)"; exit 1
 fi
 log "remote OOF ready ($SZ bytes)"
 
