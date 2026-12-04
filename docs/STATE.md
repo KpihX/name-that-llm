@@ -2757,6 +2757,12 @@ Window CLOSED: check_window.py is_open=false, current_time 2026-12-03 07:46:53 C
 
 ---
 
+## 54. ENS-MARGINAL PRIOR BIAS REFUTED (2026-12-04T18:10Z, inline shell experiment)
+
+Using the permutation-corrected ENS's own predicted marginal (near-uniform, 0.0419–0.0645) as the label-free prior source for the deployed bias — instead of the base marginal or distillation — passes guards at all pre-declared lambdas but stays below v49: λ=1 F3 +0.01229 / outer0 0.258 / corr 0.259 / gate 0.769533; λ=2 +0.01253 / 0.768493; λ=4 +0.01184 / 0.767275. No v50 from this route; the bias family remains exhausted.
+
+---
+
 ## 53. MLP DISTILLATION REFUTED (2026-12-04T18:08Z, inline shell experiment)
 
 After Ridge (§44) and text-only (§50) failed, a nonlinear MLPRegressor head over the 14 existing runtime signals was cross-fitted to the permutation-corrected centered7 ENS. Hidden (32,) alpha 0.001: corr 0.8454, guards FALSE, outer0 0.698, F3 +0.00193, gate 0.770010; (64,) 0.001: corr 0.8450, F3 -0.00327, gate 0.770649; (32,32) 0.01: corr 0.8550, F3 +0.00278, gate 0.770103. High correlation does not translate into canonical gain; all settings fail the guard combination. No deployable path from distillation. No promotion, no submission.
