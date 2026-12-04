@@ -2757,6 +2757,12 @@ Window CLOSED: check_window.py is_open=false, current_time 2026-12-03 07:46:53 C
 
 ---
 
+## 55. CORRECTED ENS RE-CHECKED UNDER DEPLOYMENT REGIMES (2026-12-04T18:12Z)
+
+All earlier inferred-group/k/skew/half claims for centered7 were computed on the MISALIGNED matrix and are invalid (§40). Re-run with corrected `centered7_ensemble_cls_oof.npy`: oracle k=2 v49 0.746241, v48_ens 0.777642, v49_ens 0.782095; text-inferred groups k=120 v49 0.752227 / v48_ens 0.781503 / v49_ens 0.784036; k=150 0.746233 / 0.777140 / 0.780286; k=180 0.749612 / 0.778854 / 0.783037. Corrected ENS remains the strongest research rule in every regime, still LOCAL_BEST (no Kaggle runtime artifacts). v49_ens now edges v48_ens, reversing the invalid-matrix conclusion.
+
+---
+
 ## 54. ENS-MARGINAL PRIOR BIAS REFUTED (2026-12-04T18:10Z, inline shell experiment)
 
 Using the permutation-corrected ENS's own predicted marginal (near-uniform, 0.0419–0.0645) as the label-free prior source for the deployed bias — instead of the base marginal or distillation — passes guards at all pre-declared lambdas but stays below v49: λ=1 F3 +0.01229 / outer0 0.258 / corr 0.259 / gate 0.769533; λ=2 +0.01253 / 0.768493; λ=4 +0.01184 / 0.767275. No v50 from this route; the bias family remains exhausted.
