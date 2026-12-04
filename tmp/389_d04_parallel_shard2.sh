@@ -15,9 +15,12 @@ URL="https://hf-mirror.com/Qwen/Qwen3-14B-Base/resolve/main/${NAME}"
 LOG=/tmp/ntl/d04run/curl_shards.log
 log(){ echo "[$(date -u +%H:%M:%S)] $*" | tee -a "$LOG"; }
 
-# Discard partial final file from the aborted sequential curl: parallel ranges
-# restart from byte 0, so a stale prefix cannot be reused.
-rm -f "$NAME" "$NAME.tmp" "${NAME}.pr_"*
+# Only wipe ranges on an explicit fresh start. On resume (default), keep the
+# already-fetched .pr_* parts so completed ranges are skipped by size check.
+if [[ "${D04_FRESH:-0}" == "1" ]]; then
+  rm -f "$NAME" "$NAME.tmp" "${NAME}.pr_"*
+fi
+# A complete final file is kept (size check will skip all parts).
 
 # Fetch one range until its exact size is reached (up to 30 attempts).
 fetch_part(){
@@ -26,10 +29,14 @@ fetch_part(){
   for j in $(seq 1 30); do
     got=$(stat -c %s "${NAME}.pr_${i}" 2>/dev/null || echo 0)
     [[ "$got" -eq "$want" ]] && return 0
+    # Resume from the current byte offset by appending a narrower range.
+    # A fresh connection avoids a stuck long-lived socket; already-fetched
+    # bytes are kept (no restart from zero).
+    rs=$(( s + got ))
     curl -sSL --connect-timeout 20 \
       --speed-time 60 --speed-limit 10240 \
       --retry 5 --retry-delay 2 \
-      -r "${s}-${e}" -o "${NAME}.pr_${i}" "$URL"
+      -r "${rs}-${e}" >> "${NAME}.pr_${i}" "$URL"
     got=$(stat -c %s "${NAME}.pr_${i}" 2>/dev/null || echo 0)
     [[ "$got" -eq "$want" ]] && return 0
     log "part $i attempt $j got $got/$want - retry"
