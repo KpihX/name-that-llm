@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 103. GSQ120K GAUSSIAN HEADS REJECTED — IN-SAMPLE ONLY, NO OOF (2026-12-04T22:0xZ)
+
+New family `lightningv08/gsq120k-trained` (q14v5/q8v5 Gaussian heads, 42/34 MB) audited: metadata states `probe: "roundtrip only, in-sample official rows, not OOF"`, `independent_backbone_gpu_parity: False`, `admission_proof.status: ADMITTED_SCOPED_CPU_READOUT_AND_SOURCE_CONTRACT`. Features require the already-mined `nlm-l24-adapters-v5` on GPU and no OOF matrix is shipped — the head cannot be gated leak-free. Rejected on provenance; no promotion, no notebook, no submission.
+
+---
+
 ## 102. MEAN-ADAPTATION DECODER REFUTED (2026-12-04, inline gate)
 
 Cross-fitted Gaussian-style class-conditional mean adaptation on the 14-signal stack with shrinkage ρ∈{0.1,0.3,0.5} toward the global mean, plus log-prior: outer0 0.6716, corr 0.817, F3 −0.00030 for all ρ. All fail F2/F3 — the same structural ceiling as the other generative/prototype heads. No promotion.
