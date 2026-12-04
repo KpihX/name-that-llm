@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 111. E2 FULL-ADAPTER DEPLOYMENT DEFINITIVELY CLOSED (2026-12-04T22:1xZ)
+
+Last deployability hope for the corrected ENS signal (~0.786 gate): the HF `lora14b_e2/full` adapter (trained on all 2699 official rows, 173 MB + 7 MB `heads.pt` with `centered` readout) was downloaded and tested as a fold-assignment-free substitute. Applied to the locally cached per-fold `val_feats.npy` (540×46080, no GPU needed), the `full` centered readout correlated with the fold-held centered OOF at only **0.00–0.17** per fold — the full-fit adapter produces fundamentally different features, so it cannot reproduce the fold-readout signal. No Kaggle mirror of the 5 fold adapters exists (checked all name variants), and test has no fold assignment. The ENS-corrected signal is definitively non-deployable; no notebook, no push. Shard-6 download (started for this probe) was stopped and its partial file deleted — scratch clean at 5 shards.
+
+---
+
 ## 110. SIGNAL-SUBSAMPLING BAGGING REFUTED (2026-12-04T22:7xZ)
 
 Distinct from §88 (Dirichlet weight perturbation): random whole-signal subsampling (keep 12/10/8 of 14 signals, 64 draws, majority vote of argmax) on the v49/v50 mix — argmax BA 0.7336/0.7366/0.7384, outer0 0.7384/0.7403/0.7458, corr 0.576/0.599/0.611, F3 +0.00435/+0.00044/+0.00497. All fail (F3 ≤ +0.005 and/or F1). Robust subsampling adds no stable decision mass. No promotion.
