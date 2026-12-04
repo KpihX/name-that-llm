@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 100. Q35 COMPONENT SWEEP CLOSED — 0/111 PASS (2026-12-04T22:3xZ)
+
+All 37×3 q35 component matrices were gated after id-alignment. Best F3 +0.00324 (`q35_center_joint_2`, outer0 0.5399, corr 0.737), then +0.00283 (`q35_center_geometric_1`), +0.00270, +0.00208 (`qwen14_center_2`) — **every one fails the guards** (F3 < +0.005 and/or corr ≥ 0.88). This definitively closes the stale §83/§120 INCONCLUSIVE status: the q35 Qwen3.5 head bank is clean (no contamination, outer0 0.37–0.55) but non-additive. No LOCAL_BEST row, no promotion, no notebook. `tmp/393_q35_components.py` persists the verdict atomically to `q35_components_meta.json`.
+
+---
+
 ## 99. Q35 OOF AUDIT RESOLVED — CLEAN BUT NON-ADDITIVE (2026-12-04T22:2xZ)
 
 The previously INCONCLUSIVE q35 artifact (`lightningv08/.../ntl-oof-q35-heads/oof_predictions.npz`, 44 MB) was read directly (the old v4 loader was broken). 2699/2699 ids align, classes match CLASSES order. All 3 variants × {nested, reference, nested_calibrated}: outer0 0.460–0.570 (F1 PASS, clean), corr 0.815–0.842 (F2 FAIL), F3 −0.0022…+0.0010 — no additive gain. The 37×3 individual components are being swept. This resolves the stale §83/§120 "INCONCLUSIVE" status: q35 is rejected, no promotion.
