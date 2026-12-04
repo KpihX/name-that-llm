@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 136. SCORE WATCHER RELAUNCHED WITH 3h WINDOW (2026-12-04T23:25Z)
+
+The first `tmp/398` instance was killed by the native shell's 20-min timeout, not by a score — both refs remained `PENDING` at 23:25Z. Relaunched with a 3 h background timeout (PID 3578385) to cover the typical ~13 h scoring window across successive cycles; the two 30-min automations remain the authoritative periodic markers. Verified the corrected close protocol's PID pattern matches the relaunched watcher (and nothing else), so `on_close` will terminate it. No score, no promotion, no state change.
+
+---
+
 ## 135. CLOSE PROTOCOL WATCHER LIST UPDATED (2026-12-04T23:06Z)
 
 Obligatory terminal condition audited: `tmp/521_close_protocol.sh` (run only at `is_open=false`) had a watcher-termination pattern covering only old scripts (418/438/480/507) — it would have left the new v50/v51 watchers alive at close. Updated the pattern to cover `396`, `397`, `398`, `580`, `577`, `392` and excluded `521_close_protocol` itself to avoid self-kill. `bash -n` OK; dry-run of the pattern correctly lists the single live watcher (PID 3543596, `398_wait_any_score.sh`) and nothing else. VRAM-clean check, ledger checks and verification suite in the protocol unchanged. No state change.
