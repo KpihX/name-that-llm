@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 115. V50 DEPLOYMENT AUDIT — NO SKIP BUG, GAP IS SIGNAL NOT CONFIG (2026-12-04T22:5xZ)
+
+Investigated whether the v50 kernel (0.696 expected) silently disables its enhancement via `_v49_apply()` skip paths, which would explain the gap to public 0.730 kernels using the same artifacts. Audited all guards: `V1_ENABLED=True`, `FAST_COMMIT = len(test)<50` → False on the real ~4k test, `_V49_LAM=3.0`, weights FAM 0.02671 / GLM 0.07963 correct, `_V47_DELTA_DIR = _V49_DELTA_DIR = V1_DIR`, fam/glm deltas generated at runtime from `sub_ids` (so `m_fam/m_glm>=50` holds), `_v47_apply()` then `_v49_apply()` both rebuild the mix from `FINAL_LOGITS` (v49 supersedes v47). **No deployment bug found** — the mix+bias applies on the real test. The 0.696 vs 0.730 gap is therefore in the signal stack, not a config skip. No state change.
+
+---
+
 ## 114. QDA CROSS-FITED — GUARD-PASS ARTEFACT, DEPLOYABLE RULE WORSE (2026-12-04T22:4xZ)
 
 New hypothesis: cross-fitted Quadratic Discriminant Analysis on the 14-signal stack (252 features → TruncatedSVD 64 to avoid singular per-class covariance), reg_param∈{0.1,0.5,0.9}. The gate reports **F1/F2/F3 all PASS** at reg=0.5 (outer0 0.7477, corr 0.592, F3 +0.02360) and 0.9 (+0.02186). But the deployed rule is *worse*: full argmax BA 0.7109 vs base 0.7320; k=2 with inferred groups 0.7099/0.7100 vs base 0.7324/0.7275; k=2 with oracle groups 0.7475 vs base ~0.77+. This is the §78 trap again — the gate's F3 measures an OOF score matrix, not the argmax rule the kernel ships. Rejected; no LOCAL_BEST, no promotion. Confirms no generative/prototype head beats the frozen z-sum.
