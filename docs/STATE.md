@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 107. ASTERIOS 0.728 KERNEL DECISION AUDIT + TEXT-LENGTH BIAS REFUTED (2026-12-04T22:4xZ)
+
+Decision logic of `asteriospanoras/0-728...` inspected (cells 51-62): final prediction uses typographic masks (`_SPACED_FORBIDDEN`, `_NO_CURLY`, `_NO_GEMINI`) and a family update — all previously tested and refuted (§typography, §sibling). No new deployable rule. New local hypothesis: cross-fitted bias from per-class fitted text length, scaled by each row's length deviation (w∈{0.1,0.3,0.5}) — outer0 0.7421/0.7087/0.6401, corr 0.972/0.929/0.866, F3 +0.00169/+0.00078/−0.00026: all fail. Text length carries no orthogonal class signal. No promotion.
+
+---
+
 ## 106. Q35__OUTER CACHE SWEEP CLOSED — 0/30 PASS (2026-12-04T22:3xZ)
 
 Distinct artifact `q35__outer{0..4}.npz` (539 ids × 10 variants × 3 scenarios × 18 logits), assembled to full (2699,18) OOF by id. All 30 variant/scenario matrices gated: best F3 +0.00116 (`center_geometric_1`, outer0 0.4731, corr 0.630), most negative −0.00116 — **0 pass**. This is the per-fold cache counterpart of the q35 component sweep (§100); both independently confirm q35 is clean but non-additive. q35 family fully closed. No promotion.
