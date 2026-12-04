@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 102. MEAN-ADAPTATION DECODER REFUTED (2026-12-04, inline gate)
+
+Cross-fitted Gaussian-style class-conditional mean adaptation on the 14-signal stack with shrinkage ρ∈{0.1,0.3,0.5} toward the global mean, plus log-prior: outer0 0.6716, corr 0.817, F3 −0.00030 for all ρ. All fail F2/F3 — the same structural ceiling as the other generative/prototype heads. No promotion.
+
+---
+
 ## 101. ENS-CORRECTED-TARGET DISTILLATION REFUTED (2026-12-04, inline gate)
 
 Cross-fitted Ridge from the full 14×18=252-dim deployable stack to the *corrected* centered7 ENS target (`centered7_ensemble_cls_oof.npy`, CLASSES order — distinct from the earlier failed L24-target distillation): α∈{1,10,100} gives outer0 0.7403/0.7384/0.7477, corr 0.842/0.852/0.887, F3 +0.00137/−0.00032/+0.00189. All fail F3 (and F2 at α=100). The corrected ENS direction is already represented in the base stack; no deployable approximation. No promotion. Bug fixed in `tmp/393_q35_components.py` (`len` on int removed; exit 0 confirmed).
