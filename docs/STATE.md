@@ -2757,6 +2757,12 @@ Window CLOSED: check_window.py is_open=false, current_time 2026-12-03 07:46:53 C
 
 ---
 
+## 56. RUNTIME LOGIT GROUP-CENTERING REJECTED (2026-12-04T18:45Z, inline gate)
+
+A scheduled probe showed subtracting label-free inferred-group means from deployed v48/v49 logits raises k=2 BA from ~0.74 to 0.824 (k=100) / 0.817 (k=150), but canonical gating rejects it: outer0 0.8664–0.8738 >= 0.75 (F1 FAIL), corr 0.909–0.940 (F2 FAIL for k=100/150), F3 only +0.0034..+0.0049 (< +0.005); `all_guards_pass=False` for all six settings. The apparent gain is an in-sample group-centering artifact, not a deployable signal. No promotion, no submission. Scratch copy `tmp/576_logit_group_center.py` is an unfinished duplicate of tmp/422 and was not used.
+
+---
+
 ## 55. CORRECTED ENS RE-CHECKED UNDER DEPLOYMENT REGIMES (2026-12-04T18:12Z)
 
 All earlier inferred-group/k/skew/half claims for centered7 were computed on the MISALIGNED matrix and are invalid (§40). Re-run with corrected `centered7_ensemble_cls_oof.npy`: oracle k=2 v49 0.746241, v48_ens 0.777642, v49_ens 0.782095; text-inferred groups k=120 v49 0.752227 / v48_ens 0.781503 / v49_ens 0.784036; k=150 0.746233 / 0.777140 / 0.780286; k=180 0.749612 / 0.778854 / 0.783037. Corrected ENS remains the strongest research rule in every regime, still LOCAL_BEST (no Kaggle runtime artifacts). v49_ens now edges v48_ens, reversing the invalid-matrix conclusion.
