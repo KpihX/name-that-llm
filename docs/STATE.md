@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 70. CONFIDENCE-GATED BIAS REFUTED (2026-12-04, inline gate)
+
+Applying the label-free class-prior bias only to low-confidence rows (softmax max below quantile q) on the v48 deployable mix: q=0.25 outer0 0.7514 / corr 0.990 / F3 −0.00005; q=0.5 0.7328 / 0.986 / +0.00137; q=0.75 0.7328 / 0.983 / +0.00303. All fail guards; no deployable gain, no promotion.
+
+---
+
 ## 69. ANONYMOUS PUBLIC LEADERBOARD READ (2026-12-04T19:23Z)
 
 Browser-proxy read of `https://www.kaggle.com/competitions/name-that-llm/leaderboard` (anonymous, `logged_in:false`) shows top-1 NguyenThanhNhan 0.825, top-2 UC Berkeley 0.816, top-3 YK 0.813; top-4 0.810. This is a page-only reading: rule 3 requires CLI + page agreement for a status/score claim, and the CLI is down (OAuth 404), so live state remains `unverified` by the two-channel rule and no new target claim is made. The confirmed Top-3 value is unchanged at 0.813.
