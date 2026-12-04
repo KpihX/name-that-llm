@@ -2757,6 +2757,12 @@ Window CLOSED: check_window.py is_open=false, current_time 2026-12-03 07:46:53 C
 
 ---
 
+## 43. OTHER FLAGGED ARTIFACTS RE-GATED CORRECT (2026-12-04T17:31Z)
+
+Permutation-corrected re-gate of the remaining flagged signals: `491_triple_full` F3 −0.000960 FAIL / gate49 0.767118; `glm9b_p4_centered_pref` F3 −0.001390 FAIL / 0.757832; `q27b_p2x_centered_pref` F3 −0.009160 FAIL / 0.764078; `gemma9b_v1_centered_group` F3 −0.005010 FAIL / 0.762692; `lora14b_v1_centered_group` F3 +0.002000 FAIL / 0.765790. Only `lora14b_p2x_g1_centered_group` passes (F3 +0.011290, outer0 0.688, corr 0.614, gate49 0.771564) — marginally above v49 0.770988 but still not Kaggle-deployable. Earlier rejections of the F3-negative ones were correct even under the old misalignment; the corrected e2/all7 centered family remains the only strong signal.
+
+---
+
 ## 42. CORRECTED MINIMAL-SET RE-GATE (2026-12-04T17:28Z)
 
 Re-gated the permutation-corrected halley signals with the canonical harness: e2_alone guards PASS F3 +0.017049 / outer0 0.690167 / corr 0.608707, gate v48 0.782699 / v49 0.782614; e2_p9 F3 +0.019597 outer0 0.729128, gate 0.781998/0.780009; all7 F3 +0.018292 outer0 0.740260, gate **0.785859**/0.783249. Every corrected subset passes F1/F2/F3 and clears the 0.776648 final-tier CV threshold, but none is deployable at Kaggle runtime (no halley adapters in kernel-metadata, no test fold manifest) and strict stability remains `WINNERS=[]`. Research-only; no submission, no promotion.
