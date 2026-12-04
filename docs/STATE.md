@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 112. V50 PROMOTION PROCEDURE VERIFIED — PREFLIGHT BLOCKS DUPLICATE HASH (2026-12-04T22:2xZ)
+
+Proactive check of the promotion path ahead of v50's score: `preflight_kaggle.py --notebook nbs/Name_That_LLM_v50_lam3bias.ipynb --cv-score 0.761885 --tier calibration` returns **BLOCKED** (`notebook code hash already submitted/registered: v50`) — the hash is already in the ledger, so `--record --set-baseline` cannot be used for v50. When (and only if) a dual-verified real scored LB > 0.696 appears for ref 59360654, promote by **direct ledger edit** of `docs/SUBMISSIONS.md`: set the existing v50 row's `lb_score` to the exact CLI value and its `status` to `baseline`, mark the current v8 row `superseded` (preserving its history verbatim per zero-deletion), keeping exactly one `baseline` row. Do NOT append a duplicate row and do NOT fabricate a score. No state changed this cycle — v50 remains `PENDING`.
+
+---
+
 ## 111. E2 FULL-ADAPTER DEPLOYMENT DEFINITIVELY CLOSED (2026-12-04T22:1xZ)
 
 Last deployability hope for the corrected ENS signal (~0.786 gate): the HF `lora14b_e2/full` adapter (trained on all 2699 official rows, 173 MB + 7 MB `heads.pt` with `centered` readout) was downloaded and tested as a fold-assignment-free substitute. Applied to the locally cached per-fold `val_feats.npy` (540×46080, no GPU needed), the `full` centered readout correlated with the fold-held centered OOF at only **0.00–0.17** per fold — the full-fit adapter produces fundamentally different features, so it cannot reproduce the fold-readout signal. No Kaggle mirror of the 5 fold adapters exists (checked all name variants), and test has no fold assignment. The ENS-corrected signal is definitively non-deployable; no notebook, no push. Shard-6 download (started for this probe) was stopped and its partial file deleted — scratch clean at 5 shards.
