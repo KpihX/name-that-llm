@@ -2757,6 +2757,12 @@ Window CLOSED: check_window.py is_open=false, current_time 2026-12-03 07:46:53 C
 
 ---
 
+## 53. MLP DISTILLATION REFUTED (2026-12-04T18:08Z, inline shell experiment)
+
+After Ridge (§44) and text-only (§50) failed, a nonlinear MLPRegressor head over the 14 existing runtime signals was cross-fitted to the permutation-corrected centered7 ENS. Hidden (32,) alpha 0.001: corr 0.8454, guards FALSE, outer0 0.698, F3 +0.00193, gate 0.770010; (64,) 0.001: corr 0.8450, F3 -0.00327, gate 0.770649; (32,32) 0.01: corr 0.8550, F3 +0.00278, gate 0.770103. High correlation does not translate into canonical gain; all settings fail the guard combination. No deployable path from distillation. No promotion, no submission.
+
+---
+
 ## 52. PUBLIC LEADERBOARD WEB-FETCH YIELDS NO DATA (2026-12-04T18:00Z)
 
 With Kaggle CLI and browser auth both blocked, `webfetch https://www.kaggle.com/competitions/name-that-llm/leaderboard` returned only a client-rendered HTML shell (`<div id="root"></div>` empty, `logged_in: false`, no score rows). No Top-3 can be extracted this way; rule 3 therefore leaves the last authoritative values unchanged (CLI 17:11Z: Top-3 `0.825/0.816/0.813`, v45–v49 scored `0.693/0.695/0.692/0.692/0.692`). No score claim from the empty page.
