@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 110. SIGNAL-SUBSAMPLING BAGGING REFUTED (2026-12-04T22:7xZ)
+
+Distinct from §88 (Dirichlet weight perturbation): random whole-signal subsampling (keep 12/10/8 of 14 signals, 64 draws, majority vote of argmax) on the v49/v50 mix — argmax BA 0.7336/0.7366/0.7384, outer0 0.7384/0.7403/0.7458, corr 0.576/0.599/0.611, F3 +0.00435/+0.00044/+0.00497. All fail (F3 ≤ +0.005 and/or F1). Robust subsampling adds no stable decision mass. No promotion.
+
+---
+
 ## 109. K=2 DISTINCT-FAMILY CONSTRAINT REFUTED (2026-12-04T22:6xZ)
 
 New structural rule: on each k=2 pair from TF-IDF-inferred groups (k=150), if both argmax predictions belong to the same model family, force the second passage to its best class in a different family. Deployment-relevant k=2 BA collapses from 0.73239 to 0.55876 — same failure as exp111's constraint clustering: two passages of one prompt can legitimately be sibling models, so a hard distinct-family rule splits true groups. No promotion.
