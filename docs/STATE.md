@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 79. xssh FLEET UNBLOCKED — ROOT CAUSE WAS SHORT HOSTNAME / STALE CONTROL SOCKETS (2026-12-04T20:0xZ)
+
+The four `xssh scan` timeouts were NOT an infrastructure outage. Root cause: direct `ssh murene` (short name) does not match the `Host *.polytechnique.fr` block in `~/.agents/skills/k-ssh/assets/ssh.conf` (dedicated `id_ed25519_x` + `IdentitiesOnly yes`), so the agent offered 10 keys and campus sshd cut the connection with `Too many authentication failures`. With the FQDN `murene.polytechnique.fr` SSH auth succeeds immediately. Verified live: murene GPU 30 MiB / 24576 MiB at 0 %, RAM 61 GiB (54 free), `/tmp` NVMe 78 GiB free, `torch 2.15.0+cu132 / transformers 5.25.0 / peft 0.22.0`, `cuda True`. The parked D04 blocker is reopened. D04 base on `/tmp/ntl/d04run/base` was corrupt (shard 2 = 4,001,720,736 B vs expected 3,963,750,816 B, invalid safetensors header) and incomplete (shards 6-8 absent). `tmp/382_d04_repair_shards.sh` re-downloads shards 2/6/7/8 with 8-way HTTP ranges + exact-size verification on remote NVMe; `tmp/383_d04_pipeline.sh` waits for repair, validates all 8 shards, runs a geometry probe, then the full 5-fold OOF extraction with `KEEP=24` / `POOL=[1,3,5,7,11,15,19,23]` (corrected from the old wrong `KEEP=27` / layer-24 pool). Any OOF landing is gated by `canonical_gate.py` F1/F2/F3 + `tmp/379`; winners stay LOCAL_BEST.
+
+---
+
 ## 78. STOCHASTIC GUMBEL ARGMAX — GUARD-PASS BUT NO DEPLOYABLE GAIN (2026-12-04)
 
 Gumbel-noise argmax (128 draws, modal class) on the v49/v50 mix at τ∈{0.1,0.3,0.5}: the count matrix passes F1/F2/F3 (outer0 0.7365/0.7477/0.7403, corr 0.596/0.696/0.779, F3 +0.01179/+0.01046/+0.01250) — but this is an artefact of scoring the smoothed count matrix, not the deployed rule. The actual modal-argmax global BA DROPS (0.7353/0.7312/0.7261 vs base 0.732), and the only deployment-relevant metric — k=2 BA with TF-IDF-inferred groups — gains just +0.0023 (g150/g0.1) to +0.0062 (g180/g0.1), below the stability floor. No promotion: the guard-passing F3 is not a real decision gain, confirming F3-alone is insufficient.
