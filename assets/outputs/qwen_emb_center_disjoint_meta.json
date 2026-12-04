@@ -1,0 +1,21 @@
+{
+  "script": "109_qwen_emb_center_disjoint.py",
+  "results": {
+    "outer0_qwen_center": 0.4059386973180076,
+    "outer1_qwen_center": 0.4240740740740741,
+    "outer2_qwen_center": 0.41111111111111115,
+    "outer3_qwen_center": 0.4074074074074074,
+    "outer4_qwen_center": 0.3907407407407407,
+    "outer0_stack": 0.7824393358876118,
+    "outer0_stack_plus_qwen": 0.7266283524904215,
+    "outer1_stack": 0.7462962962962963,
+    "outer1_stack_plus_qwen": 0.6814814814814815,
+    "outer2_stack": 0.7851851851851852,
+    "outer2_stack_plus_qwen": 0.7148148148148148,
+    "outer3_stack": 0.7870370370370371,
+    "outer3_stack_plus_qwen": 0.7037037037037037,
+    "outer4_stack": 0.7499999999999999,
+    "outer4_stack_plus_qwen": 0.6814814814814816
+  },
+  "note": "Qwen3-4B center readout cross-fit on outer folds, evaluated on disjoint folds"
+}

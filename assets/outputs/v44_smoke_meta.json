@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "head_format": "lr-glm-deploy-head-v1",
+  "head_bytes": 52896,
+  "ll_shape": [
+    2699,
+    18
+  ],
+  "marginal_nonzero_classes": [
+    "glm-5.3",
+    "glm-5.3-flash"
+  ],
+  "delta_finite": true,
+  "delta_absmax": 7.068032791525756,
+  "note": "mechanism smoke only; leak-free gate 0.7558867746751478"
+}

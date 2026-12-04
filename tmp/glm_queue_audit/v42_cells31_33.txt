@@ -1,0 +1,74 @@
+
+===== v42 CELL 31 (860 chars) =====
+# ---- ours, V1: likelihood under GLM-5.3-Flash and GLM-5.3, after the 0.684 S10 (glm689's stage) ----
+from pathlib import Path
+
+V1_ENABLED = True
+V1_DEADLINE_H = (
+    8.8  # all V1 work ends this many hours after the notebook started (the limit is 9 h)
+)
+V1_PACK, V1_UBATCH_DIV, V1_SEQ_BATCH, V1_PREFETCH = False, 1, 8, False
+# measured here, not glm689's: 360 texts on the scale run cost flash 979 s and glm53 1,926 s for 47,098 token
+# rows, i.e. ~0.021 and ~0.041 s per token row and no meaningful fixed cost; the published constants are half
+# that, and an optimistic estimate is what makes the stage over-cover and lose the whole run to its budget
+V1_COST = dict(fixed_s_flash=100.0, row_s_flash=0.0225, fixed_s_glm53=100.0, row_s_glm53=0.0442)
+V1_RERUN = os.getenv("KAGGLE_IS_COMPETITION_RERUN") is not None
+V1_TEST_CSV = os.path.join(DATA, "test.csv")
+
+
+===== v42 CELL 33 (1845 chars) =====
+# ---- ours, V1 stage: likelihood of the test, blended into the S10 log-probs ----
+if V1_ENABLED and not FAST_COMMIT:
+    _s10_s = time.time() - NB_T0
+    _deadline = time.monotonic() + (NB_T0 + V1_DEADLINE_H * 3600 - time.time())
+    _cmd = [
+        sys.executable,
+        str(V1_DIR / "v1_stage.py"),
+        "--test-csv",
+        V1_TEST_CSV,
+        "--final-logits",
+        FINAL_LOGITS,
+        "--out",
+        OUT,
+        "--report",
+        str(V1_OUT / "report.json"),
+        "--bin",
+        str(V1_BIN),
+        "--pipeline",
+        str(V1_DIR / "run_pipeline.py"),
+        "--flash-segs",
+        str(V1_FLASH / "*.gguf"),
+        "--glm53-segs",
+        str(V1_GLM53 / "*.gguf"),
+        "--model",
+        str(V1_DIR / "ll_model.json"),
+        "--work",
+        "/kaggle/temp/v1-work",
+        "--outdir",
+        str(V1_OUT),
+        "--deadline-mono",
+        repr(_deadline),
+        "--seq-batch",
+        str(V1_SEQ_BATCH),
+        "--ubatch-div",
+        str(V1_UBATCH_DIV),
+    ]
+    _cmd += ["--pack"] if V1_PACK else []
+    _cmd += ["--prefetch"] if V1_PREFETCH else []
+    for _k, _v in V1_COST.items():
+        _cmd += ["--" + _k.replace("_", "-"), repr(_v)]
+    _code = subprocess.call(_cmd, env=V1_ENV)
+    _rep = (
+        json.loads((V1_OUT / "report.json").read_text())
+        if (V1_OUT / "report.json").exists()
+        else {}
+    )
+    _rep["s10_s"] = _s10_s
+    (V1_OUT / "report.json").write_text(json.dumps(_rep, indent=1))
+    print(json.dumps(_rep, indent=1), flush=True)
+    assert _code == 0, f"V1 stage failed (exit code {_code}), see /kaggle/working/v1/"
+    _final = pd.read_parquet(OUT)
+    assert _final.columns.tolist() == ["id", "model"], _final.columns.tolist()
+    assert _final.id.tolist() == pd.read_csv(V1_TEST_CSV, dtype={"id": str}).id.tolist()
+display(pd.read_parquet(OUT).head())
+

@@ -1,0 +1,53 @@
+{
+  "baseline": 0.7436545527933395,
+  "results": {
+    "q35_pair": {
+      "gate": 0.7461977286284883,
+      "gain": 0.0025431758351488476,
+      "members": [
+        "qwen14_center",
+        "q35_center_geometric"
+      ]
+    },
+    "q35_triple": {
+      "gate": 0.7388946337794376,
+      "gain": -0.0047599190139018255,
+      "members": [
+        "qwen14_center",
+        "q35_center_geometric",
+        "qwen8_rich_center"
+      ]
+    },
+    "q35_five": {
+      "gate": 0.7383369364528218,
+      "gain": -0.005317616340517639,
+      "members": [
+        "qwen14_center",
+        "q35_center_geometric",
+        "qwen8_rich_center",
+        "qwen14_center_joint",
+        "qwen8_center_joint"
+      ]
+    },
+    "q35_six": {
+      "gate": 0.7399192655650223,
+      "gain": -0.0037352872283171745,
+      "members": [
+        "qwen14_center",
+        "q35_center_geometric",
+        "qwen8_rich_center",
+        "qwen14_center_joint",
+        "qwen8_center_joint",
+        "q35_center"
+      ]
+    },
+    "llama_plus_q35": {
+      "gate": 0.7483340145664747,
+      "gain": 0.004679461773135274,
+      "members": [
+        "qwen14_center",
+        "q35_center_geometric"
+      ]
+    }
+  }
+}

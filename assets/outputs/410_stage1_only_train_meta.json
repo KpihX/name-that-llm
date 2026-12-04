@@ -1,0 +1,52 @@
+{
+  "arm": "stage1_only",
+  "sources": [
+    "stage1"
+  ],
+  "stage1_novel_rows": 82821,
+  "newauth_rows": 0,
+  "official_fit_rows_per_fold": 2159,
+  "pool_origin_counts": {
+    "nlm_pool_v5": 22584,
+    "claude_code_gen": 25105,
+    "openai_codex_gen": 35132
+  },
+  "raw_stage1_rows": 82821,
+  "raw_newauth_rows": 20548,
+  "max_features_per_view": 100000,
+  "classifier": "LinearSVC(C=0.5, class_weight=balanced, max_iter=3000, seed=42)",
+  "vectorizer": "word(1,2)+char_wb(3,5), sublinear_tf, min_df=2, per-fold fit, label-free",
+  "oof_shape": [
+    2699,
+    18
+  ],
+  "folds": {
+    "0": {
+      "n_rows": 540,
+      "argmax_accuracy": 0.34444444444444444,
+      "cached": false
+    },
+    "1": {
+      "n_rows": 540,
+      "argmax_accuracy": 0.38333333333333336,
+      "cached": false
+    },
+    "2": {
+      "n_rows": 540,
+      "argmax_accuracy": 0.39814814814814814,
+      "cached": false
+    },
+    "3": {
+      "n_rows": 539,
+      "argmax_accuracy": 0.37662337662337664,
+      "cached": false
+    },
+    "4": {
+      "n_rows": 540,
+      "argmax_accuracy": 0.37962962962962965,
+      "cached": false
+    }
+  },
+  "elapsed_s": 633.2,
+  "provenance": "offset log_softmax(decision_function); official held-fold labels never in fit"
+}

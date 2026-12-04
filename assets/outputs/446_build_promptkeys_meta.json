@@ -1,0 +1,42 @@
+{
+  "purpose": "reconstruct true prompt keys for exp446 unseen-prompt deployment proxy",
+  "novel_rows": 103369,
+  "unique_prompts": 28987,
+  "degenerate_singleton_rows": 2470,
+  "prompts_with_ge2_rows": 21984,
+  "rows_in_prompts_with_ge2": 96366,
+  "by_source": {
+    "stage1_novel": 82821,
+    "newauth_cg": 20548
+  },
+  "by_class": {
+    "claude-fable-5": 8436,
+    "claude-opus-4-6": 8745,
+    "claude-opus-4-8": 8757,
+    "claude-opus-5": 8359,
+    "claude-sonnet-5": 8779,
+    "gemini-3.1-pro-preview": 1877,
+    "gemini-3.6-flash": 784,
+    "gemini-3.7-flash": 5788,
+    "gemini-3.8-flash": 3443,
+    "glm-5.3": 2308,
+    "glm-5.3-flash": 3228,
+    "gpt-5.5": 951,
+    "gpt-5.6-luna": 10256,
+    "gpt-5.6-sol": 10511,
+    "gpt-5.6-terra": 10067,
+    "gpt-6-astra": 9962,
+    "kimi-k3": 772,
+    "qwen3.8-max": 346
+  },
+  "class_order_source": "scripts/canonical_gate.py:CLASSES",
+  "sources_sha256": {
+    "union": "a1f3016ba1f640144ffa9da8c7282ae4f64314ee0ae4771757bf1d8bff3babc5",
+    "newauth": "d5b78dec937cb771928d947e52fb2025e01e9d3729585120b04c798d686c135b",
+    "old_pool": "5a3dc82288328abedf49b7dd5e866e5c69eb922f9d6008e6fd78cf5153c12332",
+    "train": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707",
+    "novel": "7a65eb22a5cf4c9e8616484498102e1d01416c17b4ea03d87dc7dd9c29d61d2b"
+  },
+  "out_parquet": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/446_novel_promptkeys.parquet",
+  "note": "prompt keys oracle for novel rows; not a canonical-gate signal"
+}

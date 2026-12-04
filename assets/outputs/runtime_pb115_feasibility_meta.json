@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "rows": 2699,
+  "features": 115,
+  "fit_seconds": 18.6,
+  "in_sample_ba": 0.9547949291573453,
+  "finite": true,
+  "note": "in-sample value only; leak-free gate is exp464/466 OOF"
+}

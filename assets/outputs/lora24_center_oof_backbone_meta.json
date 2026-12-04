@@ -1,0 +1,19 @@
+{
+  "script": "80_lora24_center_oof_as_backbone.py",
+  "split": "outer0 539 + lora24 center OOF 2699",
+  "center_hung_full_2699": 0.6879269202087994,
+  "results": {
+    "A_claude_plain": 0.6822477650063857,
+    "B_instyle_plain": 0.6432311621966794,
+    "C_plain_oof": 0.6671136653895275,
+    "D_center_oof_new": 0.7193486590038315,
+    "ABC_equal": 0.748978288633461,
+    "ABCD_equal": 0.7526181353767561,
+    "ABC_plus_0.3D": 0.7360153256704982,
+    "ABC_plus_0.5D": 0.7193486590038315
+  },
+  "best": "ABCD_equal",
+  "best_ba": 0.7526181353767561,
+  "ge_target": false,
+  "note": "4th backbone = center-Hung OOF from 5 lora24 jobs, leak-free; center signal distinct from plain OOF"
+}

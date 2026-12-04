@@ -1,0 +1,451 @@
+{
+  "method": "Saved-prob-only log-space per-class intercept sweep; logits=log(p+1e-12), add bounded gamma_c, argmax. Gammas tuned by greedy coordinate search on one stratified half (seed 42, per-class shuffle, round(n/2)); held-out eval on the other half and vice versa. Gain counts only if positive on BOTH A->B and B->A. Tie-break toward smaller |gamma|; |gamma|<=0.5; passes<=2.",
+  "inputs": {
+    "probs": "assets/outputs/probs_best_calibrated_matched.npy",
+    "labels": "assets/inputs/matched_clean/nlm_matched_clean.parquet",
+    "label_order": "LabelEncoder on train.csv model"
+  },
+  "classes": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "seed": 42,
+  "gamma_grid": [
+    -0.5,
+    -0.45,
+    -0.4,
+    -0.35,
+    -0.3,
+    -0.25,
+    -0.2,
+    -0.15,
+    -0.1,
+    -0.05,
+    -0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5
+  ],
+  "baseline_ba": 0.8479657340274781,
+  "base_A": 0.8512073326384738,
+  "base_B": 0.8447276436176935,
+  "n_A": 12224,
+  "n_B": 12219,
+  "target_ba": 0.765,
+  "luna_single_sign_test": {
+    "A_fitted_gamma_luna": -0.1,
+    "B_fitted_gamma_luna": -0.4,
+    "curve": [
+      {
+        "gamma": -0.5,
+        "ba_A": 0.8503311323192444,
+        "ba_B": 0.8445518058511168
+      },
+      {
+        "gamma": -0.45,
+        "ba_A": 0.8507475154612243,
+        "ba_B": 0.8446806728848189
+      },
+      {
+        "gamma": -0.4,
+        "ba_A": 0.8509528700634115,
+        "ba_B": 0.8453865119586922
+      },
+      {
+        "gamma": -0.35,
+        "ba_A": 0.8510182136954234,
+        "ba_B": 0.8452836250442705
+      },
+      {
+        "gamma": -0.3,
+        "ba_A": 0.8512339106577618,
+        "ba_B": 0.8449223191958525
+      },
+      {
+        "gamma": -0.25,
+        "ba_A": 0.8513641904601857,
+        "ba_B": 0.8448699454619242
+      },
+      {
+        "gamma": -0.2,
+        "ba_A": 0.8511779275580513,
+        "ba_B": 0.8451568218493426
+      },
+      {
+        "gamma": -0.15,
+        "ba_A": 0.8512483914374387,
+        "ba_B": 0.8450363043202753
+      },
+      {
+        "gamma": -0.1,
+        "ba_A": 0.8517702209040049,
+        "ba_B": 0.8452567798920128
+      },
+      {
+        "gamma": -0.05,
+        "ba_A": 0.8515381868954707,
+        "ba_B": 0.8452166611408842
+      },
+      {
+        "gamma": -0.0,
+        "ba_A": 0.8512073326384738,
+        "ba_B": 0.8447276436176935
+      },
+      {
+        "gamma": 0.05,
+        "ba_A": 0.8502552880227072,
+        "ba_B": 0.8446299717514123
+      },
+      {
+        "gamma": 0.1,
+        "ba_A": 0.850006714506913,
+        "ba_B": 0.8443712983220215
+      },
+      {
+        "gamma": 0.15,
+        "ba_A": 0.8499038968670061,
+        "ba_B": 0.8445124314701916
+      },
+      {
+        "gamma": 0.2,
+        "ba_A": 0.8498482297015054,
+        "ba_B": 0.8446583787166724
+      },
+      {
+        "gamma": 0.25,
+        "ba_A": 0.8500743209120479,
+        "ba_B": 0.8444772305402579
+      },
+      {
+        "gamma": 0.3,
+        "ba_A": 0.8501042746372613,
+        "ba_B": 0.8448314346938853
+      },
+      {
+        "gamma": 0.35,
+        "ba_A": 0.8497796991950947,
+        "ba_B": 0.8442545663765987
+      },
+      {
+        "gamma": 0.4,
+        "ba_A": 0.8490499686561906,
+        "ba_B": 0.8443076558551086
+      },
+      {
+        "gamma": 0.45,
+        "ba_A": 0.8485695121747223,
+        "ba_B": 0.8437829256646348
+      },
+      {
+        "gamma": 0.5,
+        "ba_A": 0.8486524861449474,
+        "ba_B": 0.843592996920412
+      }
+    ]
+  },
+  "variants": {
+    "luna_only": {
+      "desc": "single gpt-5.6-luna intercept (grid search, 1 pass)",
+      "coords": [
+        "gpt-5.6-luna"
+      ],
+      "passes": 1,
+      "gammas_A": {
+        "gpt-5.6-luna": -0.1
+      },
+      "gammas_B": {
+        "gpt-5.6-luna": -0.4
+      },
+      "gamma_vector_A": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gamma_vector_B": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.4,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ba_AB": 0.8452567798920128,
+      "delta_AB": 0.0005291362743192751,
+      "ba_BA": 0.8509528700634115,
+      "delta_BA": -0.00025446257506234193,
+      "ba_full_A_fitted": 0.8485115120824361,
+      "delta_full_A_fitted": 0.0005457780549580349,
+      "ba_full_B_fitted": 0.8481675381317735,
+      "delta_full_B_fitted": 0.00020180410429537776,
+      "worst_heldout_delta": -0.00025446257506234193,
+      "stable": false
+    },
+    "gpt_5_6_flavors": {
+      "desc": "gpt-5.6 luna/sol/terra group (greedy coords)",
+      "coords": [
+        "gpt-5.6-luna",
+        "gpt-5.6-sol",
+        "gpt-5.6-terra"
+      ],
+      "passes": 2,
+      "gammas_A": {
+        "gpt-5.6-luna": -0.1,
+        "gpt-5.6-terra": -0.3
+      },
+      "gammas_B": {
+        "gpt-5.6-luna": -0.4,
+        "gpt-5.6-terra": -0.05
+      },
+      "gamma_vector_A": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.1,
+        -0.0,
+        -0.3,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gamma_vector_B": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.4,
+        -0.0,
+        -0.05,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ba_AB": 0.8439761768605637,
+      "delta_AB": -0.0007514667571297817,
+      "ba_BA": 0.8508887017423754,
+      "delta_BA": -0.0003186308960984041,
+      "ba_full_A_fitted": 0.8479004257437067,
+      "delta_full_A_fitted": -6.530828377138143e-05,
+      "ba_full_B_fitted": 0.8482042372769407,
+      "delta_full_B_fitted": 0.00023850324946261825,
+      "worst_heldout_delta": -0.0007514667571297817,
+      "stable": false
+    },
+    "gemini_flash_trio": {
+      "desc": "gemini 3.6/3.7/3.8 flash group (greedy coords)",
+      "coords": [
+        "gemini-3.6-flash",
+        "gemini-3.7-flash",
+        "gemini-3.8-flash"
+      ],
+      "passes": 2,
+      "gammas_A": {
+        "gemini-3.6-flash": 0.15,
+        "gemini-3.7-flash": -0.05
+      },
+      "gammas_B": {
+        "gemini-3.6-flash": 0.15,
+        "gemini-3.7-flash": 0.15
+      },
+      "gamma_vector_A": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.15,
+        -0.05,
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gamma_vector_B": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.15,
+        0.15,
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ba_AB": 0.844516198902167,
+      "delta_AB": -0.00021144471552647648,
+      "ba_BA": 0.8508214704010014,
+      "delta_BA": -0.0003858622374723897,
+      "ba_full_A_fitted": 0.8481330184961465,
+      "delta_full_A_fitted": 0.00016728446866842717,
+      "ba_full_B_fitted": 0.8483939875894251,
+      "delta_full_B_fitted": 0.0004282535619469785,
+      "worst_heldout_delta": -0.0003858622374723897,
+      "stable": false
+    },
+    "luna_plus_gemini": {
+      "desc": "luna + gemini 3.6/3.7/3.8 flash combined (greedy coords)",
+      "coords": [
+        "gpt-5.6-luna",
+        "gemini-3.6-flash",
+        "gemini-3.7-flash",
+        "gemini-3.8-flash"
+      ],
+      "passes": 2,
+      "gammas_A": {
+        "gemini-3.6-flash": 0.15,
+        "gemini-3.7-flash": -0.05,
+        "gpt-5.6-luna": -0.1
+      },
+      "gammas_B": {
+        "gemini-3.6-flash": 0.15,
+        "gemini-3.7-flash": 0.15,
+        "gpt-5.6-luna": -0.4
+      },
+      "gamma_vector_A": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.15,
+        -0.05,
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gamma_vector_B": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.15,
+        0.15,
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.4,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ba_AB": 0.8450453351764865,
+      "delta_AB": 0.0003176915587930207,
+      "ba_BA": 0.8505670078259391,
+      "delta_BA": -0.0006403248125347316,
+      "ba_full_A_fitted": 0.8486787965511046,
+      "delta_full_A_fitted": 0.000713062523626462,
+      "ba_full_B_fitted": 0.8485636228717427,
+      "delta_full_B_fitted": 0.0005978888442645935,
+      "worst_heldout_delta": -0.0006403248125347316,
+      "stable": false
+    }
+  },
+  "stable_variants": [],
+  "selected_variant": "luna_only",
+  "selected_gammas_A": {
+    "gpt-5.6-luna": -0.1
+  },
+  "selected_gammas_B": {
+    "gpt-5.6-luna": -0.4
+  },
+  "selected_ba_full_A_fitted": 0.8485115120824361,
+  "selected_delta_vs_baseline": 0.0005457780549580349,
+  "selected_stable": false,
+  "gate_ge_0_765": true,
+  "saved_probs": "assets/outputs/probs_prior_sweep_matched.npy"
+}

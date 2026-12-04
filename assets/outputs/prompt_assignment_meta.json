@@ -1,0 +1,69 @@
+{
+  "experiment": 51,
+  "title": "Prompt-group one-per-model assignment (Hungarian/Sinkhorn) decision transform",
+  "hypothesis": "Official train has exactly one passage per model per prompt; enforcing that constraint on calibrated probs may lift holdout BA above 0.480204 toward the 0.765 top-3 target.",
+  "probs_source": "linearsvc_decontam_probs__exp28_charwb_lowerF.npz::probs_holdout",
+  "baseline_ba": 0.480204,
+  "baseline_ba_expected": 0.48020434227330777,
+  "n_holdout_rows": 539,
+  "n_holdout_prompts": 30,
+  "prompt_row_sizes": {
+    "17": 1,
+    "18": 29
+  },
+  "methods": {
+    "baseline_argmax": {
+      "ba": 0.480204,
+      "delta_vs_baseline": 0.0,
+      "ge_target_0_765": false
+    },
+    "hungarian_exact": {
+      "ba": 0.554342,
+      "delta_vs_baseline": 0.074138,
+      "ge_target_0_765": false
+    },
+    "sinkhorn_a01": {
+      "ba": 0.493167,
+      "delta_vs_baseline": 0.012963,
+      "ge_target_0_765": false
+    },
+    "sinkhorn_a03": {
+      "ba": 0.51175,
+      "delta_vs_baseline": 0.031545,
+      "ge_target_0_765": false
+    },
+    "sinkhorn_a05": {
+      "ba": 0.522861,
+      "delta_vs_baseline": 0.042656,
+      "ge_target_0_765": false
+    },
+    "sinkhorn_a10": {
+      "ba": 0.550511,
+      "delta_vs_baseline": 0.070307,
+      "ge_target_0_765": false
+    }
+  },
+  "best": {
+    "method": "hungarian_exact",
+    "ba": 0.554342,
+    "delta_vs_baseline": 0.074138,
+    "ge_target_0_765": false
+  },
+  "saved_probs": {
+    "path": "assets/outputs/probs_assignment_holdout.npy",
+    "shape": [
+      539,
+      18
+    ],
+    "description": "one-hot Hungarian exact-assignment probs",
+    "note": "argmax reproduces the best method's per-row predictions"
+  },
+  "caveats": [
+    "PURE decision transform: NO calibration/training on holdout labels.",
+    "Holdout is 30 prompts x ~18 rows, prompt-disjoint from training (539 rows).",
+    "One prompt (p002) has 17 rows; Hungarian handles the 17x18 rectangular cost matrix (one column left unassigned), Sinkhorn uses col target n/m.",
+    "Sinkhorn uses 100 IPF iterations to uniform marginals; alpha blends log(P) with log(Q) per apex decide_scores: (1-a)log P + a log Q.",
+    "Hidden test.csv is a 3-row smoke stub with NO prompt_id column; the one-per-prompt structure of the REAL private test is UNVERIFIED.",
+    "If the hidden test is NOT grouped into exactly-one-per-model prompts, this transform is inapplicable / could hurt. Grouping requires a prompt_id or equivalent key at inference time."
+  ]
+}

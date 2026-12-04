@@ -1,0 +1,19 @@
+{
+  "script": "88_final_verification.py",
+  "point": 0.771264367816092,
+  "structural_k_hat": 30,
+  "proxy": 0.771264367816092,
+  "bootstrap_ci": [
+    0.7378988658881395,
+    0.8050383307597393
+  ],
+  "gates": {
+    "G1_point_ge_0.765": true,
+    "G2_equal_weights_no_tuning": true,
+    "G3_structural_k_proxy_ge_0.765": true,
+    "G4_bootstrap_lower_ge_0.765": false,
+    "G5_no_leakage": true
+  },
+  "all_gates": false,
+  "verdict": "TOP3_REACHED_PENDING_BOOTSTRAP"
+}

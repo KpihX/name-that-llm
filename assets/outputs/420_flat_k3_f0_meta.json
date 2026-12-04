@@ -1,0 +1,12 @@
+{
+  "arm": "flat_k3",
+  "seed_base": 4200,
+  "max_features": 100000,
+  "fold": 0,
+  "n_held": 540,
+  "n_official_fit": 2159,
+  "n_novel_added": 46806,
+  "n_fit_total": 48965,
+  "features": 18,
+  "acc": 0.3351851851851852
+}

@@ -1,0 +1,29 @@
+{
+  "script": "110_fast_crossfit_groups.py",
+  "ba_inferred": 0.7490753169276659,
+  "ba_oracle": 0.7701913994531444,
+  "chosen": {
+    "0": {
+      "method": "semantic",
+      "train_ba": 0.7343
+    },
+    "1": {
+      "method": "semantic",
+      "train_ba": 0.7442
+    },
+    "2": {
+      "method": "semantic",
+      "train_ba": 0.7433
+    },
+    "3": {
+      "method": "semantic",
+      "train_ba": 0.7507
+    },
+    "4": {
+      "method": "semantic",
+      "train_ba": 0.7581
+    }
+  },
+  "ge_target": false,
+  "note": "KMeans method selected on 4 folds, applied to 5th; 18-per-prompt constraint; no held-out label"
+}

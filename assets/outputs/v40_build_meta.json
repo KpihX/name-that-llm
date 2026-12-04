@@ -1,0 +1,44 @@
+{
+  "notebook": "nbs/Name_That_LLM_v40_pb115_deploy.ipynb",
+  "base": "nbs/Name_That_LLM.ipynb (APEX v8, 234 KB, 34 cells, LB 0.696)",
+  "base_cells_preserved": 34,
+  "appended_cells": 3,
+  "n_cells": 37,
+  "code_sha256": "f38396293db51507ff64a6b3b4800f722c6f30b571850f9637bcb904db4ff35f",
+  "v8_code_sha256": "b9ad6d598d15d03b2cd9bd5b76871f3327287a62b33c6e0e5a4c54e491275ae1",
+  "v39_code_sha256": "280283a7251f3a9b07a21049d51122fbcd2a8520ef8c2dd3da9cfc7c55949bc5",
+  "unique_hash": true,
+  "notebook_bytes": 2944223,
+  "head_asset": "assets/outputs/pb115_deploy_head.json",
+  "head_envelope_sha256": "c2b12324c5b0d383bc6646da06fe1877389719e0bae13719f8c5c3fde3a51e6c",
+  "head_payload_b64_chars": 2688248,
+  "paired_module_source": "tmp/pubnb_ozertuu_gate/0-730-residual-sibling-gating-pb115-hybrid.ipynb cell 30 (verbatim)",
+  "paired_module_sha256": "4035d97ec0daac5006242e3f31ad5d0ffd5f792db3d0cc62b1267c116be81078",
+  "pii_hits": [],
+  "kernel_metadata": "UNCHANGED (belongs to in-flight v17); title 'Name That LLM' verified exact",
+  "cv_score": 0.766704,
+  "tier": "calibration",
+  "status": "candidate NOT submitted; v17 submit must finish first",
+  "v1_flag_gap": {
+    "v8_v1_stage_flags": "--test-csv, --final-logits, --out, --report, --bin, --pipeline, --flash-segs, --glm53-segs, --model, --work, --outdir, --deadline-mono, --seq-batch, --ubatch-div + V1_COST fixed 100/100",
+    "public_0_730_flags": "--pb115-dir, --hybrid-alpha 0.50, --max-cover 0.40 with V1_COST fixed 638.4/1325.7",
+    "consequence": "v8's v1_stage.py never computes the PB-115 115-feature head; v8 LB 0.696. v40 does NOT rely on it: it recomputes features from the scores npz written by run_pipeline.py and applies the embedded fitted head.",
+    "deployment": "option (a) \u2014 independent bounded delta; failure leaves v8 untouched"
+  },
+  "preflight": {
+    "command": ".venv/bin/python scripts/preflight_kaggle.py --notebook nbs/Name_That_LLM_v40_pb115_deploy.ipynb --cv-score 0.766704 --tier calibration --action push",
+    "allowed": true,
+    "reasons": [],
+    "gain_vs_baseline": 0.01505600000000007,
+    "baseline_cv": 0.751648,
+    "last_real_lb": 0.696,
+    "top3_context_only": 0.81,
+    "stdout_final_line": "ALLOWED push: nbs/Name_That_LLM_v40_pb115_deploy.ipynb"
+  },
+  "mandatory_checks": {
+    "uv run ruff check scripts tests": "All checks passed!",
+    "make smoke-scripts": "28 tests OK; smoke-scripts passed",
+    "opencode-task doctor": "all rows ok; stale-runs Clean"
+  },
+  "no_push_no_submit": true
+}

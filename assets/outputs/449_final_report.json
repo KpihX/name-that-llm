@@ -1,0 +1,215 @@
+{
+  "experiment": "449 same-prompt-triplet ModernBERT-large on 103k novel rows",
+  "remote": "requin",
+  "remote_meta": {
+    "script": "449_triplet_modernbert.py",
+    "model": "answerdotai/ModernBERT-large",
+    "config": {
+      "epochs": 1,
+      "batch": 8,
+      "lr": 2e-05,
+      "margin": 0.5,
+      "ce_weight": 1.0,
+      "max_length": 256,
+      "seed": 449,
+      "bf16": true,
+      "vram_cap_fraction": 0.8
+    },
+    "triplet_rule": "same-model positive (different prompt) + different-model negative from same prompt",
+    "n_triplets": 80170,
+    "steps": 10022,
+    "classes": [
+      "claude-fable-5",
+      "claude-opus-4-6",
+      "claude-opus-4-8",
+      "claude-opus-5",
+      "claude-sonnet-5",
+      "gemini-3.1-pro-preview",
+      "gemini-3.6-flash",
+      "gemini-3.7-flash",
+      "gemini-3.8-flash",
+      "glm-5.3",
+      "glm-5.3-flash",
+      "gpt-5.5",
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "kimi-k3",
+      "qwen3.8-max"
+    ],
+    "head_weight_shape": [
+      18,
+      1024
+    ],
+    "official_plain_argmax_ba": 0.2545387180437199,
+    "official_center_argmax_ba": 0.28492034086698775,
+    "inferred_groups_k": 100,
+    "peak_vram_gib": 14.01,
+    "elapsed_s": 6057.2
+  },
+  "structural_caveat": "0 same-model duplicate rows across 16,637 real novel prompt groups: the literal same-model/same-prompt positive requested in the brief does not exist in the data. Pre-declared feasible substitute: same-model positive from a DIFFERENT prompt + different-model negative from the SAME prompt.",
+  "design_caveat": "novel-only training is fold-independent, so ONE fit produced all 2699 official logits; official labels were never used in training, giving strictly stronger fold leakage protection than 5 fold fits.",
+  "results": {
+    "center": {
+      "path": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/449_center_logits.npy",
+      "shape": [
+        2699,
+        18
+      ],
+      "full_argmax_ba": 0.28492034086698775,
+      "gate": {
+        "signal": "449_center",
+        "outer0": 0.2653061224489796,
+        "corr": 0.5814771074348344,
+        "gate": 0.7393150125791056,
+        "baseline": 0.7436545527933395,
+        "gain": -0.0043395402142338835,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      },
+      "stability": {
+        "winners": [],
+        "guard": {
+          "signal": "449_center",
+          "outer0": 0.2653061224489796,
+          "corr": 0.5814771074348344,
+          "gate": 0.7393150125791056,
+          "baseline": 0.7436545527933395,
+          "gain": -0.0043395402142338835,
+          "F1": true,
+          "F2": true,
+          "F3": false,
+          "all_guards_pass": false
+        },
+        "combinations": {
+          "standalone_in_base": {
+            "canonical": 0.7393150125791056,
+            "fresh8k": 0.7239013442813994,
+            "fresh16k": 0.7220124316298488,
+            "outer8k": 0.7152420692669428,
+            "outer8k_npass": 0,
+            "stable": false
+          },
+          "pb115_new": {
+            "canonical": 0.7310224523258377,
+            "fresh8k": 0.7157248553093375,
+            "fresh16k": 0.7116849594951616,
+            "outer8k": 0.7055313187919844,
+            "outer8k_npass": 0,
+            "stable": false
+          },
+          "pb115_e2_new": {
+            "canonical": 0.7392119267267091,
+            "fresh8k": 0.7249842118297234,
+            "fresh16k": 0.7264145492477294,
+            "outer8k": 0.7128647570862836,
+            "outer8k_npass": 0,
+            "stable": false
+          },
+          "pb115_e2_p2x_new": {
+            "canonical": 0.7443610215498235,
+            "fresh8k": 0.7256053416473913,
+            "fresh16k": 0.7251686706879721,
+            "outer8k": 0.7209688879892234,
+            "outer8k_npass": 0,
+            "stable": false
+          },
+          "full_new": {
+            "canonical": 0.7653629161155202,
+            "fresh8k": 0.7399485567111945,
+            "fresh16k": 0.7449175667741844,
+            "outer8k": 0.7383887635638746,
+            "outer8k_npass": 1,
+            "stable": false
+          }
+        }
+      }
+    },
+    "plain": {
+      "path": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/449_plain_logits.npy",
+      "shape": [
+        2699,
+        18
+      ],
+      "full_argmax_ba": 0.2545387180437199,
+      "gate": {
+        "signal": "449_plain",
+        "outer0": 0.24118738404452691,
+        "corr": 0.2666477491893093,
+        "gate": 0.7311240492724868,
+        "baseline": 0.7436545527933395,
+        "gain": -0.01253050352085272,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      },
+      "stability": {
+        "winners": [],
+        "guard": {
+          "signal": "449_plain",
+          "outer0": 0.24118738404452691,
+          "corr": 0.2666477491893093,
+          "gate": 0.7311240492724868,
+          "baseline": 0.7436545527933395,
+          "gain": -0.01253050352085272,
+          "F1": true,
+          "F2": true,
+          "F3": false,
+          "all_guards_pass": false
+        },
+        "combinations": {
+          "standalone_in_base": {
+            "canonical": 0.7311240492724868,
+            "fresh8k": 0.7149828292480713,
+            "fresh16k": 0.7139437215069109,
+            "outer8k": 0.7140556734846717,
+            "outer8k_npass": 0,
+            "stable": false
+          },
+          "pb115_new": {
+            "canonical": 0.731889794633131,
+            "fresh8k": 0.7147781317124914,
+            "fresh16k": 0.7109677863411779,
+            "outer8k": 0.7038349454365079,
+            "outer8k_npass": 0,
+            "stable": false
+          },
+          "pb115_e2_new": {
+            "canonical": 0.7495285068309732,
+            "fresh8k": 0.7313447661945671,
+            "fresh16k": 0.7334823086431543,
+            "outer8k": 0.724010280906344,
+            "outer8k_npass": 0,
+            "stable": false
+          },
+          "pb115_e2_p2x_new": {
+            "canonical": 0.748138329232156,
+            "fresh8k": 0.7259682654627507,
+            "fresh16k": 0.7308813333572064,
+            "outer8k": 0.7272030506357636,
+            "outer8k_npass": 0,
+            "stable": false
+          },
+          "full_new": {
+            "canonical": 0.7615577690566967,
+            "fresh8k": 0.7384207789334167,
+            "fresh16k": 0.7416221531226126,
+            "outer8k": 0.736849910175297,
+            "outer8k_npass": 1,
+            "stable": false
+          }
+        }
+      }
+    }
+  },
+  "best_arm": "center",
+  "gate_ref": 0.7436545527933395,
+  "all_guards_pass": false,
+  "stable_winners": [],
+  "promotion": "NOT PROMOTED",
+  "elapsed_s": 304.7
+}

@@ -1,0 +1,24 @@
+{
+  "script": "64_multilora_ensemble.py",
+  "fold": "lora24 outer0 539 leak-free",
+  "loras_loaded": [
+    "claude_head",
+    "instyle"
+  ],
+  "results": {
+    "claude_head_center_hung": 0.7157088122605365,
+    "instyle_center_hung": 0.6709450830140485,
+    "ensemble_plain_argmax": 0.5359514687100894,
+    "ensemble_plain_hung": 0.7452745849297575,
+    "ensemble_center_argmax": 0.6194125159642402,
+    "ensemble_center_hung": 0.7227969348659005
+  },
+  "best_key": "ensemble_plain_hung",
+  "best": 0.7452745849297575,
+  "bootstrap_ci": [
+    0.6894375664516903,
+    0.7582875826033851
+  ],
+  "ge_target": false,
+  "caveat": "simple average, no weight tuning; reconfirm on independent folds before promotion"
+}

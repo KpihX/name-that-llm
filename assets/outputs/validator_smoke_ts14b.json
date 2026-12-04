@@ -1,0 +1,41 @@
+{
+  "protocol": "k2_plain_argmax_oracle_groups_fresh_seeds_8000",
+  "baseline_ref": 0.7436545527933395,
+  "candidates": {
+    "assets__outputs__ts14b_oof_logits": {
+      "folds": {
+        "outer1": {
+          "n_rows": 540,
+          "base": 0.7272501361655773,
+          "candidate": 0.7236757897603485,
+          "npass": false,
+          "gain": -0.003574346405228801
+        },
+        "outer2": {
+          "n_rows": 540,
+          "base": 0.7330921257391845,
+          "candidate": 0.7343686780267662,
+          "npass": false,
+          "gain": 0.0012765522875817226
+        },
+        "outer3": {
+          "n_rows": 540,
+          "base": 0.7561475171665889,
+          "candidate": 0.7575976805652817,
+          "npass": false,
+          "gain": 0.0014501633986927498
+        },
+        "outer4": {
+          "n_rows": 540,
+          "base": 0.6639676501387592,
+          "candidate": 0.6632732056943147,
+          "npass": false,
+          "gain": -0.000694444444444553
+        }
+      },
+      "mean": 0.7197288385116778,
+      "min": 0.6632732056943147,
+      "npass": 0
+    }
+  }
+}

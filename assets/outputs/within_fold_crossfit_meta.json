@@ -1,0 +1,38 @@
+{
+  "script": "75_within_fold_crossfit.py",
+  "split": "outer0 539, 5 prompt-disjoint sub-folds",
+  "chosen_weights": {
+    "0": [
+      0.4,
+      0.4,
+      0.2
+    ],
+    "1": [
+      0.4,
+      0.4,
+      0.2
+    ],
+    "2": [
+      0.6,
+      0.4,
+      0
+    ],
+    "3": [
+      0.6,
+      0.4,
+      0
+    ],
+    "4": [
+      0.6,
+      0.4,
+      0
+    ]
+  },
+  "cross_fitted_ba": 0.7471264367816093,
+  "bootstrap_ci": [
+    0.7147747709768869,
+    0.779700302687354
+  ],
+  "ge_target": false,
+  "note": "weights fit on 24 prompts, applied to 6 held-out prompts; removes exp69 tuning criticism"
+}

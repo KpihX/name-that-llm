@@ -1,0 +1,11 @@
+{
+  "script": "108_disjoint_folds_eval.py",
+  "results": {
+    "outer1_oracle": 0.7462962962962963
+  },
+  "mutually_disjoint": true,
+  "mean": 0.7462962962962963,
+  "min": 0.7462962962962963,
+  "all_ge_target": false,
+  "note": "same cross-fitted stack on 5 MUTUALLY DISJOINT outer folds of 2699"
+}

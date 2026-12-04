@@ -1,0 +1,16 @@
+{
+  "script": "84_center_plus_plain_plus_gate.py",
+  "split": "outer0 539 leak-free",
+  "results": {
+    "E5_center": 0.7581736909323117,
+    "Eplain": 0.7414431673052363,
+    "E5_plus_Eplain": 0.771264367816092,
+    "E9_all_equal": 0.771264367816092,
+    "E5_claude_gate": 0.7435504469987229,
+    "E9_claude_gate": 0.7471264367816093
+  },
+  "best": "E5_plus_Eplain",
+  "best_ba": 0.771264367816092,
+  "ge_target": true,
+  "note": "equal-weight center+plain mixing and Claude gate; no weight tuning"
+}

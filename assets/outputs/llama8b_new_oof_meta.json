@@ -1,0 +1,14 @@
+{
+  "source": "halley_oof/pub_ll8v5.npy (halley llama8b folded adapter, 5-fold prompt-disjoint OOF)",
+  "label_order": "permuted HALLEY -> CLASSES (exp186 load_hal)",
+  "shape": [
+    2699,
+    18
+  ],
+  "row_alignment": "positional train.csv order (halley OOF arrays are train-row-aligned; exp186)",
+  "selected_because": "only fold-held Llama signal passing F1 AND F2 that is not already a named gate signal (L3=antopil; lo/lg=halley centered rebuilds)",
+  "full_ba": 0.5987,
+  "outer0": 0.6178,
+  "corr_to_gate": 0.5927,
+  "caveat": "weak standalone signal; family already mined (STATE \u00a712). Extraction satisfies conditional instruction; NOT evidence of top-3."
+}

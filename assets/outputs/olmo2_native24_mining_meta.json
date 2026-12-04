@@ -1,0 +1,351 @@
+{
+  "task": "olmo2_native24 small-file OOF mining",
+  "date": "2026-12-01",
+  "baseline_ref": 0.7436545527933395,
+  "baseline_reproduced": 0.7436545527933395,
+  "clean_ref_outer0": 0.4838,
+  "guard_rules": {
+    "F1": "outer0 < 0.75",
+    "F2": "corr < 0.88",
+    "F3": "gain > +0.005"
+  },
+  "dataset": "lightningv08/ntl-olmo2-native24-final-inference-assets (1058 files, 6 pages)",
+  "results": [
+    {
+      "signal": "q8native24_plain",
+      "source_file": "ntl-native-q8-multidepth-fivefold-0679/oof_reference.npz",
+      "source_key": "plain",
+      "slice": null,
+      "id_alignment": "assumed train row order (id-less artifact)",
+      "provenance_note": "Qwen3-Embedding-8B native24 multidepth, 5 outer folds, fold-held adapters; manifest original_splits_sha256 pinned",
+      "decoded_shape": [
+        2699,
+        18
+      ],
+      "saved_to": "assets/outputs/q8native24_plain_oof.npy",
+      "argmax_ba_full": 0.651723,
+      "argmax_acc_outer0": 0.671614,
+      "value_range": [
+        -6.871484,
+        9.973664
+      ],
+      "guard": {
+        "signal": "q8native24_plain",
+        "outer0": 0.6716141001855288,
+        "corr": 0.8302326616472988,
+        "gate": 0.7478664864093786,
+        "baseline": 0.7436545527933395,
+        "gain": 0.00421193361603911,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      },
+      "meta_file": "assets/outputs/canonical_gate_q8native24_plain.json"
+    },
+    {
+      "signal": "q8native24_center",
+      "source_file": "ntl-native-q8-multidepth-fivefold-0679/oof_reference.npz",
+      "source_key": "centered",
+      "slice": null,
+      "id_alignment": "assumed train row order (id-less artifact)",
+      "provenance_note": "same backbone, centered readout; calibration from frozen inner-only Stage27 parameters",
+      "decoded_shape": [
+        2699,
+        18
+      ],
+      "saved_to": "assets/outputs/q8native24_center_oof.npy",
+      "argmax_ba_full": 0.643942,
+      "argmax_acc_outer0": 0.653061,
+      "value_range": [
+        -6.916174,
+        10.342604
+      ],
+      "guard": {
+        "signal": "q8native24_center",
+        "outer0": 0.6530612244897959,
+        "corr": 0.8309326306316489,
+        "gate": 0.7459247409611993,
+        "baseline": 0.7436545527933395,
+        "gain": 0.0022701881678598435,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      },
+      "meta_file": "assets/outputs/canonical_gate_q8native24_center.json"
+    },
+    {
+      "signal": "wemm4_plain",
+      "source_file": "ntl-native-wemm4-fivefold-0679/oof_reference.npz",
+      "source_key": "plain",
+      "slice": null,
+      "id_alignment": "assumed train row order (id-less artifact)",
+      "provenance_note": "WeMM-Embedding-4B expanded multidepth, 5 outer folds, full_official_fits=0; id-less, assumed train row order",
+      "decoded_shape": [
+        2699,
+        18
+      ],
+      "saved_to": "assets/outputs/wemm4_plain_oof.npy",
+      "argmax_ba_full": 0.621341,
+      "argmax_acc_outer0": 0.638219,
+      "value_range": [
+        -4.942595,
+        8.264065
+      ],
+      "guard": {
+        "signal": "wemm4_plain",
+        "outer0": 0.6382189239332097,
+        "corr": 0.8281120629323091,
+        "gate": 0.7441616804129059,
+        "baseline": 0.7436545527933395,
+        "gain": 0.0005071276195663943,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      },
+      "meta_file": "assets/outputs/canonical_gate_wemm4_plain.json"
+    },
+    {
+      "signal": "wemm4_center",
+      "source_file": "ntl-native-wemm4-fivefold-0679/oof_reference.npz",
+      "source_key": "centered",
+      "slice": null,
+      "id_alignment": "assumed train row order (id-less artifact)",
+      "provenance_note": "same backbone, centered readout (CE + 0.5 centeredCE); id-less, assumed train row order",
+      "decoded_shape": [
+        2699,
+        18
+      ],
+      "saved_to": "assets/outputs/wemm4_center_oof.npy",
+      "argmax_ba_full": 0.616895,
+      "argmax_acc_outer0": 0.619666,
+      "value_range": [
+        -5.985603,
+        8.705308
+      ],
+      "guard": {
+        "signal": "wemm4_center",
+        "outer0": 0.6196660482374768,
+        "corr": 0.8313932176930326,
+        "gate": 0.7448612918547048,
+        "baseline": 0.7436545527933395,
+        "gain": 0.0012067390613653695,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      },
+      "meta_file": "assets/outputs/canonical_gate_wemm4_center.json"
+    },
+    {
+      "signal": "tailstress_plain",
+      "source_file": "notebook-inputs/notebook-inputs/ntl-remote-tail-oof/large_context_stress_oof.npz",
+      "source_key": "plain",
+      "slice": null,
+      "id_alignment": "ids",
+      "provenance_note": "Qwen14 joint centered head C=.0005, 5 controlled outer folds; ids aligned to train",
+      "decoded_shape": [
+        2699,
+        18
+      ],
+      "saved_to": "assets/outputs/tailstress_plain_oof.npy",
+      "argmax_ba_full": 0.422379,
+      "argmax_acc_outer0": 0.423006,
+      "value_range": [
+        1e-06,
+        0.936432
+      ],
+      "guard": {
+        "signal": "tailstress_plain",
+        "outer0": 0.4230055658627087,
+        "corr": 0.7281234391740432,
+        "gate": 0.7363647219304388,
+        "baseline": 0.7436545527933395,
+        "gain": -0.0072898308629006925,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      },
+      "meta_file": "assets/outputs/canonical_gate_tailstress_plain.json"
+    },
+    {
+      "signal": "lora24_center2",
+      "source_file": "notebook-inputs/notebook-inputs/ntl-lora24-fivefold-training/lora24_oof.npz",
+      "source_key": "center",
+      "slice": 2,
+      "id_alignment": "ids",
+      "provenance_note": "lora24 5-fold center slice 2 (near-duplicate diagnostic vs existing C24; corr ~0.877)",
+      "decoded_shape": [
+        2699,
+        18
+      ],
+      "saved_to": "assets/outputs/lora24_center2_oof.npy",
+      "argmax_ba_full": 0.553538,
+      "argmax_acc_outer0": 0.569573,
+      "value_range": [
+        -27.976407,
+        -1.5e-05
+      ],
+      "guard": {
+        "signal": "lora24_center2",
+        "outer0": 0.5695732838589982,
+        "corr": 0.7638316178229229,
+        "gate": 0.7427181834539371,
+        "baseline": 0.7436545527933395,
+        "gain": -0.000936369339402332,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      },
+      "meta_file": "assets/outputs/canonical_gate_lora24_center2.json"
+    },
+    {
+      "signal": "valcache_qwen14_cj_s2",
+      "source_file": "ntl-oof-validation-cache/qwen14__outer0..4.npz (5 small files)",
+      "source_key": "center_joint[scenario=2]",
+      "slice": 2,
+      "id_alignment": "ids (5 disjoint outer folds, 539 rows each, union = 2699 unique)",
+      "provenance_note": "publisher fold-held qwen14 head; train_sha256 40a22ce8 matches official train",
+      "decoded_shape": [
+        2699,
+        18
+      ],
+      "saved_to": "assets/outputs/valcache_qwen14_cj_s2_oof.npy",
+      "argmax_ba_full": 0.531678,
+      "argmax_acc_outer0": 0.530612,
+      "value_range": [
+        0.0,
+        0.99941
+      ],
+      "guard": {
+        "signal": "valcache_qwen14_cj_s2",
+        "outer0": 0.5306122448979592,
+        "corr": 0.6425038394958501,
+        "gate": 0.7419384308700332,
+        "baseline": 0.7436545527933395,
+        "gain": -0.0017161219233062797,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      },
+      "meta_file": "assets/outputs/canonical_gate_valcache_qwen14_cj_s2.json"
+    },
+    {
+      "signal": "valcache_q35_center_s2",
+      "source_file": "ntl-oof-validation-cache/q35__outer0..4.npz (5 small files)",
+      "source_key": "center[scenario=2]",
+      "slice": 2,
+      "id_alignment": "ids (5 disjoint outer folds, 539 rows each, union = 2699 unique)",
+      "provenance_note": "publisher fold-held q35 head; train_sha256 40a22ce8 matches official train",
+      "decoded_shape": [
+        2699,
+        18
+      ],
+      "saved_to": "assets/outputs/valcache_q35_center_s2_oof.npy",
+      "argmax_ba_full": 0.545017,
+      "argmax_acc_outer0": 0.554731,
+      "value_range": [
+        0.0,
+        0.998579
+      ],
+      "guard": {
+        "signal": "valcache_q35_center_s2",
+        "outer0": 0.5547309833024119,
+        "corr": 0.6696723909515557,
+        "gate": 0.7424911719317357,
+        "baseline": 0.7436545527933395,
+        "gain": -0.0011633808616037244,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      },
+      "meta_file": "assets/outputs/canonical_gate_valcache_q35_center_s2.json"
+    },
+    {
+      "signal": "valcache_qwen8_cj_s2",
+      "source_file": "ntl-oof-validation-cache/qwen8__outer0..4.npz (5 small files)",
+      "source_key": "center_joint[scenario=2]",
+      "slice": 2,
+      "id_alignment": "ids (5 disjoint outer folds, 539 rows each, union = 2699 unique)",
+      "provenance_note": "publisher fold-held qwen8 head; train_sha256 40a22ce8 matches official train",
+      "decoded_shape": [
+        2699,
+        18
+      ],
+      "saved_to": "assets/outputs/valcache_qwen8_cj_s2_oof.npy",
+      "argmax_ba_full": 0.532049,
+      "argmax_acc_outer0": 0.549165,
+      "value_range": [
+        0.0,
+        0.998817
+      ],
+      "guard": {
+        "signal": "valcache_qwen8_cj_s2",
+        "outer0": 0.549165120593692,
+        "corr": 0.6442763421826412,
+        "gate": 0.7384948702860774,
+        "baseline": 0.7436545527933395,
+        "gain": -0.0051596825072620645,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      },
+      "meta_file": "assets/outputs/canonical_gate_valcache_qwen8_cj_s2.json"
+    }
+  ],
+  "not_decoded": [
+    {
+      "file": "name-that-llm-artifacts/ntl-olmo2-native24-final-inference-assets/readouts.npz",
+      "shape": {
+        "plain_coef": [
+          18,
+          24576
+        ],
+        "center_coef": [
+          18,
+          24576
+        ],
+        "plain_intercept": [
+          18
+        ],
+        "center_intercept": [
+          18
+        ],
+        "classes": [
+          18
+        ]
+      },
+      "reason": "readout weights only; requires OLMo-2-7B retained-layer features (not shipped: synthetic_anchors.npz only, final_not_OOF=true)."
+    },
+    {
+      "file": "notebook-inputs/notebook-inputs/ntl-remote-tail-oof/large_context_stress_oof.npz:predictions",
+      "shape": [
+        2,
+        3,
+        3,
+        2699,
+        18
+      ],
+      "reason": "5-D scenario/method tensor, not a single (2699,18) matrix; documented, not force-fit."
+    },
+    {
+      "file": "name-that-llm-artifacts/ntl-oof-validation-cache/diverse_oof.npz (45.4 MB), finetuned_oof.npz (35.4 MB)",
+      "reason": "excluded by <=20 MB file-size rule."
+    }
+  ],
+  "accepted": [],
+  "verdict": "NO SIGNAL PASSES F1/F2/F3; no promotion, no submission.",
+  "elapsed_s": 337.8,
+  "valcache_stitch_added": [
+    "valcache_qwen14_cj_s2",
+    "valcache_q35_center_s2",
+    "valcache_qwen8_cj_s2"
+  ]
+}

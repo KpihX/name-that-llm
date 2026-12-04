@@ -1,0 +1,66 @@
+{
+  "baseline_12": 0.7436545527933395,
+  "reference_exp152": 0.7436545527933395,
+  "results": {
+    "sw": {
+      "outer0": 0.7179962894248608,
+      "corr": 0.9001146213839062,
+      "F1": true,
+      "F2": false,
+      "F3": false,
+      "gate": 0.7445611804907147,
+      "gain": 0.0009066276973752618,
+      "guard_pass": false
+    },
+    "q35": {
+      "outer0": 0.05380333951762523,
+      "corr": NaN,
+      "F1": true,
+      "F2": false,
+      "F3": false,
+      "gate": 0.7455084430763046,
+      "gain": 0.0018538902829651205,
+      "guard_pass": false
+    },
+    "deberta": {
+      "outer0": 0.5714285714285714,
+      "corr": 0.8544908153369566,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "gate": 0.7437386309848013,
+      "gain": 8.407819146183382e-05,
+      "guard_pass": false
+    },
+    "llama8b_centered_group": {
+      "outer0": 0.6846011131725418,
+      "corr": 0.8667397336758408,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "gate": 0.748021014076927,
+      "gain": 0.0043664612835875305,
+      "guard_pass": false
+    },
+    "llama8b_centered_loo": {
+      "outer0": 0.6827458256029685,
+      "corr": 0.8664154905941746,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "gate": 0.748021014076927,
+      "gain": 0.0043664612835875305,
+      "guard_pass": false
+    },
+    "llama8b_plain": {
+      "outer0": 0.6289424860853432,
+      "corr": 0.8977147795183202,
+      "F1": true,
+      "F2": false,
+      "F3": false,
+      "gate": 0.7413883563842203,
+      "gain": -0.002266196409119181,
+      "guard_pass": false
+    }
+  }
+}

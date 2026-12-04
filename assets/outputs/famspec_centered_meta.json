@@ -1,0 +1,82 @@
+{
+  "base_famspec": {
+    "signal": "famspec",
+    "outer0": 0.12244897959183673,
+    "corr": 0.10106682476392868,
+    "gate": 0.7592835749461821,
+    "baseline": 0.7436545527933395,
+    "gain": 0.015629022152842675,
+    "F1": true,
+    "F2": true,
+    "F3": true,
+    "all_guards_pass": true
+  },
+  "variants": {
+    "k100": {
+      "guard": {
+        "signal": "famspec_center_k100",
+        "outer0": 0.12430426716141002,
+        "corr": 0.0986961840100773,
+        "gate": 0.7541106081900353,
+        "baseline": 0.7436545527933395,
+        "gain": 0.010456055396695807,
+        "F1": true,
+        "F2": true,
+        "F3": true,
+        "all_guards_pass": true
+      },
+      "per_fold_argmax": {
+        "0": 0.12037037037037039,
+        "1": 0.13518518518518519,
+        "2": 0.11851851851851852,
+        "3": 0.10000000000000002,
+        "4": 0.1148148148148148
+      },
+      "path": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/famspec_center_k100_oof.npy"
+    },
+    "k150": {
+      "guard": {
+        "signal": "famspec_center_k150",
+        "outer0": 0.12244897959183673,
+        "corr": 0.10147982533651237,
+        "gate": 0.7476548441714648,
+        "baseline": 0.7436545527933395,
+        "gain": 0.004000291378125298,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      },
+      "per_fold_argmax": {
+        "0": 0.11481481481481483,
+        "1": 0.1388888888888889,
+        "2": 0.12222222222222223,
+        "3": 0.10370370370370371,
+        "4": 0.12222222222222223
+      },
+      "path": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/famspec_center_k150_oof.npy"
+    },
+    "k180": {
+      "guard": {
+        "signal": "famspec_center_k180",
+        "outer0": 0.12430426716141002,
+        "corr": 0.09820569712578489,
+        "gate": 0.7496341810451032,
+        "baseline": 0.7436545527933395,
+        "gain": 0.00597962825176368,
+        "F1": true,
+        "F2": true,
+        "F3": true,
+        "all_guards_pass": true
+      },
+      "per_fold_argmax": {
+        "0": 0.11851851851851854,
+        "1": 0.1425925925925926,
+        "2": 0.11851851851851852,
+        "3": 0.10555555555555557,
+        "4": 0.12222222222222223
+      },
+      "path": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/famspec_center_k180_oof.npy"
+    }
+  }
+}

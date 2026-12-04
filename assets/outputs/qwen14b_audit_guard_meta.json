@@ -1,0 +1,58 @@
+{
+  "q14v5_A_centered_outer0_logits.npy": {
+    "outer0": 0.7680890538033395,
+    "F1": false,
+    "corr": 0.8163339151298732,
+    "F2": true,
+    "ref": 0.4838
+  },
+  "q14v5_A_plain_outer0_logits.npy": {
+    "outer0": 0.8237476808905381,
+    "F1": false,
+    "corr": 0.9387285167406895,
+    "F2": false,
+    "ref": 0.4838
+  },
+  "q14v5_B_centered_outer0_logits.npy": {
+    "outer0": 0.7291280148423006,
+    "F1": true,
+    "corr": 0.7601015771137821,
+    "F2": true,
+    "ref": 0.4838
+  },
+  "q14v5_B_plain_outer0_logits.npy": {
+    "outer0": 0.8014842300556586,
+    "F1": false,
+    "corr": 0.9108621030755797,
+    "F2": false,
+    "ref": 0.4838
+  },
+  "ts_q3b14_A_centered_outer0_logits.npy": {
+    "outer0": 0.5807050092764379,
+    "F1": true,
+    "corr": 0.8139397088533583,
+    "F2": true,
+    "ref": 0.4838
+  },
+  "ts_q3b14_A_plain_outer0_logits.npy": {
+    "outer0": 0.7773654916512059,
+    "F1": false,
+    "corr": 0.9534041485793999,
+    "F2": false,
+    "ref": 0.4838
+  },
+  "ts_q3b14_B_centered_outer0_logits.npy": {
+    "outer0": 0.6048237476808905,
+    "F1": true,
+    "corr": 0.8271476604015321,
+    "F2": true,
+    "ref": 0.4838
+  },
+  "ts_q3b14_B_plain_outer0_logits.npy": {
+    "outer0": 0.7532467532467533,
+    "F1": false,
+    "corr": 0.941405861338527,
+    "F2": false,
+    "ref": 0.4838
+  }
+}

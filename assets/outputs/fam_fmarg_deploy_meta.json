@@ -1,0 +1,17 @@
+{
+  "ref": 0.7436545527933395,
+  "w_fmarg": 0.2,
+  "guard": {
+    "signal": "fam_fmarg_deploy",
+    "outer0": 0.17810760667903525,
+    "corr": 0.15796263663259172,
+    "gate": 0.7585358800348845,
+    "baseline": 0.7436545527933395,
+    "gain": 0.014881327241545006,
+    "F1": true,
+    "F2": true,
+    "F3": true,
+    "all_guards_pass": true
+  },
+  "note": "mechanism equivalent: v43 famspec head + generalized family marginal rule"
+}

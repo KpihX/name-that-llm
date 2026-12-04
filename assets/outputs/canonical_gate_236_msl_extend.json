@@ -1,0 +1,97 @@
+{
+  "msl50": {
+    "cfg": {
+      "max_iter": 100,
+      "max_leaf_nodes": 31,
+      "l2_regularization": 1.0,
+      "learning_rate": 0.1,
+      "min_samples_leaf": 50
+    },
+    "ingate": 0.774186191362582,
+    "outer": {
+      "outer0": 0.8056043954299754,
+      "outer1": 0.7547228910486753,
+      "outer2": 0.7929413740462514,
+      "outer3": 0.774043020642039,
+      "outer4": 0.7610375102369791
+    },
+    "heldout_mean": 0.7706861989934861,
+    "npass": 2
+  },
+  "msl60": {
+    "cfg": {
+      "max_iter": 100,
+      "max_leaf_nodes": 31,
+      "l2_regularization": 1.0,
+      "learning_rate": 0.1,
+      "min_samples_leaf": 60
+    },
+    "ingate": 0.7753963802418135,
+    "outer": {
+      "outer0": 0.7974510522919347,
+      "outer1": 0.7503268144721411,
+      "outer2": 0.8015453132122659,
+      "outer3": 0.7788015161204774,
+      "outer4": 0.7632859446707977
+    },
+    "heldout_mean": 0.7734898971189206,
+    "npass": 2
+  },
+  "msl75": {
+    "cfg": {
+      "max_iter": 100,
+      "max_leaf_nodes": 31,
+      "l2_regularization": 1.0,
+      "learning_rate": 0.1,
+      "min_samples_leaf": 75
+    },
+    "ingate": 0.771326397996923,
+    "outer": {
+      "outer0": 0.8004866426375005,
+      "outer1": 0.7452274572836992,
+      "outer2": 0.7881882868916366,
+      "outer3": 0.7795632719647905,
+      "outer4": 0.7543539871953271
+    },
+    "heldout_mean": 0.7668332508338633,
+    "npass": 2
+  },
+  "msl100": {
+    "cfg": {
+      "max_iter": 100,
+      "max_leaf_nodes": 31,
+      "l2_regularization": 1.0,
+      "learning_rate": 0.1,
+      "min_samples_leaf": 100
+    },
+    "ingate": 0.7633089176973012,
+    "outer": {
+      "outer0": 0.7917314666439831,
+      "outer1": 0.7433992927524544,
+      "outer2": 0.7873638304968452,
+      "outer3": 0.7748644672902831,
+      "outer4": 0.7375698475888672
+    },
+    "heldout_mean": 0.7607993595321125,
+    "npass": 2
+  },
+  "msl150": {
+    "cfg": {
+      "max_iter": 100,
+      "max_leaf_nodes": 31,
+      "l2_regularization": 1.0,
+      "learning_rate": 0.1,
+      "min_samples_leaf": 150
+    },
+    "ingate": 0.7486241796374594,
+    "outer": {
+      "outer0": 0.7722600650345177,
+      "outer1": 0.7152367866024075,
+      "outer2": 0.7805732464349375,
+      "outer3": 0.7628356140795263,
+      "outer4": 0.7294869563397748
+    },
+    "heldout_mean": 0.7470331508641614,
+    "npass": 1
+  }
+}

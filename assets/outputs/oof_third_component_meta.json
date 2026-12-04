@@ -1,0 +1,38 @@
+{
+  "script": "69_oof_as_third_component.py",
+  "fold": "539 outer0 leak-free",
+  "results": {
+    "ch": {
+      "argmax": 0.48384418901660275,
+      "hung": 0.6822477650063857
+    },
+    "in": {
+      "argmax": 0.5156449553001278,
+      "hung": 0.6432311621966794
+    },
+    "oof": {
+      "argmax": 0.49846743295019164,
+      "hung": 0.6671136653895275
+    },
+    "ch+in": {
+      "argmax": 0.5359514687100894,
+      "hung": 0.7452745849297575
+    },
+    "ch+in+oof": {
+      "argmax": 0.5432950191570881,
+      "hung": 0.748978288633461
+    },
+    "2ch+2in+oof": {
+      "argmax": 0.5489144316730523,
+      "hung": 0.7600893997445722
+    }
+  },
+  "best_tag": "2ch+2in+oof",
+  "best": 0.7600893997445722,
+  "bootstrap_ci": [
+    0.7270870519146564,
+    0.7937618429424518
+  ],
+  "ge_target": false,
+  "note": "OOF logits from lucasboesen lora24 s7, 5-fold leak-free, distinct backbone; simple average no tuning"
+}

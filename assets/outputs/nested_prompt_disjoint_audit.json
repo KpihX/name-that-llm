@@ -1,0 +1,18 @@
+{
+  "script": "nested_prompt_disjoint_k2_audit (inline, 231 stack)",
+  "method": "HGB fit ONLY on prompts outside each outer fold; k=2 plain-argmax BA on held-out fold prompts; 400 draws (seeds 1600-8000)",
+  "outer": {
+    "outer0": 0.788864,
+    "outer1": 0.750141,
+    "outer2": 0.799139,
+    "outer3": 0.787914,
+    "outer4": 0.762749
+  },
+  "mean": 0.777761,
+  "min": 0.750141,
+  "npass_0_765": 3,
+  "nfolds": 5,
+  "fold_prompt_overlap_zero": true,
+  "provenance_note": "stack cross-fitting bug fixed (training prompts disjoint from eval prompts). Input signals are precomputed OOF; individually vetted by prior F1/F2/F3 guards. Does NOT establish provenance of every raw signal from source.",
+  "submission": "NONE"
+}

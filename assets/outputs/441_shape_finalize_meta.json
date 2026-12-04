@@ -1,0 +1,18 @@
+{
+  "status": "done",
+  "at": "2026-12-03T21:26:02Z",
+  "shape": [
+    2699,
+    18
+  ],
+  "steps": {
+    "guard": {
+      "rc": 0,
+      "tail": "contains classes not in y_true\n  warnings.warn(\"y_pred contains classes not in y_true\")\n/home/kpihx/Labs/Pro/Kaggle/name-that-llm/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true\n  warnings.warn(\"y_pred contains classes not in y_true\")\n/home/kpihx/Labs/Pro/Kaggle/name-that-llm/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true\n  warnings.warn(\"y_pred contains classes not in y_true\")\n/home/kpihx/Labs/Pro/Kaggle/name-that-llm/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true\n  warnings.warn(\"y_pred contains classes not in y_true\")\n/home/kpihx/Labs/Pro/Kaggle/name-that-llm/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true\n  warnings.warn(\"y_pred contains classes not in y_true\")\n/home/kpihx/Labs/Pro/Kaggle/name-that-llm/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true\n  warnings.warn(\"y_pred contains classes not in y_true\")\n/home/kpihx/Labs/Pro/Kaggle/name-that-llm/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true\n  warnings.warn(\"y_pred contains classes not in y_true\")\n/home/kpihx/Labs/Pro/Kaggle/name-that-llm/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true\n  warnings.warn(\"y_pred contains classes not in y_true\")\n/home/kpihx/Labs/Pro/Kaggle/name-that-llm/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true\n  warnings.warn(\"y_pred contains classes not in y_true\")\nelapsed 19.0s -> /home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/canonical_gate_441_shape.json\n"
+    },
+    "stability": {
+      "rc": 0,
+      "tail": "standalone_in_base   canon=0.740897 fresh8k=0.724692 fresh16k=0.723258 outer8k=0.717389(0/4) stable=False\npb115_new            canon=0.746274 fresh8k=0.727917 fresh16k=0.727563 outer8k=0.724696(0/4) stable=False\npb115_e2_new         canon=0.750105 fresh8k=0.731962 fresh16k=0.732108 outer8k=0.724576(0/4) stable=False\npb115_e2_p2x_new     canon=0.755395 fresh8k=0.736778 fresh16k=0.735905 outer8k=0.731627(0/4) stable=False\nfull_new             canon=0.767304 fresh8k=0.743162 fresh16k=0.745885 outer8k=0.739678(1/4) stable=False\nWINNERS=[] -> /home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/novel_shape_stability_meta.json\n"
+    }
+  }
+}

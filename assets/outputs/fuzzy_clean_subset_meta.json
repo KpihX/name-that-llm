@@ -1,0 +1,248 @@
+{
+  "script": "35_fuzzy_dedup_audit.py",
+  "seed": 42,
+  "inputs": {
+    "matched": "assets/inputs/matched_clean/nlm_matched_clean.parquet",
+    "open_pool": "assets/inputs/open_pool/ntl_open_pool.parquet",
+    "external": "assets/inputs/external/*.csv (3 files)",
+    "official": "assets/inputs/name-that-llm/train.csv",
+    "calibrated_probs": "assets/outputs/probs_best_calibrated_matched.npy",
+    "base_probs": "assets/outputs/probs_best_blend_matched.npy",
+    "exp31_clean": "assets/outputs/clean_subset_indices.npy"
+  },
+  "canonical_labels": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "fuzzy_method": {
+    "gram": "char 5-gram",
+    "sketch": "bottom-k MinHash",
+    "k": 128,
+    "hash_bins": 524288,
+    "lowercase_for_fuzzy": true,
+    "lsh_bands": 16,
+    "rows_per_band": 8,
+    "jaccard_estimator": "KMV |botA \u2229 botB| / min(|botA|,|botB|)",
+    "threshold": 0.8,
+    "lsh_recall_estimate": {
+      "at_J_0.80": 0.94,
+      "at_J_0.90": 1.0
+    },
+    "caveats": [
+      "hashed gram bins (2**19) not literal grams",
+      "false positives from boilerplate/high-overlap",
+      "false negatives from low-overlap paraphrases",
+      "prefit pools have no raw text -> unverifiable"
+    ]
+  },
+  "load": {
+    "n_matched": 24443,
+    "n_train_unique": 229941,
+    "train_by_source": {
+      "open_pool": 226191,
+      "external": 1051,
+      "official_train": 2699
+    },
+    "exact_matches": 17364,
+    "reference_exact_matches": 17364,
+    "exp31_clean_n": 7079
+  },
+  "near_duplicates": {
+    "flagged_all": 17364,
+    "flagged_frac": 0.7103874319846173,
+    "flagged_exact_rows": 17364,
+    "flagged_new_beyond_exact": 0,
+    "new_among_exp31_clean": 0,
+    "best_jaccard": {
+      "min": 0.0,
+      "p50": 1.0,
+      "p99": 1.0,
+      "max": 1.0
+    },
+    "best_jaccard_exact_clean": {
+      "min": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "max": 0.7734375
+    },
+    "threshold_sensitivity": {
+      "0.50": {
+        "flagged_all": 17366,
+        "new_among_exact_clean": 2
+      },
+      "0.60": {
+        "flagged_all": 17366,
+        "new_among_exact_clean": 2
+      },
+      "0.70": {
+        "flagged_all": 17365,
+        "new_among_exact_clean": 1
+      },
+      "0.75": {
+        "flagged_all": 17365,
+        "new_among_exact_clean": 1
+      },
+      "0.80": {
+        "flagged_all": 17364,
+        "new_among_exact_clean": 0
+      },
+      "0.90": {
+        "flagged_all": 17364,
+        "new_among_exact_clean": 0
+      }
+    },
+    "detector_self_test": {
+      "perturbed_text_jaccard": 0.859375,
+      "lsh_candidate_generated": true,
+      "would_flag": true
+    },
+    "new_neardup_jaccard": null,
+    "new_neardup_label_agreement": {
+      "same": 0,
+      "different": 0,
+      "unknown": 0
+    },
+    "candidates_per_row": {
+      "mean": 0.7107556355602831,
+      "p95": 1.0,
+      "max": 2
+    }
+  },
+  "strict_clean": {
+    "n_strict": 7079,
+    "frac_of_matched": 0.2896125680153827,
+    "removed_vs_exp31": 0,
+    "per_class_counts": {
+      "claude-fable-5": 316,
+      "claude-opus-4-6": 466,
+      "claude-opus-4-8": 474,
+      "claude-opus-5": 316,
+      "claude-sonnet-5": 479,
+      "gemini-3.1-pro-preview": 430,
+      "gemini-3.6-flash": 562,
+      "gemini-3.7-flash": 244,
+      "gemini-3.8-flash": 616,
+      "glm-5.3": 320,
+      "glm-5.3-flash": 319,
+      "gpt-5.5": 290,
+      "gpt-5.6-luna": 434,
+      "gpt-5.6-sol": 440,
+      "gpt-5.6-terra": 443,
+      "gpt-6-astra": 297,
+      "kimi-k3": 319,
+      "qwen3.8-max": 314
+    },
+    "zero_class_count": [],
+    "definition": "exp31 exact-clean AND NOT fuzzy-near-duplicate of any observable train text"
+  },
+  "evaluation": {
+    "calibrated_full": 0.8479657340274781,
+    "base_full": 0.7527114295591623,
+    "calibrated_exp31_clean": 0.8347540476206828,
+    "base_exp31_clean_ref": 0.730563,
+    "calibrated_strict": 0.8347540476206828,
+    "base_strict": 0.730562598856172,
+    "strict_delta": 0.10419144876451081,
+    "reference_calibrated_exp31_clean": 0.834754,
+    "strict_vs_exp31_cal_delta": 4.7620682841476025e-08
+  },
+  "recalibration": {
+    "method": "exp24-style logreg(log probs) balanced innerCV C, STRICT CLEAN ONLY",
+    "n_A": 3541,
+    "n_B": 3538,
+    "base_A": 0.7288434389177094,
+    "base_B": 0.7322946203413987,
+    "C_A": 0.1,
+    "C_B": 1.0,
+    "inner_cv_A": {
+      "0.01": 0.7688232299791018,
+      "0.1": 0.8245608832782962,
+      "1.0": 0.8226239608647514,
+      "10.0": 0.8184935476638113,
+      "100.0": 0.8154571528474888
+    },
+    "inner_cv_B": {
+      "0.01": 0.7822125552909824,
+      "0.1": 0.8300159117020733,
+      "1.0": 0.8317838937907484,
+      "10.0": 0.8236295119100632,
+      "100.0": 0.8138986319184589
+    },
+    "fitA_B": 0.8306862842929997,
+    "fitB_A": 0.8299477363143721,
+    "gain_A": 0.10110429739666271,
+    "gain_B": 0.09839166395160104,
+    "full_A": 0.8356627947827842,
+    "full_B": 0.8446129094590549,
+    "stable": true,
+    "multiseed": {
+      "7": {
+        "gain_A2B": 0.09619447189584895,
+        "gain_B2A": 0.10582108835324944,
+        "ba_A2B": 0.8357776138601184,
+        "ba_B2A": 0.8273811651244719,
+        "C_A": 0.1,
+        "C_B": 1.0,
+        "stable": true
+      },
+      "123": {
+        "gain_A2B": 0.09760794164362141,
+        "gain_B2A": 0.10332365188512604,
+        "ba_A2B": 0.8262721941526491,
+        "ba_B2A": 0.8357589023991248,
+        "C_A": 1.0,
+        "C_B": 1.0,
+        "stable": true
+      },
+      "2024": {
+        "gain_A2B": 0.10517234643047857,
+        "gain_B2A": 0.0963143159002181,
+        "ba_A2B": 0.8329926395399071,
+        "ba_B2A": 0.829620697835175,
+        "C_A": 0.1,
+        "C_B": 1.0,
+        "stable": true
+      }
+    },
+    "stable_all_seeds": true,
+    "reference_exp31": {
+      "A2B": 0.8307,
+      "B2A": 0.83,
+      "full": 0.835663
+    },
+    "strict_vs_exp31_full_delta": -2.052172158872878e-07
+  },
+  "verdict": {
+    "target_ba": 0.765,
+    "ge_target_heldout_both": true,
+    "ge_target_full_strict": true,
+    "gain_stable_primary": true,
+    "gain_stable_all_seeds": true,
+    "strict_cal_ba": 0.8347540476206828,
+    "strict_refit_full": 0.8356627947827842,
+    "inflation_gaps": {
+      "same_calibrator_full_vs_clean": 0.013211686406795264,
+      "full_vs_clean_refit": 0.012302734027478057,
+      "reference_same_calibrator": 0.013212,
+      "reference_vs_clean_refit": 0.012303
+    },
+    "honest_assessment": "At J>=0.80 the fuzzy layer flags exactly the 17,364 exact-match rows and NO additional exp31-clean rows: duplicates here are verbatim, not high-overlap paraphrases, so strict-clean == exp31-clean. False positives may make strict BA pessimistic; false negatives and unreachable prefit pools keep it an upper bound. >=0.765 on strict-clean is encouraging but not a leak-free guarantee.",
+    "kaggle_action": "NO push / NO submission without explicit KpiX green light."
+  }
+}

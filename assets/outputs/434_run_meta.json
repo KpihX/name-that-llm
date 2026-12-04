@@ -1,0 +1,271 @@
+{
+  "experiment": "434_famspec_novelpool",
+  "hypothesis": "the famspec mechanism (5 family-specialist LR heads, equal 1/5 prior, on label-free group-centered features) recreated on the 103369-row verified novel pool restores orthogonality + F3 gain",
+  "pre_declared": true,
+  "no_eval_tuning": true,
+  "recipe": {
+    "fit_rows": "official folds!=f + all 103369 novel-pool rows",
+    "tfidf": "word(1,2)+char_wb(3,5), sublinear_tf, min_df=2, max_features_per_view=50000",
+    "svd": "TruncatedSVD(256, n_iter=5, seed=42), label-free, fit on fit rows only",
+    "train_grouping": "REAL keys: official prompt_id + novel prompt_group (prompt_canon/newauth prompt_id)",
+    "infer_grouping": "verbatim tmp/257::infer_groups(held_text,100) on held-out TEXT ALONE",
+    "head": "verbatim tmp/307 famspec: StandardScaler + 5 within-family LR(C=0.05,balanced,2000,seed42), within/5 per family",
+    "output": "log(clipped probability) in canonical CLASSES order",
+    "k_groups": 100,
+    "svd_dim": 256,
+    "max_features_per_view": 50000,
+    "arms": [
+      "centered",
+      "uncentered"
+    ]
+  },
+  "caveats": [
+    "22584 nlm_pool_v5 rows carry literal prompt key 'pq:nan' -> one large real-key group; kept verbatim, never re-grouped after seeing a score",
+    "famspec argmax accuracy is intrinsically low because of the equal 1/5 family prior; gate uses k=2 cross-fitted BA, not argmax",
+    "no test data, no outer0 use, no weight/hyperparameter tuning"
+  ],
+  "reference_famspec_center_k100": {
+    "outer0": 0.12430426716141002,
+    "corr": 0.0986961840100773,
+    "gate": 0.7541106081900353,
+    "gain": 0.010456055396695807
+  },
+  "canonical_classes": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "family_groups": {
+    "claude": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "gemini": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "glm": [
+      9,
+      10
+    ],
+    "gpt": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "other": [
+      16,
+      17
+    ]
+  },
+  "pool_raw_rows": 103369,
+  "pool_rows_used": 103369,
+  "pool_dropped_overlap": 0,
+  "pool_n_unique_groups": 16638,
+  "pool_nan_group_rows": 22584,
+  "folds": {
+    "0": {
+      "centered": {
+        "n_held": 540,
+        "n_fit": 105528,
+        "n_official_fit": 2159,
+        "n_novel_pool": 103369,
+        "n_features_raw": 100000,
+        "svd_dim": 256,
+        "train_group_count": 16758,
+        "train_group_sizes_min": 1,
+        "train_group_sizes_max": 22584,
+        "train_nan_group_rows": 22584,
+        "infer_group_count": 68,
+        "infer_group_sizes_min": 2,
+        "infer_group_sizes_max": 18,
+        "argmax_accuracy": 0.07222222222222222,
+        "centered": true
+      },
+      "uncentered": {
+        "n_held": 540,
+        "n_fit": 105528,
+        "n_official_fit": 2159,
+        "n_novel_pool": 103369,
+        "n_features_raw": 100000,
+        "svd_dim": 256,
+        "train_group_count": 16758,
+        "train_group_sizes_min": 1,
+        "train_group_sizes_max": 22584,
+        "train_nan_group_rows": 22584,
+        "infer_group_count": 68,
+        "infer_group_sizes_min": 2,
+        "infer_group_sizes_max": 18,
+        "argmax_accuracy": 0.040740740740740744,
+        "centered": false
+      }
+    },
+    "1": {
+      "centered": {
+        "n_held": 540,
+        "n_fit": 105528,
+        "n_official_fit": 2159,
+        "n_novel_pool": 103369,
+        "n_features_raw": 100000,
+        "svd_dim": 256,
+        "train_group_count": 16758,
+        "train_group_sizes_min": 1,
+        "train_group_sizes_max": 22584,
+        "train_nan_group_rows": 22584,
+        "infer_group_count": 67,
+        "infer_group_sizes_min": 2,
+        "infer_group_sizes_max": 18,
+        "argmax_accuracy": 0.10740740740740741,
+        "centered": true
+      },
+      "uncentered": {
+        "n_held": 540,
+        "n_fit": 105528,
+        "n_official_fit": 2159,
+        "n_novel_pool": 103369,
+        "n_features_raw": 100000,
+        "svd_dim": 256,
+        "train_group_count": 16758,
+        "train_group_sizes_min": 1,
+        "train_group_sizes_max": 22584,
+        "train_nan_group_rows": 22584,
+        "infer_group_count": 67,
+        "infer_group_sizes_min": 2,
+        "infer_group_sizes_max": 18,
+        "argmax_accuracy": 0.06851851851851852,
+        "centered": false
+      }
+    },
+    "2": {
+      "centered": {
+        "n_held": 540,
+        "n_fit": 105528,
+        "n_official_fit": 2159,
+        "n_novel_pool": 103369,
+        "n_features_raw": 100000,
+        "svd_dim": 256,
+        "train_group_count": 16758,
+        "train_group_sizes_min": 1,
+        "train_group_sizes_max": 22584,
+        "train_nan_group_rows": 22584,
+        "infer_group_count": 65,
+        "infer_group_sizes_min": 2,
+        "infer_group_sizes_max": 18,
+        "argmax_accuracy": 0.11666666666666667,
+        "centered": true
+      },
+      "uncentered": {
+        "n_held": 540,
+        "n_fit": 105528,
+        "n_official_fit": 2159,
+        "n_novel_pool": 103369,
+        "n_features_raw": 100000,
+        "svd_dim": 256,
+        "train_group_count": 16758,
+        "train_group_sizes_min": 1,
+        "train_group_sizes_max": 22584,
+        "train_nan_group_rows": 22584,
+        "infer_group_count": 65,
+        "infer_group_sizes_min": 2,
+        "infer_group_sizes_max": 18,
+        "argmax_accuracy": 0.07962962962962963,
+        "centered": false
+      }
+    },
+    "3": {
+      "centered": {
+        "n_held": 539,
+        "n_fit": 105529,
+        "n_official_fit": 2160,
+        "n_novel_pool": 103369,
+        "n_features_raw": 100000,
+        "svd_dim": 256,
+        "train_group_count": 16758,
+        "train_group_sizes_min": 1,
+        "train_group_sizes_max": 22584,
+        "train_nan_group_rows": 22584,
+        "infer_group_count": 69,
+        "infer_group_sizes_min": 2,
+        "infer_group_sizes_max": 18,
+        "argmax_accuracy": 0.09461966604823747,
+        "centered": true
+      },
+      "uncentered": {
+        "n_held": 539,
+        "n_fit": 105529,
+        "n_official_fit": 2160,
+        "n_novel_pool": 103369,
+        "n_features_raw": 100000,
+        "svd_dim": 256,
+        "train_group_count": 16758,
+        "train_group_sizes_min": 1,
+        "train_group_sizes_max": 22584,
+        "train_nan_group_rows": 22584,
+        "infer_group_count": 69,
+        "infer_group_sizes_min": 2,
+        "infer_group_sizes_max": 18,
+        "argmax_accuracy": 0.0686456400742115,
+        "centered": false
+      }
+    },
+    "4": {
+      "centered": {
+        "n_held": 540,
+        "n_fit": 105528,
+        "n_official_fit": 2159,
+        "n_novel_pool": 103369,
+        "n_features_raw": 100000,
+        "svd_dim": 256,
+        "train_group_count": 16758,
+        "train_group_sizes_min": 1,
+        "train_group_sizes_max": 22584,
+        "train_nan_group_rows": 22584,
+        "infer_group_count": 63,
+        "infer_group_sizes_min": 2,
+        "infer_group_sizes_max": 18,
+        "argmax_accuracy": 0.08888888888888889,
+        "centered": true
+      },
+      "uncentered": {
+        "n_held": 540,
+        "n_fit": 105528,
+        "n_official_fit": 2159,
+        "n_novel_pool": 103369,
+        "n_features_raw": 100000,
+        "svd_dim": 256,
+        "train_group_count": 16758,
+        "train_group_sizes_min": 1,
+        "train_group_sizes_max": 22584,
+        "train_nan_group_rows": 22584,
+        "infer_group_count": 63,
+        "infer_group_sizes_min": 2,
+        "infer_group_sizes_max": 18,
+        "argmax_accuracy": 0.06111111111111111,
+        "centered": false
+      }
+    }
+  },
+  "elapsed_s": 1045.3
+}

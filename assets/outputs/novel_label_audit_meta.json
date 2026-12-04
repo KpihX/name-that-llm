@@ -1,0 +1,14 @@
+{
+  "ref": 0.7436545527933395,
+  "sources": {
+    "newauth_cg": {
+      "rows": 20548,
+      "outer0_acc": 0.2537037037037037
+    },
+    "stage1_novel": {
+      "rows": 82821,
+      "outer0_acc": 0.3277777777777778
+    }
+  },
+  "note": "fold-held official k=2 probe"
+}

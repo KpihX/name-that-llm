@@ -1,0 +1,51 @@
+{
+  "ref": 0.7436545527933395,
+  "cells": {
+    "meta_lr_c0.01": {
+      "guard": {
+        "signal": "meta_lr_c0.01",
+        "outer0": 0.7272727272727273,
+        "corr": 0.9439458249076372,
+        "gate": 0.7455373782614899,
+        "baseline": 0.7436545527933395,
+        "gain": 0.0018828254681504397,
+        "F1": true,
+        "F2": false,
+        "F3": false,
+        "all_guards_pass": false
+      },
+      "argmax_acc": 0.7139681363467951
+    },
+    "meta_lr_c0.1": {
+      "guard": {
+        "signal": "meta_lr_c0.1",
+        "outer0": 0.7365491651205937,
+        "corr": 0.9292122932776447,
+        "gate": 0.7447373447064012,
+        "baseline": 0.7436545527933395,
+        "gain": 0.0010827919130617092,
+        "F1": true,
+        "F2": false,
+        "F3": false,
+        "all_guards_pass": false
+      },
+      "argmax_acc": 0.7221193034457206
+    },
+    "meta_lr_c1.0": {
+      "guard": {
+        "signal": "meta_lr_c1.0",
+        "outer0": 0.699443413729128,
+        "corr": 0.901150171663452,
+        "gate": 0.7460563960537919,
+        "baseline": 0.7436545527933395,
+        "gain": 0.002401843260452452,
+        "F1": true,
+        "F2": false,
+        "F3": false,
+        "all_guards_pass": false
+      },
+      "argmax_acc": 0.7010003705075954
+    }
+  },
+  "passing": []
+}

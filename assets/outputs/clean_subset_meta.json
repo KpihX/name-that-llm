@@ -1,0 +1,219 @@
+{
+  "script": "31_quantify_contamination.py",
+  "seed": 42,
+  "canonical_labels": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "n_matched": 24443,
+  "target_ba": 0.765,
+  "reference_baselines": {
+    "base_blend_full": 0.7527114295591623,
+    "calibrated_full": 0.8479657340274781
+  },
+  "overlap": {
+    "per_source": {
+      "open_pool": {
+        "source_rows_total": 226191,
+        "source_rows_exact_keys": 226191,
+        "source_rows_norm_keys": 226191,
+        "source_rows_exact_duplicates_of_matched": 17251,
+        "source_rows_norm_duplicates_of_matched": 17252,
+        "matched_rows_exact_hits": 17251,
+        "matched_rows_exact_frac": 0.7057644315345907,
+        "matched_rows_norm_hits": 17252,
+        "matched_rows_norm_frac": 0.705805343042998,
+        "matched_rows_norm_only_hits": 1
+      },
+      "external": {
+        "source_rows_total": 17773,
+        "source_rows_exact_keys": 17773,
+        "source_rows_norm_keys": 17773,
+        "source_rows_exact_duplicates_of_matched": 4987,
+        "source_rows_norm_duplicates_of_matched": 4987,
+        "matched_rows_exact_hits": 4987,
+        "matched_rows_exact_frac": 0.2040256924272798,
+        "matched_rows_norm_hits": 4987,
+        "matched_rows_norm_frac": 0.2040256924272798,
+        "matched_rows_norm_only_hits": 0
+      },
+      "official_train": {
+        "source_rows_total": 2699,
+        "source_rows_exact_keys": 2699,
+        "source_rows_norm_keys": 2699,
+        "source_rows_exact_duplicates_of_matched": 0,
+        "source_rows_norm_duplicates_of_matched": 0,
+        "matched_rows_exact_hits": 0,
+        "matched_rows_exact_frac": 0.0,
+        "matched_rows_norm_hits": 0,
+        "matched_rows_norm_frac": 0.0,
+        "matched_rows_norm_only_hits": 0
+      }
+    },
+    "union": {
+      "matched_rows_exact_hits": 17363,
+      "matched_rows_exact_frac": 0.7103465204762099,
+      "matched_rows_norm_hits": 17364,
+      "matched_rows_norm_frac": 0.7103874319846173,
+      "matched_rows_norm_only_hits": 1
+    },
+    "note": "Counts are MATCHED-CLEAN rows covered by a source key set (not source rows). A source row duplicated within itself is counted once; a matched row present in multiple sources is counted in each source row but once in the union."
+  },
+  "svc_prefit": {
+    "zip_path": "assets/inputs/svc_prefit/ntl-svc-prefit-pool-v4n.zip",
+    "zip_files": 38,
+    "zip_uncompressed_mb": 206.81,
+    "contains_parquet": [],
+    "contains_csv": [],
+    "raw_pool_text_present": false,
+    "metadata": {
+      "fit_rows": 244374,
+      "pool": "pool_v4n.parquet",
+      "pool_rows": 241675,
+      "C": 0.5,
+      "min_df": 2,
+      "class_weight": "balanced",
+      "sklearn": "1.8.0"
+    },
+    "metadata_labels_n": 18,
+    "zip_metadata_matches_local": true,
+    "top34_meta": {
+      "labels_n": 18,
+      "n_features": 34,
+      "oof_bacc": 0.2215137956748695
+    },
+    "readout": {
+      "keys_via_local_copy": [
+        "classes",
+        "coef",
+        "intercept"
+      ],
+      "coef_shape": [
+        18,
+        540000
+      ],
+      "note": "540000 = char 250k + word 180k + shape 60k + small 50k (matches metadata views)."
+    },
+    "indirect_vocab_coverage": {
+      "matched_clean": {
+        "uniq_tokens": 19991,
+        "frac_in_prefit_word_vocab": 0.8100145065279376
+      },
+      "open_pool": {
+        "uniq_tokens": 21268,
+        "frac_in_prefit_word_vocab": 0.7827722399849539
+      },
+      "prefit_word_vocab_size": 180000,
+      "sample_n": 2000
+    },
+    "CAN_VERIFY": [
+      "prefitted artifact structure: 4 TF-IDF views (char/word/shape/small), 540k-dim logistic readout, top34 LightGBM tree dumps, vocabularies+IDF",
+      "pool_v4n declared as 241675 rows, fit_rows=244374; view spec identical to exp28",
+      "no raw passage text is shipped in the v4n zip",
+      "vocabulary coverage of matched_clean vs open_pool is similar (weak signal)"
+    ],
+    "CANNOT_VERIFY": [
+      "EXACT text overlap between pool_v4n.parquet and matched_clean: raw parquet NOT present locally",
+      "NEAR-duplicate / paraphrase overlap between the prefit pool and matched_clean",
+      "whether pool_v4n is a superset/subset of the observable open_pool (226191 rows)",
+      "which rows of matched_clean were in the prefit training set"
+    ],
+    "UNCERTAINTY": "exp25 already documented that svc_prefit and the 198k SVC bank were prefit on pools containing all 2699 official train rows. It is PLAUSIBLE that the same pools also contain matched_clean texts / near-duplicates, but this is UNVERIFIABLE without pool_v4n.parquet. Therefore all clean-subset BA figures are UPPER BOUNDS on a truly leak-free estimate."
+  },
+  "clean_subset": {
+    "n_clean": 7079,
+    "frac_clean": 0.2896125680153827,
+    "n_removed": 17364,
+    "frac_removed": 0.7103874319846173,
+    "per_class_counts": {
+      "claude-fable-5": 316,
+      "claude-opus-4-6": 466,
+      "claude-opus-4-8": 474,
+      "claude-opus-5": 316,
+      "claude-sonnet-5": 479,
+      "gemini-3.1-pro-preview": 430,
+      "gemini-3.6-flash": 562,
+      "gemini-3.7-flash": 244,
+      "gemini-3.8-flash": 616,
+      "glm-5.3": 320,
+      "glm-5.3-flash": 319,
+      "gpt-5.5": 290,
+      "gpt-5.6-luna": 434,
+      "gpt-5.6-sol": 440,
+      "gpt-5.6-terra": 443,
+      "gpt-6-astra": 297,
+      "kimi-k3": 319,
+      "qwen3.8-max": 314
+    },
+    "definition": "normalized text NOT in open_pool \u222a external \u222a official_train"
+  },
+  "reeval": {
+    "base_full": 0.7527114295591623,
+    "base_clean": 0.730562598856172,
+    "calibrated_full": 0.8479657340274781,
+    "calibrated_clean": 0.8347540476206828,
+    "calibrated_clean_is_partly_insample": true
+  },
+  "recalibration": {
+    "method": "logreg_logprobs_class_weight_balanced_innerCV_C (exp24-style, CLEAN ONLY)",
+    "clean_base_full": 0.730562598856172,
+    "clean_base_A": 0.7288434389177094,
+    "clean_base_B": 0.7322946203413987,
+    "C_A": 0.1,
+    "C_B": 1.0,
+    "inner_cv_A": {
+      "0.01": 0.7688232299791018,
+      "0.1": 0.8245608832782962,
+      "1.0": 0.8226239608647514,
+      "10.0": 0.8184935476638113,
+      "100.0": 0.8154571528474888
+    },
+    "inner_cv_B": {
+      "0.01": 0.7822125552909824,
+      "0.1": 0.8300159117020733,
+      "1.0": 0.8317838937907484,
+      "10.0": 0.8236295119100632,
+      "100.0": 0.8138986319184589
+    },
+    "fitA_B": 0.8306862842929997,
+    "fitB_A": 0.8299477363143721,
+    "gain_A": 0.10110429739666271,
+    "gain_B": 0.09839166395160104,
+    "clean_full_A_params": 0.8356627947827842,
+    "clean_full_B_params": 0.8446129094590549,
+    "stable": true,
+    "n_A": 3541,
+    "n_B": 3538,
+    "seed": 42
+  },
+  "verdict": {
+    "contamination_rate": 0.7103874319846173,
+    "clean_ba_before": 0.730562598856172,
+    "clean_ba_after": 0.8356627947827842,
+    "clean_delta": 0.10510019592661213,
+    "clean_heldout_A2B": 0.8306862842929997,
+    "clean_heldout_B2A": 0.8299477363143721,
+    "stable": true,
+    "ge_target_heldout_both": true,
+    "ge_target_full_clean": true,
+    "optimistic_inflation_upper_bound": 0.012302939244693945,
+    "honest_assessment": "Observable exact-overlap removed; clean-only BA remains high and stable. But prefit pools are unreachable and may contain matched_clean text/near-duplicates, so all clean BAs are upper bounds. >=0.765 on clean data is encouraging but not a leak-free guarantee.",
+    "kaggle_action": "NO push / NO submission without explicit KpiX green light."
+  }
+}

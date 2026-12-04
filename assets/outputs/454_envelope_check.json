@@ -1,0 +1,11 @@
+{
+  "best_cap": 8000,
+  "envelope_bytes": 3240186,
+  "envelope_kib": 3164.24,
+  "budget_bytes": 204800,
+  "within_200kb_budget": false,
+  "roundtrip_max_abs_score_diff": 0.0,
+  "roundtrip_within_1e_12": true,
+  "roundtrip_argmax_identical": true,
+  "sha256": "f663effd90acfe597bfe9e8bab7534b4296e0078f87c518a35836843e927c0ef"
+}

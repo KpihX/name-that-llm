@@ -1,0 +1,29 @@
+{
+  "groups_k": 150,
+  "cells": {
+    "k2_canonical": {
+      "plain": 0.7275315787964833,
+      "family_distinct": 0.7202771326470477
+    },
+    "k2_fresh8000": {
+      "plain": 0.7215260010211642,
+      "family_distinct": 0.7150358011195864
+    },
+    "k2_fresh16000": {
+      "plain": 0.7167146540762139,
+      "family_distinct": 0.7083673513666778
+    },
+    "k3_canonical": {
+      "plain": 0.7277586400489262,
+      "family_distinct": 0.7238219999247302
+    },
+    "k3_fresh8000": {
+      "plain": 0.7198243630495922,
+      "family_distinct": 0.7158839704797448
+    },
+    "k3_fresh16000": {
+      "plain": 0.7199277834165794,
+      "family_distinct": 0.7169445587691589
+    }
+  }
+}

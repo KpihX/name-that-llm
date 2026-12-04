@@ -1,0 +1,47 @@
+{
+  "script": "449_triplet_modernbert.py",
+  "model": "answerdotai/ModernBERT-large",
+  "config": {
+    "epochs": 1,
+    "batch": 8,
+    "lr": 2e-05,
+    "margin": 0.5,
+    "ce_weight": 1.0,
+    "max_length": 256,
+    "seed": 449,
+    "bf16": true,
+    "vram_cap_fraction": 0.8
+  },
+  "triplet_rule": "same-model positive (different prompt) + different-model negative from same prompt",
+  "n_triplets": 80170,
+  "steps": 10022,
+  "classes": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "head_weight_shape": [
+    18,
+    1024
+  ],
+  "official_plain_argmax_ba": 0.2545387180437199,
+  "official_center_argmax_ba": 0.28492034086698775,
+  "inferred_groups_k": 100,
+  "peak_vram_gib": 14.01,
+  "elapsed_s": 6057.2
+}

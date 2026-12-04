@@ -1,0 +1,43 @@
+{
+  "script": "121_subsampled_k_eval.py",
+  "full_argmax": 0.6371538652746707,
+  "full_hungarian": 0.769821029082774,
+  "by_k": {
+    "k1": {
+      "argmax_mean": 0.6326690659104877,
+      "argmax_std": 0.035330757992255005,
+      "hungarian_mean": 0.6326690659104877,
+      "hungarian_std": 0.035330757992255005,
+      "hung_gain": 0.0
+    },
+    "k2": {
+      "argmax_mean": 0.6388186348680918,
+      "argmax_std": 0.029130976885597716,
+      "hungarian_mean": 0.6430987393252416,
+      "hungarian_std": 0.027421453473137954,
+      "hung_gain": 0.00428010445714988
+    },
+    "k3": {
+      "argmax_mean": 0.635060901853876,
+      "argmax_std": 0.024898728516485624,
+      "hungarian_mean": 0.6469952298881085,
+      "hungarian_std": 0.026803513047838522,
+      "hung_gain": 0.011934328034232555
+    },
+    "k5": {
+      "argmax_mean": 0.6363297656250042,
+      "argmax_std": 0.014914819355097133,
+      "hungarian_mean": 0.6562132158533989,
+      "hungarian_std": 0.01663255440677685,
+      "hung_gain": 0.01988345022839466
+    },
+    "k18": {
+      "argmax_mean": 0.6371538652746708,
+      "argmax_std": 1.1102230246251565e-16,
+      "hungarian_mean": 0.769821029082774,
+      "hungarian_std": 0.0,
+      "hung_gain": 0.13266716380810328
+    }
+  },
+  "note": "If hidden test is k=2, the deployment BA is the k=2 row, NOT the full-18 row"
+}

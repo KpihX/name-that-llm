@@ -1,0 +1,33 @@
+{
+  "script": "111_constraint_aware_clustering.py",
+  "results": {
+    "outer0": {
+      "constrained": 0.5969987228607919,
+      "oracle": 0.7824393358876118,
+      "groups": 30
+    },
+    "outer1": {
+      "constrained": 0.575925925925926,
+      "oracle": 0.7462962962962963,
+      "groups": 30
+    },
+    "outer2": {
+      "constrained": 0.5907407407407407,
+      "oracle": 0.7851851851851852,
+      "groups": 30
+    },
+    "outer3": {
+      "constrained": 0.5888888888888889,
+      "oracle": 0.7870370370370371,
+      "groups": 30
+    },
+    "outer4": {
+      "constrained": 0.5685185185185184,
+      "oracle": 0.7499999999999999,
+      "groups": 30
+    }
+  },
+  "mean": 0.5842145593869732,
+  "ge_all": false,
+  "note": "one-predicted-model-per-group constraint + semantic kmeans, label-free"
+}

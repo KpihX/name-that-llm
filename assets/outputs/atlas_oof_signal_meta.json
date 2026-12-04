@@ -1,0 +1,22 @@
+{
+  "script": "93_atlas_oof_signal.py",
+  "split": "2699 OOF atlas (second split)",
+  "results": {
+    "atlas_S_argmax": 0.37487944320159083,
+    "atlas_S_hung": 0.46675118071091226,
+    "atlas_LL_hung": 0.5012005965697242,
+    "atlas_SplusLL_hung": 0.47971662938105886,
+    "lora24_center_hung": 0.6879269202087994,
+    "dariush_hung": 0.6786477752920707,
+    "ens_S+C24+oof": 0.7186726323639074,
+    "ens_S+LL+C24+oof": 0.7079219487944319
+  },
+  "outer0": {
+    "atlas_S_hung": 0.44297573435504467,
+    "atlas_LL_hung": 0.46149425287356316,
+    "ens_S+C24+oof": 0.7470625798212006
+  },
+  "best": 0.7186726323639074,
+  "ge_target": false,
+  "note": "new signal family S/LL from atlas oof_all.parquet; all OOF leak-free"
+}

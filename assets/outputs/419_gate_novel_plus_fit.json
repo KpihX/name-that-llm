@@ -1,0 +1,154 @@
+{
+  "experiment": 419,
+  "arm": "novel_plus_fit",
+  "q_source": "assets/outputs/419_family_q_novel_plus_fit.npy",
+  "hypothesis": "novel-pool family posterior as a stronger mass-preserving prior than exp409's PB-115 family head",
+  "ref": 0.7436545527933395,
+  "ref_reproduced": 0.7436545527933395,
+  "family": {
+    "family_acc_oof": 0.7350870692849203,
+    "family_ba_oof": 0.5119189289422934,
+    "family_acc_outer0": 0.7402597402597403,
+    "family_acc_per_fold": {
+      "0": 0.75,
+      "1": 0.7462962962962963,
+      "2": 0.7592592592592593,
+      "3": 0.6790352504638218,
+      "4": 0.7407407407407407
+    },
+    "family_recall": {
+      "claude": 0.8851802403204272,
+      "gemini": 0.9716666666666667,
+      "glm": 0.15333333333333332,
+      "gpt": 0.888,
+      "kimi": 0.04,
+      "qwen": 0.13333333333333333
+    },
+    "exp409_reference": {
+      "acc": 0.443,
+      "centred_acc": 0.499,
+      "best_F3": 0.002143
+    }
+  },
+  "encodings": {
+    "broadcast": "log q(fam(c)) broadcast inside each family",
+    "poe": "log p_base(c) + 0.5 * log q(fam(c)), frozen base stack"
+  },
+  "guards": {
+    "419_fam_broadcast_novel_plus_fit": {
+      "signal": "419_fam_broadcast_novel_plus_fit",
+      "outer0": 0.16697588126159554,
+      "corr": 0.5507979720343374,
+      "gate": 0.7426199497159975,
+      "baseline": 0.7436545527933395,
+      "gain": -0.0010346030773419335,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "all_guards_pass": false
+    },
+    "419_fam_poe_a0p5_novel_plus_fit": {
+      "signal": "419_fam_poe_a0p5_novel_plus_fit",
+      "outer0": 0.6307977736549165,
+      "corr": 0.8083134626836481,
+      "gate": 0.7417600640950825,
+      "baseline": 0.7436545527933395,
+      "gain": -0.0018944886982569242,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "all_guards_pass": false
+    }
+  },
+  "stability": {
+    "419_fam_broadcast_novel_plus_fit": {
+      "guard": {
+        "signal": "419_fam_broadcast_novel_plus_fit",
+        "outer0": 0.16697588126159554,
+        "corr": 0.5507979720343374,
+        "gate": 0.7426199497159975,
+        "baseline": 0.7436545527933395,
+        "gain": -0.0010346030773419335,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      },
+      "winners": [],
+      "blocks_ge_bar": {
+        "standalone_in_base": 0,
+        "pb115_new": 0,
+        "pb115_e2_new": 0,
+        "pb115_e2_p2x_new": 0,
+        "full_new": 0
+      },
+      "outer_blocks_ge3of4": {
+        "standalone_in_base": 0,
+        "pb115_new": 0,
+        "pb115_e2_new": 0,
+        "pb115_e2_p2x_new": 0,
+        "full_new": 0
+      },
+      "stable": {
+        "standalone_in_base": false,
+        "pb115_new": false,
+        "pb115_e2_new": false,
+        "pb115_e2_p2x_new": false,
+        "full_new": false
+      },
+      "canonical_mean": {
+        "standalone_in_base": 0.7426199497159975,
+        "pb115_new": 0.7469317076946519,
+        "pb115_e2_new": 0.7577875083482466,
+        "pb115_e2_p2x_new": 0.7565142305185962,
+        "full_new": 0.7587643808680881
+      },
+      "meta": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/419_novel_plus_fit_419_fam_broadcast_novel_plus_fit_stability_meta.json"
+    },
+    "419_fam_poe_a0p5_novel_plus_fit": {
+      "guard": {
+        "signal": "419_fam_poe_a0p5_novel_plus_fit",
+        "outer0": 0.6307977736549165,
+        "corr": 0.8083134626836481,
+        "gate": 0.7417600640950825,
+        "baseline": 0.7436545527933395,
+        "gain": -0.0018944886982569242,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      },
+      "winners": [],
+      "blocks_ge_bar": {
+        "standalone_in_base": 0,
+        "pb115_new": 0,
+        "pb115_e2_new": 0,
+        "pb115_e2_p2x_new": 0,
+        "full_new": 0
+      },
+      "outer_blocks_ge3of4": {
+        "standalone_in_base": 0,
+        "pb115_new": 0,
+        "pb115_e2_new": 0,
+        "pb115_e2_p2x_new": 0,
+        "full_new": 0
+      },
+      "stable": {
+        "standalone_in_base": false,
+        "pb115_new": false,
+        "pb115_e2_new": false,
+        "pb115_e2_p2x_new": false,
+        "full_new": false
+      },
+      "canonical_mean": {
+        "standalone_in_base": 0.7417600640950825,
+        "pb115_new": 0.7382579117874002,
+        "pb115_e2_new": 0.7562322786174654,
+        "pb115_e2_p2x_new": 0.7543281772778556,
+        "full_new": 0.764493887948698
+      },
+      "meta": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/419_novel_plus_fit_419_fam_poe_a0p5_novel_plus_fit_stability_meta.json"
+    }
+  },
+  "elapsed_s": 236.8
+}

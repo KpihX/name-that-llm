@@ -1,0 +1,192 @@
+{
+  "experiment": "46b_knn_light (memory-light re-run of 46)",
+  "goal": "group-centred / nearest-neighbour RETRIEVAL scoring on leak-free official holdout",
+  "seed": 42,
+  "canonical_labels": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "target_ge": 0.765,
+  "split": {
+    "n_holdout_prompts": 30,
+    "n_holdout_rows": 539,
+    "n_fit_prompts": 120,
+    "n_fit_rows": 2160,
+    "holdout_prompt_ids": [
+      "p000",
+      "p002",
+      "p003",
+      "p004",
+      "p020",
+      "p024",
+      "p025",
+      "p027",
+      "p033",
+      "p037",
+      "p070",
+      "p078",
+      "p079",
+      "p081",
+      "p082",
+      "p085",
+      "p087",
+      "p090",
+      "p091",
+      "p105",
+      "p111",
+      "p120",
+      "p123",
+      "p124",
+      "p125",
+      "p126",
+      "p129",
+      "p130",
+      "p134",
+      "p143"
+    ],
+    "row_sets_disjoint": true
+  },
+  "views": [
+    {
+      "analyzer": "char_wb",
+      "ngram_range": [
+        3,
+        5
+      ],
+      "max_features": 150000,
+      "weight": 1.0
+    },
+    {
+      "analyzer": "word",
+      "ngram_range": [
+        1,
+        2
+      ],
+      "max_features": 50000,
+      "weight": 1.0
+    }
+  ],
+  "methods": [
+    "centroid",
+    "knn5",
+    "knn15"
+  ],
+  "ks": [
+    5,
+    15
+  ],
+  "reps": [
+    "RAW",
+    "GC",
+    "GC_TRAINONLY"
+  ],
+  "centroid_prob_scale": 10.0,
+  "dedup": {
+    "raw_rows": 246124,
+    "bad_label_dropped": 0,
+    "holdout_exact_dropped": 0,
+    "holdout_normonly_dropped": 0,
+    "matched_exact_dropped": 22238,
+    "matched_normonly_dropped": 1,
+    "total_dropped_union": 22239,
+    "intra_train_dedup_dropped": 11847,
+    "final_train_rows": 212038,
+    "final_by_source": {
+      "pool": 208939,
+      "official_fit": 2160,
+      "ext_passages": 885,
+      "ext_gpt": 54
+    },
+    "train_distinct_groups": 47146
+  },
+  "n_eval": {
+    "holdout": 539,
+    "matched_clean_strict": 7079
+  },
+  "representation_notes": {
+    "RAW": "L2-normalised char_wb(3-5)+word(1-2) TF-IDF",
+    "GC": "subtract per-prompt-group mean; train groups from official prompt_id / pool prompt_group / external prompt_id; holdout grouped by its known prompt_id (transductive metadata, NO labels); singleton groups dropped; centred GALLERY computed IMPLICITLY: S=(Q@Xtr.T-Adj)/||r|| (no dense gallery)",
+    "GC_TRAINONLY": "centred TRAIN gallery but RAW (un-centred) eval query -- sanity check"
+  },
+  "results_ba": {
+    "RAW|centroid|holdout": 0.2723499361430396,
+    "RAW|knn5|holdout": 0.17049808429118773,
+    "RAW|knn15|holdout": 0.1723499361430396,
+    "GC|centroid|holdout": 0.25,
+    "GC|knn5|holdout": 0.20938697318007662,
+    "GC|knn15|holdout": 0.22241379310344828,
+    "GC_TRAINONLY|centroid|holdout": 0.25,
+    "GC_TRAINONLY|knn5|holdout": 0.10925925925925926,
+    "GC_TRAINONLY|knn15|holdout": 0.1240740740740741
+  },
+  "holdout_summary": {
+    "RAW|centroid": 0.2723499361430396,
+    "RAW|knn5": 0.17049808429118773,
+    "RAW|knn15": 0.1723499361430396,
+    "GC|centroid": 0.25,
+    "GC|knn5": 0.20938697318007662,
+    "GC|knn15": 0.22241379310344828,
+    "GC_TRAINONLY|centroid": 0.25,
+    "GC_TRAINONLY|knn5": 0.10925925925925926,
+    "GC_TRAINONLY|knn15": 0.1240740740740741
+  },
+  "best": {
+    "key": "RAW|centroid",
+    "holdout_ba": 0.2723499361430396,
+    "vs_prior_linear_honest_holdout": -0.20785406385696042,
+    "any_ge_target": false
+  },
+  "artifacts": {
+    "probs_npy": "assets/outputs/probs_knn_holdout.npy",
+    "probs_shape": [
+      9,
+      539,
+      18
+    ],
+    "method_order": [
+      "RAW|centroid",
+      "RAW|knn5",
+      "RAW|knn15",
+      "GC|centroid",
+      "GC|knn5",
+      "GC|knn15",
+      "GC_TRAINONLY|centroid",
+      "GC_TRAINONLY|knn5",
+      "GC_TRAINONLY|knn15"
+    ],
+    "aux": "assets/outputs/knn_holdout_aux.npz",
+    "log": "tmp/46b_knn_light.log"
+  },
+  "clean_results_ba": null,
+  "memory": {
+    "version": "46b_light",
+    "expected_peak_gb": 7.0,
+    "exp46_peak_gb": 16.6,
+    "fix": "implicit centred gallery; Xtr del'd before scoring; chunked stats",
+    "do_clean": false
+  },
+  "caveats": [
+    "matched-clean strict is reference only (not the honest eval): prefit pools ship no raw text, so it remains an upper bound",
+    "holdout GC uses prompt_id metadata + unlabelled holdout text for centring (transductive, NO label leakage) -- mirrors apex sparse_group_centre",
+    "single 30-prompt holdout slice (seed 42): small-sample variance, no multi-seed CI",
+    "only lexical TF-IDF retrieval tested; no embeddings / LoRA / likelihood models",
+    "no Kaggle push / no submission"
+  ],
+  "runtime_s": 868.0495233535767
+}

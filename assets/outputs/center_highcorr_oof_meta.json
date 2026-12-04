@@ -1,0 +1,107 @@
+{
+  "ref": 0.7436545527933395,
+  "cells": {
+    "fam419_ck100": {
+      "signal": "fam419_ck100",
+      "outer0": 0.15584415584415584,
+      "corr": 0.6505835767476758,
+      "gate": 0.7441300259687209,
+      "baseline": 0.7436545527933395,
+      "gain": 0.00047547317538143563,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "all_guards_pass": false
+    },
+    "fam419_ck150": {
+      "signal": "fam419_ck150",
+      "outer0": 0.15955473098330242,
+      "corr": 0.6542415786454229,
+      "gate": 0.743896161589636,
+      "baseline": 0.7436545527933395,
+      "gain": 0.00024160879629653298,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "all_guards_pass": false
+    },
+    "poe419_ck100": {
+      "signal": "poe419_ck100",
+      "outer0": 0.7569573283858998,
+      "corr": 0.8439426092921041,
+      "gate": 0.7442239802170869,
+      "baseline": 0.7436545527933395,
+      "gain": 0.0005694274237474373,
+      "F1": false,
+      "F2": true,
+      "F3": false,
+      "all_guards_pass": false
+    },
+    "poe419_ck150": {
+      "signal": "poe419_ck150",
+      "outer0": 0.7717996289424861,
+      "corr": 0.8389467135700124,
+      "gate": 0.7446783193601514,
+      "baseline": 0.7436545527933395,
+      "gain": 0.0010237665668119122,
+      "F1": false,
+      "F2": true,
+      "F3": false,
+      "all_guards_pass": false
+    },
+    "glm060_ck100": {
+      "signal": "glm060_ck100",
+      "outer0": 0.22077922077922077,
+      "corr": 0.32760804986485864,
+      "gate": 0.7594032507100063,
+      "baseline": 0.7436545527933395,
+      "gain": 0.015748697916666776,
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "all_guards_pass": true
+    },
+    "glm060_ck150": {
+      "signal": "glm060_ck150",
+      "outer0": 0.22448979591836735,
+      "corr": 0.33128416003195943,
+      "gate": 0.759480950192577,
+      "baseline": 0.7436545527933395,
+      "gain": 0.015826397399237524,
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "all_guards_pass": true
+    },
+    "hgb_l31_ck100": {
+      "signal": "hgb_l31_ck100",
+      "outer0": 0.274582560296846,
+      "corr": 0.36980731352288077,
+      "gate": 0.7567284927281097,
+      "baseline": 0.7436545527933395,
+      "gain": 0.01307393993477024,
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "all_guards_pass": true
+    },
+    "hgb_l31_ck150": {
+      "signal": "hgb_l31_ck150",
+      "outer0": 0.2782931354359926,
+      "corr": 0.3713686221935196,
+      "gate": 0.7572482440314088,
+      "baseline": 0.7436545527933395,
+      "gain": 0.013593691238069305,
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "all_guards_pass": true
+    }
+  },
+  "passing": [
+    "glm060_ck100",
+    "glm060_ck150",
+    "hgb_l31_ck100",
+    "hgb_l31_ck150"
+  ]
+}

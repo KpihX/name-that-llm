@@ -1,0 +1,24 @@
+{
+  "signal": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/listwise_oof.npy",
+  "controls": {
+    "FAM_GLM": 0.768474710891301,
+    "v49": 0.7709877925128384,
+    "FAM_GLM_repro": 0.768474710891301,
+    "v49_repro": 0.7709877925128384,
+    "FAM_GLM_repro_ok": true,
+    "v49_repro_ok": true
+  },
+  "gates": {
+    "FAM_GLM": 0.768474710891301,
+    "v49": 0.7709877925128384,
+    "FAM_GLM_LIS": 0.75214705801302,
+    "v49_LIS": 0.7591337259440814,
+    "LISTWISE_only": 0.742479131814763
+  },
+  "deltas": {
+    "FAM_GLM_LIS_minus_FAM_GLM": -0.016327652878281085,
+    "v49_LIS_minus_v49": -0.011854066568757093,
+    "LISTWISE_only_gain": -0.0011754209785764802
+  },
+  "listwise_full_argmax_ba": 0.23823638384586884
+}

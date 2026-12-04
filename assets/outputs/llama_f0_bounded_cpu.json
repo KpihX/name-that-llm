@@ -1,0 +1,25 @@
+{
+  "results": {
+    "outer0": {
+      "n": 20,
+      "plain_acc": 0.85
+    },
+    "outer1": {
+      "n": 20,
+      "plain_acc": 0.8
+    },
+    "outer2": {
+      "n": 20,
+      "plain_acc": 0.85
+    },
+    "outer3": {
+      "n": 20,
+      "plain_acc": 0.9
+    },
+    "outer4": {
+      "n": 20,
+      "plain_acc": 0.8
+    }
+  },
+  "held_out_likely": "outer1"
+}

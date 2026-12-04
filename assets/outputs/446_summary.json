@@ -1,0 +1,92 @@
+{
+  "experiment": "446_novel_pool_training_arms",
+  "status": "COMPLETE",
+  "kind": "unseen-prompt deployment proxy (NOT a canonical gate, no LB claim, no submission)",
+  "compute": "requin (xssh), CPU-only, scratch /tmp/ntl/446, 533.1 s, remote exit 0",
+  "eval": {
+    "held_novel_prompts": 2000,
+    "prompt_holdout_seed": 446,
+    "eligible_prompts_with_ge2_rows": 21984,
+    "held_rows": 8574,
+    "novel_train_rows_excluding_held_prompts": 94795,
+    "oracle_prompt_groups": true,
+    "k": 2,
+    "score_seeds": [0, 8000, 16000],
+    "exact_text_leakage_into_eval": 0,
+    "prompt_key_overlap_eval_train": 0
+  },
+  "metrics": {
+    "group_acc_414compatible": "mean per-group accuracy over 2,000 prompts x 3 seeds; this is the metric tmp/414 (0.200) and tmp/415 (0.406) called BA",
+    "pooled_balanced_accuracy": "sklearn balanced_accuracy_score on the 4,000 k=2 sampled eval rows per seed; literal BA, affected by the eval class imbalance"
+  },
+  "arms": {
+    "a_official_only": {
+      "train_rows": 2159,
+      "group_acc_414compatible": 0.21041666666666667,
+      "pooled_balanced_accuracy": 0.19297605959348105,
+      "all_eval_balanced_accuracy": 0.183995,
+      "rare_mean_recall": 0.09845371451774271
+    },
+    "b_official_plus_old100k": {
+      "train_rows": 102159,
+      "group_acc_414compatible": 0.4046666666666667,
+      "pooled_balanced_accuracy": 0.4055216593977001,
+      "all_eval_balanced_accuracy": 0.399674,
+      "rare_mean_recall": 0.2314766724733571
+    },
+    "c_official_plus_old100k_plus_novel": {
+      "train_rows": 196954,
+      "group_acc_414compatible": 0.5394166666666665,
+      "pooled_balanced_accuracy": 0.47400565806033174,
+      "all_eval_balanced_accuracy": 0.480272,
+      "rare_mean_recall": 0.1841100977808396
+    },
+    "d_official_plus_novel": {
+      "train_rows": 96954,
+      "group_acc_414compatible": 0.5363333333333333,
+      "pooled_balanced_accuracy": 0.42065613411737307,
+      "all_eval_balanced_accuracy": 0.416767,
+      "rare_mean_recall": 0.06285562988836921
+    }
+  },
+  "deltas": {
+    "attributable_novel_addition_c_minus_b_group_acc": 0.13474999999999987,
+    "attributable_novel_addition_c_minus_b_pooled_ba": 0.06848399866263166,
+    "row_count_matched_source_effect_d_minus_b_group_acc": 0.13166666666666665,
+    "row_count_matched_source_effect_d_minus_b_pooled_ba": 0.015134474719672997,
+    "old_pool_effect_b_minus_a_group_acc": 0.19425,
+    "old_pool_effect_b_minus_a_pooled_ba": 0.21254559980421903,
+    "novel_only_d_minus_a_group_acc": 0.32591666666666663,
+    "novel_only_d_minus_a_pooled_ba": 0.22768007452389202
+  },
+  "rare_class_recall": {
+    "classes": ["glm-5.3", "glm-5.3-flash", "kimi-k3", "qwen3.8-max"],
+    "a_official_only": {"glm-5.3": 0.152, "glm-5.3-flash": 0.0827, "kimi-k3": 0.1591, "qwen3.8-max": 0.0},
+    "b_official_plus_old100k": {"glm-5.3": 0.269, "glm-5.3-flash": 0.185, "kimi-k3": 0.0909, "qwen3.8-max": 0.381},
+    "c_official_plus_old100k_plus_novel": {"glm-5.3": 0.2573, "glm-5.3-flash": 0.2205, "kimi-k3": 0.0682, "qwen3.8-max": 0.1905},
+    "d_official_plus_novel": {"glm-5.3": 0.0936, "glm-5.3-flash": 0.1102, "kimi-k3": 0.0, "qwen3.8-max": 0.0476}
+  },
+  "verdict": {
+    "hypothesis": "adding the 103k novel pool to the fit corpus lifts unseen-prompt proxy accuracy",
+    "supported_on_414_compatible_metric": true,
+    "supported_on_literal_balanced_accuracy": true,
+    "magnitude": "+0.1347 group accuracy / +0.0685 pooled BA when added on top of the 100k old pool; row-count-matched novel-vs-old source swap gives +0.1317 group accuracy but only +0.0151 pooled BA",
+    "caveats": [
+      "one held-out prompt set, one backbone, three sampling seeds; no cross-fit over prompts used for fitting",
+      "the +0.1347 c-minus-b delta is confounded with roughly 2x more training rows; the row-count-matched d-minus-b comparison isolates the source effect",
+      "rare glm/kimi/qwen recall DEGRADES with novel data (rare mean 0.231 -> 0.184 in c, -> 0.063 in d) while the overall metric rises; gains are driven by dominant classes",
+      "arm a reproduces the tmp/414 regime but at 0.210 vs 0.200 (different held prompts and corrected prompt keys), arm b reproduces tmp/415 at 0.405 vs 0.406",
+      "oracle prompt groups from the novel pool; the hidden test has no prompt_id and only 1-3 passages per prompt, so the absolute level is not an LB prediction",
+      "proxy only: no canonical gate, no top-3 claim, no Kaggle write"
+    ]
+  },
+  "artifacts": [
+    "assets/outputs/446_build_promptkeys_meta.json",
+    "assets/outputs/446_novel_promptkeys.parquet",
+    "assets/outputs/446_novelpool_train_arms_report.json",
+    "assets/outputs/446_remote_run.log",
+    "assets/outputs/446_run.log",
+    "tmp/446_build_prompt_keys.py",
+    "tmp/446_novel_training_arms.py"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "script": "73_group_inference_robustness.py",
+  "split": "2699 OOF (second split)",
+  "argmax": 0.4804424558786976,
+  "oracle_hungarian": 0.6786477752920707,
+  "best_inferred_hungarian": 0.6438329604772558,
+  "results": {
+    "inferred_k150": {
+      "ba": 0.6308501118568234,
+      "grouped_rows": 2280,
+      "n_groups": 150,
+      "size_min": 1,
+      "size_max": 36,
+      "n_size_2to18": 132
+    },
+    "inferred_k165": {
+      "ba": 0.6423440218742233,
+      "grouped_rows": 2473,
+      "n_groups": 165,
+      "size_min": 1,
+      "size_max": 36,
+      "n_size_2to18": 147
+    },
+    "inferred_k180": {
+      "ba": 0.6438329604772558,
+      "grouped_rows": 2576,
+      "n_groups": 180,
+      "size_min": 1,
+      "size_max": 36,
+      "n_size_2to18": 158
+    },
+    "inferred_k200": {
+      "ba": 0.6293860303256277,
+      "grouped_rows": 2599,
+      "n_groups": 200,
+      "size_min": 1,
+      "size_max": 36,
+      "n_size_2to18": 166
+    },
+    "corrupt_0.1": {
+      "ba": 0.5786278896346011,
+      "grouped_rows": 2699
+    },
+    "corrupt_0.25": {
+      "ba": 0.4978821774794929,
+      "grouped_rows": 2699
+    },
+    "corrupt_0.5": {
+      "ba": 0.4056375838926175,
+      "grouped_rows": 2699
+    }
+  },
+  "note": "test.csv has no prompt_id; groups must be inferred - this quantifies the transfer risk"
+}

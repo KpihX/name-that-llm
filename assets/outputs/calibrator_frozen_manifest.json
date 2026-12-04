@@ -1,0 +1,16 @@
+{
+  "method": "frozen_logreg_logprobs_class_weight_balanced_C_from_deployed_meta",
+  "C": 0.1,
+  "fit_half": "matched-clean A half, seed 42, balanced split",
+  "EPS": 1e-12,
+  "sklearn_at_export": "1.9.1",
+  "coef_file": "assets/outputs/calibrator_coef.npy",
+  "intercept_file": "assets/outputs/calibrator_intercept.npy",
+  "coef_shape": [
+    18,
+    18
+  ],
+  "full_ba": 0.847892948907964,
+  "deployed_full_ba": 0.8479657340274781,
+  "note": "At inference, apply log(p+EPS) @ coef.T + intercept then argmax \u2014 NO inner CV, no re-fit."
+}

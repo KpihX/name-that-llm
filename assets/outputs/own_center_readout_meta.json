@@ -1,0 +1,33 @@
+{
+  "script": "81_train_own_center_readout.py",
+  "split": "2699 5-fold OOF (self-trained center)",
+  "results": {
+    "raw_C0.1": {
+      "argmax": 0.46600298284862046,
+      "hung": 0.6490206313696246
+    },
+    "raw_C1.0": {
+      "argmax": 0.4574770072085508,
+      "hung": 0.6449465572955506
+    },
+    "centered_C0.1": {
+      "argmax": 0.36485955754412136,
+      "hung": 0.6786502609992542
+    },
+    "centered_C1.0": {
+      "argmax": 0.36450161570966944,
+      "hung": 0.6453144419587372
+    },
+    "both_C0.1": {
+      "argmax": 0.39745463584389756,
+      "hung": 0.6742058165548099
+    },
+    "both_C1.0": {
+      "argmax": 0.3933805617698235,
+      "hung": 0.6623489932885905
+    }
+  },
+  "best": "centered_C0.1",
+  "best_ba": 0.6786502609992542,
+  "note": "own center readout trained on 4-fold prompt-centered features, OOF; no shipped coef"
+}

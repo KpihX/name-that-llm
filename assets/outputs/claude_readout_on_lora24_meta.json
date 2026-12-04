@@ -1,0 +1,15 @@
+{
+  "script": "83_claude_readout_on_lora24_features.py",
+  "split": "outer0 539 + full 2699 OOF",
+  "results": {
+    "S6_claude_center_on_lora24": 0.708109833971903,
+    "S7_claude_plain_on_lora24": 0.6914431673052364,
+    "E5_exp82": 0.7581736909323117,
+    "E6_plus_S6": 0.7379310344827588,
+    "E7_plus_S6_S7": 0.743550446998723
+  },
+  "best": "E5_exp82",
+  "best_ba": 0.7581736909323117,
+  "ge_target": false,
+  "note": "claude center/plain readout applied to lora24 features (cross-backbone transfer); added to exp82 5-signal ensemble"
+}

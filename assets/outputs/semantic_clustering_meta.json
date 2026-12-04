@@ -1,0 +1,31 @@
+{
+  "script": "99_semantic_clustering.py",
+  "oracle": 0.7701913994531444,
+  "results": {
+    "bge_large_kmeans_k150": 0.7483320904797416,
+    "bge_large_agglom_k150": 0.6371538652746707,
+    "bge_large_kmeans_k160": 0.7479716629381059,
+    "bge_large_agglom_k160": 0.6371538652746707,
+    "bge_large_kmeans_k170": 0.7142654735272184,
+    "bge_large_agglom_k170": 0.6371538652746707,
+    "qwen_emb_kmeans_k150": 0.7431469052945563,
+    "qwen_emb_agglom_k150": 0.6371538652746707,
+    "qwen_emb_kmeans_k160": 0.7224036788466318,
+    "qwen_emb_agglom_k160": 0.6371538652746707,
+    "qwen_emb_kmeans_k170": 0.7194481730052199,
+    "qwen_emb_agglom_k170": 0.6371538652746707,
+    "bge_small_kmeans_k150": 0.7420283370618942,
+    "bge_small_agglom_k150": 0.6371538652746707,
+    "bge_small_kmeans_k160": 0.7305543127019638,
+    "bge_small_agglom_k160": 0.6371538652746707,
+    "bge_small_kmeans_k170": 0.7157370121799652,
+    "bge_small_agglom_k170": 0.6371538652746707,
+    "combined_kmeans_k150": 0.7457419835943325,
+    "combined_kmeans_k160": 0.7450012428535918,
+    "combined_kmeans_k170": 0.728709917971663
+  },
+  "best": 0.7483320904797416,
+  "best_key": "bge_large_kmeans_k150",
+  "ge_target": false,
+  "note": "semantic embedding clustering (bge-large/qwen3) for deployment-faithful inferred groups"
+}

@@ -1,0 +1,47 @@
+{
+  "lora14b_e2": {
+    "align_err_per_fold": [
+      1e-05,
+      1e-05,
+      1e-05,
+      1e-05,
+      1e-05
+    ],
+    "max_align_err": 9.5367431640625e-06,
+    "coverage_unique": 2699,
+    "total": 2699,
+    "dup": 0,
+    "N": 2699,
+    "PASS": true
+  },
+  "lora14b_p9": {
+    "align_err_per_fold": [
+      1e-05,
+      0.0,
+      1e-05,
+      1e-05,
+      1e-05
+    ],
+    "max_align_err": 7.62939453125e-06,
+    "coverage_unique": 2699,
+    "total": 2699,
+    "dup": 0,
+    "N": 2699,
+    "PASS": true
+  },
+  "lora14b_p2x_g1": {
+    "align_err_per_fold": [
+      1e-05,
+      1e-05,
+      1e-05,
+      1e-05,
+      1e-05
+    ],
+    "max_align_err": 7.62939453125e-06,
+    "coverage_unique": 2699,
+    "total": 2699,
+    "dup": 0,
+    "N": 2699,
+    "PASS": true
+  }
+}

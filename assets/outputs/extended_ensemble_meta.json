@@ -1,0 +1,16 @@
+{
+  "script": "67_extended_ensemble.py",
+  "fold": "539 leak-free outer0",
+  "components": [
+    "assets/inputs/lora_heads/fold0/validation_features.npz",
+    "assets/inputs/lora_instyle/fold0/validation_features.npz"
+  ],
+  "n_components": 2,
+  "plain_argmax": 0.5359514687100894,
+  "plain_hung": 0.7452745849297575,
+  "bootstrap_ci": [
+    0.7118214032649817,
+    0.7798892149332298
+  ],
+  "ge_target": false
+}

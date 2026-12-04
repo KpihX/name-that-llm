@@ -1,0 +1,90 @@
+{
+  "purpose": "corrected F1 guard for a label-free post-processing rule on an assembled stack (\u00a782)",
+  "status": "COMPLETED",
+  "predeclared_at_utc": "2026-12-02T20:31:35.813136+00:00",
+  "completed_at_utc": "2026-12-02T20:31:57.906020+00:00",
+  "pre_declared_protocol": {
+    "target": "FULL glm_combo (base12 + pb115, lo, lg, e2, p2x_g1, q8n_plain, glm), cross-fitted gate_nm, TS=0.45",
+    "control": "base12, cross-fitted gate_nm, TS=0.45",
+    "T": 2.0,
+    "T_source": "frozen from \u00a776 unbiased selection (24000/32000 only); no sweep here",
+    "statistic": "outer0_delta = outer0 argmax WITH collision minus WITHOUT, on the SAME assembled stack",
+    "accept_rule": "outer0_delta <= +0.01 AND \u00a776 held-out stability reproduced",
+    "reject_rule": "outer0_delta > +0.01 => rule memorizes outer0 => reject",
+    "tuning": "NONE - no T/weight/seed/combo selection, no label use in rule, no outer0 tuning"
+  },
+  "reference": {
+    "REF": 0.7436545527933395,
+    "ref_reproduced": 0.7436545527933395,
+    "abs_diff": 0.0,
+    "clean_single_head_ref": 0.4838
+  },
+  "base12_outer0_reproductions": {
+    "fixed_BASE_REFERENCE_WEIGHTS": 0.7421150278293135,
+    "fixed_expected": 0.742115,
+    "crossfit_gate_nm": 0.75139146567718,
+    "crossfit_expected": 0.751391
+  },
+  "triple_target_glm_combo_with_lo_lg": {
+    "outer0_argmax": 0.7847866419294991,
+    "outer0_collision_T2": 0.8070500927643784,
+    "outer0_delta": 0.02226345083487935,
+    "n_flips_full": 125,
+    "n_flips_outer0": 21
+  },
+  "triple_control_base12": {
+    "outer0_argmax": 0.75139146567718,
+    "outer0_collision_T2": 0.7847866419294991,
+    "outer0_delta": 0.033395176252319136,
+    "n_flips_full": 104,
+    "n_flips_outer0": 21
+  },
+  "held_out_stability_76": {
+    "source": "assets/outputs/collision_unbiased_meta.json",
+    "chosen_combo": "glm_combo",
+    "chosen_T": 2.0,
+    "n_infold_held_ge_bar": 3,
+    "outer_oracle_ge_bar_counts": {
+      "fresh8000": 4,
+      "fresh16000": 4,
+      "canonical": 4
+    },
+    "outer_inferred_ge_bar_counts": {
+      "fresh8000": 3,
+      "fresh16000": 3,
+      "canonical": 4
+    },
+    "survives_unbiased_T": true,
+    "all_conditions_pass": true
+  },
+  "corrected_guard": {
+    "outer0_delta": 0.02226345083487935,
+    "delta_ceiling": 0.01,
+    "delta_pass": false,
+    "stability_pass": true,
+    "accept": false
+  },
+  "absolute_f1_interpretation": {
+    "note": "\u00a7\u00a777/80/81 applied absolute F1<0.75 vs the 0.4838 single-head reference to assembled stacks; those stacks already sit near/above 0.75 BEFORE the rule.",
+    "glm_combo_assembled_outer0": 0.7847866419294991,
+    "base12_assembled_outer0": 0.75139146567718,
+    "absolute_F1_fails_before_rule": true
+  },
+  "verdict": {
+    "collision_decoder_legitimate_under_corrected_guard": false,
+    "statement": "FULL glm_combo outer0 argmax 0.784787 -> collision T=2 0.807050, delta +0.022263 (ceiling +0.01); base12 control delta +0.033395; \u00a776 held-out stability pass=True. Corrected guard FAILS: rule memorizes outer0 -> \u00a777 rejection stands.",
+    "caveats": [
+      "Both interpretations are recorded; absolute F1 remains a separate structural provenance concern for the OOF-readout family (\u00a7\u00a734/75/78/80).",
+      "Local k=2 proxy only; no fresh live LB re-read; rule absent from every submitted kernel.",
+      "No promotion, no tier/ledger/nbs change, no push/submit, no question tool."
+    ]
+  },
+  "leakage_controls": [
+    "T=2 inherited frozen from \u00a776; no sweep or selection on any block in this test",
+    "collision decoder is the verbatim label-free tmp/334 rule (text-only mutual TF-IDF neighbors)",
+    "ensemble weights are the exact cross-fitted canonical_gate fit (TS pinned 0.45)",
+    "no test data, no outer0 tuning, no GPU/xssh, no heavy download"
+  ],
+  "compute": "light local CPU only (OMP_NUM_THREADS=1); no xssh/GPU/download; no push/submit; no ledger/nbs change",
+  "elapsed_s": 22.09291696548462
+}

@@ -1,0 +1,24 @@
+{
+  "script": "72_hungarian_rectangular.py",
+  "bug": "truncated cols arange(K)[:len(idx)] forbids high-index models for 17-row prompts",
+  "fix": "rectangular cost len(idx) x K lets optimizer pick which model is absent",
+  "results": {
+    "ooffull_trunc": 0.6786477752920707,
+    "oof0_trunc": 0.6388888888888888,
+    "oof1_trunc": 0.6932950191570881,
+    "oof2_trunc": 0.6722222222222222,
+    "oof3_trunc": 0.7092592592592593,
+    "oof4_trunc": 0.6796296296296295,
+    "ooffull_rect": 0.6782774049217003,
+    "oof0_rect": 0.6388888888888888,
+    "oof1_rect": 0.6914431673052364,
+    "oof2_rect": 0.6722222222222222,
+    "oof3_rect": 0.7092592592592593,
+    "oof4_rect": 0.6796296296296295,
+    "outer0_center_trunc": 0.7157088122605365,
+    "outer0_center_rect": 0.7175606641123884,
+    "outer0_ensemble_trunc": 0.7600893997445722,
+    "outer0_ensemble_rect": 0.7600893997445722
+  },
+  "rect_better": false
+}

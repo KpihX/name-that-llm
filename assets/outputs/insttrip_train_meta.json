@@ -1,0 +1,98 @@
+{
+  "script": "496_insttrip_triplet.py",
+  "model": "/tmp/ntl/insttrip/model",
+  "config": {
+    "epochs": 2,
+    "batch": 8,
+    "lr": 2e-05,
+    "margin": 0.5,
+    "max_len": 288,
+    "lam": 1.0,
+    "seed": 496,
+    "bf16": true,
+    "vram_cap_fraction": 0.8
+  },
+  "triplet_rule": "anchor; positive = different model SAME prompt; negative = same model DIFFERENT prompt (fallback: random different-model/different-prompt)",
+  "fit_rule": "folds != f AND NOT outer0 (outer0 labels never used in fit)",
+  "readout": "label-free k=100 inferred-group centering + balanced ridge, fit on folds != f and not outer0 only",
+  "classes": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "folds": {
+    "0": {
+      "n_fit": 1782,
+      "n_eval": 540,
+      "n_outer0_in_eval": 162,
+      "outer0_in_fit": 0,
+      "n_triplets": 1782,
+      "n_skipped_anchors": 0,
+      "held_argmax_ba": 0.10925925925925926,
+      "peak_vram_gib": 5.602,
+      "epochs": 2
+    },
+    "1": {
+      "n_fit": 1656,
+      "n_eval": 540,
+      "n_outer0_in_eval": 36,
+      "outer0_in_fit": 0,
+      "n_triplets": 1656,
+      "n_skipped_anchors": 0,
+      "held_argmax_ba": 0.13333333333333333,
+      "peak_vram_gib": 5.599,
+      "epochs": 2
+    },
+    "2": {
+      "n_fit": 1728,
+      "n_eval": 540,
+      "n_outer0_in_eval": 108,
+      "outer0_in_fit": 0,
+      "n_triplets": 1728,
+      "n_skipped_anchors": 0,
+      "held_argmax_ba": 0.16296296296296298,
+      "peak_vram_gib": 5.595,
+      "epochs": 2
+    },
+    "3": {
+      "n_fit": 1764,
+      "n_eval": 539,
+      "n_outer0_in_eval": 143,
+      "outer0_in_fit": 0,
+      "n_triplets": 1764,
+      "n_skipped_anchors": 0,
+      "held_argmax_ba": 0.11873840445269017,
+      "peak_vram_gib": 5.633,
+      "epochs": 2
+    },
+    "4": {
+      "n_fit": 1710,
+      "n_eval": 540,
+      "n_outer0_in_eval": 90,
+      "outer0_in_fit": 0,
+      "n_triplets": 1710,
+      "n_skipped_anchors": 0,
+      "held_argmax_ba": 0.13148148148148148,
+      "peak_vram_gib": 5.613,
+      "epochs": 2
+    }
+  },
+  "full_argmax_ba": 0.13115968877361986,
+  "outer0_argmax_ba": 0.14656771799628943,
+  "elapsed_s": 2845.7
+}

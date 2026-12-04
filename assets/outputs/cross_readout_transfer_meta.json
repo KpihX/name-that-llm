@@ -1,0 +1,20 @@
+{
+  "script": "79_cross_readout_transfer.py",
+  "fold": "outer0 539 leak-free",
+  "results": {
+    "A_center": 0.7157088122605365,
+    "B_center": 0.6709450830140485,
+    "Acc_on_B": 0.7304597701149427,
+    "Bcc_on_A": 0.6636653895274586,
+    "Apl_on_B": 0.7100893997445722,
+    "Bpl_on_A": 0.6489144316730524,
+    "avgcoef_on_A": 0.7099616858237549,
+    "avgcoef_on_B": 0.7116858237547894,
+    "avgcoef_on_avgfeat": 0.7358876117496806,
+    "cat_center": 0.7227969348659005
+  },
+  "best": "avgcoef_on_avgfeat",
+  "best_ba": 0.7358876117496806,
+  "ge_target": false,
+  "note": "cross-transfer + coefficient averaging + feature concat; structurally distinct from logit averaging"
+}

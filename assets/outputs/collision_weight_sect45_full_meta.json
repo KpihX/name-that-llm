@@ -1,0 +1,748 @@
+{
+  "combo": "sect45_full",
+  "T": 2.0,
+  "cut": 0.16,
+  "weights": [
+    0.1,
+    0.2,
+    0.3,
+    0.5
+  ],
+  "bar": 0.765,
+  "outer0_delta_limit": 0.01,
+  "ref": 0.7436545527933395,
+  "ref_reproduced": 0.7436545527933395,
+  "base_outer0": 0.7755102040816326,
+  "variants": {
+    "w0.1": {
+      "flips": 16,
+      "outer0_delta": 0.005565862708719838,
+      "in_fold": {
+        "fresh8000": {
+          "argmax": 0.7597734023303397,
+          "collision": 0.7640345698326415,
+          "delta": 0.004261167502301766
+        },
+        "fresh16000": {
+          "argmax": 0.7586517834899901,
+          "collision": 0.7629342984925189,
+          "delta": 0.004282515002528853
+        },
+        "canonical": {
+          "argmax": 0.7647534867331034,
+          "collision": 0.7687474556314265,
+          "delta": 0.0039939688983231525
+        }
+      },
+      "outer": {
+        "outer1": {
+          "fresh8000": {
+            "oracle": {
+              "argmax": 0.7390329543999313,
+              "collision": 0.7435087569460654
+            },
+            "inferred": {
+              "argmax": 0.7257394704975317,
+              "collision": 0.7302434544551195
+            }
+          },
+          "fresh16000": {
+            "oracle": {
+              "argmax": 0.7372253135556884,
+              "collision": 0.7410235581139284
+            },
+            "inferred": {
+              "argmax": 0.7281527948997886,
+              "collision": 0.7331953891944509
+            }
+          },
+          "canonical": {
+            "oracle": {
+              "argmax": 0.7346342044715877,
+              "collision": 0.7406371612098385
+            },
+            "inferred": {
+              "argmax": 0.7306602564281711,
+              "collision": 0.7373806355520428
+            }
+          }
+        },
+        "outer2": {
+          "fresh8000": {
+            "oracle": {
+              "argmax": 0.7631589609420684,
+              "collision": 0.7647965622354793
+            },
+            "inferred": {
+              "argmax": 0.761616262538396,
+              "collision": 0.7641900047088753
+            }
+          },
+          "fresh16000": {
+            "oracle": {
+              "argmax": 0.7516327987950231,
+              "collision": 0.7542537354075153
+            },
+            "inferred": {
+              "argmax": 0.7672486782848398,
+              "collision": 0.7693462512550001
+            }
+          },
+          "canonical": {
+            "oracle": {
+              "argmax": 0.7576197798636237,
+              "collision": 0.7592590021758125
+            },
+            "inferred": {
+              "argmax": 0.75609266822325,
+              "collision": 0.7586461375276383
+            }
+          }
+        },
+        "outer3": {
+          "fresh8000": {
+            "oracle": {
+              "argmax": 0.7901589036583962,
+              "collision": 0.7950669926535429
+            },
+            "inferred": {
+              "argmax": 0.7905846568951654,
+              "collision": 0.796613874137618
+            }
+          },
+          "fresh16000": {
+            "oracle": {
+              "argmax": 0.79105355829003,
+              "collision": 0.7957526232458735
+            },
+            "inferred": {
+              "argmax": 0.7966072976137792,
+              "collision": 0.800998232228366
+            }
+          },
+          "canonical": {
+            "oracle": {
+              "argmax": 0.790848472635582,
+              "collision": 0.7958333181362823
+            },
+            "inferred": {
+              "argmax": 0.7993663487102807,
+              "collision": 0.8034243463306251
+            }
+          }
+        },
+        "outer4": {
+          "fresh8000": {
+            "oracle": {
+              "argmax": 0.7411166636069937,
+              "collision": 0.754546027865718
+            },
+            "inferred": {
+              "argmax": 0.738222725143298,
+              "collision": 0.7476676062496757
+            }
+          },
+          "fresh16000": {
+            "oracle": {
+              "argmax": 0.7378392060310814,
+              "collision": 0.7491867895885207
+            },
+            "inferred": {
+              "argmax": 0.7395324019364691,
+              "collision": 0.7487996801729951
+            }
+          },
+          "canonical": {
+            "oracle": {
+              "argmax": 0.7464939749541177,
+              "collision": 0.759119954915231
+            },
+            "inferred": {
+              "argmax": 0.7342001341190412,
+              "collision": 0.745772572990423
+            }
+          }
+        }
+      },
+      "outer_fresh8000_oracle": {
+        "mean": 0.7644795849252014,
+        "npass_4": 1
+      },
+      "outer_fresh16000_oracle": {
+        "mean": 0.7600541765889595,
+        "npass_4": 1
+      },
+      "outer_canonical_oracle": {
+        "mean": 0.763712359109291,
+        "npass_4": 1
+      },
+      "outer_fresh8000_inferred": {
+        "mean": 0.7596787348878221,
+        "npass_4": 1
+      },
+      "outer_fresh16000_inferred": {
+        "mean": 0.763084888212703,
+        "npass_4": 2
+      },
+      "outer_canonical_inferred": {
+        "mean": 0.7613059231001824,
+        "npass_4": 1
+      },
+      "in_blocks_ge_bar": 1,
+      "in_blocks_total": 3,
+      "outer_blocks_ge3of4": 0,
+      "outer_blocks_total": 2,
+      "outer_inferred_ge3of4": 0,
+      "stable": false,
+      "f1_delta_ok": true
+    },
+    "w0.2": {
+      "flips": 39,
+      "outer0_delta": 0.011131725417439675,
+      "in_fold": {
+        "fresh8000": {
+          "argmax": 0.7597734023303397,
+          "collision": 0.7698678023818954,
+          "delta": 0.010094400051555708
+        },
+        "fresh16000": {
+          "argmax": 0.7586517834899901,
+          "collision": 0.7692825780748958,
+          "delta": 0.010630794584905678
+        },
+        "canonical": {
+          "argmax": 0.7647534867331034,
+          "collision": 0.7739755587578043,
+          "delta": 0.009222072024700934
+        }
+      },
+      "outer": {
+        "outer1": {
+          "fresh8000": {
+            "oracle": {
+              "argmax": 0.7390329543999313,
+              "collision": 0.7484934428777299
+            },
+            "inferred": {
+              "argmax": 0.7257394704975317,
+              "collision": 0.7337328569435454
+            }
+          },
+          "fresh16000": {
+            "oracle": {
+              "argmax": 0.7372253135556884,
+              "collision": 0.7447490315932507
+            },
+            "inferred": {
+              "argmax": 0.7281527948997886,
+              "collision": 0.7364811942572168
+            }
+          },
+          "canonical": {
+            "oracle": {
+              "argmax": 0.7346342044715877,
+              "collision": 0.7424915494495093
+            },
+            "inferred": {
+              "argmax": 0.7306602564281711,
+              "collision": 0.7419719458174685
+            }
+          }
+        },
+        "outer2": {
+          "fresh8000": {
+            "oracle": {
+              "argmax": 0.7631589609420684,
+              "collision": 0.7733425972944681
+            },
+            "inferred": {
+              "argmax": 0.761616262538396,
+              "collision": 0.7733132807554051
+            }
+          },
+          "fresh16000": {
+            "oracle": {
+              "argmax": 0.7516327987950231,
+              "collision": 0.7614501635368478
+            },
+            "inferred": {
+              "argmax": 0.7672486782848398,
+              "collision": 0.7774167629883393
+            }
+          },
+          "canonical": {
+            "oracle": {
+              "argmax": 0.7576197798636237,
+              "collision": 0.7672058972967081
+            },
+            "inferred": {
+              "argmax": 0.75609266822325,
+              "collision": 0.7679113768264829
+            }
+          }
+        },
+        "outer3": {
+          "fresh8000": {
+            "oracle": {
+              "argmax": 0.7901589036583962,
+              "collision": 0.8016465710995045
+            },
+            "inferred": {
+              "argmax": 0.7905846568951654,
+              "collision": 0.8024890895304881
+            }
+          },
+          "fresh16000": {
+            "oracle": {
+              "argmax": 0.79105355829003,
+              "collision": 0.8030508003292067
+            },
+            "inferred": {
+              "argmax": 0.7966072976137792,
+              "collision": 0.8079915199948614
+            }
+          },
+          "canonical": {
+            "oracle": {
+              "argmax": 0.790848472635582,
+              "collision": 0.8038477552841159
+            },
+            "inferred": {
+              "argmax": 0.7993663487102807,
+              "collision": 0.8100448706977793
+            }
+          }
+        },
+        "outer4": {
+          "fresh8000": {
+            "oracle": {
+              "argmax": 0.7411166636069937,
+              "collision": 0.7625242289117614
+            },
+            "inferred": {
+              "argmax": 0.738222725143298,
+              "collision": 0.7555149986788696
+            }
+          },
+          "fresh16000": {
+            "oracle": {
+              "argmax": 0.7378392060310814,
+              "collision": 0.7587207279468501
+            },
+            "inferred": {
+              "argmax": 0.7395324019364691,
+              "collision": 0.7580714516709461
+            }
+          },
+          "canonical": {
+            "oracle": {
+              "argmax": 0.7464939749541177,
+              "collision": 0.7662476757952497
+            },
+            "inferred": {
+              "argmax": 0.7342001341190412,
+              "collision": 0.7526896019547865
+            }
+          }
+        }
+      },
+      "outer_fresh8000_oracle": {
+        "mean": 0.771501710045866,
+        "npass_4": 2
+      },
+      "outer_fresh16000_oracle": {
+        "mean": 0.7669926808515388,
+        "npass_4": 1
+      },
+      "outer_canonical_oracle": {
+        "mean": 0.7699482194563958,
+        "npass_4": 3
+      },
+      "outer_fresh8000_inferred": {
+        "mean": 0.766262556477077,
+        "npass_4": 2
+      },
+      "outer_fresh16000_inferred": {
+        "mean": 0.7699902322278409,
+        "npass_4": 2
+      },
+      "outer_canonical_inferred": {
+        "mean": 0.7681544488241293,
+        "npass_4": 2
+      },
+      "in_blocks_ge_bar": 3,
+      "in_blocks_total": 3,
+      "outer_blocks_ge3of4": 0,
+      "outer_blocks_total": 2,
+      "outer_inferred_ge3of4": 0,
+      "stable": false,
+      "f1_delta_ok": false
+    },
+    "w0.3": {
+      "flips": 70,
+      "outer0_delta": 0.012987012987012991,
+      "in_fold": {
+        "fresh8000": {
+          "argmax": 0.7597734023303397,
+          "collision": 0.7775608099451639,
+          "delta": 0.017787407614824113
+        },
+        "fresh16000": {
+          "argmax": 0.7586517834899901,
+          "collision": 0.776957335803508,
+          "delta": 0.018305552313517937
+        },
+        "canonical": {
+          "argmax": 0.7647534867331034,
+          "collision": 0.7800348392118842,
+          "delta": 0.015281352478780819
+        }
+      },
+      "outer": {
+        "outer1": {
+          "fresh8000": {
+            "oracle": {
+              "argmax": 0.7390329543999313,
+              "collision": 0.7551959350725244
+            },
+            "inferred": {
+              "argmax": 0.7257394704975317,
+              "collision": 0.7397336683647575
+            }
+          },
+          "fresh16000": {
+            "oracle": {
+              "argmax": 0.7372253135556884,
+              "collision": 0.7517990765461277
+            },
+            "inferred": {
+              "argmax": 0.7281527948997886,
+              "collision": 0.7436447244551756
+            }
+          },
+          "canonical": {
+            "oracle": {
+              "argmax": 0.7346342044715877,
+              "collision": 0.7484650087116864
+            },
+            "inferred": {
+              "argmax": 0.7306602564281711,
+              "collision": 0.7493037478959387
+            }
+          }
+        },
+        "outer2": {
+          "fresh8000": {
+            "oracle": {
+              "argmax": 0.7631589609420684,
+              "collision": 0.7841776083822365
+            },
+            "inferred": {
+              "argmax": 0.761616262538396,
+              "collision": 0.7852092566923391
+            }
+          },
+          "fresh16000": {
+            "oracle": {
+              "argmax": 0.7516327987950231,
+              "collision": 0.7700061070731166
+            },
+            "inferred": {
+              "argmax": 0.7672486782848398,
+              "collision": 0.7896052690331182
+            }
+          },
+          "canonical": {
+            "oracle": {
+              "argmax": 0.7576197798636237,
+              "collision": 0.7774106790792126
+            },
+            "inferred": {
+              "argmax": 0.75609266822325,
+              "collision": 0.7805872143055717
+            }
+          }
+        },
+        "outer3": {
+          "fresh8000": {
+            "oracle": {
+              "argmax": 0.7901589036583962,
+              "collision": 0.8075198032772136
+            },
+            "inferred": {
+              "argmax": 0.7905846568951654,
+              "collision": 0.8051034141593558
+            }
+          },
+          "fresh16000": {
+            "oracle": {
+              "argmax": 0.79105355829003,
+              "collision": 0.8113022838653297
+            },
+            "inferred": {
+              "argmax": 0.7966072976137792,
+              "collision": 0.8118654104075079
+            }
+          },
+          "canonical": {
+            "oracle": {
+              "argmax": 0.790848472635582,
+              "collision": 0.8109452112369833
+            },
+            "inferred": {
+              "argmax": 0.7993663487102807,
+              "collision": 0.8144149093671822
+            }
+          }
+        },
+        "outer4": {
+          "fresh8000": {
+            "oracle": {
+              "argmax": 0.7411166636069937,
+              "collision": 0.7752195262147105
+            },
+            "inferred": {
+              "argmax": 0.738222725143298,
+              "collision": 0.7663548322975023
+            }
+          },
+          "fresh16000": {
+            "oracle": {
+              "argmax": 0.7378392060310814,
+              "collision": 0.7709671119605249
+            },
+            "inferred": {
+              "argmax": 0.7395324019364691,
+              "collision": 0.7670242051537051
+            }
+          },
+          "canonical": {
+            "oracle": {
+              "argmax": 0.7464939749541177,
+              "collision": 0.7781727652294346
+            },
+            "inferred": {
+              "argmax": 0.7342001341190412,
+              "collision": 0.7636976122190774
+            }
+          }
+        }
+      },
+      "outer_fresh8000_oracle": {
+        "mean": 0.7805282182366712,
+        "npass_4": 3
+      },
+      "outer_fresh16000_oracle": {
+        "mean": 0.7760186448612747,
+        "npass_4": 3
+      },
+      "outer_canonical_oracle": {
+        "mean": 0.7787484160643292,
+        "npass_4": 3
+      },
+      "outer_fresh8000_inferred": {
+        "mean": 0.7741002928784887,
+        "npass_4": 3
+      },
+      "outer_fresh16000_inferred": {
+        "mean": 0.7780349022623767,
+        "npass_4": 3
+      },
+      "outer_canonical_inferred": {
+        "mean": 0.7770008709469425,
+        "npass_4": 2
+      },
+      "in_blocks_ge_bar": 3,
+      "in_blocks_total": 3,
+      "outer_blocks_ge3of4": 2,
+      "outer_blocks_total": 2,
+      "outer_inferred_ge3of4": 2,
+      "stable": true,
+      "f1_delta_ok": false
+    },
+    "w0.5": {
+      "flips": 113,
+      "outer0_delta": 0.016697588126159624,
+      "in_fold": {
+        "fresh8000": {
+          "argmax": 0.7597734023303397,
+          "collision": 0.7859642141453858,
+          "delta": 0.02619081181504601
+        },
+        "fresh16000": {
+          "argmax": 0.7586517834899901,
+          "collision": 0.7878032430755605,
+          "delta": 0.029151459585570416
+        },
+        "canonical": {
+          "argmax": 0.7647534867331034,
+          "collision": 0.7889691486416746,
+          "delta": 0.024215661908571162
+        }
+      },
+      "outer": {
+        "outer1": {
+          "fresh8000": {
+            "oracle": {
+              "argmax": 0.7390329543999313,
+              "collision": 0.7657436307132807
+            },
+            "inferred": {
+              "argmax": 0.7257394704975317,
+              "collision": 0.7493906140719387
+            }
+          },
+          "fresh16000": {
+            "oracle": {
+              "argmax": 0.7372253135556884,
+              "collision": 0.7621865170040817
+            },
+            "inferred": {
+              "argmax": 0.7281527948997886,
+              "collision": 0.7520577536570183
+            }
+          },
+          "canonical": {
+            "oracle": {
+              "argmax": 0.7346342044715877,
+              "collision": 0.7571574087567213
+            },
+            "inferred": {
+              "argmax": 0.7306602564281711,
+              "collision": 0.7630624018566549
+            }
+          }
+        },
+        "outer2": {
+          "fresh8000": {
+            "oracle": {
+              "argmax": 0.7631589609420684,
+              "collision": 0.8026612485173203
+            },
+            "inferred": {
+              "argmax": 0.761616262538396,
+              "collision": 0.8027016475288822
+            }
+          },
+          "fresh16000": {
+            "oracle": {
+              "argmax": 0.7516327987950231,
+              "collision": 0.7880771104310569
+            },
+            "inferred": {
+              "argmax": 0.7672486782848398,
+              "collision": 0.8080125465195549
+            }
+          },
+          "canonical": {
+            "oracle": {
+              "argmax": 0.7576197798636237,
+              "collision": 0.797370105992339
+            },
+            "inferred": {
+              "argmax": 0.75609266822325,
+              "collision": 0.7998825376866603
+            }
+          }
+        },
+        "outer3": {
+          "fresh8000": {
+            "oracle": {
+              "argmax": 0.7901589036583962,
+              "collision": 0.8165333198890088
+            },
+            "inferred": {
+              "argmax": 0.7905846568951654,
+              "collision": 0.812988930923932
+            }
+          },
+          "fresh16000": {
+            "oracle": {
+              "argmax": 0.79105355829003,
+              "collision": 0.8193747527716104
+            },
+            "inferred": {
+              "argmax": 0.7966072976137792,
+              "collision": 0.8198707495874507
+            }
+          },
+          "canonical": {
+            "oracle": {
+              "argmax": 0.790848472635582,
+              "collision": 0.8226563551129363
+            },
+            "inferred": {
+              "argmax": 0.7993663487102807,
+              "collision": 0.822012751021205
+            }
+          }
+        },
+        "outer4": {
+          "fresh8000": {
+            "oracle": {
+              "argmax": 0.7411166636069937,
+              "collision": 0.7841533862170447
+            },
+            "inferred": {
+              "argmax": 0.738222725143298,
+              "collision": 0.7764535931198289
+            }
+          },
+          "fresh16000": {
+            "oracle": {
+              "argmax": 0.7378392060310814,
+              "collision": 0.7789545870069672
+            },
+            "inferred": {
+              "argmax": 0.7395324019364691,
+              "collision": 0.7762151232744254
+            }
+          },
+          "canonical": {
+            "oracle": {
+              "argmax": 0.7464939749541177,
+              "collision": 0.7889811054926232
+            },
+            "inferred": {
+              "argmax": 0.7342001341190412,
+              "collision": 0.7697742366622574
+            }
+          }
+        }
+      },
+      "outer_fresh8000_oracle": {
+        "mean": 0.7922728963341636,
+        "npass_4": 4
+      },
+      "outer_fresh16000_oracle": {
+        "mean": 0.787148241803429,
+        "npass_4": 3
+      },
+      "outer_canonical_oracle": {
+        "mean": 0.791541243838655,
+        "npass_4": 3
+      },
+      "outer_fresh8000_inferred": {
+        "mean": 0.7853836964111455,
+        "npass_4": 3
+      },
+      "outer_fresh16000_inferred": {
+        "mean": 0.7890390432596123,
+        "npass_4": 3
+      },
+      "outer_canonical_inferred": {
+        "mean": 0.7886829818066944,
+        "npass_4": 3
+      },
+      "in_blocks_ge_bar": 3,
+      "in_blocks_total": 3,
+      "outer_blocks_ge3of4": 2,
+      "outer_blocks_total": 2,
+      "outer_inferred_ge3of4": 2,
+      "stable": true,
+      "f1_delta_ok": false
+    }
+  },
+  "winners": [],
+  "elapsed_s": 197.7
+}

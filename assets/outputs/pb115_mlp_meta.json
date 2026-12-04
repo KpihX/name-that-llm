@@ -1,0 +1,27 @@
+{
+  "config": {
+    "hidden_layer_sizes": [
+      128,
+      64
+    ],
+    "activation": "relu",
+    "alpha": 1.0,
+    "learning_rate_init": 0.001,
+    "max_iter": 300,
+    "early_stopping": true,
+    "validation_fraction": 0.15,
+    "random_state": 42
+  },
+  "guard": {
+    "signal": "pb115_mlp",
+    "outer0": 0.24489795918367346,
+    "corr": 0.3604755668753157,
+    "gate": 0.7483123253352267,
+    "baseline": 0.7436545527933395,
+    "gain": 0.004657772541887262,
+    "F1": true,
+    "F2": true,
+    "F3": false,
+    "all_guards_pass": false
+  }
+}

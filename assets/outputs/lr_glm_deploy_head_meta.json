@@ -1,0 +1,6 @@
+{
+  "head_path": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/nbs/lr_glm_deploy_head.json",
+  "bytes": 67125,
+  "in_sample_argmax_acc": 0.3178955168580956,
+  "note": "in-sample only; leak-free estimate is fold-held gate 0.7558867746751478"
+}

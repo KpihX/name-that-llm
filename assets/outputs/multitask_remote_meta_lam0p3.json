@@ -1,0 +1,85 @@
+{
+  "script": "517_multitask_family.py",
+  "model": "/tmp/ntl/multitask/model",
+  "host": "baudroie",
+  "lamb": 0.3,
+  "config": {
+    "epochs": 2,
+    "batch": 8,
+    "lr": 2e-05,
+    "max_len": 288,
+    "ridge_lam": 1.0,
+    "seed": 517,
+    "bf16": true,
+    "vram_cap_fraction": 0.7
+  },
+  "objective": "loss = CE_main(18-way) + lambda * CE_aux(6-way family); cooperative multi-task, NO gradient reversal",
+  "families": [
+    "claude",
+    "gemini",
+    "glm",
+    "gpt",
+    "kimi",
+    "qwen"
+  ],
+  "readout": "label-free k=100 inferred-group centering + balanced ridge, fit on folds != f only",
+  "classes": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "folds": {
+    "0": {
+      "n_fit": 2159,
+      "n_eval": 540,
+      "held_argmax_ba": 0.26666666666666666,
+      "peak_vram_gib": 5.662,
+      "epochs": 2
+    },
+    "1": {
+      "n_fit": 2159,
+      "n_eval": 540,
+      "held_argmax_ba": 0.2814814814814815,
+      "peak_vram_gib": 5.645,
+      "epochs": 2
+    },
+    "2": {
+      "n_fit": 2159,
+      "n_eval": 540,
+      "held_argmax_ba": 0.24814814814814815,
+      "peak_vram_gib": 5.646,
+      "epochs": 2
+    },
+    "3": {
+      "n_fit": 2160,
+      "n_eval": 539,
+      "held_argmax_ba": 0.23376623376623376,
+      "peak_vram_gib": 5.646,
+      "epochs": 2
+    },
+    "4": {
+      "n_fit": 2159,
+      "n_eval": 540,
+      "held_argmax_ba": 0.26296296296296295,
+      "peak_vram_gib": 5.651,
+      "epochs": 2
+    }
+  },
+  "full_argmax_ba": 0.25861430159318266,
+  "elapsed_s": 1410.1
+}

@@ -1,0 +1,1971 @@
+{
+  "script": "tmp/57_abdullah_holdout.py",
+  "goal": "Does adding abdullah fresh hard-class passages lift holdout BA above 0.595083?",
+  "timestamp_utc": "2026-11-18T23:43:54Z",
+  "holdout": {
+    "rows": 539,
+    "prompts": 30,
+    "prompt_ids": [
+      "p000",
+      "p002",
+      "p003",
+      "p004",
+      "p020",
+      "p024",
+      "p025",
+      "p027",
+      "p033",
+      "p037",
+      "p070",
+      "p078",
+      "p079",
+      "p081",
+      "p082",
+      "p085",
+      "p087",
+      "p090",
+      "p091",
+      "p105",
+      "p111",
+      "p120",
+      "p123",
+      "p124",
+      "p125",
+      "p126",
+      "p129",
+      "p130",
+      "p134",
+      "p143"
+    ],
+    "leak_free": true,
+    "note": "30 prompt-disjoint official rows; never fit/tuned on"
+  },
+  "train": {
+    "with_abdullah_rows": 2578,
+    "official_fit_rows": 2160,
+    "abdullah_kept_rows": 418,
+    "control_official_only_rows": 2160
+  },
+  "protocol": {
+    "char": "char lowercase=False 3-5 250k w1.0",
+    "word": "1-3 180k w0.7",
+    "shape": "X/x char 2-6 60k w0.5",
+    "function": "CONTENT word 1-3 50k w0.5",
+    "sublinear_tf": true,
+    "min_df": 2,
+    "word_pattern": "(?u)\\b\\w+\\b|[^\\w\\s]",
+    "svc": "LinearSVC(C=0.5, balanced, max_iter=5000, dual=True)",
+    "decision_to_prob": "softmax"
+  },
+  "dedup_audit": {
+    "raw_rows": 14763,
+    "bad_label_dropped": 0,
+    "drop_counts_by_reason": {
+      "holdout_exact": 0,
+      "holdout_normonly": 0,
+      "official_exact": 0,
+      "official_normonly": 0,
+      "matched_clean_exact": 832,
+      "matched_clean_normonly": 0,
+      "open_pool_exact": 14314,
+      "open_pool_normonly": 0,
+      "external_exact": 0,
+      "external_normonly": 0
+    },
+    "total_dropped_union": 14345,
+    "intra_abdullah_dedup_dropped": 0,
+    "final_kept_rows": 418,
+    "label_counts_raw": {
+      "gpt-5.6-luna": 2191,
+      "gpt-5.5": 1252,
+      "gpt-5.6-terra": 1252,
+      "gpt-5.6-sol": 1219,
+      "claude-opus-4-8": 1000,
+      "claude-sonnet-5": 1000,
+      "glm-5.3-flash": 1000,
+      "claude-fable-5": 999,
+      "claude-opus-5": 999,
+      "claude-opus-4-6": 997,
+      "glm-5.3": 982,
+      "gemini-3.8-flash": 898,
+      "gpt-6-astra": 355,
+      "gemini-3.6-flash": 319,
+      "gemini-3.7-flash": 160,
+      "gemini-3.1-pro-preview": 140
+    },
+    "label_counts_kept": {
+      "gemini-3.7-flash": 160,
+      "gemini-3.8-flash": 63,
+      "claude-opus-4-6": 46,
+      "claude-sonnet-5": 29,
+      "gemini-3.6-flash": 24,
+      "glm-5.3": 21,
+      "gpt-5.6-luna": 18,
+      "glm-5.3-flash": 18,
+      "claude-opus-4-8": 11,
+      "claude-opus-5": 11,
+      "claude-fable-5": 10,
+      "gemini-3.1-pro-preview": 4,
+      "gpt-6-astra": 2,
+      "gpt-5.5": 1
+    },
+    "hard_label_counts_kept": {
+      "gemini-3.7-flash": 160,
+      "kimi-k3": 0,
+      "glm-5.3": 21,
+      "glm-5.3-flash": 18
+    },
+    "by_source_kept": {
+      "fal_paid": 208,
+      "claude": 107,
+      "gen": 103
+    }
+  },
+  "readout_meta": {
+    "abdullah": {
+      "convergence_warnings": [],
+      "runtime_s": 24.06061363220215,
+      "n_train": 2578
+    }
+  },
+  "results": [
+    {
+      "tag": "abdullah_svc_argmax/hungarian",
+      "argmax_ba": 0.3446998722860792,
+      "hungarian_ba": 0.4227969348659004,
+      "delta": 0.07809706257982124,
+      "delta_vs_best": -0.1722860651340996,
+      "ge_target": false,
+      "hard_recall_argmax": {
+        "gemini-3.7-flash": 0.6333333333333333,
+        "kimi-k3": 0.16666666666666666,
+        "glm-5.3": 0.2,
+        "glm-5.3-flash": 0.26666666666666666
+      },
+      "hard_recall_hungarian": {
+        "gemini-3.7-flash": 0.36666666666666664,
+        "kimi-k3": 0.4,
+        "glm-5.3": 0.2,
+        "glm-5.3-flash": 0.23333333333333334
+      },
+      "per_class": {
+        "claude-fable-5": {
+          "support": 29,
+          "correct": 9,
+          "recall": 0.3103448275862069
+        },
+        "claude-opus-4-6": {
+          "support": 30,
+          "correct": 20,
+          "recall": 0.6666666666666666
+        },
+        "claude-opus-4-8": {
+          "support": 30,
+          "correct": 10,
+          "recall": 0.3333333333333333
+        },
+        "claude-opus-5": {
+          "support": 30,
+          "correct": 19,
+          "recall": 0.6333333333333333
+        },
+        "claude-sonnet-5": {
+          "support": 30,
+          "correct": 15,
+          "recall": 0.5
+        },
+        "gemini-3.1-pro-preview": {
+          "support": 30,
+          "correct": 24,
+          "recall": 0.8
+        },
+        "gemini-3.6-flash": {
+          "support": 30,
+          "correct": 15,
+          "recall": 0.5
+        },
+        "gemini-3.7-flash": {
+          "support": 30,
+          "correct": 11,
+          "recall": 0.36666666666666664
+        },
+        "gemini-3.8-flash": {
+          "support": 30,
+          "correct": 12,
+          "recall": 0.4
+        },
+        "glm-5.3": {
+          "support": 30,
+          "correct": 6,
+          "recall": 0.2
+        },
+        "glm-5.3-flash": {
+          "support": 30,
+          "correct": 7,
+          "recall": 0.23333333333333334
+        },
+        "gpt-5.5": {
+          "support": 30,
+          "correct": 13,
+          "recall": 0.43333333333333335
+        },
+        "gpt-5.6-luna": {
+          "support": 30,
+          "correct": 11,
+          "recall": 0.36666666666666664
+        },
+        "gpt-5.6-sol": {
+          "support": 30,
+          "correct": 6,
+          "recall": 0.2
+        },
+        "gpt-5.6-terra": {
+          "support": 30,
+          "correct": 4,
+          "recall": 0.13333333333333333
+        },
+        "gpt-6-astra": {
+          "support": 30,
+          "correct": 19,
+          "recall": 0.6333333333333333
+        },
+        "kimi-k3": {
+          "support": 30,
+          "correct": 12,
+          "recall": 0.4
+        },
+        "qwen3.8-max": {
+          "support": 30,
+          "correct": 15,
+          "recall": 0.5
+        }
+      }
+    },
+    {
+      "tag": "official_only_svc_CONTROL",
+      "argmax_ba": 0.3632822477650064,
+      "hungarian_ba": 0.4042784163473819,
+      "delta": 0.04099616858237548,
+      "delta_vs_best": -0.19080458365261815,
+      "ge_target": false,
+      "hard_recall_argmax": {
+        "gemini-3.7-flash": 0.6,
+        "kimi-k3": 0.16666666666666666,
+        "glm-5.3": 0.13333333333333333,
+        "glm-5.3-flash": 0.23333333333333334
+      },
+      "hard_recall_hungarian": {
+        "gemini-3.7-flash": 0.3,
+        "kimi-k3": 0.4,
+        "glm-5.3": 0.2,
+        "glm-5.3-flash": 0.26666666666666666
+      },
+      "per_class": {
+        "claude-fable-5": {
+          "support": 29,
+          "correct": 9,
+          "recall": 0.3103448275862069
+        },
+        "claude-opus-4-6": {
+          "support": 30,
+          "correct": 21,
+          "recall": 0.7
+        },
+        "claude-opus-4-8": {
+          "support": 30,
+          "correct": 9,
+          "recall": 0.3
+        },
+        "claude-opus-5": {
+          "support": 30,
+          "correct": 18,
+          "recall": 0.6
+        },
+        "claude-sonnet-5": {
+          "support": 30,
+          "correct": 17,
+          "recall": 0.5666666666666667
+        },
+        "gemini-3.1-pro-preview": {
+          "support": 30,
+          "correct": 22,
+          "recall": 0.7333333333333333
+        },
+        "gemini-3.6-flash": {
+          "support": 30,
+          "correct": 16,
+          "recall": 0.5333333333333333
+        },
+        "gemini-3.7-flash": {
+          "support": 30,
+          "correct": 9,
+          "recall": 0.3
+        },
+        "gemini-3.8-flash": {
+          "support": 30,
+          "correct": 10,
+          "recall": 0.3333333333333333
+        },
+        "glm-5.3": {
+          "support": 30,
+          "correct": 6,
+          "recall": 0.2
+        },
+        "glm-5.3-flash": {
+          "support": 30,
+          "correct": 8,
+          "recall": 0.26666666666666666
+        },
+        "gpt-5.5": {
+          "support": 30,
+          "correct": 12,
+          "recall": 0.4
+        },
+        "gpt-5.6-luna": {
+          "support": 30,
+          "correct": 7,
+          "recall": 0.23333333333333334
+        },
+        "gpt-5.6-sol": {
+          "support": 30,
+          "correct": 7,
+          "recall": 0.23333333333333334
+        },
+        "gpt-5.6-terra": {
+          "support": 30,
+          "correct": 4,
+          "recall": 0.13333333333333333
+        },
+        "gpt-6-astra": {
+          "support": 30,
+          "correct": 18,
+          "recall": 0.6
+        },
+        "kimi-k3": {
+          "support": 30,
+          "correct": 12,
+          "recall": 0.4
+        },
+        "qwen3.8-max": {
+          "support": 30,
+          "correct": 13,
+          "recall": 0.43333333333333335
+        }
+      }
+    },
+    {
+      "tag": "exp56_anchor 0.7Pe+0.3Pcent (NO abdullah)",
+      "argmax_ba": 0.5061941251596422,
+      "hungarian_ba": 0.5950830140485313,
+      "delta": 0.08888888888888902,
+      "delta_vs_best": 1.4048531227217609e-08,
+      "ge_target": false,
+      "hard_recall_argmax": {
+        "gemini-3.7-flash": 0.4,
+        "kimi-k3": 0.4666666666666667,
+        "glm-5.3": 0.36666666666666664,
+        "glm-5.3-flash": 0.23333333333333334
+      },
+      "hard_recall_hungarian": {
+        "gemini-3.7-flash": 0.5,
+        "kimi-k3": 0.5333333333333333,
+        "glm-5.3": 0.36666666666666664,
+        "glm-5.3-flash": 0.4
+      },
+      "per_class": {
+        "claude-fable-5": {
+          "support": 29,
+          "correct": 10,
+          "recall": 0.3448275862068966
+        },
+        "claude-opus-4-6": {
+          "support": 30,
+          "correct": 26,
+          "recall": 0.8666666666666667
+        },
+        "claude-opus-4-8": {
+          "support": 30,
+          "correct": 20,
+          "recall": 0.6666666666666666
+        },
+        "claude-opus-5": {
+          "support": 30,
+          "correct": 26,
+          "recall": 0.8666666666666667
+        },
+        "claude-sonnet-5": {
+          "support": 30,
+          "correct": 21,
+          "recall": 0.7
+        },
+        "gemini-3.1-pro-preview": {
+          "support": 30,
+          "correct": 27,
+          "recall": 0.9
+        },
+        "gemini-3.6-flash": {
+          "support": 30,
+          "correct": 22,
+          "recall": 0.7333333333333333
+        },
+        "gemini-3.7-flash": {
+          "support": 30,
+          "correct": 15,
+          "recall": 0.5
+        },
+        "gemini-3.8-flash": {
+          "support": 30,
+          "correct": 18,
+          "recall": 0.6
+        },
+        "glm-5.3": {
+          "support": 30,
+          "correct": 11,
+          "recall": 0.36666666666666664
+        },
+        "glm-5.3-flash": {
+          "support": 30,
+          "correct": 12,
+          "recall": 0.4
+        },
+        "gpt-5.5": {
+          "support": 30,
+          "correct": 21,
+          "recall": 0.7
+        },
+        "gpt-5.6-luna": {
+          "support": 30,
+          "correct": 20,
+          "recall": 0.6666666666666666
+        },
+        "gpt-5.6-sol": {
+          "support": 30,
+          "correct": 10,
+          "recall": 0.3333333333333333
+        },
+        "gpt-5.6-terra": {
+          "support": 30,
+          "correct": 9,
+          "recall": 0.3
+        },
+        "gpt-6-astra": {
+          "support": 30,
+          "correct": 20,
+          "recall": 0.6666666666666666
+        },
+        "kimi-k3": {
+          "support": 30,
+          "correct": 16,
+          "recall": 0.5333333333333333
+        },
+        "qwen3.8-max": {
+          "support": 30,
+          "correct": 17,
+          "recall": 0.5666666666666667
+        }
+      }
+    },
+    {
+      "tag": "anchor robust-Hungarian (NO abdullah)",
+      "argmax_ba": 0.5061941251596422,
+      "hungarian_ba": 0.598786717752235,
+      "delta": 0.09259259259259278,
+      "delta_vs_best": 0.0037037177522349918,
+      "ge_target": false,
+      "hard_recall_argmax": {
+        "gemini-3.7-flash": 0.4,
+        "kimi-k3": 0.4666666666666667,
+        "glm-5.3": 0.36666666666666664,
+        "glm-5.3-flash": 0.23333333333333334
+      },
+      "hard_recall_hungarian": {
+        "gemini-3.7-flash": 0.5,
+        "kimi-k3": 0.5333333333333333,
+        "glm-5.3": 0.36666666666666664,
+        "glm-5.3-flash": 0.4
+      },
+      "per_class": {
+        "claude-fable-5": {
+          "support": 29,
+          "correct": 10,
+          "recall": 0.3448275862068966
+        },
+        "claude-opus-4-6": {
+          "support": 30,
+          "correct": 26,
+          "recall": 0.8666666666666667
+        },
+        "claude-opus-4-8": {
+          "support": 30,
+          "correct": 20,
+          "recall": 0.6666666666666666
+        },
+        "claude-opus-5": {
+          "support": 30,
+          "correct": 26,
+          "recall": 0.8666666666666667
+        },
+        "claude-sonnet-5": {
+          "support": 30,
+          "correct": 20,
+          "recall": 0.6666666666666666
+        },
+        "gemini-3.1-pro-preview": {
+          "support": 30,
+          "correct": 27,
+          "recall": 0.9
+        },
+        "gemini-3.6-flash": {
+          "support": 30,
+          "correct": 22,
+          "recall": 0.7333333333333333
+        },
+        "gemini-3.7-flash": {
+          "support": 30,
+          "correct": 15,
+          "recall": 0.5
+        },
+        "gemini-3.8-flash": {
+          "support": 30,
+          "correct": 18,
+          "recall": 0.6
+        },
+        "glm-5.3": {
+          "support": 30,
+          "correct": 11,
+          "recall": 0.36666666666666664
+        },
+        "glm-5.3-flash": {
+          "support": 30,
+          "correct": 12,
+          "recall": 0.4
+        },
+        "gpt-5.5": {
+          "support": 30,
+          "correct": 21,
+          "recall": 0.7
+        },
+        "gpt-5.6-luna": {
+          "support": 30,
+          "correct": 20,
+          "recall": 0.6666666666666666
+        },
+        "gpt-5.6-sol": {
+          "support": 30,
+          "correct": 11,
+          "recall": 0.36666666666666664
+        },
+        "gpt-5.6-terra": {
+          "support": 30,
+          "correct": 10,
+          "recall": 0.3333333333333333
+        },
+        "gpt-6-astra": {
+          "support": 30,
+          "correct": 20,
+          "recall": 0.6666666666666666
+        },
+        "kimi-k3": {
+          "support": 30,
+          "correct": 16,
+          "recall": 0.5333333333333333
+        },
+        "qwen3.8-max": {
+          "support": 30,
+          "correct": 18,
+          "recall": 0.6
+        }
+      }
+    },
+    {
+      "tag": "blend ensemble+abdullah w=0.2",
+      "argmax_ba": 0.5043422733077905,
+      "hungarian_ba": 0.5822477650063855,
+      "delta": 0.07790549169859506,
+      "delta_vs_best": -0.012835234993614497,
+      "ge_target": false,
+      "hard_recall_argmax": {
+        "gemini-3.7-flash": 0.03333333333333333,
+        "kimi-k3": 0.13333333333333333,
+        "glm-5.3": 0.23333333333333334,
+        "glm-5.3-flash": 0.4
+      },
+      "hard_recall_hungarian": {
+        "gemini-3.7-flash": 0.5,
+        "kimi-k3": 0.23333333333333334,
+        "glm-5.3": 0.36666666666666664,
+        "glm-5.3-flash": 0.36666666666666664
+      },
+      "per_class": {
+        "claude-fable-5": {
+          "support": 29,
+          "correct": 12,
+          "recall": 0.41379310344827586
+        },
+        "claude-opus-4-6": {
+          "support": 30,
+          "correct": 27,
+          "recall": 0.9
+        },
+        "claude-opus-4-8": {
+          "support": 30,
+          "correct": 21,
+          "recall": 0.7
+        },
+        "claude-opus-5": {
+          "support": 30,
+          "correct": 24,
+          "recall": 0.8
+        },
+        "claude-sonnet-5": {
+          "support": 30,
+          "correct": 21,
+          "recall": 0.7
+        },
+        "gemini-3.1-pro-preview": {
+          "support": 30,
+          "correct": 28,
+          "recall": 0.9333333333333333
+        },
+        "gemini-3.6-flash": {
+          "support": 30,
+          "correct": 25,
+          "recall": 0.8333333333333334
+        },
+        "gemini-3.7-flash": {
+          "support": 30,
+          "correct": 15,
+          "recall": 0.5
+        },
+        "gemini-3.8-flash": {
+          "support": 30,
+          "correct": 18,
+          "recall": 0.6
+        },
+        "glm-5.3": {
+          "support": 30,
+          "correct": 11,
+          "recall": 0.36666666666666664
+        },
+        "glm-5.3-flash": {
+          "support": 30,
+          "correct": 11,
+          "recall": 0.36666666666666664
+        },
+        "gpt-5.5": {
+          "support": 30,
+          "correct": 17,
+          "recall": 0.5666666666666667
+        },
+        "gpt-5.6-luna": {
+          "support": 30,
+          "correct": 15,
+          "recall": 0.5
+        },
+        "gpt-5.6-sol": {
+          "support": 30,
+          "correct": 12,
+          "recall": 0.4
+        },
+        "gpt-5.6-terra": {
+          "support": 30,
+          "correct": 10,
+          "recall": 0.3333333333333333
+        },
+        "gpt-6-astra": {
+          "support": 30,
+          "correct": 18,
+          "recall": 0.6
+        },
+        "kimi-k3": {
+          "support": 30,
+          "correct": 7,
+          "recall": 0.23333333333333334
+        },
+        "qwen3.8-max": {
+          "support": 30,
+          "correct": 22,
+          "recall": 0.7333333333333333
+        }
+      }
+    },
+    {
+      "tag": "blend ensemble+abdullah w=0.3",
+      "argmax_ba": 0.5024904214559387,
+      "hungarian_ba": 0.5747765006385696,
+      "delta": 0.07228607918263086,
+      "delta_vs_best": -0.020306499361430475,
+      "ge_target": false,
+      "hard_recall_argmax": {
+        "gemini-3.7-flash": 0.03333333333333333,
+        "kimi-k3": 0.13333333333333333,
+        "glm-5.3": 0.23333333333333334,
+        "glm-5.3-flash": 0.36666666666666664
+      },
+      "hard_recall_hungarian": {
+        "gemini-3.7-flash": 0.4666666666666667,
+        "kimi-k3": 0.23333333333333334,
+        "glm-5.3": 0.36666666666666664,
+        "glm-5.3-flash": 0.36666666666666664
+      },
+      "per_class": {
+        "claude-fable-5": {
+          "support": 29,
+          "correct": 11,
+          "recall": 0.3793103448275862
+        },
+        "claude-opus-4-6": {
+          "support": 30,
+          "correct": 27,
+          "recall": 0.9
+        },
+        "claude-opus-4-8": {
+          "support": 30,
+          "correct": 21,
+          "recall": 0.7
+        },
+        "claude-opus-5": {
+          "support": 30,
+          "correct": 24,
+          "recall": 0.8
+        },
+        "claude-sonnet-5": {
+          "support": 30,
+          "correct": 21,
+          "recall": 0.7
+        },
+        "gemini-3.1-pro-preview": {
+          "support": 30,
+          "correct": 28,
+          "recall": 0.9333333333333333
+        },
+        "gemini-3.6-flash": {
+          "support": 30,
+          "correct": 25,
+          "recall": 0.8333333333333334
+        },
+        "gemini-3.7-flash": {
+          "support": 30,
+          "correct": 14,
+          "recall": 0.4666666666666667
+        },
+        "gemini-3.8-flash": {
+          "support": 30,
+          "correct": 17,
+          "recall": 0.5666666666666667
+        },
+        "glm-5.3": {
+          "support": 30,
+          "correct": 11,
+          "recall": 0.36666666666666664
+        },
+        "glm-5.3-flash": {
+          "support": 30,
+          "correct": 11,
+          "recall": 0.36666666666666664
+        },
+        "gpt-5.5": {
+          "support": 30,
+          "correct": 16,
+          "recall": 0.5333333333333333
+        },
+        "gpt-5.6-luna": {
+          "support": 30,
+          "correct": 15,
+          "recall": 0.5
+        },
+        "gpt-5.6-sol": {
+          "support": 30,
+          "correct": 12,
+          "recall": 0.4
+        },
+        "gpt-5.6-terra": {
+          "support": 30,
+          "correct": 10,
+          "recall": 0.3333333333333333
+        },
+        "gpt-6-astra": {
+          "support": 30,
+          "correct": 18,
+          "recall": 0.6
+        },
+        "kimi-k3": {
+          "support": 30,
+          "correct": 7,
+          "recall": 0.23333333333333334
+        },
+        "qwen3.8-max": {
+          "support": 30,
+          "correct": 22,
+          "recall": 0.7333333333333333
+        }
+      }
+    },
+    {
+      "tag": "blend ensemble+abdullah w=0.5",
+      "argmax_ba": 0.48026819923371644,
+      "hungarian_ba": 0.5765006385696041,
+      "delta": 0.09623243933588765,
+      "delta_vs_best": -0.018582361430395933,
+      "ge_target": false,
+      "hard_recall_argmax": {
+        "gemini-3.7-flash": 0.03333333333333333,
+        "kimi-k3": 0.13333333333333333,
+        "glm-5.3": 0.23333333333333334,
+        "glm-5.3-flash": 0.3333333333333333
+      },
+      "hard_recall_hungarian": {
+        "gemini-3.7-flash": 0.4666666666666667,
+        "kimi-k3": 0.26666666666666666,
+        "glm-5.3": 0.36666666666666664,
+        "glm-5.3-flash": 0.36666666666666664
+      },
+      "per_class": {
+        "claude-fable-5": {
+          "support": 29,
+          "correct": 9,
+          "recall": 0.3103448275862069
+        },
+        "claude-opus-4-6": {
+          "support": 30,
+          "correct": 26,
+          "recall": 0.8666666666666667
+        },
+        "claude-opus-4-8": {
+          "support": 30,
+          "correct": 23,
+          "recall": 0.7666666666666667
+        },
+        "claude-opus-5": {
+          "support": 30,
+          "correct": 24,
+          "recall": 0.8
+        },
+        "claude-sonnet-5": {
+          "support": 30,
+          "correct": 21,
+          "recall": 0.7
+        },
+        "gemini-3.1-pro-preview": {
+          "support": 30,
+          "correct": 28,
+          "recall": 0.9333333333333333
+        },
+        "gemini-3.6-flash": {
+          "support": 30,
+          "correct": 24,
+          "recall": 0.8
+        },
+        "gemini-3.7-flash": {
+          "support": 30,
+          "correct": 14,
+          "recall": 0.4666666666666667
+        },
+        "gemini-3.8-flash": {
+          "support": 30,
+          "correct": 15,
+          "recall": 0.5
+        },
+        "glm-5.3": {
+          "support": 30,
+          "correct": 11,
+          "recall": 0.36666666666666664
+        },
+        "glm-5.3-flash": {
+          "support": 30,
+          "correct": 11,
+          "recall": 0.36666666666666664
+        },
+        "gpt-5.5": {
+          "support": 30,
+          "correct": 18,
+          "recall": 0.6
+        },
+        "gpt-5.6-luna": {
+          "support": 30,
+          "correct": 17,
+          "recall": 0.5666666666666667
+        },
+        "gpt-5.6-sol": {
+          "support": 30,
+          "correct": 12,
+          "recall": 0.4
+        },
+        "gpt-5.6-terra": {
+          "support": 30,
+          "correct": 11,
+          "recall": 0.36666666666666664
+        },
+        "gpt-6-astra": {
+          "support": 30,
+          "correct": 18,
+          "recall": 0.6
+        },
+        "kimi-k3": {
+          "support": 30,
+          "correct": 8,
+          "recall": 0.26666666666666666
+        },
+        "qwen3.8-max": {
+          "support": 30,
+          "correct": 21,
+          "recall": 0.7
+        }
+      }
+    },
+    {
+      "tag": "blend 3way (ensemble+centred)+abdullah w=0.2",
+      "argmax_ba": 0.5043422733077905,
+      "hungarian_ba": 0.5968071519795658,
+      "delta": 0.09246487867177533,
+      "delta_vs_best": 0.001724151979565769,
+      "ge_target": false,
+      "hard_recall_argmax": {
+        "gemini-3.7-flash": 0.4,
+        "kimi-k3": 0.4666666666666667,
+        "glm-5.3": 0.36666666666666664,
+        "glm-5.3-flash": 0.23333333333333334
+      },
+      "hard_recall_hungarian": {
+        "gemini-3.7-flash": 0.5333333333333333,
+        "kimi-k3": 0.5333333333333333,
+        "glm-5.3": 0.36666666666666664,
+        "glm-5.3-flash": 0.3333333333333333
+      },
+      "per_class": {
+        "claude-fable-5": {
+          "support": 29,
+          "correct": 8,
+          "recall": 0.27586206896551724
+        },
+        "claude-opus-4-6": {
+          "support": 30,
+          "correct": 26,
+          "recall": 0.8666666666666667
+        },
+        "claude-opus-4-8": {
+          "support": 30,
+          "correct": 20,
+          "recall": 0.6666666666666666
+        },
+        "claude-opus-5": {
+          "support": 30,
+          "correct": 26,
+          "recall": 0.8666666666666667
+        },
+        "claude-sonnet-5": {
+          "support": 30,
+          "correct": 22,
+          "recall": 0.7333333333333333
+        },
+        "gemini-3.1-pro-preview": {
+          "support": 30,
+          "correct": 27,
+          "recall": 0.9
+        },
+        "gemini-3.6-flash": {
+          "support": 30,
+          "correct": 23,
+          "recall": 0.7666666666666667
+        },
+        "gemini-3.7-flash": {
+          "support": 30,
+          "correct": 16,
+          "recall": 0.5333333333333333
+        },
+        "gemini-3.8-flash": {
+          "support": 30,
+          "correct": 19,
+          "recall": 0.6333333333333333
+        },
+        "glm-5.3": {
+          "support": 30,
+          "correct": 11,
+          "recall": 0.36666666666666664
+        },
+        "glm-5.3-flash": {
+          "support": 30,
+          "correct": 10,
+          "recall": 0.3333333333333333
+        },
+        "gpt-5.5": {
+          "support": 30,
+          "correct": 20,
+          "recall": 0.6666666666666666
+        },
+        "gpt-5.6-luna": {
+          "support": 30,
+          "correct": 20,
+          "recall": 0.6666666666666666
+        },
+        "gpt-5.6-sol": {
+          "support": 30,
+          "correct": 10,
+          "recall": 0.3333333333333333
+        },
+        "gpt-5.6-terra": {
+          "support": 30,
+          "correct": 10,
+          "recall": 0.3333333333333333
+        },
+        "gpt-6-astra": {
+          "support": 30,
+          "correct": 20,
+          "recall": 0.6666666666666666
+        },
+        "kimi-k3": {
+          "support": 30,
+          "correct": 16,
+          "recall": 0.5333333333333333
+        },
+        "qwen3.8-max": {
+          "support": 30,
+          "correct": 18,
+          "recall": 0.6
+        }
+      }
+    },
+    {
+      "tag": "blend 3way (ensemble+centred)+abdullah w=0.3",
+      "argmax_ba": 0.5061941251596423,
+      "hungarian_ba": 0.5893997445721584,
+      "delta": 0.08320561941251603,
+      "delta_vs_best": -0.005683255427841649,
+      "ge_target": false,
+      "hard_recall_argmax": {
+        "gemini-3.7-flash": 0.4,
+        "kimi-k3": 0.4666666666666667,
+        "glm-5.3": 0.4,
+        "glm-5.3-flash": 0.23333333333333334
+      },
+      "hard_recall_hungarian": {
+        "gemini-3.7-flash": 0.5333333333333333,
+        "kimi-k3": 0.5333333333333333,
+        "glm-5.3": 0.36666666666666664,
+        "glm-5.3-flash": 0.3
+      },
+      "per_class": {
+        "claude-fable-5": {
+          "support": 29,
+          "correct": 8,
+          "recall": 0.27586206896551724
+        },
+        "claude-opus-4-6": {
+          "support": 30,
+          "correct": 26,
+          "recall": 0.8666666666666667
+        },
+        "claude-opus-4-8": {
+          "support": 30,
+          "correct": 20,
+          "recall": 0.6666666666666666
+        },
+        "claude-opus-5": {
+          "support": 30,
+          "correct": 26,
+          "recall": 0.8666666666666667
+        },
+        "claude-sonnet-5": {
+          "support": 30,
+          "correct": 21,
+          "recall": 0.7
+        },
+        "gemini-3.1-pro-preview": {
+          "support": 30,
+          "correct": 27,
+          "recall": 0.9
+        },
+        "gemini-3.6-flash": {
+          "support": 30,
+          "correct": 23,
+          "recall": 0.7666666666666667
+        },
+        "gemini-3.7-flash": {
+          "support": 30,
+          "correct": 16,
+          "recall": 0.5333333333333333
+        },
+        "gemini-3.8-flash": {
+          "support": 30,
+          "correct": 19,
+          "recall": 0.6333333333333333
+        },
+        "glm-5.3": {
+          "support": 30,
+          "correct": 11,
+          "recall": 0.36666666666666664
+        },
+        "glm-5.3-flash": {
+          "support": 30,
+          "correct": 9,
+          "recall": 0.3
+        },
+        "gpt-5.5": {
+          "support": 30,
+          "correct": 19,
+          "recall": 0.6333333333333333
+        },
+        "gpt-5.6-luna": {
+          "support": 30,
+          "correct": 20,
+          "recall": 0.6666666666666666
+        },
+        "gpt-5.6-sol": {
+          "support": 30,
+          "correct": 10,
+          "recall": 0.3333333333333333
+        },
+        "gpt-5.6-terra": {
+          "support": 30,
+          "correct": 10,
+          "recall": 0.3333333333333333
+        },
+        "gpt-6-astra": {
+          "support": 30,
+          "correct": 20,
+          "recall": 0.6666666666666666
+        },
+        "kimi-k3": {
+          "support": 30,
+          "correct": 16,
+          "recall": 0.5333333333333333
+        },
+        "qwen3.8-max": {
+          "support": 30,
+          "correct": 17,
+          "recall": 0.5666666666666667
+        }
+      }
+    },
+    {
+      "tag": "blend 3way (ensemble+centred)+abdullah w=0.5",
+      "argmax_ba": 0.5081098339719028,
+      "hungarian_ba": 0.5987228607918262,
+      "delta": 0.09061302681992345,
+      "delta_vs_best": 0.0036398607918262105,
+      "ge_target": false,
+      "hard_recall_argmax": {
+        "gemini-3.7-flash": 0.4,
+        "kimi-k3": 0.4666666666666667,
+        "glm-5.3": 0.4,
+        "glm-5.3-flash": 0.26666666666666666
+      },
+      "hard_recall_hungarian": {
+        "gemini-3.7-flash": 0.5333333333333333,
+        "kimi-k3": 0.5333333333333333,
+        "glm-5.3": 0.3333333333333333,
+        "glm-5.3-flash": 0.3
+      },
+      "per_class": {
+        "claude-fable-5": {
+          "support": 29,
+          "correct": 9,
+          "recall": 0.3103448275862069
+        },
+        "claude-opus-4-6": {
+          "support": 30,
+          "correct": 27,
+          "recall": 0.9
+        },
+        "claude-opus-4-8": {
+          "support": 30,
+          "correct": 20,
+          "recall": 0.6666666666666666
+        },
+        "claude-opus-5": {
+          "support": 30,
+          "correct": 26,
+          "recall": 0.8666666666666667
+        },
+        "claude-sonnet-5": {
+          "support": 30,
+          "correct": 21,
+          "recall": 0.7
+        },
+        "gemini-3.1-pro-preview": {
+          "support": 30,
+          "correct": 28,
+          "recall": 0.9333333333333333
+        },
+        "gemini-3.6-flash": {
+          "support": 30,
+          "correct": 24,
+          "recall": 0.8
+        },
+        "gemini-3.7-flash": {
+          "support": 30,
+          "correct": 16,
+          "recall": 0.5333333333333333
+        },
+        "gemini-3.8-flash": {
+          "support": 30,
+          "correct": 19,
+          "recall": 0.6333333333333333
+        },
+        "glm-5.3": {
+          "support": 30,
+          "correct": 10,
+          "recall": 0.3333333333333333
+        },
+        "glm-5.3-flash": {
+          "support": 30,
+          "correct": 9,
+          "recall": 0.3
+        },
+        "gpt-5.5": {
+          "support": 30,
+          "correct": 19,
+          "recall": 0.6333333333333333
+        },
+        "gpt-5.6-luna": {
+          "support": 30,
+          "correct": 20,
+          "recall": 0.6666666666666666
+        },
+        "gpt-5.6-sol": {
+          "support": 30,
+          "correct": 10,
+          "recall": 0.3333333333333333
+        },
+        "gpt-5.6-terra": {
+          "support": 30,
+          "correct": 10,
+          "recall": 0.3333333333333333
+        },
+        "gpt-6-astra": {
+          "support": 30,
+          "correct": 22,
+          "recall": 0.7333333333333333
+        },
+        "kimi-k3": {
+          "support": 30,
+          "correct": 16,
+          "recall": 0.5333333333333333
+        },
+        "qwen3.8-max": {
+          "support": 30,
+          "correct": 17,
+          "recall": 0.5666666666666667
+        }
+      }
+    },
+    {
+      "tag": "anchor-sweep ensemble+centred w=0.2",
+      "argmax_ba": 0.5210727969348659,
+      "hungarian_ba": 0.6229246487867177,
+      "delta": 0.10185185185185186,
+      "delta_vs_best": 0.027841648786717688,
+      "ge_target": false,
+      "hard_recall_argmax": {
+        "gemini-3.7-flash": 0.23333333333333334,
+        "kimi-k3": 0.43333333333333335,
+        "glm-5.3": 0.36666666666666664,
+        "glm-5.3-flash": 0.23333333333333334
+      },
+      "hard_recall_hungarian": {
+        "gemini-3.7-flash": 0.5333333333333333,
+        "kimi-k3": 0.5333333333333333,
+        "glm-5.3": 0.36666666666666664,
+        "glm-5.3-flash": 0.43333333333333335
+      },
+      "per_class": {
+        "claude-fable-5": {
+          "support": 29,
+          "correct": 11,
+          "recall": 0.3793103448275862
+        },
+        "claude-opus-4-6": {
+          "support": 30,
+          "correct": 26,
+          "recall": 0.8666666666666667
+        },
+        "claude-opus-4-8": {
+          "support": 30,
+          "correct": 21,
+          "recall": 0.7
+        },
+        "claude-opus-5": {
+          "support": 30,
+          "correct": 26,
+          "recall": 0.8666666666666667
+        },
+        "claude-sonnet-5": {
+          "support": 30,
+          "correct": 23,
+          "recall": 0.7666666666666667
+        },
+        "gemini-3.1-pro-preview": {
+          "support": 30,
+          "correct": 26,
+          "recall": 0.8666666666666667
+        },
+        "gemini-3.6-flash": {
+          "support": 30,
+          "correct": 24,
+          "recall": 0.8
+        },
+        "gemini-3.7-flash": {
+          "support": 30,
+          "correct": 16,
+          "recall": 0.5333333333333333
+        },
+        "gemini-3.8-flash": {
+          "support": 30,
+          "correct": 19,
+          "recall": 0.6333333333333333
+        },
+        "glm-5.3": {
+          "support": 30,
+          "correct": 11,
+          "recall": 0.36666666666666664
+        },
+        "glm-5.3-flash": {
+          "support": 30,
+          "correct": 13,
+          "recall": 0.43333333333333335
+        },
+        "gpt-5.5": {
+          "support": 30,
+          "correct": 22,
+          "recall": 0.7333333333333333
+        },
+        "gpt-5.6-luna": {
+          "support": 30,
+          "correct": 20,
+          "recall": 0.6666666666666666
+        },
+        "gpt-5.6-sol": {
+          "support": 30,
+          "correct": 12,
+          "recall": 0.4
+        },
+        "gpt-5.6-terra": {
+          "support": 30,
+          "correct": 11,
+          "recall": 0.36666666666666664
+        },
+        "gpt-6-astra": {
+          "support": 30,
+          "correct": 21,
+          "recall": 0.7
+        },
+        "kimi-k3": {
+          "support": 30,
+          "correct": 16,
+          "recall": 0.5333333333333333
+        },
+        "qwen3.8-max": {
+          "support": 30,
+          "correct": 18,
+          "recall": 0.6
+        }
+      }
+    },
+    {
+      "tag": "anchor-sweep ensemble+centred w=0.3",
+      "argmax_ba": 0.5061941251596422,
+      "hungarian_ba": 0.5950830140485313,
+      "delta": 0.08888888888888902,
+      "delta_vs_best": 1.4048531227217609e-08,
+      "ge_target": false,
+      "hard_recall_argmax": {
+        "gemini-3.7-flash": 0.4,
+        "kimi-k3": 0.4666666666666667,
+        "glm-5.3": 0.36666666666666664,
+        "glm-5.3-flash": 0.23333333333333334
+      },
+      "hard_recall_hungarian": {
+        "gemini-3.7-flash": 0.5,
+        "kimi-k3": 0.5333333333333333,
+        "glm-5.3": 0.36666666666666664,
+        "glm-5.3-flash": 0.4
+      },
+      "per_class": {
+        "claude-fable-5": {
+          "support": 29,
+          "correct": 10,
+          "recall": 0.3448275862068966
+        },
+        "claude-opus-4-6": {
+          "support": 30,
+          "correct": 26,
+          "recall": 0.8666666666666667
+        },
+        "claude-opus-4-8": {
+          "support": 30,
+          "correct": 20,
+          "recall": 0.6666666666666666
+        },
+        "claude-opus-5": {
+          "support": 30,
+          "correct": 26,
+          "recall": 0.8666666666666667
+        },
+        "claude-sonnet-5": {
+          "support": 30,
+          "correct": 21,
+          "recall": 0.7
+        },
+        "gemini-3.1-pro-preview": {
+          "support": 30,
+          "correct": 27,
+          "recall": 0.9
+        },
+        "gemini-3.6-flash": {
+          "support": 30,
+          "correct": 22,
+          "recall": 0.7333333333333333
+        },
+        "gemini-3.7-flash": {
+          "support": 30,
+          "correct": 15,
+          "recall": 0.5
+        },
+        "gemini-3.8-flash": {
+          "support": 30,
+          "correct": 18,
+          "recall": 0.6
+        },
+        "glm-5.3": {
+          "support": 30,
+          "correct": 11,
+          "recall": 0.36666666666666664
+        },
+        "glm-5.3-flash": {
+          "support": 30,
+          "correct": 12,
+          "recall": 0.4
+        },
+        "gpt-5.5": {
+          "support": 30,
+          "correct": 21,
+          "recall": 0.7
+        },
+        "gpt-5.6-luna": {
+          "support": 30,
+          "correct": 20,
+          "recall": 0.6666666666666666
+        },
+        "gpt-5.6-sol": {
+          "support": 30,
+          "correct": 10,
+          "recall": 0.3333333333333333
+        },
+        "gpt-5.6-terra": {
+          "support": 30,
+          "correct": 9,
+          "recall": 0.3
+        },
+        "gpt-6-astra": {
+          "support": 30,
+          "correct": 20,
+          "recall": 0.6666666666666666
+        },
+        "kimi-k3": {
+          "support": 30,
+          "correct": 16,
+          "recall": 0.5333333333333333
+        },
+        "qwen3.8-max": {
+          "support": 30,
+          "correct": 17,
+          "recall": 0.5666666666666667
+        }
+      }
+    },
+    {
+      "tag": "anchor-sweep ensemble+centred w=0.5",
+      "argmax_ba": 0.4561941251596424,
+      "hungarian_ba": 0.5562579821200511,
+      "delta": 0.10006385696040865,
+      "delta_vs_best": -0.038825017879948964,
+      "ge_target": false,
+      "hard_recall_argmax": {
+        "gemini-3.7-flash": 0.4,
+        "kimi-k3": 0.5333333333333333,
+        "glm-5.3": 0.3333333333333333,
+        "glm-5.3-flash": 0.23333333333333334
+      },
+      "hard_recall_hungarian": {
+        "gemini-3.7-flash": 0.5666666666666667,
+        "kimi-k3": 0.5,
+        "glm-5.3": 0.3333333333333333,
+        "glm-5.3-flash": 0.26666666666666666
+      },
+      "per_class": {
+        "claude-fable-5": {
+          "support": 29,
+          "correct": 11,
+          "recall": 0.3793103448275862
+        },
+        "claude-opus-4-6": {
+          "support": 30,
+          "correct": 24,
+          "recall": 0.8
+        },
+        "claude-opus-4-8": {
+          "support": 30,
+          "correct": 16,
+          "recall": 0.5333333333333333
+        },
+        "claude-opus-5": {
+          "support": 30,
+          "correct": 26,
+          "recall": 0.8666666666666667
+        },
+        "claude-sonnet-5": {
+          "support": 30,
+          "correct": 21,
+          "recall": 0.7
+        },
+        "gemini-3.1-pro-preview": {
+          "support": 30,
+          "correct": 26,
+          "recall": 0.8666666666666667
+        },
+        "gemini-3.6-flash": {
+          "support": 30,
+          "correct": 25,
+          "recall": 0.8333333333333334
+        },
+        "gemini-3.7-flash": {
+          "support": 30,
+          "correct": 17,
+          "recall": 0.5666666666666667
+        },
+        "gemini-3.8-flash": {
+          "support": 30,
+          "correct": 17,
+          "recall": 0.5666666666666667
+        },
+        "glm-5.3": {
+          "support": 30,
+          "correct": 10,
+          "recall": 0.3333333333333333
+        },
+        "glm-5.3-flash": {
+          "support": 30,
+          "correct": 8,
+          "recall": 0.26666666666666666
+        },
+        "gpt-5.5": {
+          "support": 30,
+          "correct": 16,
+          "recall": 0.5333333333333333
+        },
+        "gpt-5.6-luna": {
+          "support": 30,
+          "correct": 16,
+          "recall": 0.5333333333333333
+        },
+        "gpt-5.6-sol": {
+          "support": 30,
+          "correct": 10,
+          "recall": 0.3333333333333333
+        },
+        "gpt-5.6-terra": {
+          "support": 30,
+          "correct": 10,
+          "recall": 0.3333333333333333
+        },
+        "gpt-6-astra": {
+          "support": 30,
+          "correct": 18,
+          "recall": 0.6
+        },
+        "kimi-k3": {
+          "support": 30,
+          "correct": 15,
+          "recall": 0.5
+        },
+        "qwen3.8-max": {
+          "support": 30,
+          "correct": 14,
+          "recall": 0.4666666666666667
+        }
+      }
+    },
+    {
+      "tag": "CONTROL blend 3way + official-only SVC w=0.2",
+      "argmax_ba": 0.5043422733077905,
+      "hungarian_ba": 0.5949553001277139,
+      "delta": 0.09061302681992345,
+      "delta_vs_best": -0.00012769987228611335,
+      "ge_target": false,
+      "hard_recall_argmax": {
+        "gemini-3.7-flash": 0.4,
+        "kimi-k3": 0.4666666666666667,
+        "glm-5.3": 0.36666666666666664,
+        "glm-5.3-flash": 0.23333333333333334
+      },
+      "hard_recall_hungarian": {
+        "gemini-3.7-flash": 0.5333333333333333,
+        "kimi-k3": 0.5333333333333333,
+        "glm-5.3": 0.36666666666666664,
+        "glm-5.3-flash": 0.3
+      },
+      "per_class": {
+        "claude-fable-5": {
+          "support": 29,
+          "correct": 8,
+          "recall": 0.27586206896551724
+        },
+        "claude-opus-4-6": {
+          "support": 30,
+          "correct": 26,
+          "recall": 0.8666666666666667
+        },
+        "claude-opus-4-8": {
+          "support": 30,
+          "correct": 20,
+          "recall": 0.6666666666666666
+        },
+        "claude-opus-5": {
+          "support": 30,
+          "correct": 26,
+          "recall": 0.8666666666666667
+        },
+        "claude-sonnet-5": {
+          "support": 30,
+          "correct": 22,
+          "recall": 0.7333333333333333
+        },
+        "gemini-3.1-pro-preview": {
+          "support": 30,
+          "correct": 27,
+          "recall": 0.9
+        },
+        "gemini-3.6-flash": {
+          "support": 30,
+          "correct": 23,
+          "recall": 0.7666666666666667
+        },
+        "gemini-3.7-flash": {
+          "support": 30,
+          "correct": 16,
+          "recall": 0.5333333333333333
+        },
+        "gemini-3.8-flash": {
+          "support": 30,
+          "correct": 19,
+          "recall": 0.6333333333333333
+        },
+        "glm-5.3": {
+          "support": 30,
+          "correct": 11,
+          "recall": 0.36666666666666664
+        },
+        "glm-5.3-flash": {
+          "support": 30,
+          "correct": 9,
+          "recall": 0.3
+        },
+        "gpt-5.5": {
+          "support": 30,
+          "correct": 20,
+          "recall": 0.6666666666666666
+        },
+        "gpt-5.6-luna": {
+          "support": 30,
+          "correct": 20,
+          "recall": 0.6666666666666666
+        },
+        "gpt-5.6-sol": {
+          "support": 30,
+          "correct": 10,
+          "recall": 0.3333333333333333
+        },
+        "gpt-5.6-terra": {
+          "support": 30,
+          "correct": 10,
+          "recall": 0.3333333333333333
+        },
+        "gpt-6-astra": {
+          "support": 30,
+          "correct": 20,
+          "recall": 0.6666666666666666
+        },
+        "kimi-k3": {
+          "support": 30,
+          "correct": 16,
+          "recall": 0.5333333333333333
+        },
+        "qwen3.8-max": {
+          "support": 30,
+          "correct": 18,
+          "recall": 0.6
+        }
+      }
+    },
+    {
+      "tag": "CONTROL blend 3way + official-only SVC w=0.3",
+      "argmax_ba": 0.5062579821200511,
+      "hungarian_ba": 0.5856960408684546,
+      "delta": 0.07943805874840348,
+      "delta_vs_best": -0.009386959131545414,
+      "ge_target": false,
+      "hard_recall_argmax": {
+        "gemini-3.7-flash": 0.4,
+        "kimi-k3": 0.4666666666666667,
+        "glm-5.3": 0.36666666666666664,
+        "glm-5.3-flash": 0.23333333333333334
+      },
+      "hard_recall_hungarian": {
+        "gemini-3.7-flash": 0.5,
+        "kimi-k3": 0.5333333333333333,
+        "glm-5.3": 0.36666666666666664,
+        "glm-5.3-flash": 0.3
+      },
+      "per_class": {
+        "claude-fable-5": {
+          "support": 29,
+          "correct": 8,
+          "recall": 0.27586206896551724
+        },
+        "claude-opus-4-6": {
+          "support": 30,
+          "correct": 26,
+          "recall": 0.8666666666666667
+        },
+        "claude-opus-4-8": {
+          "support": 30,
+          "correct": 20,
+          "recall": 0.6666666666666666
+        },
+        "claude-opus-5": {
+          "support": 30,
+          "correct": 26,
+          "recall": 0.8666666666666667
+        },
+        "claude-sonnet-5": {
+          "support": 30,
+          "correct": 21,
+          "recall": 0.7
+        },
+        "gemini-3.1-pro-preview": {
+          "support": 30,
+          "correct": 27,
+          "recall": 0.9
+        },
+        "gemini-3.6-flash": {
+          "support": 30,
+          "correct": 23,
+          "recall": 0.7666666666666667
+        },
+        "gemini-3.7-flash": {
+          "support": 30,
+          "correct": 15,
+          "recall": 0.5
+        },
+        "gemini-3.8-flash": {
+          "support": 30,
+          "correct": 18,
+          "recall": 0.6
+        },
+        "glm-5.3": {
+          "support": 30,
+          "correct": 11,
+          "recall": 0.36666666666666664
+        },
+        "glm-5.3-flash": {
+          "support": 30,
+          "correct": 9,
+          "recall": 0.3
+        },
+        "gpt-5.5": {
+          "support": 30,
+          "correct": 19,
+          "recall": 0.6333333333333333
+        },
+        "gpt-5.6-luna": {
+          "support": 30,
+          "correct": 20,
+          "recall": 0.6666666666666666
+        },
+        "gpt-5.6-sol": {
+          "support": 30,
+          "correct": 10,
+          "recall": 0.3333333333333333
+        },
+        "gpt-5.6-terra": {
+          "support": 30,
+          "correct": 10,
+          "recall": 0.3333333333333333
+        },
+        "gpt-6-astra": {
+          "support": 30,
+          "correct": 20,
+          "recall": 0.6666666666666666
+        },
+        "kimi-k3": {
+          "support": 30,
+          "correct": 16,
+          "recall": 0.5333333333333333
+        },
+        "qwen3.8-max": {
+          "support": 30,
+          "correct": 17,
+          "recall": 0.5666666666666667
+        }
+      }
+    },
+    {
+      "tag": "CONTROL blend 3way + official-only SVC w=0.5",
+      "argmax_ba": 0.5118135376756067,
+      "hungarian_ba": 0.5968071519795657,
+      "delta": 0.08499361430395902,
+      "delta_vs_best": 0.001724151979565658,
+      "ge_target": false,
+      "hard_recall_argmax": {
+        "gemini-3.7-flash": 0.4,
+        "kimi-k3": 0.4666666666666667,
+        "glm-5.3": 0.36666666666666664,
+        "glm-5.3-flash": 0.26666666666666666
+      },
+      "hard_recall_hungarian": {
+        "gemini-3.7-flash": 0.5,
+        "kimi-k3": 0.5333333333333333,
+        "glm-5.3": 0.36666666666666664,
+        "glm-5.3-flash": 0.3
+      },
+      "per_class": {
+        "claude-fable-5": {
+          "support": 29,
+          "correct": 8,
+          "recall": 0.27586206896551724
+        },
+        "claude-opus-4-6": {
+          "support": 30,
+          "correct": 27,
+          "recall": 0.9
+        },
+        "claude-opus-4-8": {
+          "support": 30,
+          "correct": 22,
+          "recall": 0.7333333333333333
+        },
+        "claude-opus-5": {
+          "support": 30,
+          "correct": 26,
+          "recall": 0.8666666666666667
+        },
+        "claude-sonnet-5": {
+          "support": 30,
+          "correct": 22,
+          "recall": 0.7333333333333333
+        },
+        "gemini-3.1-pro-preview": {
+          "support": 30,
+          "correct": 27,
+          "recall": 0.9
+        },
+        "gemini-3.6-flash": {
+          "support": 30,
+          "correct": 23,
+          "recall": 0.7666666666666667
+        },
+        "gemini-3.7-flash": {
+          "support": 30,
+          "correct": 15,
+          "recall": 0.5
+        },
+        "gemini-3.8-flash": {
+          "support": 30,
+          "correct": 18,
+          "recall": 0.6
+        },
+        "glm-5.3": {
+          "support": 30,
+          "correct": 11,
+          "recall": 0.36666666666666664
+        },
+        "glm-5.3-flash": {
+          "support": 30,
+          "correct": 9,
+          "recall": 0.3
+        },
+        "gpt-5.5": {
+          "support": 30,
+          "correct": 19,
+          "recall": 0.6333333333333333
+        },
+        "gpt-5.6-luna": {
+          "support": 30,
+          "correct": 20,
+          "recall": 0.6666666666666666
+        },
+        "gpt-5.6-sol": {
+          "support": 30,
+          "correct": 10,
+          "recall": 0.3333333333333333
+        },
+        "gpt-5.6-terra": {
+          "support": 30,
+          "correct": 10,
+          "recall": 0.3333333333333333
+        },
+        "gpt-6-astra": {
+          "support": 30,
+          "correct": 22,
+          "recall": 0.7333333333333333
+        },
+        "kimi-k3": {
+          "support": 30,
+          "correct": 16,
+          "recall": 0.5333333333333333
+        },
+        "qwen3.8-max": {
+          "support": 30,
+          "correct": 17,
+          "recall": 0.5666666666666667
+        }
+      }
+    }
+  ],
+  "best_overall": {
+    "tag": "anchor-sweep ensemble+centred w=0.2",
+    "hungarian_ba": 0.6229246487867177,
+    "delta_vs_0_595083": 0.027841648786717688,
+    "ge_target": false
+  },
+  "best_with_abdullah": {
+    "tag": "blend 3way (ensemble+centred)+abdullah w=0.5",
+    "hungarian_ba": 0.5987228607918262,
+    "delta_vs_0_595083": 0.0036398607918262105,
+    "ge_target": false
+  },
+  "hard_class_recall_delta": {
+    "gemini-3.7-flash": {
+      "anchor_no_abdullah": 0.5,
+      "best_with_abdullah": 0.5333333333333333
+    },
+    "kimi-k3": {
+      "anchor_no_abdullah": 0.5333333333333333,
+      "best_with_abdullah": 0.5333333333333333
+    },
+    "glm-5.3": {
+      "anchor_no_abdullah": 0.36666666666666664,
+      "best_with_abdullah": 0.3333333333333333
+    },
+    "glm-5.3-flash": {
+      "anchor_no_abdullah": 0.4,
+      "best_with_abdullah": 0.3
+    }
+  },
+  "target": 0.765,
+  "ge_target_any": false,
+  "caveats": [
+    "kimi-k3 is NOT present in abdullah1afify/ntl-generations (0 fresh passages): its recall cannot improve from this data.",
+    "All BAs are on the 539-row prompt-disjoint official holdout; no calibration fit on holdout labels.",
+    "Hungarian assumes exactly one passage per model per prompt (true on 150/150 train prompts; hidden test structure unverifiable from 3-row stub).",
+    "Centred embeddings use unlabeled embeddings only (transductive, no label leakage).",
+    "Caching anchor Pe/Pcent from exp48/54 is leak-free by prior audits; new SVC trained only on official-fit + deduped abdullah.",
+    "External/public data licence: CC BY 4.0 (abdullah1afify); upstream generation terms not public (best-effort)."
+  ],
+  "artifacts": [
+    "assets/outputs/probs_abdullah_holdout.npy",
+    "assets/outputs/probs_abdullah_all.npz",
+    "assets/outputs/abdullah_holdout_meta.json",
+    "tmp/57_abdullah_holdout.log"
+  ]
+}

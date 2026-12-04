@@ -1,0 +1,15 @@
+{
+  "status": "built",
+  "notebook": "nbs/Name_That_LLM_v47_famglm.ipynb",
+  "n_cells": 42,
+  "bytes": 422139,
+  "code_sha256_before": "e3a63b4f20a398bfcb514233009cb31e8939a1608d2aea5113b558db5f659674",
+  "code_sha256_after": "c751cf755e262c2fb55c34ec933001f44070ab4ed52af0c1a7d1a681fcdd518d",
+  "unique_vs_ledger": true,
+  "ast_parse": "PASS",
+  "w_fam": 0.02671,
+  "w_glm": 0.07963,
+  "fresh_seed_gain": 0.027692,
+  "gate": 0.768474710891301,
+  "metadata_code_file": "Name_That_LLM_v47_famglm.ipynb"
+}

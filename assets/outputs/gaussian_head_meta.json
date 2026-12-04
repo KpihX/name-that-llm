@@ -1,0 +1,132 @@
+{
+  "experiment": 55,
+  "script": "55_gaussian_head.py",
+  "title": "Whitened-PCA + cavity-EM Gaussian shared-prompt head (APEX 'Better' kernel idea) on Qwen3-4B embeddings",
+  "goal": "lift leak-free holdout BA above 0.582184 toward 0.765",
+  "protocol": {
+    "fit": "2160 official rows / 120 prompts; all parameters fit on FIT only",
+    "holdout": "539 rows / 30 disjoint prompts; balanced accuracy reported absolute",
+    "leak_free": true,
+    "hyperparameters_fixed_apriori": true,
+    "n_pc": 128,
+    "whiten_eps": 1e-06,
+    "diag_reg": 0.01,
+    "cavity_iters": 4,
+    "cavity_shrink": 0.1,
+    "blend_w_gauss": 0.5
+  },
+  "results": {
+    "pca128_nowhite_scaled_ledoitwolf": {
+      "holdout_ba": 0.15000000000000002,
+      "whitened": false,
+      "scaled": true,
+      "cov": "ledoitwolf"
+    },
+    "pca128_nowhite_scaled_diag": {
+      "holdout_ba": 0.20012771392081738,
+      "whitened": false,
+      "scaled": true,
+      "cov": "diag"
+    },
+    "pca128_whiten_scaled_ledoitwolf": {
+      "holdout_ba": 0.19636015325670497,
+      "whitened": true,
+      "scaled": true,
+      "cov": "ledoitwolf"
+    },
+    "pca128_whiten_scaled_diag": {
+      "holdout_ba": 0.19457215836526184,
+      "whitened": true,
+      "scaled": true,
+      "cov": "diag"
+    },
+    "pca128_nowhite_raw_ledoitwolf": {
+      "holdout_ba": 0.16666666666666666,
+      "whitened": false,
+      "scaled": false,
+      "cov": "ledoitwolf"
+    },
+    "pca128_nowhite_raw_diag": {
+      "holdout_ba": 0.11481481481481483,
+      "whitened": false,
+      "scaled": false,
+      "cov": "diag"
+    },
+    "pca128_whiten_raw_ledoitwolf": {
+      "holdout_ba": 0.21302681992337164,
+      "whitened": true,
+      "scaled": false,
+      "cov": "ledoitwolf"
+    },
+    "pca128_whiten_raw_diag": {
+      "holdout_ba": 0.20925925925925926,
+      "whitened": true,
+      "scaled": false,
+      "cov": "diag"
+    },
+    "cavity_iter0": {
+      "holdout_ba": 0.19636015325670497
+    },
+    "cavity_iter1": {
+      "holdout_ba": 0.14125159642401022
+    },
+    "cavity_iter2": {
+      "holdout_ba": 0.13742017879948915
+    },
+    "cavity_iter3": {
+      "holdout_ba": 0.13186462324393358
+    },
+    "cavity_iter4": {
+      "holdout_ba": 0.13186462324393358
+    },
+    "cavity_final": {
+      "holdout_ba": 0.13186462324393358
+    },
+    "shared_prompt_centred": {
+      "holdout_ba": 0.24508301404853128
+    },
+    "hungarian_cached_base": {
+      "holdout_ba": 0.5543422733077905
+    },
+    "blends_with_hungarian": {
+      "0.5*primary+0.5*hungarian": 0.5543422733077905,
+      "0.5*cavity_final+0.5*hungarian": 0.4858876117496807,
+      "0.5*shared_prompt_centred+0.5*hungarian": 0.5543422733077905
+    }
+  },
+  "flat_ba": {
+    "pca128_nowhite_scaled_ledoitwolf": 0.15000000000000002,
+    "pca128_nowhite_scaled_diag": 0.20012771392081738,
+    "pca128_whiten_scaled_ledoitwolf": 0.19636015325670497,
+    "pca128_whiten_scaled_diag": 0.19457215836526184,
+    "pca128_nowhite_raw_ledoitwolf": 0.16666666666666666,
+    "pca128_nowhite_raw_diag": 0.11481481481481483,
+    "pca128_whiten_raw_ledoitwolf": 0.21302681992337164,
+    "pca128_whiten_raw_diag": 0.20925925925925926,
+    "cavity_iter0": 0.19636015325670497,
+    "cavity_iter1": 0.14125159642401022,
+    "cavity_iter2": 0.13742017879948915,
+    "cavity_iter3": 0.13186462324393358,
+    "cavity_iter4": 0.13186462324393358,
+    "cavity_final": 0.13186462324393358,
+    "shared_prompt_centred": 0.24508301404853128,
+    "hungarian_cached_base": 0.5543422733077905,
+    "0.5*primary+0.5*hungarian": 0.5543422733077905,
+    "0.5*cavity_final+0.5*hungarian": 0.4858876117496807,
+    "0.5*shared_prompt_centred+0.5*hungarian": 0.5543422733077905
+  },
+  "best": {
+    "name": "hungarian_cached_base",
+    "ba": 0.5543422733077905,
+    "delta_vs_0_582184": -0.027841726692209523,
+    "ge_target_0_765": false
+  },
+  "saved_probs": "assets/outputs/probs_gaussian_head_holdout.npy",
+  "caveats": [
+    "18 classes x 128 dims from ~120 samples/class: full covariance is rank-deficient; LedoitWolf shrinkage and diagonal+reg are mandatory, not optional.",
+    "Cavity-EM uses a leave-one-out MEAN correction with fixed cov and soft-posterior reweighting; an approximation of APEX cavity, not exact LOO covariance refit.",
+    "Shared-prompt centring is transductive (uses unlabeled group means) but has zero label leakage; visible test.csv is a 3-row stub with no prompt_id, so applicability to hidden test is unverified.",
+    "Negative result is the likely outcome: dense Qwen3-4B embeddings gave LR holdout BA ~0.26 (exp44), far below lexical 0.48; a generative Gaussian head amplifies cluster structure but cannot create missing signal.",
+    "All BA numbers are absolute balanced accuracy on the 539-row honest holdout; no tuning on holdout labels."
+  ]
+}

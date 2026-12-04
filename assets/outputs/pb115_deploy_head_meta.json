@@ -1,0 +1,33 @@
+{
+  "format": "pb115-deploy-head-envelope-v1",
+  "n_train_rows": 2699,
+  "n_features": 115,
+  "classes": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "recipe": "StandardScaler + LR(C=0.025,balanced,max_iter=2000) w=0.55 + 3x LGB(220,0.03,15leaves,seeds 42/1042/2042) w=0.45",
+  "serialization": "LGB text models with prediction-irrelevant stats zeroed + LZMA + base64; tree_sizes recomputed",
+  "payload_b64_xz_chars": 2688248,
+  "asset_bytes": 2688311,
+  "roundtrip_max_abs_prob_error": 6.261365953497133e-09,
+  "in_sample_argmax_acc_reference_only": 0.9547980733605039,
+  "fit_seconds": 52.9,
+  "note": "full-train fit for TEST deployment; CV gate stays prompt-grouped OOF 0.766704"
+}

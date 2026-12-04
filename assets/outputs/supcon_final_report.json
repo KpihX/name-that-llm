@@ -1,0 +1,146 @@
+{
+  "experiment": "exp560 supervised contrastive (SupCon) fine-tune, Qwen3-0.6B, fold-held centred balanced-ridge readout, tau=0.07",
+  "host": "saumon",
+  "remote_meta": {
+    "script": "560_supcon_train.py",
+    "model": "/tmp/ntl/ntl06b/model",
+    "config": {
+      "epochs": 2,
+      "batch_groups": 2,
+      "lr": 2e-05,
+      "tau": 0.07,
+      "max_len": 288,
+      "lam": 1.0,
+      "seed": 560,
+      "bf16": true,
+      "vram_cap_fraction": 0.8
+    },
+    "objective": "SupCon: mean over anchors of log(sum_all!=i exp(sim/tau)) - log(sum_same-label!=i exp(sim/tau)); cosine on mean-pooled normalised features; tau=0.07; positives are the same model in a different prompt (batch = prompt groups of 18)",
+    "readout": "label-free k=100 inferred-group centering + balanced ridge, fit on folds != f only",
+    "classes": [
+      "claude-fable-5",
+      "claude-opus-4-6",
+      "claude-opus-4-8",
+      "claude-opus-5",
+      "claude-sonnet-5",
+      "gemini-3.1-pro-preview",
+      "gemini-3.6-flash",
+      "gemini-3.7-flash",
+      "gemini-3.8-flash",
+      "glm-5.3",
+      "glm-5.3-flash",
+      "gpt-5.5",
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "kimi-k3",
+      "qwen3.8-max"
+    ],
+    "folds": {
+      "0": {
+        "n_fit": 2159,
+        "n_eval": 540,
+        "n_groups": 119,
+        "held_argmax_ba": 0.2740740740740741,
+        "peak_vram_gib": 5.581,
+        "epochs": 2
+      },
+      "1": {
+        "n_fit": 2159,
+        "n_eval": 540,
+        "n_groups": 119,
+        "held_argmax_ba": 0.25925925925925924,
+        "peak_vram_gib": 5.573,
+        "epochs": 2
+      },
+      "2": {
+        "n_fit": 2159,
+        "n_eval": 540,
+        "n_groups": 119,
+        "held_argmax_ba": 0.2814814814814815,
+        "peak_vram_gib": 5.572,
+        "epochs": 2
+      },
+      "3": {
+        "n_fit": 2160,
+        "n_eval": 539,
+        "n_groups": 120,
+        "held_argmax_ba": 0.2541743970315399,
+        "peak_vram_gib": 5.572,
+        "epochs": 2
+      },
+      "4": {
+        "n_fit": 2159,
+        "n_eval": 540,
+        "n_groups": 119,
+        "held_argmax_ba": 0.2537037037037037,
+        "peak_vram_gib": 5.573,
+        "epochs": 2
+      }
+    },
+    "full_argmax_ba": 0.26454242311967396,
+    "elapsed_s": 1353.9
+  },
+  "oof": {
+    "path": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/supcon_oof.npy",
+    "shape": [
+      2699,
+      18
+    ],
+    "finite": true,
+    "full_argmax_ba": 0.26454242311967396
+  },
+  "gate": {
+    "signal": "supcon",
+    "outer0": 0.2634508348794063,
+    "corr": 0.3784436046325687,
+    "gate": 0.7426811067019401,
+    "baseline": 0.7436545527933395,
+    "gain": -0.000973446091399377,
+    "F1": true,
+    "F2": true,
+    "F3": false,
+    "all_guards_pass": false
+  },
+  "gate_ref": 0.7436545527933395,
+  "stability_winners": [],
+  "stability_guard": {
+    "signal": "supcon",
+    "outer0": 0.2634508348794063,
+    "corr": 0.3784436046325687,
+    "gate": 0.7426811067019401,
+    "baseline": 0.7436545527933395,
+    "gain": -0.000973446091399377,
+    "F1": true,
+    "F2": true,
+    "F3": false,
+    "all_guards_pass": false
+  },
+  "combo": {
+    "signal": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/supcon_oof.npy",
+    "controls": {
+      "FAM_GLM": 0.768474710891301,
+      "v49": 0.7709877925128384,
+      "FAM_GLM_repro": 0.768474710891301,
+      "v49_repro": 0.7709877925128384,
+      "FAM_GLM_repro_ok": true,
+      "v49_repro_ok": true
+    },
+    "gates": {
+      "FAM_GLM": 0.768474710891301,
+      "v49": 0.7709877925128384,
+      "FAM_GLM_SUP": 0.7504362104795621,
+      "v49_SUP": 0.7612934822076978,
+      "SUP_only": 0.7426811067019401
+    },
+    "deltas": {
+      "FAM_GLM_SUP_minus_FAM_GLM": -0.018038500411738934,
+      "v49_SUP_minus_v49": -0.009694310305140674,
+      "SUP_only_gain": -0.000973446091399377
+    },
+    "supcon_full_argmax_ba": 0.26454242311967396
+  },
+  "promotion": "NOT PROMOTED",
+  "elapsed_s": 168.2
+}

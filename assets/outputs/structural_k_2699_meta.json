@@ -1,0 +1,12 @@
+{
+  "script": "97_structural_k_2699.py",
+  "oracle": 0.7701913994531444,
+  "results": {
+    "tfidf_fixed150": 0.7409197116579667,
+    "lora_feat_fixed150": 0.6419935371613223
+  },
+  "best": 0.7409197116579667,
+  "best_key": "tfidf_fixed150",
+  "ge_target": false,
+  "note": "structural label-free k + LoRA-feature clustering for deployment-faithful groups on 2699"
+}

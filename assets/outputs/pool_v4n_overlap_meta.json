@@ -1,0 +1,284 @@
+{
+  "experiment": "43_pool_v4n_overlap",
+  "timestamp_utc": "2026-11-18T17:45:46.951504+00:00",
+  "goal": "settle whether svc_prefit 0.728 BA was driven by text overlap with eval text",
+  "dataset": "nuridudak/ntl-svc-prefit-pool-v4n",
+  "download": {
+    "ok": true,
+    "download_dir": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/inputs/pool_v4n",
+    "files": [
+      "9b5ad71b2ce5302211f9c61530b329a4922fc6a4",
+      "char-idf.npy",
+      "char-vocabulary.json",
+      "fb374d419588a4632f3f557e76b4b70aebbca790",
+      "metadata.json",
+      "readout.npz",
+      "shape-idf.npy",
+      "shape-vocabulary.json",
+      "small-idf.npy",
+      "small-vocabulary.json",
+      "top34_f0_s0.txt",
+      "top34_f0_s1.txt",
+      "top34_f0_s2.txt",
+      "top34_f0_s3.txt",
+      "top34_f0_s4.txt",
+      "top34_f1_s0.txt",
+      "top34_f1_s1.txt",
+      "top34_f1_s2.txt",
+      "top34_f1_s3.txt",
+      "top34_f1_s4.txt",
+      "top34_f2_s0.txt",
+      "top34_f2_s1.txt",
+      "top34_f2_s2.txt",
+      "top34_f2_s3.txt",
+      "top34_f2_s4.txt",
+      "top34_f3_s0.txt",
+      "top34_f3_s1.txt",
+      "top34_f3_s2.txt",
+      "top34_f3_s3.txt",
+      "top34_f3_s4.txt",
+      "top34_f4_s0.txt",
+      "top34_f4_s1.txt",
+      "top34_f4_s2.txt",
+      "top34_f4_s3.txt",
+      "top34_f4_s4.txt",
+      "top34_meta.json",
+      "word-idf.npy",
+      "word-vocabulary.json"
+    ],
+    "n_files": 38,
+    "original_zip_entries": 38,
+    "sha256_match_local_prefit": {
+      "readout.npz": true,
+      "metadata.json": true,
+      "char-vocabulary.json": true,
+      "char-idf.npy": true,
+      "word-vocabulary.json": true,
+      "word-idf.npy": true,
+      "shape-vocabulary.json": true,
+      "shape-idf.npy": true,
+      "small-vocabulary.json": true,
+      "small-idf.npy": true
+    }
+  },
+  "pool_text_audit": {
+    "pool_v4n_parquet_present": false,
+    "pool_text_column_source_present": false,
+    "evidence": [
+      "original zip assets/inputs/svc_prefit/ntl-svc-prefit-pool-v4n.zip has 38 entries, none is pool_v4n.parquet or any passage text",
+      "public Kaggle dataset manifest (page-size 200, 38 files) identical: readout/vocabs/idf/top34 + 2 tiktoken tables only",
+      "pool_v4n.parquet referenced ONLY as metadata.pool string; text never released",
+      "hash-named files are tiktoken BPE merge tables (base64 token + rank), not passages"
+    ]
+  },
+  "fit_set_arithmetic": {
+    "pool_rows": 241675,
+    "official_train_rows": 2699,
+    "sum": 244374,
+    "metadata_fit_rows": 244374,
+    "match": true,
+    "meaning": "readout fit on pool_v4n + ALL official train rows"
+  },
+  "overlap_counts": {
+    "matched_clean": {
+      "pool_v4n": {
+        "status": "N/A",
+        "reason": "pool_v4n.parquet not present in original zip nor public Kaggle dataset"
+      },
+      "open_pool": {
+        "source_rows": 226191,
+        "target_rows": 24443,
+        "target_rows_exact_hit": 17251,
+        "target_rows_exact_frac": 0.7057644315345907,
+        "target_rows_norm_hit": 17252,
+        "target_rows_norm_frac": 0.705805343042998,
+        "norm_only_extra": 1,
+        "label_agreement": {
+          "checked": 17252,
+          "agree": 17252
+        }
+      },
+      "ntl_extra_passages_claude.csv": {
+        "source_rows": 4998,
+        "target_rows": 24443,
+        "target_rows_exact_hit": 4987,
+        "target_rows_exact_frac": 0.2040256924272798,
+        "target_rows_norm_hit": 4987,
+        "target_rows_norm_frac": 0.2040256924272798,
+        "norm_only_extra": 0,
+        "label_agreement": {
+          "checked": 4987,
+          "agree": 4987
+        }
+      },
+      "ntl_gpt_passages.csv": {
+        "source_rows": 2003,
+        "target_rows": 24443,
+        "target_rows_exact_hit": 0,
+        "target_rows_exact_frac": 0.0,
+        "target_rows_norm_hit": 0,
+        "target_rows_norm_frac": 0.0,
+        "norm_only_extra": 0,
+        "label_agreement": {
+          "checked": 0,
+          "agree": 0
+        }
+      },
+      "passages.csv": {
+        "source_rows": 10772,
+        "target_rows": 24443,
+        "target_rows_exact_hit": 0,
+        "target_rows_exact_frac": 0.0,
+        "target_rows_norm_hit": 0,
+        "target_rows_norm_frac": 0.0,
+        "norm_only_extra": 0,
+        "label_agreement": {
+          "checked": 0,
+          "agree": 0
+        }
+      },
+      "official_train_text": {
+        "source_rows": 2699,
+        "target_rows": 24443,
+        "target_rows_exact_hit": 0,
+        "target_rows_exact_frac": 0.0,
+        "target_rows_norm_hit": 0,
+        "target_rows_norm_frac": 0.0,
+        "norm_only_extra": 0,
+        "label_agreement": {
+          "checked": 0,
+          "agree": 0
+        }
+      }
+    },
+    "official_train_text": {
+      "pool_v4n": {
+        "status": "N/A",
+        "reason": "pool_v4n.parquet not present in original zip nor public Kaggle dataset"
+      },
+      "open_pool": {
+        "source_rows": 226191,
+        "target_rows": 2699,
+        "target_rows_exact_hit": 0,
+        "target_rows_exact_frac": 0.0,
+        "target_rows_norm_hit": 0,
+        "target_rows_norm_frac": 0.0,
+        "norm_only_extra": 0,
+        "label_agreement": {
+          "checked": 0,
+          "agree": 0
+        }
+      },
+      "ntl_extra_passages_claude.csv": {
+        "source_rows": 4998,
+        "target_rows": 2699,
+        "target_rows_exact_hit": 0,
+        "target_rows_exact_frac": 0.0,
+        "target_rows_norm_hit": 0,
+        "target_rows_norm_frac": 0.0,
+        "norm_only_extra": 0,
+        "label_agreement": {
+          "checked": 0,
+          "agree": 0
+        }
+      },
+      "ntl_gpt_passages.csv": {
+        "source_rows": 2003,
+        "target_rows": 2699,
+        "target_rows_exact_hit": 0,
+        "target_rows_exact_frac": 0.0,
+        "target_rows_norm_hit": 0,
+        "target_rows_norm_frac": 0.0,
+        "norm_only_extra": 0,
+        "label_agreement": {
+          "checked": 0,
+          "agree": 0
+        }
+      },
+      "passages.csv": {
+        "source_rows": 10772,
+        "target_rows": 2699,
+        "target_rows_exact_hit": 0,
+        "target_rows_exact_frac": 0.0,
+        "target_rows_norm_hit": 0,
+        "target_rows_norm_frac": 0.0,
+        "norm_only_extra": 0,
+        "label_agreement": {
+          "checked": 0,
+          "agree": 0
+        }
+      },
+      "matched_clean": {
+        "source_rows": 24443,
+        "target_rows": 2699,
+        "target_rows_exact_hit": 0,
+        "target_rows_exact_frac": 0.0,
+        "target_rows_norm_hit": 0,
+        "target_rows_norm_frac": 0.0,
+        "norm_only_extra": 0,
+        "label_agreement": {
+          "checked": 0,
+          "agree": 0
+        }
+      }
+    }
+  },
+  "readout_diagnostic": {
+    "method": "exp19 exact 4-view TF-IDF reconstruction from downloaded readout/vocabs/idf",
+    "matched_clean_n": 24443,
+    "strict_clean_n": 7079,
+    "duplicate_n": 17364,
+    "ba_all": 0.7281208317706205,
+    "ba_strict_clean": 0.7437623734275394,
+    "ba_duplicate": 0.7226400929567689,
+    "gap_duplicate_minus_clean": -0.02112228047077047,
+    "mean_margin_all": 0.505960963358376,
+    "mean_margin_clean": 0.49511624202497223,
+    "mean_margin_duplicate": 0.5103821671316522,
+    "official_train_in_sample_ba": 0.727663435247328,
+    "official_train_in_sample_margin": 0.4990107898072689,
+    "open_pool_probe": {
+      "n": 20000,
+      "ba": 0.590435035617308,
+      "margin": 0.40980860555145254,
+      "n_also_in_matched_clean": 1588,
+      "ba_also_in_matched_clean": 0.7036694113010142,
+      "n_not_in_matched_clean": 18412,
+      "ba_not_in_matched_clean": 0.5759367152888597
+    },
+    "reference_exp19_ba": 0.7281
+  },
+  "verdict": {
+    "pool_text_published": false,
+    "pool_text_evidence": [
+      "original zip assets/inputs/svc_prefit/ntl-svc-prefit-pool-v4n.zip has 38 entries, none is pool_v4n.parquet or any passage text",
+      "public Kaggle dataset manifest (page-size 200, 38 files) identical: readout/vocabs/idf/top34 + 2 tiktoken tables only",
+      "pool_v4n.parquet referenced ONLY as metadata.pool string; text never released",
+      "hash-named files are tiktoken BPE merge tables (base64 token + rank), not passages"
+    ],
+    "direct_overlap_pool_v4n": "IMPOSSIBLE - no pool text available anywhere; tasks 2-3 vs pool_v4n are N/A by evidence, not by inference",
+    "official_train_leak": "CONFIRMED: fit_rows 244374 = pool_rows 241675 + all 2699 official train rows; official-train scoring is in-sample",
+    "matched_clean_readout_ba": {
+      "all": 0.7281208317706205,
+      "strict_clean": 0.7437623734275394,
+      "duplicate": 0.7226400929567689,
+      "gap_duplicate_minus_clean": -0.02112228047077047,
+      "in_sample_official_train": 0.727663435247328
+    },
+    "observable_overlap_does_not_explain_ba": {
+      "open_pool_duplicate_rows_ba": 0.7226400929567689,
+      "strictly_clean_rows_ba": 0.7437623734275394,
+      "gap_duplicate_minus_clean": -0.02112228047077047,
+      "official_train_fit_rows_ba": 0.727663435247328,
+      "open_pool_probe_ba": 0.590435035617308,
+      "note": "overlapping rows do NOT score higher; fit-set rows do NOT score near 1.0"
+    },
+    "interpretation": "Direct pool_v4n<->eval overlap CANNOT be counted: the pool text was never published. But the hypothesis that the 0.728 comes from memorizing overlapping eval text is NOT supported by any observable evidence: (1) the 70.58% of matched_clean that exactly duplicates open_pool text with 100% label agreement scores 0.7226 BA, LOWER than the strictly-clean rows (0.7438, delta -0.0211); (2) all 2,699 official train rows are in the readout fit set (244374=241675+2699) yet score only 0.7277 BA, no in-sample boost over matched-clean (0.7281); (3) an open_pool probe scores 0.5904. The 0.728 is therefore a property of the fitted linear model's stylometric behavior on this proxy distribution, NOT a demonstrable row-overlap/memorization artifact. The specific pool_v4n surface stays formally unverifiable, and the honest prompt-disjoint official estimate (~0.45 in exps 33/38/40) remains the defensible number for the real test distribution."
+  },
+  "artifacts_written": [
+    "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/pool_v4n_overlap_meta.json",
+    "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/tmp/43_pool_v4n_overlap.log"
+  ],
+  "no_training": true,
+  "no_kaggle_push": true
+}

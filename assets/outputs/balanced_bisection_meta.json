@@ -1,0 +1,14 @@
+{
+  "script": "100_balanced_bisection.py",
+  "oracle": 0.7701913994531444,
+  "results": {
+    "tfidf": 0.3408973402933134,
+    "semantic": 0.34311707680835196,
+    "combined": 0.3412552821277653,
+    "combined_force150": 0.5845587869748944
+  },
+  "best": 0.5845587869748944,
+  "best_key": "combined_force150",
+  "ge_target": false,
+  "note": "balanced spectral bisection enforcing 18 models/prompt, label-free"
+}

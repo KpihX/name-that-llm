@@ -1,0 +1,42 @@
+{
+  "prefix": "490",
+  "folds": {
+    "fold0": {
+      "rows": 540,
+      "acc": 0.2851851851851852,
+      "uniq_argmax": 18
+    },
+    "fold1": {
+      "rows": 540,
+      "acc": 0.30185185185185187,
+      "uniq_argmax": 18
+    },
+    "fold2": {
+      "rows": 540,
+      "acc": 0.2740740740740741,
+      "uniq_argmax": 18
+    },
+    "fold3": {
+      "rows": 539,
+      "acc": 0.3042671614100185,
+      "uniq_argmax": 18
+    },
+    "fold4": {
+      "rows": 540,
+      "acc": 0.2851851851851852,
+      "uniq_argmax": 18
+    }
+  },
+  "guard": {
+    "signal": "famtrip",
+    "outer0": 0.29684601113172543,
+    "corr": 0.3843372567044615,
+    "gate": 0.7471961910921776,
+    "baseline": 0.7436545527933395,
+    "gain": 0.0035416382988381345,
+    "F1": true,
+    "F2": true,
+    "F3": false,
+    "all_guards_pass": false
+  }
+}

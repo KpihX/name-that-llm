@@ -1,0 +1,14 @@
+{
+  "script": "96_final_two_split_verdict.py",
+  "S1_outer0_equal_weight": 0.771264367816092,
+  "S2_oof2699_crossfit_oracle": 0.7701913994531444,
+  "S2_oof2699_inferred_groups": {
+    "k150": 0.7409197116579667,
+    "k165": 0.740186428038777,
+    "k180": 0.7364827243350733,
+    "k200": 0.7238876460352971
+  },
+  "best_proxy_lb": 0.7409197116579667,
+  "all_gates": false,
+  "note": "two independent splits + deployment-faithful inferred-group proxy"
+}

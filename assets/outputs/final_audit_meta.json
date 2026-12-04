@@ -1,0 +1,91 @@
+{
+  "guards": {
+    "qwen3emb06b": {
+      "outer0": 0.47309833024118736,
+      "corr": 0.846020703850632,
+      "gate": 0.7435207701136008,
+      "gain": -0.00013378267973862545,
+      "all_guards_pass": false
+    },
+    "bge_base": {
+      "outer0": 0.3821892393320965,
+      "corr": 0.8193208079533492,
+      "gate": 0.7416569713533561,
+      "gain": -0.001997581439983409,
+      "all_guards_pass": false
+    },
+    "minilm": {
+      "outer0": 0.39888682745825604,
+      "corr": 0.8049998440642865,
+      "gate": 0.7421886168819378,
+      "gain": -0.0014659359114016501,
+      "all_guards_pass": false
+    },
+    "pb115_mlp": {
+      "outer0": 0.24489795918367346,
+      "corr": 0.3604755668753157,
+      "gate": 0.7483123253352267,
+      "gain": 0.004657772541887262,
+      "all_guards_pass": false
+    },
+    "hgb_l15": {
+      "outer0": 0.24118738404452691,
+      "corr": 0.33979877291310306,
+      "gate": 0.756004104014291,
+      "gain": 0.012349551220951493,
+      "all_guards_pass": true
+    },
+    "famspec": {
+      "outer0": 0.12244897959183673,
+      "corr": 0.10106682476392868,
+      "gate": 0.7592835749461821,
+      "gain": 0.015629022152842675,
+      "all_guards_pass": true
+    },
+    "lora14b_e2_lr": {
+      "outer0": 0.6957328385899815,
+      "corr": 0.8805341985387315,
+      "gate": 0.7451599443017948,
+      "gain": 0.0015053915084553005,
+      "all_guards_pass": false
+    },
+    "lora14b_e2_rbf": {
+      "outer0": 0.6901669758812616,
+      "corr": 0.7611584927535471,
+      "gate": 0.744265077095653,
+      "gain": 0.0006105243023135642,
+      "all_guards_pass": false
+    }
+  },
+  "stability": {
+    "qwen3emb06b": {
+      "winners": []
+    },
+    "bge_base": {
+      "winners": []
+    },
+    "minilm": {
+      "winners": []
+    },
+    "famspec_center_k100": {
+      "winners": []
+    },
+    "famspec_center_k180": {
+      "winners": []
+    },
+    "hgb_l15": {
+      "winners": []
+    },
+    "famspec": {
+      "winners": []
+    },
+    "pb115_mlp": {
+      "winners": []
+    }
+  },
+  "submission": {
+    "ref": "59280632",
+    "status": "verified",
+    "lb_score": null
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "experiment": "454_fidelity_check",
+  "status": "COMPLETE",
+  "purpose": "verify exported envelope reproduces the FITTED model, not just its own JSON reload",
+  "cap": 8000,
+  "word_cap": 3200,
+  "char_cap": 4800,
+  "fit_rows": 196954,
+  "eval_rows": 8574,
+  "fitted_vs_envelope_max_abs_score_diff": 0.0,
+  "fitted_vs_envelope_argmax_identical": true,
+  "fitted_vs_envelope_within_1e_12": true,
+  "refit_vs_stored_max_abs_coef_diff": 0.0,
+  "refit_vs_stored_max_abs_word_idf_diff": 0.0,
+  "refit_vs_stored_max_abs_char_idf_diff": 0.0,
+  "refit_envelope_deterministic": true,
+  "envelope_sha256": "f663effd90acfe597bfe9e8bab7534b4296e0078f87c518a35836843e927c0ef",
+  "elapsed_seconds": 188.0,
+  "honest_note": "verification only; no new signal, no eval tuning, no Kaggle write"
+}

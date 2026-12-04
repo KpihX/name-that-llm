@@ -1,0 +1,12 @@
+{
+  "script": "106_cross_split_stack.py",
+  "results": {
+    "outer0_oracle": 0.7824393358876118,
+    "outer0_inferred_k30": 0.7824393358876118,
+    "outer0_inferred_k31": 0.7805874840357601,
+    "outer0_inferred_k32": 0.7787356321839082,
+    "full2699_oracle": 0.7701913994531444
+  },
+  "all_cross_split_gates": true,
+  "note": "same exp95 cross-fitted stack evaluated on outer0 (539) and full 2699 OOF"
+}

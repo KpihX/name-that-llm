@@ -1,0 +1,105 @@
+{
+  "baseline": 0.7436545527933395,
+  "results": {
+    "lora14b_p2x_ro_rff.npy": {
+      "outer0": 0.5862708719851577,
+      "corr": 0.6729571079223621,
+      "gate": 0.7423737129110904,
+      "gain": -0.0012808398822490297,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "pass": false
+    },
+    "lora14b_p2x_ro_layer.npy": {
+      "outer0": 0.5009276437847866,
+      "corr": 0.8424246625754186,
+      "gate": 0.7444582376932255,
+      "gain": 0.0008036848998860258,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "pass": false
+    },
+    "deberta_p2x_seed1.npy": {
+      "outer0": 0.5658627087198516,
+      "corr": 0.852996098685439,
+      "gate": 0.7436523603654425,
+      "gain": -2.192427897007576e-06,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "pass": false
+    },
+    "deberta_p2x.npy": {
+      "outer0": 0.5714285714285714,
+      "corr": 0.8544908153369564,
+      "gate": 0.7437386309848013,
+      "gain": 8.407819146183382e-05,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "pass": false
+    },
+    "tfidf_svc_C0.5_pool0.15_poolv9_ex-oleg.npy": {
+      "outer0": 0.5027829313543599,
+      "corr": 0.7825303941545388,
+      "gate": 0.7444638018401805,
+      "gain": 0.0008092490468409874,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "pass": false
+    },
+    "tfidf_svc_C0.5_pool0.15_poolv4_ex-oleg.npy": {
+      "outer0": 0.5194805194805194,
+      "corr": 0.7827619007599437,
+      "gate": 0.7439888636009958,
+      "gain": 0.00033431080765633503,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "pass": false
+    },
+    "tfidf_svc_C0.5_pool0.15_poolv5_ex-oleg.npy": {
+      "outer0": 0.5009276437847866,
+      "corr": 0.7829855973783226,
+      "gate": 0.7448399349323063,
+      "gain": 0.0011853821389667951,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "pass": false
+    },
+    "tfidf_svc_C0.5_pool0.15_poolv2_ex-oleg.npy": {
+      "outer0": 0.5102040816326531,
+      "corr": 0.7834012220207377,
+      "gate": 0.743554835823218,
+      "gain": -9.971697012145508e-05,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "pass": false
+    },
+    "olmo13b_p5.npy": {
+      "outer0": 0.5807050092764379,
+      "corr": 0.8749874857045983,
+      "gate": 0.7461538395450773,
+      "gain": 0.002499286751737828,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "pass": false
+    },
+    "olmo13b_p4.npy": {
+      "outer0": 0.5732838589981447,
+      "corr": 0.8752590409106809,
+      "gate": 0.7412725021721652,
+      "gain": -0.0023820506211742476,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "pass": false
+    }
+  }
+}

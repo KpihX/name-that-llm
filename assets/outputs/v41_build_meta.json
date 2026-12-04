@@ -1,0 +1,54 @@
+{
+  "notebook": "nbs/Name_That_LLM_v41_pb115_deploy.ipynb",
+  "base": "nbs/Name_That_LLM.ipynb (APEX v8, 234 KB, 34 cells, LB 0.696)",
+  "base_cells_preserved": 34,
+  "appended_cells": 3,
+  "n_cells": 37,
+  "code_sha256": "e27462ea3a9e0c7f8834c1a2321644b131311f7889c248335186ea200a8c5927",
+  "prior_hashes": {
+    "v8": "b9ad6d598d15d03b2cd9bd5b76871f3327287a62b33c6e0e5a4c54e491275ae1",
+    "v39": "280283a7251f3a9b07a21049d51122fbcd2a8520ef8c2dd3da9cfc7c55949bc5",
+    "v40": "f38396293db51507ff64a6b3b4800f722c6f30b571850f9637bcb904db4ff35f"
+  },
+  "unique_hash": true,
+  "notebook_bytes": 257103,
+  "notebook_under_300KB": true,
+  "head_data_file": "nbs/pb115_deploy_head.json",
+  "head_data_bytes": 2688311,
+  "head_sha256": "027af437329305539870c7b9fe3afb3c3795c3e320cd37716af0c4507308753c",
+  "head_payload_b64_chars": 2688248,
+  "paired_module_sha256": "4035d97ec0daac5006242e3f31ad5d0ffd5f792db3d0cc62b1267c116be81078",
+  "pii_hits": [],
+  "kernel_metadata": {
+    "code_file": "Name_That_LLM_v41_pb115_deploy.ipynb",
+    "title": "Name That LLM",
+    "modified_field": "code_file only (v40 -> v41); explicit operator request"
+  },
+  "push_400_root_cause": {
+    "command": "kaggle kernels push -p nbs -t 5000",
+    "result": "400 Bad Request kernels.SaveKernel",
+    "cause": "v40 notebook 2,944,223 B with a single 2,688,248-char base64 head cell; Kaggle kernel-source save rejected the oversized notebook/cell",
+    "fix": "v41 keeps the notebook ~245 KB and ships the 2.6 MB head as a separate nbs/pb115_deploy_head.json data file, located at runtime by glob over /kaggle/input/** and /kaggle/working/** plus cwd",
+    "operator_context": "operator pointed code_file at v40, re-read live Top-3 0.810 at 17:54Z; no scored v40 submission exists"
+  },
+  "deployment": "option (a) unchanged: bounded delta, max_changed=0.25, no-op on any failure",
+  "cv_score": 0.766704,
+  "tier": "calibration",
+  "status": "candidate NOT pushed / NOT submitted",
+  "preflight": {
+    "command": ".venv/bin/python scripts/preflight_kaggle.py --notebook nbs/Name_That_LLM_v41_pb115_deploy.ipynb --cv-score 0.766704 --tier calibration --action push",
+    "allowed": true,
+    "reasons": [],
+    "gain_vs_baseline": 0.01505600000000007,
+    "baseline_cv": 0.751648,
+    "last_real_lb": 0.696,
+    "top3_context_only": 0.81,
+    "stdout_final_line": "ALLOWED push: nbs/Name_That_LLM_v41_pb115_deploy.ipynb"
+  },
+  "mandatory_checks": {
+    "uv run ruff check scripts tests": "All checks passed!",
+    "make smoke-scripts": "28 tests OK; smoke-scripts passed",
+    "opencode-task doctor": "all rows ok; stale-runs Clean"
+  },
+  "no_push_no_submit": true
+}

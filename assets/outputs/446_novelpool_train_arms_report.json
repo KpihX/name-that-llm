@@ -1,0 +1,490 @@
+{
+  "experiment": "446_novel_pool_training_arms",
+  "status": "COMPLETE",
+  "purpose": "unseen-prompt deployment proxy; NOT a canonical-gate candidate and no gate claim",
+  "protocol": {
+    "eval_prompts": 2000,
+    "hold_seed": 446,
+    "k": 2,
+    "score_seeds": [
+      0,
+      8000,
+      16000
+    ],
+    "old_control_rows": 100000,
+    "old_control_seed": 42,
+    "metrics": {
+      "group_acc_414compatible": "mean per-group accuracy, exactly the metric tmp/414/415 called BA",
+      "pooled_balanced_accuracy": "sklearn balanced_accuracy_score on all k=2 sampled eval rows"
+    },
+    "hyperparameters": "exact tmp/415: word(1,2) min_df=3 max_features=200k; char_wb(3,5) min_df=3 max_features=300k; SGD modified_huber alpha=1e-5 max_iter=12 average=True rs=0"
+  },
+  "classes_source": "staged scripts/canonical_gate.py -> CLASSES",
+  "rows": {
+    "official_fit": 2159,
+    "old_control": 100000,
+    "novel_total": 103369,
+    "novel_train_excl_held": 94795,
+    "eval_rows": 8574,
+    "eligible_prompts_ge2": 21984,
+    "held_prompts": 2000,
+    "held_rows": 8574,
+    "train_novel_rows": 94795,
+    "train_novel_prompts": 26987,
+    "hold_seed": 446,
+    "overlap_eval_train_prompt_keys": 0
+  },
+  "decontamination": {
+    "eval_md5_in_novel_train": 0,
+    "eval_md5_in_old_control": 0,
+    "eval_md5_in_official_fit": 0,
+    "official_fit_md5_in_novel_pool": 0
+  },
+  "arms": {
+    "official_only": {
+      "train_rows": 2159,
+      "k2": {
+        "eval_prompts_scored": 2000,
+        "seed0": {
+          "group_acc_414compatible": 0.20775,
+          "hungarian_group_acc": 0.2075,
+          "pooled_balanced_accuracy": 0.1800745846855874,
+          "sampled_rows": 4000
+        },
+        "seed8000": {
+          "group_acc_414compatible": 0.2145,
+          "hungarian_group_acc": 0.2105,
+          "pooled_balanced_accuracy": 0.21733337071065595,
+          "sampled_rows": 4000
+        },
+        "seed16000": {
+          "group_acc_414compatible": 0.209,
+          "hungarian_group_acc": 0.207,
+          "pooled_balanced_accuracy": 0.1815202233841998,
+          "sampled_rows": 4000
+        },
+        "mean": {
+          "group_acc_414compatible": 0.21041666666666667,
+          "hungarian_group_acc": 0.20833333333333334,
+          "pooled_balanced_accuracy": 0.19297605959348105
+        }
+      },
+      "all_eval_rows": {
+        "accuracy": 0.2034056449731747,
+        "balanced_accuracy": 0.18399478847445916
+      },
+      "per_class": {
+        "per_class_recall": {
+          "claude-fable-5": 0.09478021978021978,
+          "claude-opus-4-6": 0.1820689655172414,
+          "claude-opus-4-8": 0.1381668946648427,
+          "claude-opus-5": 0.4883401920438957,
+          "claude-sonnet-5": 0.16506189821182943,
+          "gemini-3.1-pro-preview": 0.44,
+          "gemini-3.6-flash": 0.05128205128205128,
+          "gemini-3.7-flash": 0.3146067415730337,
+          "gemini-3.8-flash": 0.12915129151291513,
+          "glm-5.3": 0.15204678362573099,
+          "glm-5.3-flash": 0.08267716535433071,
+          "gpt-5.5": 0.140625,
+          "gpt-5.6-luna": 0.20179372197309417,
+          "gpt-5.6-sol": 0.1108695652173913,
+          "gpt-5.6-terra": 0.15575620767494355,
+          "gpt-6-astra": 0.3055885850178359,
+          "kimi-k3": 0.1590909090909091,
+          "qwen3.8-max": 0.0
+        },
+        "per_class_support": {
+          "claude-fable-5": 728,
+          "claude-opus-4-6": 725,
+          "claude-opus-4-8": 731,
+          "claude-opus-5": 729,
+          "claude-sonnet-5": 727,
+          "gemini-3.1-pro-preview": 175,
+          "gemini-3.6-flash": 39,
+          "gemini-3.7-flash": 356,
+          "gemini-3.8-flash": 271,
+          "glm-5.3": 171,
+          "glm-5.3-flash": 254,
+          "gpt-5.5": 64,
+          "gpt-5.6-luna": 892,
+          "gpt-5.6-sol": 920,
+          "gpt-5.6-terra": 886,
+          "gpt-6-astra": 841,
+          "kimi-k3": 44,
+          "qwen3.8-max": 21
+        },
+        "rare_classes": [
+          "glm-5.3",
+          "glm-5.3-flash",
+          "kimi-k3",
+          "qwen3.8-max"
+        ],
+        "rare_mean_recall": 0.09845371451774271,
+        "overall_accuracy": 0.2034056449731747,
+        "rare_mean_minus_overall": -0.104951930455432,
+        "recall_max_minus_min": 0.4883401920438957,
+        "predicted_class_counts": {
+          "claude-fable-5": 376,
+          "claude-opus-4-6": 491,
+          "claude-opus-4-8": 460,
+          "claude-opus-5": 1219,
+          "claude-sonnet-5": 478,
+          "gemini-3.1-pro-preview": 325,
+          "gemini-3.6-flash": 161,
+          "gemini-3.7-flash": 320,
+          "gemini-3.8-flash": 183,
+          "glm-5.3": 354,
+          "glm-5.3-flash": 451,
+          "gpt-5.5": 350,
+          "gpt-5.6-luna": 673,
+          "gpt-5.6-sol": 437,
+          "gpt-5.6-terra": 636,
+          "gpt-6-astra": 754,
+          "kimi-k3": 598,
+          "qwen3.8-max": 308
+        }
+      },
+      "fit_seconds": 6.7
+    },
+    "official_plus_old100k": {
+      "train_rows": 102159,
+      "k2": {
+        "eval_prompts_scored": 2000,
+        "seed0": {
+          "group_acc_414compatible": 0.40675,
+          "hungarian_group_acc": 0.40825,
+          "pooled_balanced_accuracy": 0.3970926955651908,
+          "sampled_rows": 4000
+        },
+        "seed8000": {
+          "group_acc_414compatible": 0.40375,
+          "hungarian_group_acc": 0.405,
+          "pooled_balanced_accuracy": 0.39616673946252634,
+          "sampled_rows": 4000
+        },
+        "seed16000": {
+          "group_acc_414compatible": 0.4035,
+          "hungarian_group_acc": 0.40125,
+          "pooled_balanced_accuracy": 0.4233055431653832,
+          "sampled_rows": 4000
+        },
+        "mean": {
+          "group_acc_414compatible": 0.4046666666666667,
+          "hungarian_group_acc": 0.4048333333333334,
+          "pooled_balanced_accuracy": 0.4055216593977001
+        }
+      },
+      "all_eval_rows": {
+        "accuracy": 0.4092605551667833,
+        "balanced_accuracy": 0.3996744023416718
+      },
+      "per_class": {
+        "per_class_recall": {
+          "claude-fable-5": 0.18269230769230768,
+          "claude-opus-4-6": 0.5131034482758621,
+          "claude-opus-4-8": 0.30506155950752395,
+          "claude-opus-5": 0.6282578875171467,
+          "claude-sonnet-5": 0.4938101788170564,
+          "gemini-3.1-pro-preview": 0.5885714285714285,
+          "gemini-3.6-flash": 0.5384615384615384,
+          "gemini-3.7-flash": 0.03651685393258427,
+          "gemini-3.8-flash": 0.7601476014760148,
+          "glm-5.3": 0.26900584795321636,
+          "glm-5.3-flash": 0.18503937007874016,
+          "gpt-5.5": 0.53125,
+          "gpt-5.6-luna": 0.4551569506726457,
+          "gpt-5.6-sol": 0.3010869565217391,
+          "gpt-5.6-terra": 0.2979683972911964,
+          "gpt-6-astra": 0.6361474435196195,
+          "kimi-k3": 0.09090909090909091,
+          "qwen3.8-max": 0.38095238095238093
+        },
+        "per_class_support": {
+          "claude-fable-5": 728,
+          "claude-opus-4-6": 725,
+          "claude-opus-4-8": 731,
+          "claude-opus-5": 729,
+          "claude-sonnet-5": 727,
+          "gemini-3.1-pro-preview": 175,
+          "gemini-3.6-flash": 39,
+          "gemini-3.7-flash": 356,
+          "gemini-3.8-flash": 271,
+          "glm-5.3": 171,
+          "glm-5.3-flash": 254,
+          "gpt-5.5": 64,
+          "gpt-5.6-luna": 892,
+          "gpt-5.6-sol": 920,
+          "gpt-5.6-terra": 886,
+          "gpt-6-astra": 841,
+          "kimi-k3": 44,
+          "qwen3.8-max": 21
+        },
+        "rare_classes": [
+          "glm-5.3",
+          "glm-5.3-flash",
+          "kimi-k3",
+          "qwen3.8-max"
+        ],
+        "rare_mean_recall": 0.2314766724733571,
+        "overall_accuracy": 0.4092605551667833,
+        "rare_mean_minus_overall": -0.17778388269342618,
+        "recall_max_minus_min": 0.7236307475434305,
+        "predicted_class_counts": {
+          "claude-fable-5": 488,
+          "claude-opus-4-6": 599,
+          "claude-opus-4-8": 480,
+          "claude-opus-5": 708,
+          "claude-sonnet-5": 663,
+          "gemini-3.1-pro-preview": 180,
+          "gemini-3.6-flash": 244,
+          "gemini-3.7-flash": 64,
+          "gemini-3.8-flash": 669,
+          "glm-5.3": 466,
+          "glm-5.3-flash": 411,
+          "gpt-5.5": 282,
+          "gpt-5.6-luna": 1012,
+          "gpt-5.6-sol": 626,
+          "gpt-5.6-terra": 620,
+          "gpt-6-astra": 781,
+          "kimi-k3": 176,
+          "qwen3.8-max": 105
+        }
+      },
+      "fit_seconds": 127.4
+    },
+    "official_plus_old100k_plus_novel": {
+      "train_rows": 196954,
+      "k2": {
+        "eval_prompts_scored": 2000,
+        "seed0": {
+          "group_acc_414compatible": 0.53775,
+          "hungarian_group_acc": 0.55275,
+          "pooled_balanced_accuracy": 0.4562638316550969,
+          "sampled_rows": 4000
+        },
+        "seed8000": {
+          "group_acc_414compatible": 0.54175,
+          "hungarian_group_acc": 0.5535,
+          "pooled_balanced_accuracy": 0.4921063710060231,
+          "sampled_rows": 4000
+        },
+        "seed16000": {
+          "group_acc_414compatible": 0.53875,
+          "hungarian_group_acc": 0.5455,
+          "pooled_balanced_accuracy": 0.4736467715198751,
+          "sampled_rows": 4000
+        },
+        "mean": {
+          "group_acc_414compatible": 0.5394166666666665,
+          "hungarian_group_acc": 0.5505833333333333,
+          "pooled_balanced_accuracy": 0.47400565806033174
+        }
+      },
+      "all_eval_rows": {
+        "accuracy": 0.5496850944716585,
+        "balanced_accuracy": 0.4802723484666472
+      },
+      "per_class": {
+        "per_class_recall": {
+          "claude-fable-5": 0.33379120879120877,
+          "claude-opus-4-6": 0.6882758620689655,
+          "claude-opus-4-8": 0.4719562243502052,
+          "claude-opus-5": 0.7585733882030178,
+          "claude-sonnet-5": 0.6396148555708391,
+          "gemini-3.1-pro-preview": 0.7257142857142858,
+          "gemini-3.6-flash": 0.48717948717948717,
+          "gemini-3.7-flash": 0.2640449438202247,
+          "gemini-3.8-flash": 0.6420664206642066,
+          "glm-5.3": 0.2573099415204678,
+          "glm-5.3-flash": 0.2204724409448819,
+          "gpt-5.5": 0.5625,
+          "gpt-5.6-luna": 0.5650224215246636,
+          "gpt-5.6-sol": 0.4532608695652174,
+          "gpt-5.6-terra": 0.5079006772009029,
+          "gpt-6-astra": 0.8085612366230678,
+          "kimi-k3": 0.06818181818181818,
+          "qwen3.8-max": 0.19047619047619047
+        },
+        "per_class_support": {
+          "claude-fable-5": 728,
+          "claude-opus-4-6": 725,
+          "claude-opus-4-8": 731,
+          "claude-opus-5": 729,
+          "claude-sonnet-5": 727,
+          "gemini-3.1-pro-preview": 175,
+          "gemini-3.6-flash": 39,
+          "gemini-3.7-flash": 356,
+          "gemini-3.8-flash": 271,
+          "glm-5.3": 171,
+          "glm-5.3-flash": 254,
+          "gpt-5.5": 64,
+          "gpt-5.6-luna": 892,
+          "gpt-5.6-sol": 920,
+          "gpt-5.6-terra": 886,
+          "gpt-6-astra": 841,
+          "kimi-k3": 44,
+          "qwen3.8-max": 21
+        },
+        "rare_classes": [
+          "glm-5.3",
+          "glm-5.3-flash",
+          "kimi-k3",
+          "qwen3.8-max"
+        ],
+        "rare_mean_recall": 0.1841100977808396,
+        "overall_accuracy": 0.5496850944716585,
+        "rare_mean_minus_overall": -0.3655749966908189,
+        "recall_max_minus_min": 0.7403794184412495,
+        "predicted_class_counts": {
+          "claude-fable-5": 615,
+          "claude-opus-4-6": 745,
+          "claude-opus-4-8": 656,
+          "claude-opus-5": 769,
+          "claude-sonnet-5": 777,
+          "gemini-3.1-pro-preview": 171,
+          "gemini-3.6-flash": 93,
+          "gemini-3.7-flash": 193,
+          "gemini-3.8-flash": 458,
+          "glm-5.3": 200,
+          "glm-5.3-flash": 229,
+          "gpt-5.5": 132,
+          "gpt-5.6-luna": 956,
+          "gpt-5.6-sol": 775,
+          "gpt-5.6-terra": 807,
+          "gpt-6-astra": 915,
+          "kimi-k3": 51,
+          "qwen3.8-max": 32
+        }
+      },
+      "fit_seconds": 271.8
+    },
+    "official_plus_novel": {
+      "train_rows": 96954,
+      "k2": {
+        "eval_prompts_scored": 2000,
+        "seed0": {
+          "group_acc_414compatible": 0.54,
+          "hungarian_group_acc": 0.5505,
+          "pooled_balanced_accuracy": 0.4162925977499856,
+          "sampled_rows": 4000
+        },
+        "seed8000": {
+          "group_acc_414compatible": 0.54,
+          "hungarian_group_acc": 0.5525,
+          "pooled_balanced_accuracy": 0.43713330363856895,
+          "sampled_rows": 4000
+        },
+        "seed16000": {
+          "group_acc_414compatible": 0.529,
+          "hungarian_group_acc": 0.542,
+          "pooled_balanced_accuracy": 0.40854250096356454,
+          "sampled_rows": 4000
+        },
+        "mean": {
+          "group_acc_414compatible": 0.5363333333333333,
+          "hungarian_group_acc": 0.5483333333333333,
+          "pooled_balanced_accuracy": 0.42065613411737307
+        }
+      },
+      "all_eval_rows": {
+        "accuracy": 0.5338231863774201,
+        "balanced_accuracy": 0.4167666764086601
+      },
+      "per_class": {
+        "per_class_recall": {
+          "claude-fable-5": 0.3516483516483517,
+          "claude-opus-4-6": 0.6593103448275862,
+          "claude-opus-4-8": 0.44049247606019154,
+          "claude-opus-5": 0.7887517146776406,
+          "claude-sonnet-5": 0.6121045392022009,
+          "gemini-3.1-pro-preview": 0.6171428571428571,
+          "gemini-3.6-flash": 0.23076923076923078,
+          "gemini-3.7-flash": 0.5926966292134831,
+          "gemini-3.8-flash": 0.41697416974169743,
+          "glm-5.3": 0.0935672514619883,
+          "glm-5.3-flash": 0.11023622047244094,
+          "gpt-5.5": 0.265625,
+          "gpt-5.6-luna": 0.5011210762331838,
+          "gpt-5.6-sol": 0.46304347826086956,
+          "gpt-5.6-terra": 0.5045146726862303,
+          "gpt-6-astra": 0.8061831153388823,
+          "kimi-k3": 0.0,
+          "qwen3.8-max": 0.047619047619047616
+        },
+        "per_class_support": {
+          "claude-fable-5": 728,
+          "claude-opus-4-6": 725,
+          "claude-opus-4-8": 731,
+          "claude-opus-5": 729,
+          "claude-sonnet-5": 727,
+          "gemini-3.1-pro-preview": 175,
+          "gemini-3.6-flash": 39,
+          "gemini-3.7-flash": 356,
+          "gemini-3.8-flash": 271,
+          "glm-5.3": 171,
+          "glm-5.3-flash": 254,
+          "gpt-5.5": 64,
+          "gpt-5.6-luna": 892,
+          "gpt-5.6-sol": 920,
+          "gpt-5.6-terra": 886,
+          "gpt-6-astra": 841,
+          "kimi-k3": 44,
+          "qwen3.8-max": 21
+        },
+        "rare_classes": [
+          "glm-5.3",
+          "glm-5.3-flash",
+          "kimi-k3",
+          "qwen3.8-max"
+        ],
+        "rare_mean_recall": 0.06285562988836921,
+        "overall_accuracy": 0.5338231863774201,
+        "rare_mean_minus_overall": -0.47096755648905086,
+        "recall_max_minus_min": 0.8061831153388823,
+        "predicted_class_counts": {
+          "claude-fable-5": 672,
+          "claude-opus-4-6": 787,
+          "claude-opus-4-8": 648,
+          "claude-opus-5": 871,
+          "claude-sonnet-5": 807,
+          "gemini-3.1-pro-preview": 151,
+          "gemini-3.6-flash": 27,
+          "gemini-3.7-flash": 440,
+          "gemini-3.8-flash": 225,
+          "glm-5.3": 109,
+          "glm-5.3-flash": 158,
+          "gpt-5.5": 53,
+          "gpt-5.6-luna": 855,
+          "gpt-5.6-sol": 893,
+          "gpt-5.6-terra": 873,
+          "gpt-6-astra": 975,
+          "kimi-k3": 23,
+          "qwen3.8-max": 7
+        }
+      },
+      "fit_seconds": 124.2
+    }
+  },
+  "deltas": {
+    "group_acc_414compatible": {
+      "novel_attributable_c_minus_b": 0.13474999999999987,
+      "old_pool_effect_b_minus_a": 0.19425,
+      "novel_only_d_minus_a": 0.32591666666666663,
+      "combined_c_minus_a": 0.32899999999999985
+    },
+    "pooled_balanced_accuracy": {
+      "novel_attributable_c_minus_b": 0.06848399866263166,
+      "old_pool_effect_b_minus_a": 0.21254559980421903,
+      "novel_only_d_minus_a": 0.22768007452389202,
+      "combined_c_minus_a": 0.2810295984668507
+    }
+  },
+  "verdict": {
+    "novel_pool_delta_414comparable": 0.13474999999999987,
+    "novel_pool_delta_pooled_ba": 0.06848399866263166,
+    "positive_attributable_delta": true,
+    "honest_note": "Deployment proxy only, 2,000 unseen novel prompts, oracle prompt groups, one backbone/seed set. No canonical gate, no LB claim, no submission. A positive delta supports adding novel data; a null/negative delta does not."
+  },
+  "elapsed_seconds": 533.1
+}

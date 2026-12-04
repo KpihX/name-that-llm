@@ -1,0 +1,79 @@
+{
+  "task": "Submit best reliable kernel (v8) to Kaggle competition name-that-llm to obtain the real public LB score",
+  "authorization": "KpihX explicit green light for this submit, relayed by parent Colab session",
+  "timestamp_utc": "2026-11-18T18:05:20Z",
+  "final_status": "SUBMITTED_SCORE_PENDING",
+  "score": null,
+  "score_status": "SCORING_PENDING — submission created, Kaggle is rerunning kernel v8 on full hidden test; no score published yet",
+  "submission_ref": 58520656,
+  "submission_date": "2026-11-18 18:04:27.297000",
+  "submission_status": "SubmissionStatus.PENDING",
+  "competition": "name-that-llm",
+  "competition_kernels_only": true,
+  "kernel": {
+    "ref": "ivannkamdem/name-that-llm",
+    "version": 8,
+    "version_confirmed_via": "authenticated Kaggle API get_kernel -> currentVersionNumber=8 AND browser UI 'Version 8 of 8'",
+    "status": "COMPLETE",
+    "visibility": "private",
+    "output_file": "submission.parquet",
+    "nbs_modified": false,
+    "nbs_metadata_sha256": "20a31ed968dc8f88caac03eb907fd77e6cf9bc0007a6210ef4e55c71950506ca"
+  },
+  "quota": {
+    "submissions_today_before": 5,
+    "submissions_today_after": 4,
+    "lifetime_submissions_before": 0,
+    "source": "kaggle competitions submit output '4 submissions remaining today.' + submission-limits"
+  },
+  "attempt_history": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-18T17:36:29Z",
+      "method": "CLI kernel submission",
+      "command": "kaggle competitions submit name-that-llm -k ivannkamdem/name-that-llm -v 8 -f submission.parquet -m 'APEX v8 SOTA dual-SVC residual refinement - KpihX authorized LB scoring run'",
+      "result": "FAILED_403",
+      "raw_output": "403 Client Error: Forbidden for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n\nYou don't have access to this resource.\nIf this is a competition, you may need to accept its rules first at\n  https://www.kaggle.com/competitions/<competition>/rules",
+      "root_cause": "Kaggle identity verification gate (Persona). Rules WERE accepted, account WAS ivannkamdem, quota WAS 5/5."
+    },
+    {
+      "attempt": 2,
+      "timestamp_utc": "2026-11-18T18:04:21Z",
+      "method": "CLI kernel submission (same command, after KpihX completed identity verification)",
+      "precheck": "browser page-evaluate on competition page: verification_banner_present=false, verify_now_present=false, banner_text=null, submit_prediction_present=true; return URL carried status=completed (Persona selfie inquiry)",
+      "result": "SUCCESS_SUBMISSION_CREATED",
+      "raw_output": "Submission ref: 58520656\n4 submissions remaining today."
+    }
+  ],
+  "status_checks": [
+    {
+      "timestamp_utc": "2026-11-18T18:05:20Z",
+      "command": "kaggle competitions submissions name-that-llm",
+      "raw_output": "     ref  fileName            date                        description                                                                 status                    publicScore  privateScore  \n--------  ------------------  --------------------------  --------------------------------------------------------------------------  ------------------------  -----------  ------------  \n58520656  submission.parquet  2026-11-18 18:04:27.297000  APEX v8 SOTA dual-SVC residual refinement - KpihX authorized LB scoring run  SubmissionStatus.PENDING                             "
+    },
+    {
+      "timestamp_utc": "2026-11-18T18:05:20Z",
+      "command": "kaggle competitions submission 58520656",
+      "raw_output": "Submission Ref:  58520656\nStatus:          PENDING\nPublic Score:    \nPrivate Score:   \nDescription:     APEX v8 SOTA dual-SVC residual refinement - KpihX authorized LB scoring run\nSubmission Date: 2026-11-18 18:04:27.297000"
+    }
+  ],
+  "monitor": {
+    "type": "bounded native shell watcher (no tmux)",
+    "shell_id": "sh_1efd66c26001x6wWPX2FzA6dwD",
+    "iterations_max": 120,
+    "sleep_seconds": 15,
+    "retries_on": "non-zero kaggle CLI exit (DNS/SSL/transient)",
+    "stop_condition": "row 58520656 leaves SubmissionStatus.PENDING",
+    "log": "tmp/42_submit_kernel.log"
+  },
+  "caveats": [
+    "A score will be written here only after Kaggle finishes scoring; score stays null while PENDING.",
+    "Never simulate or infer a score.",
+    "nbs/ untouched — kernel-metadata.json sha256 matches original 20a31ed9...50506ca.",
+    "The earlier 403 was caused by identity verification, NOT by rules/quota/account."
+  ],
+  "evidence_files": [
+    "tmp/42_submit_kernel.log",
+    "/tmp/browser-proxy-autosave/page-evaluate_20261118_180337_911271.json"
+  ]
+}

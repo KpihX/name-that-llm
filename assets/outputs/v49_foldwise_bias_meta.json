@@ -1,0 +1,18 @@
+{
+  "v49_global_bias_gate": 0.7709877925128384,
+  "foldwise": {
+    "guard": {
+      "signal": "glm_foldwise_bias",
+      "outer0": 0.2653061224489796,
+      "corr": 0.24937283172993238,
+      "gate": 0.7581399502509337,
+      "baseline": 0.7436545527933395,
+      "gain": 0.014485397457594251,
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "all_guards_pass": true
+    },
+    "gate": 0.7713350147350606
+  }
+}

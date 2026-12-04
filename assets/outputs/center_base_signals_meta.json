@@ -1,0 +1,377 @@
+{
+  "ref": 0.7436545527933395,
+  "signals": [
+    "C24",
+    "L3",
+    "LGB",
+    "MB",
+    "MIS",
+    "OLM",
+    "Q14",
+    "Q8",
+    "T",
+    "TS",
+    "TSVM",
+    "U"
+  ],
+  "cells": {
+    "cU_k100": {
+      "guard": {
+        "signal": "cU_k100",
+        "outer0": 0.536178107606679,
+        "corr": 0.8488621491611571,
+        "gate": 0.7418180155163917,
+        "baseline": 0.7436545527933395,
+        "gain": -0.0018365372769477695,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "cU_k150": {
+      "guard": {
+        "signal": "cU_k150",
+        "outer0": 0.5398886827458256,
+        "corr": 0.8435177353264139,
+        "gate": 0.7422622557124703,
+        "baseline": 0.7436545527933395,
+        "gain": -0.001392297080869187,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "cT_k100": {
+      "guard": {
+        "signal": "cT_k100",
+        "outer0": 0.5157699443413729,
+        "corr": 0.7183892673169684,
+        "gate": 0.7449175736266729,
+        "baseline": 0.7436545527933395,
+        "gain": 0.0012630208333334059,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "cT_k150": {
+      "guard": {
+        "signal": "cT_k150",
+        "outer0": 0.5231910946196661,
+        "corr": 0.715516883116847,
+        "gate": 0.7466197021053793,
+        "baseline": 0.7436545527933395,
+        "gain": 0.0029651493120398387,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "cC24_k100": {
+      "guard": {
+        "signal": "cC24_k100",
+        "outer0": 0.62708719851577,
+        "corr": 0.8284478715341417,
+        "gate": 0.7440418303895633,
+        "baseline": 0.7436545527933395,
+        "gain": 0.00038727759622381175,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "cC24_k150": {
+      "guard": {
+        "signal": "cC24_k150",
+        "outer0": 0.6196660482374768,
+        "corr": 0.8260766416630099,
+        "gate": 0.7430600765769271,
+        "baseline": 0.7436545527933395,
+        "gain": -0.0005944762164123985,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "cMIS_k100": {
+      "guard": {
+        "signal": "cMIS_k100",
+        "outer0": 0.588126159554731,
+        "corr": 0.8428824019028113,
+        "gate": 0.7434119187026662,
+        "baseline": 0.7436545527933395,
+        "gain": -0.00024263409067326602,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "cMIS_k150": {
+      "guard": {
+        "signal": "cMIS_k150",
+        "outer0": 0.6029684601113172,
+        "corr": 0.8367921315885599,
+        "gate": 0.7426006514874468,
+        "baseline": 0.7436545527933395,
+        "gain": -0.0010539013058926683,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "cOLM_k100": {
+      "guard": {
+        "signal": "cOLM_k100",
+        "outer0": 0.5102040816326531,
+        "corr": 0.8047564409224552,
+        "gate": 0.7442897327912646,
+        "baseline": 0.7436545527933395,
+        "gain": 0.0006351799979251727,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "cOLM_k150": {
+      "guard": {
+        "signal": "cOLM_k150",
+        "outer0": 0.5102040816326531,
+        "corr": 0.7994566837913343,
+        "gate": 0.7444786625298268,
+        "baseline": 0.7436545527933395,
+        "gain": 0.0008241097364872774,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "cMB_k100": {
+      "guard": {
+        "signal": "cMB_k100",
+        "outer0": 0.5862708719851577,
+        "corr": 0.8102561228523515,
+        "gate": 0.746090976436871,
+        "baseline": 0.7436545527933395,
+        "gain": 0.0024364236435314712,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "cMB_k150": {
+      "guard": {
+        "signal": "cMB_k150",
+        "outer0": 0.5936920222634509,
+        "corr": 0.8059379436467521,
+        "gate": 0.7455331514550264,
+        "baseline": 0.7436545527933395,
+        "gain": 0.0018785986616869366,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "cL3_k100": {
+      "guard": {
+        "signal": "cL3_k100",
+        "outer0": 0.640074211502783,
+        "corr": 0.8372909327436109,
+        "gate": 0.7450252011684304,
+        "baseline": 0.7436545527933395,
+        "gain": 0.0013706483750909326,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "cL3_k150": {
+      "guard": {
+        "signal": "cL3_k150",
+        "outer0": 0.6456400742115028,
+        "corr": 0.8307422313951159,
+        "gate": 0.745140941909171,
+        "baseline": 0.7436545527933395,
+        "gain": 0.0014863891158315434,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "cQ14_k100": {
+      "guard": {
+        "signal": "cQ14_k100",
+        "outer0": 0.6808905380333952,
+        "corr": 0.8374258157852313,
+        "gate": 0.7464279335576823,
+        "baseline": 0.7436545527933395,
+        "gain": 0.0027733807643428587,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "cQ14_k150": {
+      "guard": {
+        "signal": "cQ14_k150",
+        "outer0": 0.6883116883116883,
+        "corr": 0.8313541055724981,
+        "gate": 0.7460408018531487,
+        "baseline": 0.7436545527933395,
+        "gain": 0.00238624905980922,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "cQ8_k100": {
+      "guard": {
+        "signal": "cQ8_k100",
+        "outer0": 0.5992578849721707,
+        "corr": 0.8428365156171559,
+        "gate": 0.7449015417509597,
+        "baseline": 0.7436545527933395,
+        "gain": 0.0012469889576202098,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "cQ8_k150": {
+      "guard": {
+        "signal": "cQ8_k150",
+        "outer0": 0.614100185528757,
+        "corr": 0.8363304980239704,
+        "gate": 0.7441183951589896,
+        "baseline": 0.7436545527933395,
+        "gain": 0.0004638423656501134,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "cTSVM_k100": {
+      "guard": {
+        "signal": "cTSVM_k100",
+        "outer0": 0.5157699443413729,
+        "corr": 0.7415559524595875,
+        "gate": 0.744539325105042,
+        "baseline": 0.7436545527933395,
+        "gain": 0.0008847723117024753,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "cTSVM_k150": {
+      "guard": {
+        "signal": "cTSVM_k150",
+        "outer0": 0.5157699443413729,
+        "corr": 0.7376581588398333,
+        "gate": 0.7455299645321091,
+        "baseline": 0.7436545527933395,
+        "gain": 0.0018754117387695945,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "cLGB_k100": {
+      "guard": {
+        "signal": "cLGB_k100",
+        "outer0": 0.6029684601113172,
+        "corr": 0.8540424740985951,
+        "gate": 0.7443171361137048,
+        "baseline": 0.7436545527933395,
+        "gain": 0.0006625833203652842,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "cLGB_k150": {
+      "guard": {
+        "signal": "cLGB_k150",
+        "outer0": 0.6196660482374768,
+        "corr": 0.8478308304265549,
+        "gate": 0.7458515519633779,
+        "baseline": 0.7436545527933395,
+        "gain": 0.0021969991700384606,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "cTS_k100": {
+      "guard": {
+        "signal": "cTS_k100",
+        "outer0": 0.8218923933209648,
+        "corr": 0.9031376723984498,
+        "gate": 0.7479871996252205,
+        "baseline": 0.7436545527933395,
+        "gain": 0.00433264683188106,
+        "F1": false,
+        "F2": false,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "cTS_k150": {
+      "guard": {
+        "signal": "cTS_k150",
+        "outer0": 0.8385899814471243,
+        "corr": 0.8945171693053826,
+        "gate": 0.7473339695832035,
+        "baseline": 0.7436545527933395,
+        "gain": 0.003679416789864054,
+        "F1": false,
+        "F2": false,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    }
+  },
+  "passing": [],
+  "positive_gain": [
+    "cT_k100",
+    "cT_k150",
+    "cC24_k100",
+    "cOLM_k100",
+    "cOLM_k150",
+    "cMB_k100",
+    "cMB_k150",
+    "cL3_k100",
+    "cL3_k150",
+    "cQ14_k100",
+    "cQ14_k150",
+    "cQ8_k100",
+    "cQ8_k150",
+    "cTSVM_k100",
+    "cTSVM_k150",
+    "cLGB_k100",
+    "cLGB_k150",
+    "cTS_k100",
+    "cTS_k150"
+  ]
+}

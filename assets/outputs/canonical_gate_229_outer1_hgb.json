@@ -1,0 +1,17 @@
+{
+  "baseline": 0.7436545527933395,
+  "config": "HGB i100/l31 plain argmax",
+  "results": {
+    "sanity_TS": 0.6846364973905039,
+    "sanity_HGB_full": 0.7694511601892563,
+    "outer1_rows": 540,
+    "oracle_OFF_argmax": 0.7472029158885776,
+    "oracle_OFF_distinct": 0.749849391145347,
+    "oracle_FRESH_argmax": 0.736526188589914,
+    "oracle_FRESH_distinct": 0.7404472457535203,
+    "inferred_k25_argmax": 0.7500764180672268,
+    "inferred_k30_argmax": 0.731056596249611,
+    "inferred_k35_argmax": 0.7438527077497665,
+    "inferred_k40_argmax": 0.689920116194626
+  }
+}

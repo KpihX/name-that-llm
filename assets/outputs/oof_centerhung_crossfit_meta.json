@@ -1,0 +1,20 @@
+{
+  "script": "74_oof_centerhung_crossfit.py",
+  "split": "2699 5-fold OOF (anti-tuning guard)",
+  "center_hung_oof": 0.6879269202087994,
+  "plain_hung_oof": 0.6786477752920707,
+  "chosen_weights": {
+    "0": 0.15000000000000002,
+    "1": 0.25,
+    "2": 0.15000000000000002,
+    "3": 0.15000000000000002,
+    "4": 0.15000000000000002
+  },
+  "cross_fitted_ba": 0.6901441710166543,
+  "bootstrap_ci": [
+    0.674093766707189,
+    0.7058943506281808
+  ],
+  "ge_target": false,
+  "note": "weights learned on 4 folds, applied to held-out 5th; removes exp69 tuning criticism"
+}

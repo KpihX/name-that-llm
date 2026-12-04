@@ -1,0 +1,24 @@
+{
+  "script": "59_official_group_centred.py",
+  "results": {
+    "raw/lsvc_C0.5": {
+      "ba": 0.3446998722860791,
+      "hungarian": 0.40606641123882503
+    },
+    "raw/lr_C1": {
+      "ba": 0.34476372924648785,
+      "hungarian": 0.45057471264367815
+    },
+    "group_centred/lsvc_C0.5": {
+      "ba": 0.3874840357598978,
+      "hungarian": 0.4153256704980842
+    },
+    "group_centred/lr_C1": {
+      "ba": 0.3968071519795658,
+      "hungarian": 0.4431673052362707
+    }
+  },
+  "best": 0.45057471264367815,
+  "ge_target": false,
+  "note": "group centring on official factorial 2160 rows (120 prompts, 18 models each) - memory-safe\u7248 of exp58"
+}

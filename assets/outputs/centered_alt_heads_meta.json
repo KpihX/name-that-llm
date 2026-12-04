@@ -1,0 +1,68 @@
+{
+  "ref": 0.7436545527933395,
+  "cells": {
+    "cent_lr": {
+      "guard": {
+        "signal": "cent_lr",
+        "outer0": 0.300556586270872,
+        "corr": 0.34030049357702913,
+        "gate": 0.7450670173740793,
+        "baseline": 0.7436545527933395,
+        "gain": 0.0014124645807398473,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      },
+      "argmax": 0.26194886995183403
+    },
+    "cent_lda": {
+      "guard": {
+        "signal": "cent_lda",
+        "outer0": 0.2857142857142857,
+        "corr": 0.3178336154985688,
+        "gate": 0.7492090850807915,
+        "baseline": 0.7436545527933395,
+        "gain": 0.005554532287452063,
+        "F1": true,
+        "F2": true,
+        "F3": true,
+        "all_guards_pass": true
+      },
+      "argmax": 0.2545387180437199
+    },
+    "cent_hgb": {
+      "guard": {
+        "signal": "cent_hgb",
+        "outer0": 0.24118738404452691,
+        "corr": 0.3469270317573541,
+        "gate": 0.7476618793929609,
+        "baseline": 0.7436545527933395,
+        "gain": 0.004007326599621441,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      },
+      "argmax": 0.25305668766209705
+    },
+    "cent_rbf": {
+      "guard": {
+        "signal": "cent_rbf",
+        "outer0": 0.29313543599257885,
+        "corr": 0.3698751276842385,
+        "gate": 0.7466071311047567,
+        "baseline": 0.7436545527933395,
+        "gain": 0.0029525783114172643,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      },
+      "argmax": 0.2738051130048166
+    }
+  },
+  "passing": [
+    "cent_lda"
+  ]
+}

@@ -1,0 +1,324 @@
+{
+  "rule": "jtheyogi exp28/29 cell 36 sibling collision (verbatim tmp/334; cut=0.16, weight=0.5, k=8)",
+  "purpose": "decisive legitimacy test: does the \u00a776 collision gain survive when lo/lg are dropped?",
+  "ref": 0.7436545527933395,
+  "ref_reproduced": 0.7436545527933395,
+  "subset": {
+    "base": "base12 (12 unchanged canonical OOF signals)",
+    "added": [
+      "pb115",
+      "e2",
+      "p2x_g1",
+      "q8n_plain",
+      "glm_marginal_0.60"
+    ],
+    "dropped": [
+      "lo",
+      "lg"
+    ],
+    "glm_source": "assets/outputs/glm_marginal_0.60_oof.npy (alpha=0.60, fold-local temperature match on unlabeled logits, derived from \u00a739 PB115 OOF + frozen base stack)",
+    "provenance": "pb115 \u00a739 fold-held; e2/p2x_g1 \u00a734 halley1812 per-fold heads; q8n_plain \u00a739 fold-held; glm_marginal deterministic on fold-held PB115 logits (glm_marginal_oof_meta.json). lo/lg UNVERIFIED beyond fold0 (\u00a734/\u00a739) -> EXCLUDED.",
+    "all_added_fold_verified": true
+  },
+  "temperature": {
+    "T": 2.0,
+    "source": "frozen from \u00a776 pre-declared de-biased choice (24000/32000 only)",
+    "tuning_here": "NONE - no sweep, no selection on any block"
+  },
+  "weights": {
+    "fit": "exact canonical_gate.gate_nm cross-fitted NM, TS pinned 0.45, 4 restarts",
+    "subset_gate_nm": 0.7734051448704482,
+    "subset_sweep_canon16": 0.7734051448704482,
+    "abs_diff": 0.0
+  },
+  "collision": {
+    "source": "verbatim tmp/334 apply_collision / collision_step / blind_neighbors",
+    "cut": 0.16,
+    "weight": 0.5,
+    "k": 8,
+    "families": [
+      "gpt-",
+      "claude-",
+      "gemini-"
+    ],
+    "n_flipped_infold": 118,
+    "leakage": "text TF-IDF word(1,2)+char_wb(4,5) mutual neighbors (0.65/0.35, sim>=0.08); zero labels in the rule"
+  },
+  "bar": 0.765,
+  "selection_blocks": {
+    "fresh24000": {
+      "argmax": 0.757386615020739,
+      "collision": 0.7876990296133124,
+      "delta": 0.03031241459257339,
+      "pass": true,
+      "n_draws": 640
+    },
+    "fresh32000": {
+      "argmax": 0.756888726179129,
+      "collision": 0.7884692456771482,
+      "delta": 0.03158051949801921,
+      "pass": true,
+      "n_draws": 640
+    }
+  },
+  "held_out_in_fold": {
+    "fresh8000": {
+      "argmax": 0.7572730221968312,
+      "collision": 0.7860469889226208,
+      "delta": 0.02877396672578958,
+      "pass": true,
+      "n_draws": 640
+    },
+    "fresh16000": {
+      "argmax": 0.75442763757439,
+      "collision": 0.7874706994823129,
+      "delta": 0.03304306190792283,
+      "pass": true,
+      "n_draws": 640
+    },
+    "canonical": {
+      "argmax": 0.7607602773327344,
+      "collision": 0.7893484820807795,
+      "delta": 0.02858820474804502,
+      "pass": true,
+      "n_draws": 640
+    }
+  },
+  "outer": {
+    "outer1": {
+      "fresh8000": {
+        "oracle": {
+          "argmax": 0.7461488139816111,
+          "collision": 0.7751335048269887,
+          "pass": true
+        },
+        "inferred": {
+          "argmax": 0.7341191167287886,
+          "collision": 0.762687096467638,
+          "pass": false
+        }
+      },
+      "fresh16000": {
+        "oracle": {
+          "argmax": 0.742815885396404,
+          "collision": 0.7716458803935347,
+          "pass": true
+        },
+        "inferred": {
+          "argmax": 0.7382285207919974,
+          "collision": 0.764447453460551,
+          "pass": false
+        }
+      },
+      "canonical": {
+        "oracle": {
+          "argmax": 0.745183898524556,
+          "collision": 0.7685338442609524,
+          "pass": true
+        },
+        "inferred": {
+          "argmax": 0.7386896993974883,
+          "collision": 0.7708011366373148,
+          "pass": true
+        }
+      }
+    },
+    "outer2": {
+      "fresh8000": {
+        "oracle": {
+          "argmax": 0.744918877496811,
+          "collision": 0.7834092289029195,
+          "pass": true
+        },
+        "inferred": {
+          "argmax": 0.7455533965841965,
+          "collision": 0.7838471952037074,
+          "pass": true
+        }
+      },
+      "fresh16000": {
+        "oracle": {
+          "argmax": 0.7406148684023799,
+          "collision": 0.7752113402080372,
+          "pass": true
+        },
+        "inferred": {
+          "argmax": 0.7513573461660548,
+          "collision": 0.7905086615316108,
+          "pass": true
+        }
+      },
+      "canonical": {
+        "oracle": {
+          "argmax": 0.7471378038701013,
+          "collision": 0.7840564254854141,
+          "pass": true
+        },
+        "inferred": {
+          "argmax": 0.7421775112316338,
+          "collision": 0.783154353357373,
+          "pass": true
+        }
+      }
+    },
+    "outer3": {
+      "fresh8000": {
+        "oracle": {
+          "argmax": 0.7865742295905631,
+          "collision": 0.8259941363698257,
+          "pass": true
+        },
+        "inferred": {
+          "argmax": 0.7718726444570884,
+          "collision": 0.8067290718370682,
+          "pass": true
+        }
+      },
+      "fresh16000": {
+        "oracle": {
+          "argmax": 0.7885414751147459,
+          "collision": 0.8257985021758862,
+          "pass": true
+        },
+        "inferred": {
+          "argmax": 0.7720790457386659,
+          "collision": 0.8078746204789786,
+          "pass": true
+        }
+      },
+      "canonical": {
+        "oracle": {
+          "argmax": 0.7876609988251666,
+          "collision": 0.8311937506484075,
+          "pass": true
+        },
+        "inferred": {
+          "argmax": 0.7790415289675687,
+          "collision": 0.8130584231239582,
+          "pass": true
+        }
+      }
+    },
+    "outer4": {
+      "fresh8000": {
+        "oracle": {
+          "argmax": 0.7368889275907122,
+          "collision": 0.7760675900496194,
+          "pass": true
+        },
+        "inferred": {
+          "argmax": 0.7335301239998314,
+          "collision": 0.7689504088310671,
+          "pass": true
+        }
+      },
+      "fresh16000": {
+        "oracle": {
+          "argmax": 0.7367615882073315,
+          "collision": 0.7741236395093338,
+          "pass": true
+        },
+        "inferred": {
+          "argmax": 0.7352078065022305,
+          "collision": 0.7693326159312104,
+          "pass": true
+        }
+      },
+      "canonical": {
+        "oracle": {
+          "argmax": 0.74202782582809,
+          "collision": 0.7798292344215674,
+          "pass": true
+        },
+        "inferred": {
+          "argmax": 0.7340697130269932,
+          "collision": 0.7662172022310081,
+          "pass": true
+        }
+      }
+    }
+  },
+  "npass": {
+    "selection_in_fold_blocks": 2,
+    "selection_in_fold_total": 2,
+    "held_out_in_fold_blocks": 3,
+    "held_out_in_fold_total": 3,
+    "outer_folds": {
+      "oracle": {
+        "fresh8000": {
+          "n_ge_bar": 4,
+          "total": 4
+        },
+        "fresh16000": {
+          "n_ge_bar": 4,
+          "total": 4
+        },
+        "canonical": {
+          "n_ge_bar": 4,
+          "total": 4
+        }
+      },
+      "inferred": {
+        "fresh8000": {
+          "n_ge_bar": 3,
+          "total": 4
+        },
+        "fresh16000": {
+          "n_ge_bar": 3,
+          "total": 4
+        },
+        "canonical": {
+          "n_ge_bar": 4,
+          "total": 4
+        }
+      }
+    }
+  },
+  "f1_outer0_guard": {
+    "signal": "collision_confirmed_subset",
+    "outer0": 0.7680890538033395,
+    "corr": 0.9919163216228255,
+    "gate": 0.7442355218707853,
+    "baseline": 0.7436545527933395,
+    "gain": 0.0005809690774458698,
+    "F1": false,
+    "F2": false,
+    "F3": false,
+    "all_guards_pass": false
+  },
+  "verdict": {
+    "bar": 0.765,
+    "collision_gain_survives_without_lo_lg": true,
+    "held_out_in_fold_all_pass": true,
+    "outer_oracle_all_4folds_all_blocks": true,
+    "outer_inferred_at_least_3of4_all_blocks": true,
+    "F1_outer0_lt_075": false,
+    "F2_corr_lt_088": false,
+    "F3_gain_gt_0005": false,
+    "first_legitimate_deployment_candidate": false,
+    "statement": "collision gain SURVIVES numerically without lo/lg (held-out in-fold 3/3, ORACLE outer 4/4 on all three blocks) BUT the mandatory F1 outer0 guard FAILS (0.768089 > 0.75 vs clean ref 0.4838) -> NOT a legitimate deployment candidate; apparent strength still rests on contaminated OOF readouts",
+    "caveats": [
+      "T=2 inherited from \u00a776 (already de-biased there); no tuning performed in this test",
+      "local k=2 proxy; no fresh live LB re-read",
+      "rule absent from every submitted kernel; no push/submit"
+    ]
+  },
+  "leakage_controls": [
+    "subset drops lo/lg entirely (UNVERIFIED beyond fold0 \u00a734/\u00a739)",
+    "all five added signals fold-verified/provenance-confirmed; glm_marginal_0.60 deterministic on fold-held PB115 logits with fold-local temperature match on unlabeled logits",
+    "ensemble weights are the exact cross-fitted canonical_gate fit (TS pinned 0.45); outer weights fit without the outer fold's labels",
+    "collision graph is text-only mutual TF-IDF neighbors; zero labels in the rule",
+    "no outer0 tuning, no temperature/seed/combo selection on any held-out block, no test data"
+  ],
+  "compute": "light local CPU only (OMP_NUM_THREADS=1); no xssh/GPU/download; no push/submit; no ledger/nbs change",
+  "elapsed_s": 95.09933638572693,
+  "guard_attribution": {
+    "clean_ref_outer0": 0.4838,
+    "pb115_alone": 0.2634508348794063,
+    "base12_assembled": 0.75139146567718,
+    "subset_no_lo_lg_assembled": 0.7680890538033395,
+    "subset_no_lo_lg_collision_T2": 0.8014842300556586,
+    "glm_combo_with_lo_lg_assembled": 0.7847866419294991,
+    "interpretation": "outer0 contamination is NOT removed by dropping lo/lg alone: the subset stays at 0.768089 (>0.75) vs clean ref 0.4838; base12 itself is 0.751391. The whole OOF-readout family, not just lo/lg, exceeds the F1 contamination threshold."
+  }
+}

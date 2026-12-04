@@ -1,0 +1,89 @@
+{
+  "script": "490_famtrip_triplet.py",
+  "model": "/tmp/ntl/ntl06b/model",
+  "config": {
+    "epochs": 2,
+    "batch": 4,
+    "lr": 2e-05,
+    "margin": 0.5,
+    "max_len": 288,
+    "lam": 1.0,
+    "seed": 490,
+    "bf16": true,
+    "vram_cap_fraction": 0.8
+  },
+  "triplet_rule": "anchor; positive = same family, different prompt; negative = different family, same prompt",
+  "families": [
+    "claude",
+    "gemini",
+    "glm",
+    "gpt",
+    "kimi",
+    "qwen"
+  ],
+  "readout": "label-free k=100 inferred-group centering + balanced ridge, fit on folds != f only",
+  "classes": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "folds": {
+    "0": {
+      "n_fit": 2159,
+      "n_eval": 540,
+      "n_triplets": 2159,
+      "held_argmax_ba": 0.2851851851851852,
+      "peak_vram_gib": 3.612,
+      "epochs": 2
+    },
+    "1": {
+      "n_fit": 2159,
+      "n_eval": 540,
+      "n_triplets": 2159,
+      "held_argmax_ba": 0.30185185185185187,
+      "peak_vram_gib": 5.571,
+      "epochs": 2
+    },
+    "2": {
+      "n_fit": 2159,
+      "n_eval": 540,
+      "n_triplets": 2159,
+      "held_argmax_ba": 0.2740740740740741,
+      "peak_vram_gib": 5.571,
+      "epochs": 2
+    },
+    "3": {
+      "n_fit": 2160,
+      "n_eval": 539,
+      "n_triplets": 2160,
+      "held_argmax_ba": 0.3042671614100185,
+      "peak_vram_gib": 5.571,
+      "epochs": 2
+    },
+    "4": {
+      "n_fit": 2159,
+      "n_eval": 540,
+      "n_triplets": 2159,
+      "held_argmax_ba": 0.2851851851851852,
+      "peak_vram_gib": 5.571,
+      "epochs": 2
+    }
+  },
+  "full_argmax_ba": 0.2901074472026677,
+  "elapsed_s": 3118.0
+}

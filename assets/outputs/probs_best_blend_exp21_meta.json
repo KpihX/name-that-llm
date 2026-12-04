@@ -1,0 +1,18 @@
+{
+  "best_ba": 0.7527114295591623,
+  "baseline_exp20": 0.752711,
+  "delta_vs_baseline": 4.295591622405226e-07,
+  "components": [
+    "bge-large_lr",
+    "best_blend20"
+  ],
+  "weights": [
+    0.0,
+    1.0
+  ],
+  "step": 0.01,
+  "pool_sample": 10000,
+  "models_used": [
+    "bge-large"
+  ]
+}

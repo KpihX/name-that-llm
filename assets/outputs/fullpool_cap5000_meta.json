@@ -1,0 +1,15 @@
+{
+  "source": "open_pool class-capped 88107 rows + official fit rows, TF-IDF word+char + LinearSVC C=0.5 balanced",
+  "guard": {
+    "signal": "fullpool_cap5000",
+    "outer0": 0.45083487940630795,
+    "corr": 0.7062408314658337,
+    "gate": 0.7452186170764602,
+    "baseline": 0.7436545527933395,
+    "gain": 0.0015640642831207252,
+    "F1": true,
+    "F2": true,
+    "F3": false,
+    "all_guards_pass": false
+  }
+}

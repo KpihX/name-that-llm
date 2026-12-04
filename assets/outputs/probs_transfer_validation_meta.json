@@ -1,0 +1,155 @@
+{
+  "experiment": "25_validate_transfer_official_holdout",
+  "provenance": "Numbers are from the complete first run of tmp/25_validate_transfer_official_holdout.py (full log in this message/session). The one-line prompt-id type bug in meta writing was fixed afterwards; a second run reproduced every primary/inverse/clean number identically but was killed by the shell timeout during the multi-seed loop under heavy CPU contention.",
+  "primary_result": {
+    "prompt_split": {
+      "seed": 42,
+      "n_fit_prompts": 120,
+      "n_holdout_prompts": 30,
+      "prompt_sets_disjoint": true,
+      "n_fit_rows": 2160,
+      "n_holdout_rows": 539,
+      "row_sets_disjoint": true,
+      "holdout_prompt_ids": [
+        "p000",
+        "p002",
+        "p003",
+        "p004",
+        "p020",
+        "p024",
+        "p025",
+        "p027",
+        "p033",
+        "p037",
+        "p070",
+        "p078",
+        "p079",
+        "p081",
+        "p082",
+        "p085",
+        "p087",
+        "p090",
+        "p091",
+        "p105",
+        "p111",
+        "p120",
+        "p123",
+        "p124",
+        "p125",
+        "p126",
+        "p129",
+        "p130",
+        "p134",
+        "p143"
+      ]
+    },
+    "calibrator": {
+      "source": "matched-clean only (never official holdout labels)",
+      "method": "logreg_logprobs_class_weight_balanced_innerCV_C",
+      "C_A": 0.1,
+      "n_fit_rows": 12224,
+      "class_weight": "balanced",
+      "saved_artifact_ba": 0.847966,
+      "refit_vs_saved_argmax_agreement": 1.0
+    },
+    "component_ba_holdout": {
+      "svc_prefit": 0.729183,
+      "sgd": 0.368902,
+      "bank": 0.994444,
+      "qwen_hgb": 0.192912
+    },
+    "component_provenance": {
+      "svc_prefit": "FIXED prefit readout (contaminated: trained with official rows)",
+      "bank": "FIXED prefit SVC bank (contaminated: trained with official rows; BA 0.9944 is memorisation)",
+      "sgd": "REFIT on 120-prompt fit portion + pool(50k) + external(17.7k), no holdout labels/text in fit",
+      "qwen_hgb": "REFIT on 120-prompt fit portion + pool(30k) cached embeddings, no holdout labels in fit"
+    },
+    "blend_weights": {
+      "svc_prefit": 0.67,
+      "sgd": 0.01,
+      "bank": 0.25,
+      "qwen_hgb": 0.07
+    },
+    "holdout_ba_before": 0.88129,
+    "holdout_ba_after": 0.948148,
+    "delta": 0.066858,
+    "direction_positive": true
+  },
+  "inverse_sanity_contaminated": {
+    "fit_on": "official 120-prompt fit portion (labels included)",
+    "inner_cv_C": 0.1,
+    "inner_cv_scores": {
+      "0.01": 0.96944,
+      "0.1": 0.98889,
+      "1.0": 0.98889,
+      "10.0": 0.98843,
+      "100.0": 0.98426
+    },
+    "fit_portion_component_ba_in_sample": 0.972222,
+    "holdout_ba_before": 0.88129,
+    "holdout_ba_after": 0.936973,
+    "delta": 0.055683,
+    "argmax_agreement_vs_matched_clean_calibrator": 0.955473
+  },
+  "clean_only_diagnostic": {
+    "components": [
+      "sgd",
+      "qwen_hgb"
+    ],
+    "weights": [
+      0.125,
+      0.875
+    ],
+    "inner_cv_C": 0.1,
+    "inner_cv_A_to_B_cv_ba": 0.339017,
+    "matched_clean_base_ba": 0.27514,
+    "holdout_ba_before": 0.220817,
+    "holdout_ba_after": 0.291124,
+    "delta": 0.070307
+  },
+  "prompt_split_stability": {
+    "seeds": [
+      {
+        "seed": 42,
+        "n_fit": 2160,
+        "n_holdout": 539,
+        "prompts_disjoint": true,
+        "ba_before": 0.88129,
+        "ba_after": 0.948148,
+        "delta": 0.066858,
+        "seconds": 201.3
+      },
+      {
+        "seed": 7,
+        "n_fit": 2160,
+        "n_holdout": 539,
+        "prompts_disjoint": true,
+        "ba_before": 0.911047,
+        "ba_after": 0.959195,
+        "delta": 0.048148,
+        "seconds": 179.1
+      },
+      {
+        "seed": 123,
+        "n_fit": 2160,
+        "n_holdout": 539,
+        "prompts_disjoint": true,
+        "ba_before": 0.892401,
+        "ba_after": 0.953704,
+        "delta": 0.061303,
+        "seconds": 194.5
+      }
+    ],
+    "gain_mean": 0.058769666666666665,
+    "gain_std": 0.007845565980574985,
+    "gain_min": 0.048148,
+    "n_positive": 3
+  },
+  "caveats": {
+    "main": "Component scores svc_prefit and bank are CONTAMINATED: their prefits were trained on a pool including all 2699 official train rows, so an official-holdout BA built from them is NOT a clean generalization estimate. The calibration map itself was fit ONLY on matched-clean labels (never on official holdout labels). SGD and Qwen-HGB were refit on the 120-prompt fit portion + pool/external, with no holdout labels or text used in their fits.",
+    "inverse": "Inverse check is CONTAMINATED BY DESIGN: the calibrator is fit on official 120-prompt fit rows (including their labels); SGD/HGB scores there are in-sample, and svc_prefit/bank scores there are prefit-contaminated. It only tests whether the recalibration SHAPE is consistent in-domain.",
+    "clean_only": "Clean-only diagnostic uses only leakage-free refit components (SGD + Qwen-HGB) on the official holdout. Caveat: the matched-clean features used to fit THAT auxiliary map were produced by SGD/HGB models originally trained on all official rows, so the map has indirect exposure to official labels; base BA is also weak.",
+    "headline_ba_not_clean": "The 0.881 -> 0.948 holdout BA is NOT a clean generalization estimate: the SVC bank scores 0.9944 on official holdout rows because its prefit saw all 2699 official rows. Only the DELTA (transfer of the recalibration map on the same components) is meaningful.",
+    "no_kaggle_action": "Validation only: no Kaggle push and no submission were performed."
+  }
+}

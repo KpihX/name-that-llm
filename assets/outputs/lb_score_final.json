@@ -1,0 +1,8 @@
+{
+  "ref": "58520656",
+  "publicScore": "0.696",
+  "privateScore": "",
+  "status": "SubmissionStatus.COMPLETE",
+  "timestamp_utc": "2026-11-19T01:49:16Z",
+  "raw_output": "=== kaggle competitions submissions name-that-llm --format csv ===\nref,fileName,date,description,status,publicScore,privateScore\n58520656,submission.parquet,2026-11-18 18:04:27.297000,APEX v8 SOTA dual-SVC residual refinement - KpihX authorized LB scoring run,SubmissionStatus.COMPLETE,0.696,\n\n=== kaggle competitions submission 58520656 ===\nSubmission Ref:  58520656\nStatus:          COMPLETE\nPublic Score:    0.696\nPrivate Score:   \nDescription:     APEX v8 SOTA dual-SVC residual refinement - KpihX authorized LB scoring run\nSubmission Date: 2026-11-18 18:04:27.297000\n"
+}

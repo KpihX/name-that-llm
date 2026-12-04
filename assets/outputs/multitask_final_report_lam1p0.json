@@ -1,0 +1,131 @@
+{
+  "experiment": "exp517 multi-task auxiliary-family training (CE18 + lambda*CE6), Qwen3-Emb-0.6B, fold-held centred ridge readout",
+  "host": "baudroie",
+  "tag": "lam1p0",
+  "remote_meta": {
+    "script": "517_multitask_family.py",
+    "model": "/tmp/ntl/multitask/model",
+    "host": "baudroie",
+    "lamb": 1.0,
+    "config": {
+      "epochs": 2,
+      "batch": 8,
+      "lr": 2e-05,
+      "max_len": 288,
+      "ridge_lam": 1.0,
+      "seed": 517,
+      "bf16": true,
+      "vram_cap_fraction": 0.7
+    },
+    "objective": "loss = CE_main(18-way) + lambda * CE_aux(6-way family); cooperative multi-task, NO gradient reversal",
+    "families": [
+      "claude",
+      "gemini",
+      "glm",
+      "gpt",
+      "kimi",
+      "qwen"
+    ],
+    "readout": "label-free k=100 inferred-group centering + balanced ridge, fit on folds != f only",
+    "classes": [
+      "claude-fable-5",
+      "claude-opus-4-6",
+      "claude-opus-4-8",
+      "claude-opus-5",
+      "claude-sonnet-5",
+      "gemini-3.1-pro-preview",
+      "gemini-3.6-flash",
+      "gemini-3.7-flash",
+      "gemini-3.8-flash",
+      "glm-5.3",
+      "glm-5.3-flash",
+      "gpt-5.5",
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "kimi-k3",
+      "qwen3.8-max"
+    ],
+    "folds": {
+      "0": {
+        "n_fit": 2159,
+        "n_eval": 540,
+        "held_argmax_ba": 0.25,
+        "peak_vram_gib": 5.662,
+        "epochs": 2
+      },
+      "1": {
+        "n_fit": 2159,
+        "n_eval": 540,
+        "held_argmax_ba": 0.25555555555555554,
+        "peak_vram_gib": 5.645,
+        "epochs": 2
+      },
+      "2": {
+        "n_fit": 2159,
+        "n_eval": 540,
+        "held_argmax_ba": 0.25555555555555554,
+        "peak_vram_gib": 5.647,
+        "epochs": 2
+      },
+      "3": {
+        "n_fit": 2160,
+        "n_eval": 539,
+        "held_argmax_ba": 0.2782931354359926,
+        "peak_vram_gib": 5.657,
+        "epochs": 2
+      },
+      "4": {
+        "n_fit": 2159,
+        "n_eval": 540,
+        "held_argmax_ba": 0.27037037037037037,
+        "peak_vram_gib": 5.668,
+        "epochs": 2
+      }
+    },
+    "full_argmax_ba": 0.26194886995183403,
+    "elapsed_s": 1416.6
+  },
+  "oof": {
+    "path": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/multitask_oof.npy",
+    "shape": [
+      2699,
+      18
+    ],
+    "finite": true,
+    "full_argmax_ba": 0.26194886995183403
+  },
+  "gate": {
+    "signal": "multitask",
+    "outer0": 0.2690166975881262,
+    "corr": 0.3536519283863056,
+    "gate": 0.741881235248729,
+    "baseline": 0.7436545527933395,
+    "gain": -0.0017733175446105198,
+    "F1": true,
+    "F2": true,
+    "F3": false,
+    "all_guards_pass": false
+  },
+  "gate_ref": 0.7436545527933395,
+  "stability_winners": [],
+  "stability_guard": {
+    "signal": "multitask",
+    "outer0": 0.2690166975881262,
+    "corr": 0.3536519283863056,
+    "gate": 0.741881235248729,
+    "baseline": 0.7436545527933395,
+    "gain": -0.0017733175446105198,
+    "F1": true,
+    "F2": true,
+    "F3": false,
+    "all_guards_pass": false
+  },
+  "combo": {
+    "status": "skipped",
+    "reason": "guards did not all pass"
+  },
+  "promotion": "LOCAL_BEST research only; NEVER promote to BASELINE",
+  "elapsed_s": 122.5
+}

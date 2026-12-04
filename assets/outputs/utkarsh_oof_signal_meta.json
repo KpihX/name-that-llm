@@ -1,0 +1,18 @@
+{
+  "script": "94_utkarsh_oof_signal.py",
+  "split": "2699 OOF",
+  "results": {
+    "lora_oof_logits_argmax": 0.5593686303753418,
+    "lora_oof_logits_hung": 0.7283420333084762,
+    "tfidf_oof_scores_argmax": 0.45822520507084263,
+    "tfidf_oof_scores_hung": 0.5571339796172011,
+    "C24_hung": 0.6879269202087994,
+    "dariush_hung": 0.6786477752920707,
+    "ens_C24+oof": 0.6912428535918469,
+    "ens_U+C24+oof": 0.7283072334079047,
+    "ens_U+S+C24+oof": 0.7427641063882675,
+    "ens_U+S": 0.6927342779020631
+  },
+  "best": 0.7427641063882675,
+  "ge_target": false
+}

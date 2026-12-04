@@ -1,0 +1,46 @@
+{
+  "matrix": {
+    "f0": {
+      "outer0": 0.85,
+      "outer1": 0.8,
+      "outer2": 0.85,
+      "outer3": 0.9,
+      "outer4": 0.8
+    },
+    "f1": {
+      "outer0": 0.9,
+      "outer1": 0.85,
+      "outer2": 0.75,
+      "outer3": 0.8,
+      "outer4": 0.8
+    },
+    "f2": {
+      "outer0": 0.9,
+      "outer1": 0.75,
+      "outer2": 0.85,
+      "outer3": 0.95,
+      "outer4": 0.85
+    },
+    "f3": {
+      "outer0": 0.9,
+      "outer1": 0.8,
+      "outer2": 0.8,
+      "outer3": 0.9,
+      "outer4": 0.85
+    },
+    "f4": {
+      "outer0": 0.95,
+      "outer1": 0.75,
+      "outer2": 0.65,
+      "outer3": 0.95,
+      "outer4": 0.85
+    }
+  },
+  "held_out": {
+    "outer0": "f0",
+    "outer1": "f2",
+    "outer2": "f4",
+    "outer3": "f1",
+    "outer4": "f0"
+  }
+}

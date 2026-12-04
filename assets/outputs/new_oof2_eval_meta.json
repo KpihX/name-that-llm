@@ -1,0 +1,47 @@
+{
+  "oof_llama3_8b_lora": {
+    "k2_argmax": 0.599870609273177,
+    "full_argmax": 0.596818294804872,
+    "corr_to_base": 0.8604005585177317
+  },
+  "oof_qwen3_14b_lora": {
+    "k2_argmax": 0.6363158676211047,
+    "full_argmax": 0.6346085011185683,
+    "corr_to_base": 0.8559989356584435
+  },
+  "oof_qwen3_8b_lora": {
+    "k2_argmax": 0.6211383092612646,
+    "full_argmax": 0.6145985582898335,
+    "corr_to_base": 0.8710537952495815
+  },
+  "oof_tfidf_svm": {
+    "k2_argmax": 0.5031437229686606,
+    "full_argmax": 0.5019313944817301,
+    "corr_to_base": 0.7358974257731289
+  },
+  "oof_4b": {
+    "k2_argmax": 0.4309492159333569,
+    "full_argmax": 0.4368232662192394,
+    "corr_to_base": 0.7602269639815651
+  },
+  "lgbm_r005_oof_proba": {
+    "k2_argmax": 0.547455647716165,
+    "full_argmax": 0.5430549341287596,
+    "corr_to_base": 0.8496379190066842
+  },
+  "ens3_lgbm_w3_oof_proba": {
+    "k2_argmax": 0.6495796014690332,
+    "full_argmax": 0.6479244345016156,
+    "corr_to_base": 0.8898699057500016
+  },
+  "exp020_offsets_blend_linear_oof": {
+    "k2_argmax": 0.46256316681868237,
+    "full_argmax": 0.46269947800149147,
+    "corr_to_base": 0.8099448541958858
+  },
+  "exp020_offsets_blend_modernbert_oof": {
+    "k2_argmax": 0.4898341086679049,
+    "full_argmax": 0.4867412378821775,
+    "corr_to_base": 0.8850823061038522
+  }
+}

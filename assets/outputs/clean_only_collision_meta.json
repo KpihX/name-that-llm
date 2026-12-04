@@ -1,0 +1,335 @@
+{
+  "rule": "jtheyogi exp28/29 cell 36 sibling collision (verbatim tmp/334; cut=0.16, weight=0.5, k=8)",
+  "purpose": "ROOT-CAUSE TEST \u00a780: does clean-only stack (base12 dropped) + frozen collision reach stable >=0.765 WITH F1 outer0 < 0.75?",
+  "ref": 0.7436545527933395,
+  "ref_reproduced": 0.7436545527933395,
+  "pre_declaration": {
+    "combo": "clean_only",
+    "signals": [
+      "pb115",
+      "e2",
+      "p2x_g1",
+      "q8n_plain",
+      "glm_marginal_0.60"
+    ],
+    "base12": "DROPPED ENTIRELY (the \u00a777 root cause)",
+    "lo_lg": "DROPPED",
+    "weights": "exact canonical_gate.gate_nm cross-fitted NM, cg.FIX TS pinned 0.45 (no TS signal in this stack -> all 5 weights free)",
+    "T": 2.0,
+    "T_source": "frozen from \u00a776 pre-declared de-biased choice (24000/32000 only)",
+    "tuning_here": "NONE - no sweep, no combo/seed/temperature selection on any block",
+    "draws_per_block": 128,
+    "groups": "ORACLE prompt_id AND label-free text-INFERRED k=150",
+    "frozen_before_scoring": true
+  },
+  "provenance": {
+    "pb115": "\u00a739 fold-held 115-feature head",
+    "e2": "\u00a734 halley1812 per-fold head (provenance-confirmed)",
+    "p2x_g1": "\u00a734 halley1812 per-fold head (provenance-confirmed)",
+    "q8n_plain": "\u00a739/\u00a737 fold-held q8-native24 plain readout",
+    "glm_marginal_0.60": "deterministic on fold-held PB115 logits + frozen base stack, fold-local temperature match on unlabeled logits (glm_marginal_oof_meta.json)",
+    "all_fold_verified": true
+  },
+  "weights": {
+    "clean_only_gate_nm": 0.7428451396183473,
+    "clean_only_sweep_canon16": 0.7428451396183473,
+    "abs_diff": 0.0
+  },
+  "collision": {
+    "source": "verbatim tmp/334 apply_collision / collision_step / blind_neighbors",
+    "cut": 0.16,
+    "weight": 0.5,
+    "k": 8,
+    "families": [
+      "gpt-",
+      "claude-",
+      "gemini-"
+    ],
+    "n_flipped_infold": 74,
+    "leakage": "text TF-IDF word(1,2)+char_wb(4,5) mutual neighbors (0.65/0.35, sim>=0.08); zero labels in the rule"
+  },
+  "bar": 0.765,
+  "selection_blocks": {
+    "fresh24000": {
+      "argmax": 0.7538286391087977,
+      "collision": 0.7651844581508241,
+      "delta": 0.011355819042026427,
+      "pass": true,
+      "n_draws": 640
+    },
+    "fresh32000": {
+      "argmax": 0.7557703496618556,
+      "collision": 0.7683431954596076,
+      "delta": 0.012572845797751975,
+      "pass": true,
+      "n_draws": 640
+    }
+  },
+  "held_out_in_fold": {
+    "fresh8000": {
+      "argmax": 0.7540334362984199,
+      "collision": 0.7651614129632283,
+      "delta": 0.011127976664808359,
+      "pass": true,
+      "n_draws": 640
+    },
+    "fresh16000": {
+      "argmax": 0.7533310726983081,
+      "collision": 0.7659614846214685,
+      "delta": 0.01263041192316039,
+      "pass": true,
+      "n_draws": 640
+    },
+    "canonical": {
+      "argmax": 0.7524371078239798,
+      "collision": 0.7650551733589321,
+      "delta": 0.012618065534952372,
+      "pass": true,
+      "n_draws": 640
+    }
+  },
+  "outer": {
+    "outer1": {
+      "fresh8000": {
+        "oracle": {
+          "argmax": 0.751120141705409,
+          "collision": 0.769576903207753,
+          "pass": true
+        },
+        "inferred": {
+          "argmax": 0.7462572892425068,
+          "collision": 0.759639001881266,
+          "pass": false
+        }
+      },
+      "fresh16000": {
+        "oracle": {
+          "argmax": 0.7507935801273633,
+          "collision": 0.7656038355735812,
+          "pass": true
+        },
+        "inferred": {
+          "argmax": 0.7474691358024691,
+          "collision": 0.7641936956350828,
+          "pass": false
+        }
+      },
+      "canonical": {
+        "oracle": {
+          "argmax": 0.7467273494125133,
+          "collision": 0.7592246594193497,
+          "pass": false
+        },
+        "inferred": {
+          "argmax": 0.7490523177521219,
+          "collision": 0.7671345289352063,
+          "pass": true
+        }
+      }
+    },
+    "outer2": {
+      "fresh8000": {
+        "oracle": {
+          "argmax": 0.733343251020947,
+          "collision": 0.7487518881875403,
+          "pass": false
+        },
+        "inferred": {
+          "argmax": 0.7549465207484509,
+          "collision": 0.765303354345605,
+          "pass": true
+        }
+      },
+      "fresh16000": {
+        "oracle": {
+          "argmax": 0.7399197960434174,
+          "collision": 0.7505626328222261,
+          "pass": false
+        },
+        "inferred": {
+          "argmax": 0.742011472695928,
+          "collision": 0.754495918514186,
+          "pass": false
+        }
+      },
+      "canonical": {
+        "oracle": {
+          "argmax": 0.7420527173543028,
+          "collision": 0.753179686588177,
+          "pass": false
+        },
+        "inferred": {
+          "argmax": 0.7521363072138578,
+          "collision": 0.7643411576870331,
+          "pass": false
+        }
+      }
+    },
+    "outer3": {
+      "fresh8000": {
+        "oracle": {
+          "argmax": 0.755712968889813,
+          "collision": 0.7758567803568186,
+          "pass": true
+        },
+        "inferred": {
+          "argmax": 0.7330067436407433,
+          "collision": 0.7520798595407492,
+          "pass": false
+        }
+      },
+      "fresh16000": {
+        "oracle": {
+          "argmax": 0.7539033359884884,
+          "collision": 0.7743935771054529,
+          "pass": true
+        },
+        "inferred": {
+          "argmax": 0.7306544908906849,
+          "collision": 0.7510371341461931,
+          "pass": false
+        }
+      },
+      "canonical": {
+        "oracle": {
+          "argmax": 0.7505790013126199,
+          "collision": 0.7719438249113303,
+          "pass": true
+        },
+        "inferred": {
+          "argmax": 0.7322123252808856,
+          "collision": 0.7516943798938187,
+          "pass": false
+        }
+      }
+    },
+    "outer4": {
+      "fresh8000": {
+        "oracle": {
+          "argmax": 0.7366751653641781,
+          "collision": 0.7563233946645789,
+          "pass": false
+        },
+        "inferred": {
+          "argmax": 0.7189538765448309,
+          "collision": 0.7351520839817408,
+          "pass": false
+        }
+      },
+      "fresh16000": {
+        "oracle": {
+          "argmax": 0.7296210455753482,
+          "collision": 0.7480388190432423,
+          "pass": false
+        },
+        "inferred": {
+          "argmax": 0.7311787828195514,
+          "collision": 0.7455424377143797,
+          "pass": false
+        }
+      },
+      "canonical": {
+        "oracle": {
+          "argmax": 0.7323914246458001,
+          "collision": 0.7499810462149138,
+          "pass": false
+        },
+        "inferred": {
+          "argmax": 0.7106045706042834,
+          "collision": 0.7312112029418248,
+          "pass": false
+        }
+      }
+    }
+  },
+  "npass": {
+    "selection_in_fold_blocks": 2,
+    "selection_in_fold_total": 2,
+    "held_out_in_fold_blocks": 3,
+    "held_out_in_fold_total": 3,
+    "outer_folds": {
+      "oracle": {
+        "fresh8000": {
+          "n_ge_bar": 2,
+          "total": 4
+        },
+        "fresh16000": {
+          "n_ge_bar": 2,
+          "total": 4
+        },
+        "canonical": {
+          "n_ge_bar": 1,
+          "total": 4
+        }
+      },
+      "inferred": {
+        "fresh8000": {
+          "n_ge_bar": 1,
+          "total": 4
+        },
+        "fresh16000": {
+          "n_ge_bar": 0,
+          "total": 4
+        },
+        "canonical": {
+          "n_ge_bar": 1,
+          "total": 4
+        }
+      }
+    }
+  },
+  "f1_outer0_guard": {
+    "signal": "clean_only",
+    "outer0": 0.7773654916512059,
+    "corr": 0.8419998017105902,
+    "gate": 0.7540122650333282,
+    "baseline": 0.7436545527933395,
+    "gain": 0.010357712239988714,
+    "F1": false,
+    "F2": true,
+    "F3": true,
+    "all_guards_pass": false
+  },
+  "verdict": {
+    "bar": 0.765,
+    "held_out_in_fold_all_pass": true,
+    "outer_oracle_at_least_3of4_all_blocks": false,
+    "outer_inferred_at_least_3of4_all_blocks": false,
+    "outer_oracle_all_4folds_all_blocks": false,
+    "outer_inferred_all_4folds_all_blocks": false,
+    "stable_ge_bar": false,
+    "F1_outer0_lt_075": false,
+    "F2_corr_lt_088": true,
+    "F3_gain_gt_0005": true,
+    "first_legitimate_deployment_candidate": false,
+    "statement": "CLEAN-ONLY stack + frozen collision FAILS the legitimacy criteria: stable >=0.765 NOT reached; F1 outer0 = 0.777365 >= 0.75 (clean ref 0.4838) -> FAIL",
+    "f2_f3_note": "F2/F3 on an assembled stack are structural (the guarded object is the whole stack, not a new orthogonal candidate signal); \u00a778. The brief's blocking criterion is F1 outer0 < 0.75.",
+    "caveats": [
+      "T=2 inherited from \u00a776 (already de-biased there); no tuning performed in this test",
+      "local k=2 proxy; no fresh live LB re-read",
+      "rule absent from every submitted kernel; no push/submit"
+    ]
+  },
+  "leakage_controls": [
+    "base12 DROPPED ENTIRELY (the \u00a777 contamination root cause); lo/lg also dropped",
+    "all five signals fold-verified/provenance-confirmed; glm_marginal_0.60 deterministic on fold-held PB115 logits with fold-local temperature match on unlabeled logits",
+    "ensemble weights are the exact cross-fitted canonical_gate fit (cg.FIX TS pinned 0.45, no TS signal in this stack -> 5 free weights); outer weights fit without the outer fold's labels",
+    "collision graph is text-only mutual TF-IDF neighbors; zero labels in the rule",
+    "T=2 frozen from \u00a776; no outer0 tuning, no temperature/seed/combo selection on any held-out block, no test data"
+  ],
+  "compute": "light local CPU only (OMP_NUM_THREADS=1); no xssh/GPU/download; no push/submit; no ledger/nbs change",
+  "elapsed_s": 85.65241003036499,
+  "guard_attribution": {
+    "clean_ref_outer0": 0.4838,
+    "component_outer0": {
+      "pb115": 0.2634508348794063,
+      "e2": 0.6901669758812616,
+      "p2x_g1": 0.6883116883116883,
+      "q8n_plain": 0.6716141001855288,
+      "glm_marginal_0.60": 0.2560296846011132
+    },
+    "clean_only_assembled": 0.7773654916512059,
+    "clean_only_collision_T2": 0.7959183673469388,
+    "interpretation": "Dropping base12 does NOT restore F1: the clean-only assembled stack still scores 0.777365 on outer0 vs clean ref 0.4838. The three provenance-confirmed halley/q8 readouts (e2 0.6902, p2x_g1 0.6883, q8n_plain 0.6716) already score far above the clean reference individually, so the high outer0 accuracy is intrinsic to this readout family, NOT to base12 prefit readouts \u2014 this corrects \u00a777's base12 attribution. Whether the mechanism is fold-head training overlap with the lora24 outer0 slice or an easier outer0 distribution is NOT established by this test; the project F1 guard only establishes that the assembled stack crosses the hard 0.75 rejection threshold."
+  }
+}

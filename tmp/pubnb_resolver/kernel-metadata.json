@@ -1,0 +1,26 @@
+{
+  "id": "verracodeguacas/glm53-segments-resolver-demo",
+  "id_no": 149138723,
+  "title": "GLM53 Segments Resolver Demo",
+  "code_file": "glm53-segments-resolver-demo.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "verracodeguacas/glm53-segments-resolver",
+    "tbn12321/glm53-iq3xxs-segs-a-mirror2",
+    "tbn12321/glm53-iq3xxs-segs-b-mirror2",
+    "tbn12321/glm53-flash-iq3xxs-segs-mirror2"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "name-that-llm"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "machine_shape": "None"
+}

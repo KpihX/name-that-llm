@@ -1,0 +1,42 @@
+{
+  "prefix": "qwen512",
+  "folds": {
+    "fold0": {
+      "rows": 540,
+      "acc": 0.43703703703703706,
+      "uniq_argmax": 18
+    },
+    "fold1": {
+      "rows": 540,
+      "acc": 0.46296296296296297,
+      "uniq_argmax": 18
+    },
+    "fold2": {
+      "rows": 540,
+      "acc": 0.4740740740740741,
+      "uniq_argmax": 18
+    },
+    "fold3": {
+      "rows": 539,
+      "acc": 0.44712430426716143,
+      "uniq_argmax": 18
+    },
+    "fold4": {
+      "rows": 540,
+      "acc": 0.42407407407407405,
+      "uniq_argmax": 18
+    }
+  },
+  "guard": {
+    "signal": "qwen512",
+    "outer0": 0.4712430426716141,
+    "corr": 0.8348657046911151,
+    "gate": 0.744565840919701,
+    "baseline": 0.7436545527933395,
+    "gain": 0.0009112881263615424,
+    "F1": true,
+    "F2": true,
+    "F3": false,
+    "all_guards_pass": false
+  }
+}

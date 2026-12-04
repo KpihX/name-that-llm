@@ -1,0 +1,15 @@
+{
+  "script": "92_qwen25_second_split.py",
+  "split": "qwen25-instyle job0 540 rows independent",
+  "results": {
+    "qwen_own_center": 0.6777777777777777,
+    "qwen_own_plain": 0.662962962962963,
+    "s7_center": 0.6814814814814815,
+    "oof_plain": 0.6388888888888888,
+    "ens4": 0.6944444444444444
+  },
+  "best": "ens4",
+  "best_ba": 0.6944444444444444,
+  "ge_target": false,
+  "note": "own readout is leak-free for its own rows (overlap with claude train irrelevant); all signals leak-free"
+}

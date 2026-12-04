@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "n": 240,
+  "applied": {
+    "changed": 9,
+    "changed_vs_prior": 9,
+    "math_match": true,
+    "ids_preserved": true
+  },
+  "guard_trip": {
+    "status": "error_sanity",
+    "changed": 209,
+    "limit": 72,
+    "submission_unchanged": true
+  },
+  "non_finite": {
+    "status": "skipped",
+    "submission_unchanged": true
+  },
+  "disabled": {
+    "status": "skipped",
+    "submission_unchanged": true
+  }
+}

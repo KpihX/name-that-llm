@@ -1,0 +1,35 @@
+{
+  "script": "122_new_oof_keval.py",
+  "by_signal": {
+    "stack6": {
+      "full_argmax": 0.6371538652746707,
+      "full_hung": 0.769821029082774,
+      "k2_argmax": 0.6388186348680918,
+      "k2_hung": 0.6430987393252416
+    },
+    "mistral": {
+      "full_argmax": 0.586047725577927,
+      "full_hung": 0.7583395476012925,
+      "k2_argmax": 0.581006199790638,
+      "k2_hung": 0.5852999078408999
+    },
+    "olmo2": {
+      "full_argmax": 0.5764056674123788,
+      "full_hung": 0.7461148396718866,
+      "k2_argmax": 0.5677434019614057,
+      "k2_hung": 0.5740131457231711
+    },
+    "mistral+olmo2": {
+      "full_argmax": 0.6042033308476261,
+      "full_hung": 0.7850260999254287,
+      "k2_argmax": 0.5953912032004849,
+      "k2_hung": 0.6036751502173956
+    },
+    "blend_best": {
+      "w_new": 0.6000000000000001,
+      "k2_argmax": 0.6494228215815615,
+      "k2_hung": 0.6528334851814834
+    }
+  },
+  "note": "k=2 subsampled BA is the LB-correlated proxy (r=0.91 per field reports); full-18 Hungarian is inflation"
+}

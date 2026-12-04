@@ -1,0 +1,25 @@
+{
+  "baseline": 0.7436545527933395,
+  "TS_sanity": 0.6846364973905039,
+  "in_fold_EVAL": 0.7753963802418135,
+  "in_fold_FRESH": 0.7773498842067483,
+  "outer": {
+    "outer0": 0.7974510522919347,
+    "outer1": 0.7503268144721411,
+    "outer2": 0.8015453132122659,
+    "outer3": 0.7788015161204774,
+    "outer4": 0.7632859446707977
+  },
+  "heldout_mean": 0.7734898971189206,
+  "npass": 2,
+  "cfg": {
+    "max_iter": 100,
+    "max_leaf_nodes": 31,
+    "l2_regularization": 1.0,
+    "learning_rate": 0.1,
+    "min_samples_leaf": 60,
+    "random_state": 0,
+    "early_stopping": false
+  },
+  "decoder": "PLAIN ARGMAX"
+}

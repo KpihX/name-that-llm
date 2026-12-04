@@ -1,0 +1,41 @@
+{
+  "per_fold_data": {
+    "0": {
+      "feats": true,
+      "idx": true,
+      "logp": true,
+      "heads": true
+    },
+    "1": {
+      "feats": true,
+      "idx": true,
+      "logp": false,
+      "heads": true
+    },
+    "2": {
+      "feats": true,
+      "idx": true,
+      "logp": false,
+      "heads": true
+    },
+    "3": {
+      "feats": true,
+      "idx": true,
+      "logp": false,
+      "heads": true
+    },
+    "4": {
+      "feats": true,
+      "idx": true,
+      "logp": false,
+      "heads": true
+    }
+  },
+  "max_align_err": 5.7220458984375e-06,
+  "lo_lg_provenance": "UNVERIFIED - no val_logp in local llama8b data, alignment check impossible",
+  "confirmed_base12_lora3": 0.746173,
+  "confirmed_max_with_lolg": 0.751648,
+  "target": 0.765,
+  "verified_leakage_free_ge_target": false,
+  "submission": "NONE"
+}

@@ -1,0 +1,18 @@
+{
+  "centered": {
+    "F1_outer0": 0.5862708719851577,
+    "F1_pass": true,
+    "F2_corr": 0.7041528468530006,
+    "F2_pass": true,
+    "clean_ref": 0.4838,
+    "N": 2699
+  },
+  "plain": {
+    "F1_outer0": 0.7309833024118738,
+    "F1_pass": true,
+    "F2_corr": 0.8819069857814613,
+    "F2_pass": false,
+    "clean_ref": 0.4838,
+    "N": 2699
+  }
+}

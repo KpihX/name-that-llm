@@ -1,0 +1,44 @@
+{
+  "script": "68_oof_second_split.py",
+  "split": "2699-row OOF 5-fold (second independent split)",
+  "results": {
+    "all_2699": {
+      "argmax": 0.4804424558786976,
+      "hungarian": 0.6786477752920707,
+      "n": 2699
+    },
+    "fold0": {
+      "argmax": 0.4759259259259259,
+      "hungarian": 0.6388888888888888,
+      "n": 540,
+      "prompts": 30
+    },
+    "fold1": {
+      "argmax": 0.46130268199233715,
+      "hungarian": 0.6932950191570881,
+      "n": 539,
+      "prompts": 30
+    },
+    "fold2": {
+      "argmax": 0.4666666666666667,
+      "hungarian": 0.6722222222222222,
+      "n": 540,
+      "prompts": 30
+    },
+    "fold3": {
+      "argmax": 0.5,
+      "hungarian": 0.7092592592592593,
+      "n": 540,
+      "prompts": 30
+    },
+    "fold4": {
+      "argmax": 0.4981481481481482,
+      "hungarian": 0.6796296296296295,
+      "n": 540,
+      "prompts": 30
+    }
+  },
+  "n_splits_positive": 6,
+  "mean_delta": 0.19824281930623053,
+  "note": "plain head only; tests Hungarian lift in isolation; no center readout here"
+}

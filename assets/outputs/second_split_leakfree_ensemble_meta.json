@@ -1,0 +1,22 @@
+{
+  "script": "91_second_split_leakfree_ensemble.py",
+  "second_split": {
+    "own_center": 0.6925925925925926,
+    "own_plain": 0.648148148148148,
+    "s7_center": 0.6925925925925926,
+    "oof_plain": 0.6685185185185185,
+    "ens4": 0.7092592592592593,
+    "ens_center2": 0.7037037037037037
+  },
+  "reference_outer0_same_signals": {
+    "own_center": 0.7157088122605365,
+    "own_plain": 0.6822477650063857,
+    "s7_center": 0.7193486590038315,
+    "oof_plain": 0.6671136653895275,
+    "ens4": 0.7173052362707535,
+    "ens_center2": 0.7229246487867178
+  },
+  "second_split_ens4_ge_0.765": false,
+  "claude_readout_used": false,
+  "note": "second split uses ONLY leak-free signals (own readout + s7 per-row center + oof plain); claude/instyle excluded (540/540 in their train = exp83 leak)"
+}

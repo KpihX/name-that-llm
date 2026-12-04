@@ -1,0 +1,15 @@
+{
+  "source": "family LR specialists on TF-IDF of official+36k pool",
+  "guard": {
+    "signal": "familyspec_pool",
+    "outer0": 0.07050092764378478,
+    "corr": 0.1603387801786282,
+    "gate": 0.744103408840388,
+    "baseline": 0.7436545527933395,
+    "gain": 0.0004488560470484737,
+    "F1": true,
+    "F2": true,
+    "F3": false,
+    "all_guards_pass": false
+  }
+}

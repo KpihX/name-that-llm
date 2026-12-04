@@ -1,0 +1,10 @@
+{
+  "script": "102_model_identity_grouping.py",
+  "oracle": 0.7701913994531444,
+  "results": {
+    "model_identity": 0.6267834949043003
+  },
+  "best": 0.6267834949043003,
+  "ge_target": false,
+  "note": "transductive grouping via predicted model identities + one-per-model-per-prompt constraint"
+}

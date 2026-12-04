@@ -1,0 +1,32 @@
+{
+  "script": "52_hungarian_ensemble.py",
+  "goal": "overlay Hungarian one-per-prompt assignment on strongest leak-free bases",
+  "holdout_rows": 539,
+  "holdout_prompts": 30,
+  "results": [
+    {
+      "base": "best_linear_holdout",
+      "base_ba": 0.48020434227330777,
+      "hungarian_ba": 0.5543422733077905,
+      "delta": 0.07413793103448274,
+      "ge_target": false
+    },
+    {
+      "base": "leakfree_ensemble",
+      "base_ba": 0.4950830140485313,
+      "hungarian_ba": 0.5821839080459769,
+      "delta": 0.08710089399744558,
+      "ge_target": false
+    },
+    {
+      "base": "prvsiyan_fullpool",
+      "base_ba": 0.37624521072796935,
+      "hungarian_ba": 0.46174968071519795,
+      "delta": 0.0855044699872286,
+      "ge_target": false
+    }
+  ],
+  "best": 0.5821839080459769,
+  "ge_target": false,
+  "caveat": "test.csv visible is 3-row stub with no prompt_id; real hidden test grouping unverified"
+}

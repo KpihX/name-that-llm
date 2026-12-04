@@ -1,0 +1,12 @@
+{
+  "arm": "grouped_k2",
+  "seed_base": 4200,
+  "max_features": 100000,
+  "fold": 4,
+  "n_held": 540,
+  "n_official_fit": 2159,
+  "n_novel_added": 32044,
+  "n_fit_total": 34203,
+  "features": 18,
+  "acc": 0.34074074074074073
+}

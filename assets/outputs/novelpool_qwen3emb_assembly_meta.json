@@ -1,0 +1,42 @@
+{
+  "prefix": "novelpool_qwen3emb",
+  "folds": {
+    "fold0": {
+      "rows": 540,
+      "acc": 0.40370370370370373,
+      "uniq_argmax": 18
+    },
+    "fold1": {
+      "rows": 540,
+      "acc": 0.4740740740740741,
+      "uniq_argmax": 18
+    },
+    "fold2": {
+      "rows": 540,
+      "acc": 0.42592592592592593,
+      "uniq_argmax": 18
+    },
+    "fold3": {
+      "rows": 539,
+      "acc": 0.4174397031539889,
+      "uniq_argmax": 18
+    },
+    "fold4": {
+      "rows": 540,
+      "acc": 0.40555555555555556,
+      "uniq_argmax": 18
+    }
+  },
+  "guard": {
+    "signal": "novelpool_qwen3emb",
+    "outer0": 0.437847866419295,
+    "corr": 0.828418115664593,
+    "gate": 0.7415203518907563,
+    "baseline": 0.7436545527933395,
+    "gain": -0.0021342009025832054,
+    "F1": true,
+    "F2": true,
+    "F3": false,
+    "all_guards_pass": false
+  }
+}

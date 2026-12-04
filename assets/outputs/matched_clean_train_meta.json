@@ -1,0 +1,15 @@
+{
+  "source": "matched_clean 24443 labeled rows + official fit rows, TF-IDF word+char + LinearSVC C=0.5 balanced",
+  "guard": {
+    "signal": "matched_clean_train",
+    "outer0": 0.4044526901669759,
+    "corr": 0.6624664276622945,
+    "gate": 0.7431145914384272,
+    "baseline": 0.7436545527933395,
+    "gain": -0.0005399613549122995,
+    "F1": true,
+    "F2": true,
+    "F3": false,
+    "all_guards_pass": false
+  }
+}

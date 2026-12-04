@@ -1,0 +1,43 @@
+{
+  "n_features": 21,
+  "features": [
+    "char_count",
+    "word_count",
+    "unique_word_count",
+    "type_token_ratio",
+    "mean_word_len",
+    "sentence_count",
+    "mean_sentence_words",
+    "std_sentence_words",
+    "line_count",
+    "nonempty_line_count",
+    "heading_line_count",
+    "bullet_line_count",
+    "code_fence_count",
+    "bold_span_count",
+    "em_dash_count",
+    "comma_per_1k_chars",
+    "semicolon_per_1k_chars",
+    "colon_per_1k_chars",
+    "uppercase_ratio",
+    "digit_ratio",
+    "punctuation_ratio"
+  ],
+  "cs": {
+    "0.1": 0.25861430159318266,
+    "1.0": 0.2660244535012968,
+    "10.0": 0.2600963319748055
+  },
+  "best_c": 1.0,
+  "guard": {
+    "outer0": 0.3042671614100185,
+    "corr": 0.5575340812540914,
+    "gain": -0.0006058557682331323,
+    "F1": true,
+    "F2": true,
+    "F3": false,
+    "all_guards_pass": false
+  },
+  "gate_v48+sty": 0.7656406213527077,
+  "gate_v49+sty": 0.7681039174350295
+}

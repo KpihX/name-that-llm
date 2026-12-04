@@ -1,0 +1,130 @@
+{
+  "script": "26_final_robustness",
+  "seed": 42,
+  "n_bootstrap": 200,
+  "n_matched": 24443,
+  "baseline_full_ba": 0.7527114295591623,
+  "deployed_calibrated_full_ba": 0.8479657340274781,
+  "min_target_ba": 0.765,
+  "bootstrap_deployed_vs_base": {
+    "a_ba_mean": 0.752535829049931,
+    "a_ba_ci95": [
+      0.7467702422804311,
+      0.7579097670353506
+    ],
+    "b_ba_mean": 0.8478537486457768,
+    "b_ba_ci95": [
+      0.842672133256056,
+      0.8526748600156896
+    ],
+    "delta_mean": 0.0953179195958456,
+    "delta_ci95": [
+      0.09072672119603026,
+      0.10044134495099447
+    ],
+    "delta_positive_frac": 1.0,
+    "delta_point": 0.09525430446831584,
+    "n_resamples": 200,
+    "seed": 42
+  },
+  "external_calibrator_feasibility": "assets/inputs/external/ contains raw passages/calls only, no aligned labelled component-prob matrix; fitting an external-derived calibrator would require recomputing components (forbidden: saved-probs-only). Used multiple matched-clean stratified splits with inner-CV balanced-logreg calibrators and averaged them.",
+  "averaged_calibrator": {
+    "seeds": [
+      42,
+      7,
+      123,
+      2024,
+      999
+    ],
+    "per_seed": [
+      {
+        "seed": 42,
+        "C_A": 0.1,
+        "C_B": 1.0,
+        "fitA_evalB_ba": 0.8449849187942629,
+        "fitB_evalA_ba": 0.8471080940768652
+      },
+      {
+        "seed": 7,
+        "C_A": 0.1,
+        "C_B": 1.0,
+        "fitA_evalB_ba": 0.8402082241588561,
+        "fitB_evalA_ba": 0.851804223835948
+      },
+      {
+        "seed": 123,
+        "C_A": 1.0,
+        "C_B": 1.0,
+        "fitA_evalB_ba": 0.84195548506,
+        "fitB_evalA_ba": 0.8470326866833409
+      },
+      {
+        "seed": 2024,
+        "C_A": 1.0,
+        "C_B": 1.0,
+        "fitA_evalB_ba": 0.85099708720512,
+        "fitB_evalA_ba": 0.8400933527125519
+      },
+      {
+        "seed": 999,
+        "C_A": 1.0,
+        "C_B": 1.0,
+        "fitA_evalB_ba": 0.8394274058579394,
+        "fitB_evalA_ba": 0.8497402673815757
+      }
+    ],
+    "cross_half_mean_ba": 0.845335174576646,
+    "oof_averaged_full_ba": 0.8467529362109397,
+    "full_averaged_A_fit_ba": 0.8500971327555065,
+    "full_averaged_all_calibrators_ba": 0.8508537019413951,
+    "ge_0_765": {
+      "oof_averaged": true,
+      "full_averaged_A_fit": true,
+      "full_averaged_all": true
+    }
+  },
+  "bootstrap_oof_vs_base": {
+    "a_ba_mean": 0.752535829049931,
+    "a_ba_ci95": [
+      0.7467702422804311,
+      0.7579097670353506
+    ],
+    "b_ba_mean": 0.8467690709496867,
+    "b_ba_ci95": [
+      0.8418177157170754,
+      0.8515302524980946
+    ],
+    "delta_mean": 0.09423324189975556,
+    "delta_ci95": [
+      0.08978823194619277,
+      0.09912706169875646
+    ],
+    "delta_positive_frac": 1.0,
+    "delta_point": 0.09404150665177746,
+    "n_resamples": 200,
+    "seed": 42
+  },
+  "prior_override": {
+    "uniform_prior_ba": 0.8479657340274781,
+    "uniform_argmax_agreement_with_deployed": 1.0,
+    "matched_clean_empirical_prior_ba_gamma1": 0.8312364902321874,
+    "empirical_prior_gamma_sweep": {
+      "0.0": 0.8479657340274781,
+      "0.25": 0.8462865800480315,
+      "0.5": 0.843770375060334,
+      "0.75": 0.8388352671953633,
+      "1.0": 0.8312364902321874,
+      "1.5": 0.8089825900214812,
+      "2.0": 0.7802562557958185
+    },
+    "oof_averaged_empirical_prior_ba_gamma1": 0.8372731026753741,
+    "note": "Deployed calibrator already targets a uniform prior via class_weight='balanced'; subtracting log(empirical prior) at gamma=1 is a second correction and can over-correct toward rare classes. Uniform prior is argmax-invariant."
+  },
+  "caveats": [
+    "Deployed calibrator was fit on matched-clean (in-sample for part of it): bootstrap (a) measures stability, not clean generalization.",
+    "OOF-averaged calibrator is leakage-free w.r.t. matched-clean labels, but matched-clean is a proxy; official-test distribution shift remains.",
+    "svc_prefit/bank components are prefit-contaminated (exp25); not re-evaluated here (saved base/cal probs only).",
+    "Prior override assumes the target test prior; official test is ~balanced per prompt, so uniform is the matched assumption.",
+    "No Kaggle push or submission performed."
+  ]
+}

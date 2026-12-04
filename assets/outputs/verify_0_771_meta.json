@@ -1,0 +1,16 @@
+{
+  "script": "85_verify_0_771.py",
+  "base": 0.771264367816092,
+  "bootstrap_ci": [
+    0.7378988658881395,
+    0.8050383307597393
+  ],
+  "within_fold_crossfit": 0.771264367816092,
+  "proxy_lb": {
+    "inferred_k30": 0.771264367816092,
+    "inferred_k33": 0.758301404853129,
+    "inferred_k36": 0.7286717752234994
+  },
+  "all_gates_pass": false,
+  "note": "E5+Eplain center+plain equal-weight ensemble on outer0; no weight tuning"
+}

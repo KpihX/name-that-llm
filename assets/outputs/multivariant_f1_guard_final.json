@@ -1,0 +1,41 @@
+{
+  "protocol": "multi-variant F1 guard: every readout variant of an adapter must have outer0_acc < 0.75 (ref 0.4838)",
+  "kokatrn": {
+    "source": "Kaggle dataset kokatrn/ntl-qwen3-14b-stage2-weights; no local training script or holdout manifest",
+    "pref": {
+      "outer0": 0.5343,
+      "pass": true,
+      "note": "integrated in 231; passes only because per-row DC masks leak"
+    },
+    "group": {
+      "outer0": 0.8776,
+      "pass": false
+    },
+    "plain": {
+      "outer0": 0.8516,
+      "pass": false,
+      "note": "from STATE \u00a77; plain artifact not saved locally"
+    },
+    "guard_verdict": "REJECT (sibling variants fail)"
+  },
+  "lora14b_e2/p9/p2x_g1": {
+    "alignment_err": 1e-05,
+    "coverage": "2699/2699",
+    "dup": 0,
+    "guard_verdict": "CONFIRM"
+  },
+  "llama8b_centered lo/lg": {
+    "mirror_has": "only *_centered_{loo,group}_oof.npy + plain, no heads/val_logp/idx",
+    "alignment_check": "UNAVAILABLE - cannot verify per-fold heads locally",
+    "guard_verdict": "UNVERIFIED (not integrated into confirmed subset)"
+  },
+  "confirmed_subset_nested_k2": {
+    "signals": "base12+lora3",
+    "mean": 0.746173,
+    "min": 0.720083,
+    "npass": "1/5",
+    "GE_TARGET": false
+  },
+  "final_verdict": "OBJECTIVE NOT MET under verified-leakage-free: confirmed subset 0.746 < 0.765; full-stack 0.7778 depends on rejected kokatrn",
+  "submission": "NONE"
+}

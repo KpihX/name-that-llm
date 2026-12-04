@@ -1,0 +1,61 @@
+{
+  "script": "76_ensemble_inferred_groups_outer0.py",
+  "split": "outer0 539 with INFERRED groups (LB proxy)",
+  "results": {
+    "k30": {
+      "sizes": [
+        17,
+        18
+      ],
+      "n_groups": 30
+    },
+    "k33": {
+      "sizes": [
+        1,
+        18
+      ],
+      "n_groups": 33
+    },
+    "k36": {
+      "sizes": [
+        1,
+        18
+      ],
+      "n_groups": 36
+    },
+    "k40": {
+      "sizes": [
+        1,
+        18
+      ],
+      "n_groups": 40
+    },
+    "equal_plain": {
+      "argmax": 0.5432950191570881,
+      "oracle": 0.748978288633461,
+      "inferred_k30": 0.748978288633461,
+      "inferred_k36": 0.7193486590038315
+    },
+    "equal_center": {
+      "argmax": 0.6194125159642402,
+      "oracle": 0.7227969348659005,
+      "inferred_k30": 0.7227969348659005,
+      "inferred_k36": 0.6876117496807153
+    },
+    "ch_center_only": {
+      "argmax": 0.6378033205619412,
+      "oracle": 0.7157088122605365,
+      "inferred_k30": 0.7157088122605365,
+      "inferred_k36": 0.6879310344827586
+    },
+    "hand_0.4_0.4_0.2": {
+      "argmax": 0.5489144316730523,
+      "oracle": 0.7600893997445722,
+      "inferred_k30": 0.7600893997445722,
+      "inferred_k36": 0.7286079182630907
+    }
+  },
+  "best_inferred": 0.7600893997445722,
+  "ge_target": false,
+  "note": "oracle uses true prompt_id; inferred uses TF-IDF clustering (no prompt_id at test)"
+}

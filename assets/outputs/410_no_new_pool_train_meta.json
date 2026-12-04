@@ -1,0 +1,46 @@
+{
+  "arm": "no_new_pool",
+  "sources": [],
+  "stage1_novel_rows": 0,
+  "newauth_rows": 0,
+  "official_fit_rows_per_fold": 2159,
+  "pool_origin_counts": {},
+  "raw_stage1_rows": 82821,
+  "raw_newauth_rows": 20548,
+  "max_features_per_view": 100000,
+  "classifier": "LinearSVC(C=0.5, class_weight=balanced, max_iter=3000, seed=42)",
+  "vectorizer": "word(1,2)+char_wb(3,5), sublinear_tf, min_df=2, per-fold fit, label-free",
+  "oof_shape": [
+    2699,
+    18
+  ],
+  "folds": {
+    "0": {
+      "n_rows": 540,
+      "argmax_accuracy": 0.3,
+      "cached": false
+    },
+    "1": {
+      "n_rows": 540,
+      "argmax_accuracy": 0.29074074074074074,
+      "cached": false
+    },
+    "2": {
+      "n_rows": 540,
+      "argmax_accuracy": 0.3148148148148148,
+      "cached": false
+    },
+    "3": {
+      "n_rows": 539,
+      "argmax_accuracy": 0.29313543599257885,
+      "cached": false
+    },
+    "4": {
+      "n_rows": 540,
+      "argmax_accuracy": 0.2796296296296296,
+      "cached": false
+    }
+  },
+  "elapsed_s": 16.1,
+  "provenance": "offset log_softmax(decision_function); official held-fold labels never in fit"
+}

@@ -1,0 +1,62 @@
+{
+  "k10_i2": {
+    "guard": {
+      "signal": "pmask_k10_i2",
+      "outer0": 0.0575139146567718,
+      "corr": 0.05060355860401916,
+      "gate": 0.7446431959357817,
+      "baseline": 0.7436545527933395,
+      "gain": 0.0009886431424421804,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "all_guards_pass": false
+    },
+    "combo": 0.7575433423948283
+  },
+  "k10_i5": {
+    "guard": {
+      "signal": "pmask_k10_i5",
+      "outer0": 0.0575139146567718,
+      "corr": 0.01161836569770166,
+      "gate": 0.7448824218344745,
+      "baseline": 0.7436545527933395,
+      "gain": 0.0012278690411350324,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "all_guards_pass": false
+    },
+    "combo": 0.7639709152758325
+  },
+  "k30_i2": {
+    "guard": {
+      "signal": "pmask_k30_i2",
+      "outer0": 0.09276437847866419,
+      "corr": 0.21644301264645466,
+      "gate": 0.7397632526390187,
+      "baseline": 0.7436545527933395,
+      "gain": -0.0038913001543208203,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "all_guards_pass": false
+    },
+    "combo": 0.7530733608258118
+  },
+  "k30_i5": {
+    "guard": {
+      "signal": "pmask_k30_i5",
+      "outer0": 0.05380333951762523,
+      "corr": NaN,
+      "gate": 0.7455084430763046,
+      "baseline": 0.7436545527933395,
+      "gain": 0.0018538902829651205,
+      "F1": true,
+      "F2": false,
+      "F3": false,
+      "all_guards_pass": false
+    },
+    "combo": 0.7655349203917677
+  }
+}

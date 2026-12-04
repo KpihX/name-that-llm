@@ -1,0 +1,114 @@
+{
+  "C0": {
+    "cfg": {
+      "max_iter": 100,
+      "max_leaf_nodes": 31,
+      "l2_regularization": 1.0,
+      "learning_rate": 0.1
+    },
+    "ingate": 0.7694511601892563,
+    "outer": {
+      "outer0": 0.8031865869775348,
+      "outer1": 0.736526188589914,
+      "outer2": 0.7880643042666,
+      "outer3": 0.7883798399084663,
+      "outer4": 0.7522268613186015
+    },
+    "heldout_mean": 0.7662992985208955,
+    "npass": 2
+  },
+  "C1": {
+    "cfg": {
+      "max_iter": 100,
+      "max_leaf_nodes": 31,
+      "l2_regularization": 5.0,
+      "learning_rate": 0.1
+    },
+    "ingate": 0.7658213879835717,
+    "outer": {
+      "outer0": 0.7989039837776603,
+      "outer1": 0.7435188827427716,
+      "outer2": 0.7794245798594408,
+      "outer3": 0.7859639858143033,
+      "outer4": 0.7475532042137842
+    },
+    "heldout_mean": 0.7641151631575749,
+    "npass": 2
+  },
+  "C2": {
+    "cfg": {
+      "max_iter": 100,
+      "max_leaf_nodes": 31,
+      "l2_regularization": 1.0,
+      "learning_rate": 0.1,
+      "min_samples_leaf": 20
+    },
+    "ingate": 0.7694511601892563,
+    "outer": {
+      "outer0": 0.8031865869775348,
+      "outer1": 0.736526188589914,
+      "outer2": 0.7880643042666,
+      "outer3": 0.7883798399084663,
+      "outer4": 0.7522268613186015
+    },
+    "heldout_mean": 0.7662992985208955,
+    "npass": 2
+  },
+  "C3": {
+    "cfg": {
+      "max_iter": 100,
+      "max_leaf_nodes": 31,
+      "l2_regularization": 1.0,
+      "learning_rate": 0.1,
+      "min_samples_leaf": 50
+    },
+    "ingate": 0.774186191362582,
+    "outer": {
+      "outer0": 0.8056043954299754,
+      "outer1": 0.7547228910486753,
+      "outer2": 0.7929413740462514,
+      "outer3": 0.774043020642039,
+      "outer4": 0.7610375102369791
+    },
+    "heldout_mean": 0.7706861989934861,
+    "npass": 2
+  },
+  "C4": {
+    "cfg": {
+      "max_iter": 100,
+      "max_leaf_nodes": 15,
+      "l2_regularization": 1.0,
+      "learning_rate": 0.1,
+      "min_samples_leaf": 20
+    },
+    "ingate": 0.7659473792235982,
+    "outer": {
+      "outer0": 0.8066070845733182,
+      "outer1": 0.7282510350509452,
+      "outer2": 0.7857516589565119,
+      "outer3": 0.7745807971881233,
+      "outer4": 0.7534975979095343
+    },
+    "heldout_mean": 0.7605202722762786,
+    "npass": 2
+  },
+  "C5": {
+    "cfg": {
+      "max_iter": 200,
+      "max_leaf_nodes": 31,
+      "l2_regularization": 1.0,
+      "learning_rate": 0.1,
+      "min_samples_leaf": 20
+    },
+    "ingate": 0.7684845177185039,
+    "outer": {
+      "outer0": 0.7995876723331135,
+      "outer1": 0.7417448314061876,
+      "outer2": 0.7833014457404736,
+      "outer3": 0.7889739037377015,
+      "outer4": 0.748304190225473
+    },
+    "heldout_mean": 0.7655810927774589,
+    "npass": 2
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "experiment": 505,
+  "hypothesis": "self-training / pseudo-label denoising of noisy novel pool",
+  "teacher": "FOLD-HELD compact TF-IDF(1,2)+(3,5) -> SVD256 -> LR(C=1,balanced); SUBSTITUTED for the 14-signal OOF stack (no extractor for arbitrary novel text)",
+  "student": "same TF-IDF+SVD features, LR(C=1,balanced), fit on official-fit + selected novel",
+  "temps": [
+    0.25,
+    0.1,
+    0.05
+  ],
+  "thresholds": [
+    0.6,
+    0.8
+  ],
+  "agreement_filter": "teacher top-1 == noisy source label",
+  "classes_source": "canonical_classes.json copied from scripts/canonical_gate.CLASSES",
+  "ref": 0.7436545527933395,
+  "novel_rows_raw": 103369,
+  "novel_rows_deduped": 103369,
+  "novel_rows_dropped_exact_official_duplicate": 0,
+  "folds": {},
+  "elapsed_s": 806.1
+}

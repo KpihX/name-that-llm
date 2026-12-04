@@ -1,0 +1,37 @@
+{
+  "signal": "modernbert_large",
+  "model": "answerdotai/ModernBERT-large",
+  "protocol": "prompt-grouped utkarsh 5-fold; fit 4 official folds + 36k decontaminated/capped pool, predict held fold; max_length 256; bf16 autocast with fp32 master weights; batch 8; lr 2e-5; 2 epochs; seed 42+fold; cap 2000/model; VRAM cap 0.80",
+  "window": {
+    "is_open": true,
+    "checked_local_utc": "2026-12-02T18:32:38Z",
+    "closes_cet": "2026-12-03T07:45:00",
+    "hours_remaining": 11.21
+  },
+  "hosts": {
+    "roussette": {"room": 34, "gpu": "RTX 3090 24 GB", "gpu_free_gib": 23.4, "users": 0, "load": 0.0, "folds": [0, 1, 2], "scratch": "/tmp/ntl/", "tmp_free_gib": 126},
+    "murene": {"room": 34, "gpu": "RTX 3090 24 GB", "gpu_free_gib": 23.4, "users": 0, "load": 0.13, "folds": [3, 4], "scratch": "/tmp/ntl/", "tmp_free_gib": 148}
+  },
+  "debris_cleanup": {
+    "roussette": "removed stale /tmp/ntl/venv_broken_1796166219 (0 bytes, no live process reference, verified before removal)",
+    "murene": "no stale venv_broken_* present",
+    "run_dirs": "fresh /tmp/ntl/out/mbert_large/ created on both hosts; prior DeBERTa artifacts left untouched"
+  },
+  "folds": [
+    {"fold": 0, "host": "roussette", "rows": 540, "official_fit_rows": 2159, "pool_rows": 36000, "train_rows": 38159, "argmax_acc": 0.48703703703703705, "peak_vram_gib": 9.06, "elapsed_s": 2038.9, "meta": "assets/inputs/modernbert_large/mbert_large_f0_meta.json"},
+    {"fold": 1, "host": "roussette", "rows": 540, "official_fit_rows": 2159, "pool_rows": 36000, "train_rows": 38159, "argmax_acc": 0.4981481481481482, "peak_vram_gib": 9.06, "elapsed_s": 2045.6, "meta": "assets/inputs/modernbert_large/mbert_large_f1_meta.json"},
+    {"fold": 2, "host": "roussette", "rows": 540, "official_fit_rows": 2159, "pool_rows": 36000, "train_rows": 38159, "argmax_acc": 0.5185185185185185, "peak_vram_gib": 9.06, "elapsed_s": 2031.4, "meta": "assets/inputs/modernbert_large/mbert_large_f2_meta.json"},
+    {"fold": 3, "host": "murene", "rows": 539, "official_fit_rows": 2160, "pool_rows": 36000, "train_rows": 38160, "argmax_acc": 0.4749536178107607, "peak_vram_gib": 5.379, "elapsed_s": 2001.0, "elapsed_source": "run_f3.log epoch2/2 elapsed=2001s; the copied per-fold meta was overwritten by a duplicate resume (recorded elapsed_s 5.6s) and its 5.379 GiB is the eval-only peak, NOT the full-training peak", "meta": "assets/inputs/modernbert_large/mbert_large_f3_meta.json"},
+    {"fold": 4, "host": "murene", "rows": 540, "official_fit_rows": 2159, "pool_rows": 36000, "train_rows": 38159, "argmax_acc": 0.49074074074074076, "peak_vram_gib": 5.379, "elapsed_s": 2004.0, "elapsed_source": "run_f4.log epoch2/2 elapsed=2004s; same duplicate-resume meta caveat as fold 3", "meta": "assets/inputs/modernbert_large/mbert_large_f4_meta.json"}
+  ],
+  "duplicate_dispatch_note": "The original chained dispatch SSH session stayed open until roussette finished (21:18:40Z), then re-dispatched folds 3/4 on murene at 21:18:40Z. Both had already completed (first runner ALL_DONE 20:46:06Z). The second runner resumed from the epoch-2 checkpoints, re-ran deterministic evaluation and atomically rewrote f3/f4 logits with identical weights; no fold was imputed and no process overlapped training (first runner ALL_DONE 30 min earlier). Per-fold metas for f3/f4 carry the resume's short elapsed/low peak; corrected values above come from the original logs.",
+  "artifacts": {
+    "assembled": "assets/outputs/modernbert_large_oof.npy",
+    "shape": [2699, 18],
+    "dtype": "float64",
+    "all_finite": true,
+    "full_argmax_ba": 0.49388662467580585,
+    "guard_meta": "assets/outputs/modernbert_large_meta.json",
+    "scripts": ["tmp/333_modernbert_large_pool_oof.py", "tmp/333_run_mbert_large_folds.sh", "tmp/334_collect_modernbert_large.py"]
+  }
+}

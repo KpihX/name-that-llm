@@ -1,0 +1,30 @@
+{
+  "script": "77_pvv_oof_ensemble.py",
+  "split": "2699 5-fold OOF",
+  "sources": [
+    "Qwen__Qwen3.5-0.8B_full_poolmean",
+    "Qwen__Qwen3.5-4B_lora16_poolmean",
+    "linear_ext_regen",
+    "lora24_oof"
+  ],
+  "single_ba": {
+    "Qwen__Qwen3.5-0.8B_full_poolmean": 0.5189908028834203,
+    "Qwen__Qwen3.5-4B_lora16_poolmean": 0.559000745712155,
+    "linear_ext_regen": 0.4311906537409893,
+    "lora24_oof": 0.6786477752920707
+  },
+  "equal_ensemble_ba": 0.7001491424310218,
+  "cross_fitted_ba": 0.703117076808352,
+  "chosen_weights": {
+    "0": 0.9,
+    "1": 0.9,
+    "2": 0.9,
+    "3": 0.6000000000000001,
+    "4": 0.9
+  },
+  "bootstrap_ci": [
+    0.6872655623592603,
+    0.719967357673024
+  ],
+  "ge_target": false
+}

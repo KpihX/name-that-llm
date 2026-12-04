@@ -1,0 +1,24 @@
+{
+  "base_model": "Qwen/Qwen3-8B",
+  "model_path": "/root/autodl-tmp/ntl-qwen27b/model/Qwen3-8B",
+  "max_length": 1024,
+  "truncation": "head and tail equally, EOS retained",
+  "seed": 42,
+  "epochs": 1,
+  "batch_size": 2,
+  "gradient_accumulation": 8,
+  "learning_rate": 5e-05,
+  "quantization": "4-bit NF4 BF16",
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "target_modules": [
+    "q_proj",
+    "v_proj"
+  ],
+  "validation_articles": 540,
+  "train_articles": 34940,
+  "smoke": false,
+  "split": "27B original prompt holdout",
+  "external_pool": "nishantdahal/ntl-two-stage-lora pool_v1.parquet"
+}

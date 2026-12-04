@@ -1,0 +1,108 @@
+{
+  "experiment": "454_compact_deployable_head",
+  "status": "COMPLETE",
+  "kind": "unseen-prompt deployment proxy (NOT a canonical gate, no LB claim, no submission)",
+  "compute": "roussette (xssh), CPU-only, scratch /tmp/ntl/454, 358.2 s + 188.0 s fidelity re-fit; remote exit 0; GPU compute-apps empty before/during",
+  "hypothesis": "A compact TF-IDF+SGD head (total vocab 4k-8k) retains enough of exp446's unseen-prompt gain AND its full vocabulary+idf+18-way-coef envelope fits in a <200 KB JSON, justifying a v45 deployment candidate.",
+  "protocol": {
+    "pre_declared_no_eval_tuning": true,
+    "eval_source": "exp446's exact 2,000 held-out novel prompts / 8,574 eval rows, replayed with hold_seed=446 from assets/outputs/446_novel_promptkeys.parquet",
+    "decontamination_replayed": {
+      "eval_md5_in_novel_train": 0,
+      "eval_md5_in_old_control": 0,
+      "eval_md5_in_official_fit": 0,
+      "official_fit_md5_in_novel_pool": 0
+    },
+    "fit_corpus": "official FIT (2159) + old pool sample 100k (seed 42) + novel-minus-held (94,795) = 196,954 rows",
+    "caps_total": [4000, 8000],
+    "split_rule": "40% word(1,2) / 60% char_wb(3,5), mirroring exp446's 200k/300k ratio",
+    "classifier": "SGDClassifier modified_huber alpha=1e-5 max_iter=12 average=True random_state=0 (identical to exp446 except max_features)",
+    "scoring": "k=2 group accuracy (tmp/414-compatible mean per-group), pooled balanced accuracy, rare-class recall; fixed seeds 0/8000/16000; oracle prompt groups"
+  },
+  "caps": {
+    "4000": {
+      "word_cap": 1600,
+      "char_cap": 2400,
+      "total_features": 4000,
+      "k2_group_acc_414compatible": 0.4678333333333333,
+      "k2_pooled_balanced_accuracy": 0.42027952818891473,
+      "rare_mean_recall": 0.1502968528455474,
+      "fit_seconds": 166.0
+    },
+    "8000": {
+      "word_cap": 3200,
+      "char_cap": 4800,
+      "total_features": 8000,
+      "k2_group_acc_414compatible": 0.49066666666666664,
+      "k2_pooled_balanced_accuracy": 0.43640201325190403,
+      "rare_mean_recall": 0.1371250169685727,
+      "fit_seconds": 181.9
+    }
+  },
+  "selected_cap": 8000,
+  "vs_exp446_arm_c": {
+    "reference_group_acc": 0.5394166666666665,
+    "reference_pooled_ba": 0.47400565806033174,
+    "delta_group_acc": -0.048749999999999905,
+    "delta_pooled_ba": -0.037603644808427705,
+    "retention_group_acc": 0.9096245944693343,
+    "retention_pooled_ba": 0.9206683629847273,
+    "reference_source": "assets/outputs/446_summary.json"
+  },
+  "envelope": {
+    "file": "assets/outputs/454_envelope.json",
+    "exact_bytes": 3240186,
+    "kib": 3164.24,
+    "budget_bytes": 204800,
+    "within_200kb_budget": false,
+    "over_budget_ratio": 15.82,
+    "sha256": "f663effd90acfe597bfe9e8bab7534b4296e0078f87c518a35836843e927c0ef",
+    "size_breakdown_bytes": {
+      "coef_18x8000": 3012020,
+      "char_idf": 93687,
+      "word_idf": 60933,
+      "char_tokens": 37777,
+      "word_tokens": 34558,
+      "intercept": 365,
+      "params": 368,
+      "classes": 306
+    },
+    "coef_share_pct": 93.0,
+    "classes_order": "scripts/canonical_gate.py:CLASSES (verified exact)"
+  },
+  "roundtrip_and_fidelity": {
+    "json_roundtrip_max_abs_score_diff": 0.0,
+    "json_roundtrip_argmax_identical": true,
+    "fitted_vs_envelope_max_abs_score_diff": 0.0,
+    "fitted_vs_envelope_argmax_identical": true,
+    "refit_envelope_deterministic": true,
+    "refit_vs_stored_max_abs_coef_diff": 0.0,
+    "within_1e_12": true,
+    "interpretation": "a Kaggle notebook loading ONLY the JSON reproduces the fitted proxy scores exactly, no training data and no fit step"
+  },
+  "verdict": {
+    "signal_retained": true,
+    "envelope_fits_budget": false,
+    "roundtrip_ok": true,
+    "v45_deployment_candidate_justified": false,
+    "honest_reading": "Signal survival is good (~91% of exp446 arm (c) group accuracy, ~92% pooled BA; absolute loss only -0.049 / -0.038), so capping the vocabulary is NOT what kills the gain. The blocker is purely serialization: the dense 18x8000 coefficient matrix is 3.01 MB of the 3.24 MB envelope, i.e. 15.8x the 200 KB budget. Under the stated full-precision JSON constraint, neither pre-declared cap is deployable, so this does not justify a v45 candidate.",
+    "projection_not_tested": "At full float64 precision the coef term costs ~376 bytes/feature, so a 200 KB envelope would allow only ~545 total features - far below the pre-declared 4k-8k caps. Reaching <200 KB would require lossy coef quantization (int8/float16 + scale) or a class-sharing/low-rank readout, which breaks the declared 1e-12 round-trip and was therefore NOT tested here.",
+    "caveats": [
+      "one held-out prompt set, one fit corpus, three k=2 seeds; no cross-fit over fitting prompts",
+      "oracle prompt groups; the hidden test has no prompt_id and only 1-3 passages per prompt, so absolute levels are not an LB prediction",
+      "rare-class recall DEGRADES vs exp446 (0.231 -> 0.137 for old+novel), consistent with exp446's own rare-class caveat",
+      "cap 8000 beats cap 4000 on both metrics; selected by pre-declared rule, not tuned",
+      "proxy only: no canonical gate, no top-3 claim, no Kaggle write"
+    ]
+  },
+  "artifacts": [
+    "tmp/454_compact_head.py",
+    "tmp/454_verify_fidelity.py",
+    "assets/outputs/454_report.json",
+    "assets/outputs/454_envelope.json",
+    "assets/outputs/454_envelope_check.json",
+    "assets/outputs/454_fidelity_check.json",
+    "assets/outputs/454_remote_run.log",
+    "assets/outputs/454_summary.json"
+  ]
+}

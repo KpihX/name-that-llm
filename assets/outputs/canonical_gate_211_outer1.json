@@ -1,0 +1,20 @@
+{
+  "selection": [
+    "lo",
+    "lg",
+    "lora14b_e2",
+    "lora14b_p2x_g1",
+    "kok",
+    "lora14b_p9"
+  ],
+  "config": "avg(pin0.40,pin0.45)",
+  "results": {
+    "oracle": 0.7328623949579833,
+    "outer1_rows": 540,
+    "inferred_k25": 0.7322790421724246,
+    "inferred_k30": 0.7139103349673203,
+    "inferred_k35": 0.7188754182228447,
+    "inferred_k40": 0.6975738536155202
+  },
+  "baseline": 0.7436545527933395
+}

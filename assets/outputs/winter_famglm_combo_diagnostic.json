@@ -1,0 +1,95 @@
+{
+  "famglm_ref": 0.768474710891301,
+  "rows": [
+    {
+      "name": "winter_70b_rbf",
+      "gate": 0.7624698089305166,
+      "delta_vs_famglm": -0.006004901960784403
+    },
+    {
+      "name": "winter_60d_gemma4",
+      "gate": 0.7613042518512034,
+      "delta_vs_famglm": -0.00717045904009761
+    },
+    {
+      "name": "winter_65d_nativeq8",
+      "gate": 0.7604037313420738,
+      "delta_vs_famglm": -0.008070979549227197
+    },
+    {
+      "name": "winter_70c_rbf",
+      "gate": 0.7598321520158989,
+      "delta_vs_famglm": -0.008642558875402107
+    },
+    {
+      "name": "winter_71b_pinv",
+      "gate": 0.757732077611137,
+      "delta_vs_famglm": -0.010742633280164005
+    },
+    {
+      "name": "winter_57c_glm4",
+      "gate": 0.7569413365461926,
+      "delta_vs_famglm": -0.011533374345108482
+    },
+    {
+      "name": "winter_70c_super",
+      "gate": 0.7549508697576253,
+      "delta_vs_famglm": -0.013523841133675774
+    },
+    {
+      "name": "winter_70c_mahal",
+      "gate": 0.7547525644517066,
+      "delta_vs_famglm": -0.013722146439594463
+    },
+    {
+      "name": "winter_70c_spancrop",
+      "gate": 0.7546360675057059,
+      "delta_vs_famglm": -0.01383864338559515
+    },
+    {
+      "name": "winter_70b_mahal",
+      "gate": 0.7545504169260296,
+      "delta_vs_famglm": -0.013924293965271395
+    },
+    {
+      "name": "winter_70b_spancrop",
+      "gate": 0.7545059929064217,
+      "delta_vs_famglm": -0.013968717984879309
+    },
+    {
+      "name": "winter_70b_super",
+      "gate": 0.7542701711471624,
+      "delta_vs_famglm": -0.0142045397441386
+    },
+    {
+      "name": "winter_68_mf18",
+      "gate": 0.7540249803046218,
+      "delta_vs_famglm": -0.0144497305866792
+    },
+    {
+      "name": "winter_66_mbert",
+      "gate": 0.7529071354815075,
+      "delta_vs_famglm": -0.015567575409793588
+    },
+    {
+      "name": "winter_73_genlm",
+      "gate": 0.7527673590848376,
+      "delta_vs_famglm": -0.015707351806463432
+    },
+    {
+      "name": "winter_61b_qwen35",
+      "gate": 0.7516619053292614,
+      "delta_vs_famglm": -0.01681280556203968
+    },
+    {
+      "name": "winter_67_deberta",
+      "gate": 0.7516271365027491,
+      "delta_vs_famglm": -0.01684757438855189
+    },
+    {
+      "name": "winter_69_electra",
+      "gate": 0.7511082058402064,
+      "delta_vs_famglm": -0.017366505051094605
+    }
+  ]
+}

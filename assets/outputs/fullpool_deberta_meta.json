@@ -1,0 +1,116 @@
+{
+  "signal": "fullpool_deberta",
+  "model": "microsoft/deberta-v3-large",
+  "config": {
+    "pool": "full 226191 open-pool rows, cap=None",
+    "epochs": 1,
+    "batch": 8,
+    "max_length": 256,
+    "dtype": "fp32",
+    "vram_cap_fraction": 0.8,
+    "held_out": "utkarsh fold 0 pilot (30 prompts, 540 rows)",
+    "strict_prompt_disjoint": true
+  },
+  "folds": {
+    "complete": false,
+    "expected_folds": 5,
+    "available": [
+      0
+    ],
+    "missing": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "errors": {}
+  },
+  "reference": 0.7436545527933395,
+  "path": "assets/outputs/fullpool_deberta_oof.npy",
+  "fold_metas": {
+    "0": {
+      "fold": 0,
+      "signal": "fullpool_deberta",
+      "model": "microsoft/deberta-v3-large",
+      "accuracy": 0.05555555555555555,
+      "rows": 540,
+      "epochs": 1,
+      "batch": 8,
+      "lr": 2e-05,
+      "cap": null,
+      "max_length": 256,
+      "dtype": "fp32",
+      "tokenize_load_s": 20195.7,
+      "peak_vram_gib": 13.758,
+      "vram_cap_fraction": 0.8,
+      "elapsed_s": 20163.6,
+      "decontamination": {
+        "pool_rows_in": 226191,
+        "dropped_official_text_match": 0,
+        "dropped_internal_duplicate": 0,
+        "dropped_unknown_class": 0,
+        "dropped_empty": 0,
+        "retained_pool_rows": 226191,
+        "max_sim_train_prompt_retained": 0.4,
+        "near_train_prompt_flag_true": 0,
+        "train_prompt_regen_flag_true": 0,
+        "official_fit_rows": 2159,
+        "held_rows": 540,
+        "total_train_rows": 228350,
+        "per_class_pool_counts": {
+          "claude-fable-5": 12773,
+          "claude-opus-4-6": 11104,
+          "claude-opus-4-8": 12104,
+          "claude-opus-5": 9661,
+          "claude-sonnet-5": 13031,
+          "gemini-3.1-pro-preview": 10439,
+          "gemini-3.6-flash": 18357,
+          "gemini-3.7-flash": 3541,
+          "gemini-3.8-flash": 23474,
+          "glm-5.3": 11891,
+          "glm-5.3-flash": 12214,
+          "gpt-5.5": 13637,
+          "gpt-5.6-luna": 17870,
+          "gpt-5.6-sol": 14679,
+          "gpt-5.6-terra": 15382,
+          "gpt-6-astra": 11737,
+          "kimi-k3": 9731,
+          "qwen3.8-max": 4566
+        }
+      },
+      "go_no_go": {
+        "rule": "0.55 <= fold0_accuracy < 0.75 -> proceed; else stop and report",
+        "acc_ge_055": false,
+        "f1_leakfree_lt_075": true,
+        "proceed": false
+      },
+      "path": "/tmp/ntl/out/fullpool_deberta/fullpool_deberta_oof_f0.npy"
+    }
+  },
+  "fold0_slice_f1": {
+    "n": 162,
+    "coverage_of_outer0": 0.300557,
+    "accuracy": 0.05555555555555555,
+    "note": "outer0 rows covered by fold 0 only; not the canonical F1"
+  },
+  "verdict": "PARTIAL_NO_IMPUTATION",
+  "guard": null,
+  "cli_gate_report": null,
+  "canonical_gate_cli": {
+    "command": "OMP_NUM_THREADS=1 .venv/bin/python scripts/canonical_gate.py --signal assets/outputs/fullpool_deberta_oof.npy --name fullpool_deberta",
+    "result": "REFUSED: expected finite (2699, 18) matrix, got (2699, 18); partial matrix has NaN in folds 1-4, no imputation",
+    "gate_json_written": false,
+    "log": "tmp/351_canonical_gate_partial.log"
+  },
+  "go_no_go_decision": {
+    "rule": "0.55 <= fold0_accuracy < 0.75 AND outer0-slice F1 < 0.75 -> proceed to remaining folds; else stop and report",
+    "fold0_accuracy": 0.05555555555555555,
+    "outer0_slice_f1_n162": 0.05555555555555555,
+    "acc_ge_055": false,
+    "leakfree_lt_075": true,
+    "decision": "NO_GO",
+    "action": "STOP: remaining folds 1-4 NOT launched; no full OOF, no guard numbers claimable"
+  },
+  "verdict_detail": "DATA_SCALING_HYPOTHESIS_REFUTED_FOR_DEBERTA",
+  "predeclared_combos": {}
+}

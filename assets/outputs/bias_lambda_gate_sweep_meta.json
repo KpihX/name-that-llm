@@ -1,0 +1,30 @@
+{
+  "l0.5": {
+    "guard_pass": true,
+    "gate": 0.7706466977415966
+  },
+  "l1.0": {
+    "guard_pass": true,
+    "gate": 0.7709877925128384
+  },
+  "l1.5": {
+    "guard_pass": true,
+    "gate": 0.768918245944211
+  },
+  "l2.0": {
+    "guard_pass": true,
+    "gate": 0.7645697982317927
+  },
+  "l3.0": {
+    "guard_pass": true,
+    "gate": 0.7618848926723467
+  },
+  "l5.0": {
+    "guard_pass": true,
+    "gate": 0.7621186111597417
+  },
+  "l10.0": {
+    "guard_pass": true,
+    "gate": 0.7676025703684252
+  }
+}

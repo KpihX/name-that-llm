@@ -1,0 +1,42 @@
+{
+  "prefix": "distil",
+  "folds": {
+    "fold0": {
+      "rows": 540,
+      "acc": 0.412962962962963,
+      "uniq_argmax": 18
+    },
+    "fold1": {
+      "rows": 540,
+      "acc": 0.42407407407407405,
+      "uniq_argmax": 18
+    },
+    "fold2": {
+      "rows": 540,
+      "acc": 0.4074074074074074,
+      "uniq_argmax": 18
+    },
+    "fold3": {
+      "rows": 539,
+      "acc": 0.40630797773654914,
+      "uniq_argmax": 18
+    },
+    "fold4": {
+      "rows": 540,
+      "acc": 0.4074074074074074,
+      "uniq_argmax": 18
+    }
+  },
+  "guard": {
+    "signal": "distil",
+    "outer0": 0.43413729128014844,
+    "corr": 0.8259556107727978,
+    "gate": 0.7436749452095652,
+    "baseline": 0.7436545527933395,
+    "gain": 2.039241622575627e-05,
+    "F1": true,
+    "F2": true,
+    "F3": false,
+    "all_guards_pass": false
+  }
+}

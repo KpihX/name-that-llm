@@ -1,0 +1,346 @@
+{
+  "protocol": "fixed_hgb_stack_253_re_run_128draw_deployment",
+  "bug_fix": "k2_oof/k2_rows use L[te] before fold-local loc indexing (tmp/253)",
+  "baseline_ref": 0.7436545527933395,
+  "baseline_reproduced": 0.7436545527933395,
+  "linear_reference_939": 0.7686101976670298,
+  "pre_declared_configs": {
+    "max_iter": 100,
+    "l2_regularization": 1.0,
+    "learning_rate": 0.1
+  },
+  "leaf_configs": [
+    "l15_ml60",
+    "l31_ml60",
+    "l31_ml20",
+    "l31_ml60_q8n"
+  ],
+  "config_selection": {
+    "l15_ml60": {
+      "params": {
+        "max_iter": 100,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 60,
+        "l2_regularization": 1.0,
+        "learning_rate": 0.1,
+        "early_stopping": false,
+        "random_state": 0
+      },
+      "signals": [
+        "U",
+        "T",
+        "C24",
+        "MIS",
+        "OLM",
+        "MB",
+        "L3",
+        "Q14",
+        "Q8",
+        "TSVM",
+        "LGB",
+        "TS",
+        "pb115",
+        "e2",
+        "lo",
+        "lg",
+        "p2x_g1"
+      ],
+      "n_features": 306,
+      "oof_argmax_ba_full_train": 0.7854362416107382,
+      "gate_canonical_0_15": 0.7916974765600683,
+      "per_fold_canonical": {
+        "0": 0.772999095471522,
+        "1": 0.810479655403828,
+        "2": 0.7793790606520385,
+        "3": 0.7974629637734723,
+        "4": 0.7981666074994813
+      }
+    },
+    "l31_ml60": {
+      "params": {
+        "max_iter": 100,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 60,
+        "l2_regularization": 1.0,
+        "learning_rate": 0.1,
+        "early_stopping": false,
+        "random_state": 0
+      },
+      "signals": [
+        "U",
+        "T",
+        "C24",
+        "MIS",
+        "OLM",
+        "MB",
+        "L3",
+        "Q14",
+        "Q8",
+        "TSVM",
+        "LGB",
+        "TS",
+        "pb115",
+        "e2",
+        "lo",
+        "lg",
+        "p2x_g1"
+      ],
+      "n_features": 306,
+      "oof_argmax_ba_full_train": 0.7858041262739249,
+      "gate_canonical_0_15": 0.7929876332477435,
+      "per_fold_canonical": {
+        "0": 0.7621438419117647,
+        "1": 0.8098517132547464,
+        "2": 0.7874741042250233,
+        "3": 0.8000296849063699,
+        "4": 0.8054388219408134
+      }
+    },
+    "l31_ml20": {
+      "params": {
+        "max_iter": 100,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 20,
+        "l2_regularization": 1.0,
+        "learning_rate": 0.1,
+        "early_stopping": false,
+        "random_state": 0
+      },
+      "signals": [
+        "U",
+        "T",
+        "C24",
+        "MIS",
+        "OLM",
+        "MB",
+        "L3",
+        "Q14",
+        "Q8",
+        "TSVM",
+        "LGB",
+        "TS",
+        "pb115",
+        "e2",
+        "lo",
+        "lg",
+        "p2x_g1"
+      ],
+      "n_features": 306,
+      "oof_argmax_ba_full_train": 0.7854287844891872,
+      "gate_canonical_0_15": 0.7931343824566864,
+      "per_fold_canonical": {
+        "0": 0.771903144938531,
+        "1": 0.8079859530617803,
+        "2": 0.783454423436041,
+        "3": 0.8173973611435315,
+        "4": 0.7849310297035481
+      }
+    },
+    "l31_ml60_q8n": {
+      "params": {
+        "max_iter": 100,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 60,
+        "l2_regularization": 1.0,
+        "learning_rate": 0.1,
+        "early_stopping": false,
+        "random_state": 0
+      },
+      "signals": [
+        "U",
+        "T",
+        "C24",
+        "MIS",
+        "OLM",
+        "MB",
+        "L3",
+        "Q14",
+        "Q8",
+        "TSVM",
+        "LGB",
+        "TS",
+        "pb115",
+        "e2",
+        "lo",
+        "lg",
+        "p2x_g1",
+        "q8n_plain"
+      ],
+      "n_features": 324,
+      "oof_argmax_ba_full_train": 0.7802411135968184,
+      "gate_canonical_0_15": 0.7851232691571999,
+      "per_fold_canonical": {
+        "0": 0.7506857517312481,
+        "1": 0.8033193034158107,
+        "2": 0.7775797905967943,
+        "3": 0.7976718928312065,
+        "4": 0.7963596072109399
+      }
+    }
+  },
+  "best_in_fold": "l31_ml20",
+  "best_selection_criterion": "max gate_canonical_0_15 over 4 pre-declared configs",
+  "oof_argmax_guard": "full-train OOF argmax BA >= 0.5 asserted for every config before k=2",
+  "seed_blocks": {
+    "canon_0_16": {
+      "start": 0,
+      "n_draws": 16
+    },
+    "fresh_8000_16": {
+      "start": 8000,
+      "n_draws": 16
+    },
+    "fresh_8000_128": {
+      "start": 8000,
+      "n_draws": 128
+    },
+    "fresh_16000_16": {
+      "start": 16000,
+      "n_draws": 16
+    },
+    "fresh_16000_128": {
+      "start": 16000,
+      "n_draws": 128
+    }
+  },
+  "best_config_seed_blocks": {
+    "canon_0_16": {
+      "mean": 0.7931343824566864,
+      "per_fold": {
+        "0": 0.771903144938531,
+        "1": 0.8079859530617803,
+        "2": 0.783454423436041,
+        "3": 0.8173973611435315,
+        "4": 0.7849310297035481
+      },
+      "n_draws": 16
+    },
+    "fresh_8000_16": {
+      "mean": 0.7815636981539248,
+      "per_fold": {
+        "0": 0.7634719628592177,
+        "1": 0.7960621401338313,
+        "2": 0.7715946580652463,
+        "3": 0.8221127831919804,
+        "4": 0.7545769465193486
+      },
+      "n_draws": 16
+    },
+    "fresh_8000_128": {
+      "mean": 0.7879799628954328,
+      "per_fold": {
+        "0": 0.7688453815047431,
+        "1": 0.8095535984148499,
+        "2": 0.792702058309777,
+        "3": 0.8100667525401364,
+        "4": 0.7587320237076575
+      },
+      "n_draws": 128
+    },
+    "fresh_16000_16": {
+      "mean": 0.7854570561915843,
+      "per_fold": {
+        "0": 0.7773837081128748,
+        "1": 0.7894835191020853,
+        "2": 0.7905355805516651,
+        "3": 0.8103642672346716,
+        "4": 0.759518205956625
+      },
+      "n_draws": 16
+    },
+    "fresh_16000_128": {
+      "mean": 0.7854027495895506,
+      "per_fold": {
+        "0": 0.7653689274103739,
+        "1": 0.8056994045086205,
+        "2": 0.7945251463577329,
+        "3": 0.7987144320618873,
+        "4": 0.7627058376091388
+      },
+      "n_draws": 128
+    }
+  },
+  "prompt_disjoint_outer_128draw": {
+    "hgb_oracle_mean": 0.7801112239181303,
+    "hgb_inferred_mean": 0.7820750118196216,
+    "hgb_oracle_min": 0.7653910160707802,
+    "hgb_oracle_npass": 4,
+    "hgb_inferred_npass": 3,
+    "linear_glm_oracle_mean": 0.7578393730374621,
+    "linear_glm_inferred_mean": 0.7555318142216048,
+    "linear_glm_oracle_mean_74": 0.7578395,
+    "linear_glm_inferred_mean_74": 0.75553175,
+    "gain_vs_linear_glm_oracle": 0.022271850880668187,
+    "gain_vs_linear_glm_inferred": 0.02654319759801682,
+    "per_fold": {
+      "outer1": {
+        "n_rows": 540,
+        "oracle": 0.7653910160707802,
+        "inferred": 0.7559120930634984,
+        "linear_glm_oracle": 0.7426030734921284,
+        "linear_glm_inferred": 0.7290783257023875
+      },
+      "outer2": {
+        "n_rows": 540,
+        "oracle": 0.7808602667905862,
+        "inferred": 0.7933007240077745,
+        "linear_glm_oracle": 0.750671055031598,
+        "linear_glm_inferred": 0.758405401295356
+      },
+      "outer3": {
+        "n_rows": 540,
+        "oracle": 0.7959503967240831,
+        "inferred": 0.8023768715122307,
+        "linear_glm_oracle": 0.7885177880469317,
+        "linear_glm_inferred": 0.7871305480611068
+      },
+      "outer4": {
+        "n_rows": 540,
+        "oracle": 0.7782432160870714,
+        "inferred": 0.7767103586949826,
+        "linear_glm_oracle": 0.74956557557919,
+        "linear_glm_inferred": 0.747512981827569
+      }
+    }
+  },
+  "linear_full_glm_reference_74": {
+    "oracle": 0.7578395,
+    "inferred": 0.75553175,
+    "fresh_8000_128": 0.7609325421002523,
+    "fresh_16000_128": 0.7595214654339482,
+    "fresh_8000_128_full_18sig": 0.7496704252888287,
+    "fresh_16000_128_full_18sig": 0.7475164785216486
+  },
+  "verdict": {
+    "fresh128_beats_linear_glm": true,
+    "outer_beats_linear_glm": true,
+    "beats_linear_on_fresh128_and_outer": true,
+    "best_fresh128": 0.7879799628954328,
+    "best_fresh16k128": 0.7854027495895506,
+    "ge_target_any_fresh128": true,
+    "ge_target_outer_oracle": true,
+    "ge_target_outer_inferred": true,
+    "numerical_beats_linear": true,
+    "mandatory_F1_guard_pass": false,
+    "final": "NUMERICALLY beats linear full+glm on FRESH 128-draw (0.787980/0.785403 vs 0.760933/0.759521) AND prompt-disjoint outer1-4 (oracle 0.780111 / inferred 0.782075 vs 0.757839/0.755532), 4/4 oracle folds >= 0.765. BUT fails the mandatory F1 contamination guard (outer0 0.823748 vs 0.4838 clean ref, +0.34) => REJECT / close family; no promotion, no tier/ledger/nbs change, no submit.",
+    "family_closed": true
+  },
+  "target": 0.765,
+  "submission": "NONE",
+  "tier": "NONE",
+  "elapsed_sec": 331.1,
+  "contamination_guard_diagnostic": {
+    "script": "tmp/255_hgb_guard_diagnostic.py",
+    "hgb_oof_argmax_full_train": 0.785429,
+    "hgb_oof_argmax_outer0": 0.823748,
+    "linear_full_glm_argmax_outer0": 0.784787,
+    "clean_outer0_ref_exp62": 0.4838,
+    "gap_hgb_vs_clean_ref": 0.33994800000000003,
+    "F1_outer0": 0.823748,
+    "F1_pass": false,
+    "F2_corr": 0.810731,
+    "F3_gain": 0.01913,
+    "all_guards_pass": false,
+    "interpretation": "HGB outer0 argmax 0.823748 vs clean ref 0.4838 (gap +0.34) is the exact contamination signature that rejected ll8v5 (0.82) and shadowes (0.93); F1 >= 0.75 => mandatory reject. The accepted linear full+glm stack also shows outer0 0.784787, i.e. the whole 18-signal feature family rests on OOF readouts with unverified provenance (lo/lg beyond fold0, svc_prefit). The nonlinear gain is therefore not established as leak-free."
+  }
+}

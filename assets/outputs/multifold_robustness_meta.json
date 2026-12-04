@@ -1,0 +1,19 @@
+{
+  "script": "65_multifold_robustness.py",
+  "folds": [
+    {
+      "tag": "claude_head_fold0",
+      "n": 539,
+      "prompts": 30,
+      "plain_argmax": 0.48384418901660275,
+      "plain_hungarian": 0.6822477650063857,
+      "center_argmax": 0.6378033205619412,
+      "center_hungarian": 0.7157088122605365,
+      "center_coef_on_raw_hungarian": 0.7157088122605365
+    }
+  ],
+  "center_hung_mean": 0.7157088122605365,
+  "center_hung_std": 0.0,
+  "all_ge_070": true,
+  "all_ge_target": false
+}

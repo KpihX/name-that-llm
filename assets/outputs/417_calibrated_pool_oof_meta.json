@@ -1,0 +1,36 @@
+{
+  "pool_rows": 100000,
+  "seed": 42,
+  "folds": {
+    "0": {
+      "rows": 540,
+      "raw_acc": 0.4111111111111111,
+      "cal_acc": 0.4222222222222222
+    },
+    "1": {
+      "rows": 540,
+      "raw_acc": 0.46296296296296297,
+      "cal_acc": 0.46111111111111114
+    },
+    "2": {
+      "rows": 540,
+      "raw_acc": 0.4222222222222222,
+      "cal_acc": 0.4462962962962963
+    },
+    "3": {
+      "rows": 539,
+      "raw_acc": 0.38589981447124305,
+      "cal_acc": 0.39517625231910947
+    },
+    "4": {
+      "rows": 540,
+      "raw_acc": 0.42962962962962964,
+      "cal_acc": 0.45185185185185184
+    }
+  },
+  "outputs": [
+    "417_poolcal_oof.npy",
+    "417_poolraw_oof.npy"
+  ],
+  "note": "calibrator fitted on pool rows only; held-out fold labels never enter any fit"
+}

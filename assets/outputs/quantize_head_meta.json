@@ -1,0 +1,17 @@
+{
+  "budget_bytes": 200000,
+  "cells": {
+    "4000": {
+      "bytes": 261781,
+      "within_budget": false,
+      "coef_max_abs_err": 0.04282635422757808,
+      "coef_relative_err": 0.003935499003702857
+    },
+    "8000": {
+      "bytes": 464981,
+      "within_budget": false,
+      "coef_max_abs_err": 0.0902153418975708,
+      "coef_relative_err": 0.003936287692994588
+    }
+  }
+}

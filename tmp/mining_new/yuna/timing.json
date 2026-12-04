@@ -1,0 +1,57 @@
+[
+ {
+  "tag": "q35_2b",
+  "model": "Qwen3.5-2B-Base",
+  "rows": 2699,
+  "tokens": 395474,
+  "run_s": 167.6,
+  "rows_per_s": 16.1,
+  "batch_size": 8,
+  "vocab": 248320,
+  "hardware": "2x T4, fp16, not optimised"
+ },
+ {
+  "tag": "q3_4b",
+  "model": "Qwen3-4B-Base",
+  "rows": 2699,
+  "tokens": 396215,
+  "run_s": 239.0,
+  "rows_per_s": 11.29,
+  "batch_size": 8,
+  "vocab": 151936,
+  "hardware": "2x T4, fp16, not optimised"
+ },
+ {
+  "tag": "q3_8b",
+  "model": "Qwen3-8B-Base",
+  "rows": 2699,
+  "tokens": 396215,
+  "run_s": 434.5,
+  "rows_per_s": 6.21,
+  "batch_size": 4,
+  "vocab": 151936,
+  "hardware": "2x T4, fp16, not optimised"
+ },
+ {
+  "tag": "llama8b",
+  "model": "Llama-3.1-8B (base)",
+  "rows": 2699,
+  "tokens": 398309,
+  "run_s": 410.9,
+  "rows_per_s": 6.57,
+  "batch_size": 4,
+  "vocab": 128256,
+  "hardware": "2x T4, fp16, not optimised"
+ },
+ {
+  "tag": "gemma12b",
+  "model": "Gemma-4-12B",
+  "rows": 2699,
+  "tokens": 384538,
+  "run_s": 728.1,
+  "rows_per_s": 3.71,
+  "batch_size": 2,
+  "vocab": 262144,
+  "hardware": "2x T4, fp16, not optimised"
+ }
+]

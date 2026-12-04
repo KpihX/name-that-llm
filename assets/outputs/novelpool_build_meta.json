@@ -1,0 +1,61 @@
+{
+  "union_novel_candidates": 103369,
+  "stage1_novel_candidates": 82821,
+  "newauth_candidates": 20548,
+  "empty_normalized": 0,
+  "excluded_official_train_md5": 0,
+  "excluded_old_pool_md5": 0,
+  "internal_duplicate_md5": 0,
+  "novel_rows": 103369,
+  "novel_by_source": {
+    "stage1_novel": 82821,
+    "newauth_cg": 20548
+  },
+  "novel_by_class": {
+    "claude-fable-5": 8436,
+    "claude-opus-4-6": 8745,
+    "claude-opus-4-8": 8757,
+    "claude-opus-5": 8359,
+    "claude-sonnet-5": 8779,
+    "gemini-3.1-pro-preview": 1877,
+    "gemini-3.6-flash": 784,
+    "gemini-3.7-flash": 5788,
+    "gemini-3.8-flash": 3443,
+    "glm-5.3": 2308,
+    "glm-5.3-flash": 3228,
+    "gpt-5.5": 951,
+    "gpt-5.6-luna": 10256,
+    "gpt-5.6-sol": 10511,
+    "gpt-5.6-terra": 10067,
+    "gpt-6-astra": 9962,
+    "kimi-k3": 772,
+    "qwen3.8-max": 346
+  },
+  "control_seed": 42,
+  "control_rows": 103369,
+  "control_by_class": {
+    "claude-fable-5": 5821,
+    "claude-opus-4-6": 5073,
+    "claude-opus-4-8": 5577,
+    "claude-opus-5": 4394,
+    "claude-sonnet-5": 5951,
+    "gemini-3.1-pro-preview": 4699,
+    "gemini-3.6-flash": 8468,
+    "gemini-3.7-flash": 1598,
+    "gemini-3.8-flash": 10624,
+    "glm-5.3": 5485,
+    "glm-5.3-flash": 5526,
+    "gpt-5.5": 6173,
+    "gpt-5.6-luna": 8181,
+    "gpt-5.6-sol": 6771,
+    "gpt-5.6-terra": 7093,
+    "gpt-6-astra": 5367,
+    "kimi-k3": 4469,
+    "qwen3.8-max": 2099
+  },
+  "old_pool_decontaminated_rows": 226191,
+  "outputs": {
+    "novel": "/tmp/opencode/newdata/412/novel_pool.parquet",
+    "control": "/tmp/opencode/newdata/412/control_old_pool.parquet"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "script": "98_constrained_clustering.py",
+  "oracle": 0.7701913994531444,
+  "results": {
+    "k120_raw": 0.7160974397216007,
+    "k120_constrained": 0.7501839423315935,
+    "k140_raw": 0.7427715635098185,
+    "k140_constrained": 0.7553716132239621,
+    "k150_raw": 0.7409197116579667,
+    "k150_constrained": 0.7557419835943326,
+    "k165_raw": 0.740186428038777,
+    "k165_constrained": 0.7494456872980363,
+    "k180_raw": 0.7364827243350733,
+    "k180_constrained": 0.7405567984091473,
+    "k200_raw": 0.7238876460352971,
+    "k200_constrained": 0.7305543127019636
+  },
+  "best": 0.7557419835943326,
+  "best_key": "k150_constrained",
+  "ge_target": false,
+  "note": "label-free structural constraint (<=18 per group, merge singletons) on TF-IDF clustering"
+}

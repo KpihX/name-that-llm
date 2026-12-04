@@ -1,0 +1,30 @@
+{
+  "ref": 0.7436545527933395,
+  "cells": {
+    "lr_fmarg_a03": {
+      "signal": "lr_fmarg_a03",
+      "outer0": 0.2653061224489796,
+      "corr": 0.3333215075901866,
+      "gate": 0.7479739538755318,
+      "baseline": 0.7436545527933395,
+      "gain": 0.004319401082192309,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "all_guards_pass": false
+    },
+    "lr_fmarg_a06": {
+      "signal": "lr_fmarg_a06",
+      "outer0": 0.27087198515769945,
+      "corr": 0.3428767788146856,
+      "gate": 0.7459081275449995,
+      "baseline": 0.7436545527933395,
+      "gain": 0.0022535747516599924,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "all_guards_pass": false
+    }
+  },
+  "passing": []
+}

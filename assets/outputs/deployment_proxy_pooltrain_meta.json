@@ -1,0 +1,52 @@
+{
+  "fit_official_rows": 2159,
+  "fit_pool_rows": 100000,
+  "novel_rows": 103369,
+  "novel_prompts": 16637,
+  "argmax_ba_all": 0.4060114734591609,
+  "by_k": {
+    "1": {
+      "seed0": {
+        "argmax": 0.43028008174059384,
+        "hungarian": 0.43028008174059384
+      },
+      "seed8000": {
+        "argmax": 0.4304002884962135,
+        "hungarian": 0.4304002884962135
+      },
+      "seed16000": {
+        "argmax": 0.42871739391753816,
+        "hungarian": 0.42871739391753816
+      }
+    },
+    "2": {
+      "seed0": {
+        "argmax": 0.4225488360481807,
+        "hungarian": 0.4234537851837983
+      },
+      "seed8000": {
+        "argmax": 0.426979966298446,
+        "hungarian": 0.42953878799226114
+      },
+      "seed16000": {
+        "argmax": 0.4219559383386382,
+        "hungarian": 0.4233289646133683
+      }
+    },
+    "3": {
+      "seed0": {
+        "argmax": 0.424326582221319,
+        "hungarian": 0.4376707534602271
+      },
+      "seed8000": {
+        "argmax": 0.42658447921605813,
+        "hungarian": 0.43970286075549225
+      },
+      "seed16000": {
+        "argmax": 0.4238524238524238,
+        "hungarian": 0.43609022556390975
+      }
+    }
+  },
+  "note": "deployment proxy only; old-pool rows are decontaminated vs official+novel"
+}

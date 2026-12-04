@@ -1,0 +1,102 @@
+{
+  "kokatrn_centered_pref_oof.npy": {
+    "F1": true,
+    "F2": true,
+    "F3": true,
+    "guards": true,
+    "gain": 0.01794061154554416,
+    "gate_with_v48": 0.7762192192849362,
+    "gate_with_v49": 0.7791318577199398,
+    "deploy_k2": 0.7693368802225817
+  },
+  "pool14b_oof_logits.npy": {
+    "F1": true,
+    "F2": true,
+    "F3": false,
+    "guards": false,
+    "gain": 0.0014966765062507381,
+    "gate_with_v48": 0.7683569155092592,
+    "gate_with_v49": 0.7724549644510582,
+    "deploy_k2": 0.7700332314773409
+  },
+  "lora14b_e2_centered_group_oof.npy": {
+    "F1": true,
+    "F2": true,
+    "F3": true,
+    "guards": true,
+    "gain": 0.008099677660415971,
+    "gate_with_v48": 0.7740962054381938,
+    "gate_with_v49": 0.7747055463967994,
+    "deploy_k2": 0.7658101838122116
+  },
+  "lora14b_e2_centered_loo_oof.npy": {
+    "F1": true,
+    "F2": true,
+    "F3": false,
+    "guards": false,
+    "gain": 0.002308928490377782,
+    "gate_with_v48": 0.77445281335914,
+    "gate_with_v49": 0.7751050586322492,
+    "deploy_k2": 0.7653326806889194
+  },
+  "yuna_q8native_cal_oof.npy": {
+    "F1": true,
+    "F2": true,
+    "F3": false,
+    "guards": false,
+    "gain": 0.001855142519970987,
+    "gate_with_v48": 0.767296599021553,
+    "gate_with_v49": 0.7687575827205881,
+    "deploy_k2": 0.7604556684954518
+  },
+  "425_cMB_k150_oof.npy": {
+    "F1": true,
+    "F2": true,
+    "F3": false,
+    "guards": false,
+    "gain": 0.0018785986616869366,
+    "gate_with_v48": 0.7643428474977954,
+    "gate_with_v49": 0.7665789172729276,
+    "deploy_k2": 0.761232985004776
+  },
+  "491_triple_full_oof.npy": {
+    "F1": true,
+    "F2": true,
+    "F3": true,
+    "guards": true,
+    "gain": 0.019762287727591032,
+    "gate_with_v48": 0.7684924002587146,
+    "gate_with_v49": 0.7708156160033458,
+    "deploy_k2": 0.7646463904865932
+  },
+  "425_cTSVM_k150_oof.npy": {
+    "F1": true,
+    "F2": true,
+    "F3": false,
+    "guards": false,
+    "gain": 0.0018754117387695945,
+    "gate_with_v48": 0.7601141444424991,
+    "gate_with_v49": 0.7611437507294584,
+    "deploy_k2": 0.7617118483185321
+  },
+  "q14b_final_e2_classes_oof.npy": {
+    "F1": true,
+    "F2": true,
+    "F3": true,
+    "guards": true,
+    "gain": 0.0054379384855794966,
+    "gate_with_v48": 0.7646829818154114,
+    "gate_with_v49": 0.7671073248165007,
+    "deploy_k2": 0.7622039292924849
+  },
+  "wemm4_center_oof.npy": {
+    "F1": true,
+    "F2": true,
+    "F3": false,
+    "guards": false,
+    "gain": 0.0012067390613653695,
+    "gate_with_v48": 0.7597712787082423,
+    "gate_with_v49": 0.7595950253365235,
+    "deploy_k2": 0.7598163915839768
+  }
+}

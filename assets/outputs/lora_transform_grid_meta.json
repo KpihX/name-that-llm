@@ -1,0 +1,37 @@
+{
+  "script": "63_lora_transform_grid.py",
+  "fold": "lora24 outer0 539 leak-free",
+  "results": {
+    "plain_argmax": 0.48384418901660275,
+    "plain_hungarian": 0.6822477650063857,
+    "plain_gate_hungarian": 0.650574712643678,
+    "center_argmax": 0.6378033205619412,
+    "center_hungarian": 0.7157088122605365,
+    "center_gate_hungarian": 0.7118773946360153,
+    "blend0.25_argmax": 0.5376756066411238,
+    "blend0.25_hungarian": 0.6897190293742018,
+    "blend0.25_gate_hungarian": 0.6727330779054917,
+    "blend0.5_argmax": 0.5840357598978287,
+    "blend0.5_hungarian": 0.7135376756066412,
+    "blend0.5_gate_hungarian": 0.715389527458493,
+    "blend0.75_argmax": 0.6043422733077904,
+    "blend0.75_hungarian": 0.7155172413793104,
+    "blend0.75_gate_hungarian": 0.7043422733077906,
+    "center_hung_T0.5": 0.7157088122605365,
+    "center_hung_T0.75": 0.7157088122605365,
+    "center_hung_T1.5": 0.7157088122605365,
+    "center_hung_T2.0": 0.7157088122605365,
+    "center_sinkhorn_a0.05": 0.0,
+    "center_sinkhorn_a0.1": 0.0,
+    "center_sinkhorn_a0.2": 0.0,
+    "center_sinkhorn_a0.5": 0.0
+  },
+  "best_key": "center_hungarian",
+  "best": 0.7157088122605365,
+  "bootstrap_ci": [
+    0.6791945879539236,
+    0.7501235422109604
+  ],
+  "ge_target": false,
+  "caveat": "config selected on this fold; MUST reconfirm on independent multi-fold heads before promotion"
+}

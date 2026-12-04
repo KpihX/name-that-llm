@@ -1,0 +1,45 @@
+{
+  "script": "54_embedding_group_center.py",
+  "goal": "prompt-group centring on cached dense embeddings (apex sparse_group_centre idea, never tested on embeddings locally)",
+  "protocol": "fit=2160 official rows (120 prompts); holdout=539 rows (30 disjoint prompts); group means from unlabeled embeddings only (zero label leakage)",
+  "per_source": {
+    "4b_raw": {
+      "lr_C1": 0.26340996168582376,
+      "lr_C0.1": 0.2745210727969349,
+      "lsvc_C0.5": 0.16871008939974458
+    },
+    "4b_group_centred": {
+      "lr_C1": 0.44316730523627074,
+      "lr_C0.1": 0.44316730523627074,
+      "lsvc_C0.5": 0.26883780332056195
+    },
+    "06b_raw": {
+      "lr_C1": 0.2705619412515964,
+      "lr_C0.1": 0.27056194125159644,
+      "lsvc_C0.5": 0.19463601532567051
+    },
+    "06b_group_centred": {
+      "lr_C1": 0.3744572158365262,
+      "lr_C0.1": 0.3744572158365262,
+      "lsvc_C0.5": 0.2611749680715198
+    }
+  },
+  "flat": {
+    "4b_raw/lr_C1": 0.26340996168582376,
+    "4b_raw/lr_C0.1": 0.2745210727969349,
+    "4b_raw/lsvc_C0.5": 0.16871008939974458,
+    "4b_group_centred/lr_C1": 0.44316730523627074,
+    "4b_group_centred/lr_C0.1": 0.44316730523627074,
+    "4b_group_centred/lsvc_C0.5": 0.26883780332056195,
+    "06b_raw/lr_C1": 0.2705619412515964,
+    "06b_raw/lr_C0.1": 0.27056194125159644,
+    "06b_raw/lsvc_C0.5": 0.19463601532567051,
+    "06b_group_centred/lr_C1": 0.3744572158365262,
+    "06b_group_centred/lr_C0.1": 0.3744572158365262,
+    "06b_group_centred/lsvc_C0.5": 0.2611749680715198
+  },
+  "best": "4b_group_centred/lr_C1",
+  "best_ba": 0.44316730523627074,
+  "ge_target": false,
+  "caveat": "transductive group centring assumes test has prompt groups of passages; visible test.csv is a 3-row stub"
+}

@@ -1,0 +1,204 @@
+{
+  "hypothesis": "6-class family posterior (PB-115, prompt-OOF) as a mass-preserving-within-family soft prior on the frozen 18-way stack",
+  "phase": "build",
+  "ref": 0.7436545527933395,
+  "ref_reproduced": 0.7436545527933395,
+  "family_taxonomy": {
+    "claude-fable-5": "claude",
+    "claude-opus-4-6": "claude",
+    "claude-opus-4-8": "claude",
+    "claude-opus-5": "claude",
+    "claude-sonnet-5": "claude",
+    "gemini-3.1-pro-preview": "gemini",
+    "gemini-3.6-flash": "gemini",
+    "gemini-3.7-flash": "gemini",
+    "gemini-3.8-flash": "gemini",
+    "glm-5.3": "glm",
+    "glm-5.3-flash": "glm",
+    "gpt-5.5": "gpt",
+    "gpt-5.6-luna": "gpt",
+    "gpt-5.6-sol": "gpt",
+    "gpt-5.6-terra": "gpt",
+    "gpt-6-astra": "gpt",
+    "kimi-k3": "kimi",
+    "qwen3.8-max": "qwen"
+  },
+  "family_sizes": {
+    "claude": 5,
+    "gemini": 4,
+    "glm": 2,
+    "gpt": 5,
+    "kimi": 1,
+    "qwen": 1
+  },
+  "alphas": [
+    0.25,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "centered_ks": [
+    100,
+    150,
+    180
+  ],
+  "guards": {
+    "fampost6": {
+      "signal": "fampost6",
+      "outer0": 0.14471243042671614,
+      "corr": 0.3922081027183572,
+      "gate": 0.7451744969978733,
+      "baseline": 0.7436545527933395,
+      "gain": 0.0015199442045338296,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "all_guards_pass": false
+    },
+    "famprior_a0.25": {
+      "signal": "famprior_a0.25",
+      "outer0": 0.7365491651205937,
+      "corr": 0.934878625955125,
+      "gate": 0.7446264305490715,
+      "baseline": 0.7436545527933395,
+      "gain": 0.0009718777557320424,
+      "F1": true,
+      "F2": false,
+      "F3": false,
+      "all_guards_pass": false
+    },
+    "famprior_a0.5": {
+      "signal": "famprior_a0.5",
+      "outer0": 0.6920222634508348,
+      "corr": 0.8455278846946079,
+      "gate": 0.7438468826187883,
+      "baseline": 0.7436545527933395,
+      "gain": 0.0001923298254488115,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "all_guards_pass": false
+    },
+    "famprior_a1": {
+      "signal": "famprior_a1",
+      "outer0": 0.6233766233766234,
+      "corr": 0.7143805043068393,
+      "gate": 0.7438468826187883,
+      "baseline": 0.7436545527933395,
+      "gain": 0.0001923298254488115,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "all_guards_pass": false
+    },
+    "famprior_a2": {
+      "signal": "famprior_a2",
+      "outer0": 0.5269016697588126,
+      "corr": 0.5878215879962346,
+      "gate": 0.7451744969978733,
+      "baseline": 0.7436545527933395,
+      "gain": 0.0015199442045338296,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "all_guards_pass": false
+    },
+    "fampost6_ck100": {
+      "signal": "fampost6_ck100",
+      "outer0": 0.14100185528756956,
+      "corr": 0.41566995314077015,
+      "gate": 0.7452436010283743,
+      "baseline": 0.7436545527933395,
+      "gain": 0.0015890482350348067,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "all_guards_pass": false
+    },
+    "fampost6_ck150": {
+      "signal": "fampost6_ck150",
+      "outer0": 0.14656771799628943,
+      "corr": 0.4236649344219768,
+      "gate": 0.7457977949281565,
+      "baseline": 0.7436545527933395,
+      "gain": 0.0021432421348169806,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "all_guards_pass": false
+    },
+    "fampost6_ck180": {
+      "signal": "fampost6_ck180",
+      "outer0": 0.14656771799628943,
+      "corr": 0.41669150523774545,
+      "gate": 0.7449025062571325,
+      "baseline": 0.7436545527933395,
+      "gain": 0.0012479534637930279,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "all_guards_pass": false
+    }
+  },
+  "family_head": {
+    "family_acc": 0.44312708410522417,
+    "family_ba": 0.42231835039311677,
+    "family_recall": {
+      "claude": 0.4325767690253672,
+      "gemini": 0.6333333333333333,
+      "glm": 0.5266666666666666,
+      "gpt": 0.32133333333333336,
+      "kimi": 0.30666666666666664,
+      "qwen": 0.31333333333333335
+    },
+    "head": "LogisticRegression(C=1.0, class_weight=balanced, lbfgs, seed=42)",
+    "features": "PB-115 (tmp/249 loader), StandardScaler fit on fit rows only",
+    "folds": "5 prompt-disjoint utkarsh folds, fit 4 / predict 5th"
+  },
+  "family_head_ck100": {
+    "family_acc": 0.4809188588366062,
+    "family_ba": 0.4452791128912624,
+    "family_recall": {
+      "claude": 0.5060080106809078,
+      "gemini": 0.6616666666666666,
+      "glm": 0.52,
+      "gpt": 0.364,
+      "kimi": 0.3333333333333333,
+      "qwen": 0.2866666666666667
+    },
+    "head": "LogisticRegression(C=1.0, class_weight=balanced, lbfgs, seed=42)",
+    "features": "PB-115 (tmp/249 loader), StandardScaler fit on fit rows only",
+    "folds": "5 prompt-disjoint utkarsh folds, fit 4 / predict 5th"
+  },
+  "family_head_ck150": {
+    "family_acc": 0.49870322341608003,
+    "family_ba": 0.4682829698857736,
+    "family_recall": {
+      "claude": 0.5233644859813084,
+      "gemini": 0.6583333333333333,
+      "glm": 0.5466666666666666,
+      "gpt": 0.388,
+      "kimi": 0.36666666666666664,
+      "qwen": 0.32666666666666666
+    },
+    "head": "LogisticRegression(C=1.0, class_weight=balanced, lbfgs, seed=42)",
+    "features": "PB-115 (tmp/249 loader), StandardScaler fit on fit rows only",
+    "folds": "5 prompt-disjoint utkarsh folds, fit 4 / predict 5th"
+  },
+  "family_head_ck180": {
+    "family_acc": 0.4905520563171545,
+    "family_ba": 0.463615709835336,
+    "family_recall": {
+      "claude": 0.520694259012016,
+      "gemini": 0.6283333333333333,
+      "glm": 0.55,
+      "gpt": 0.38266666666666665,
+      "kimi": 0.3466666666666667,
+      "qwen": 0.35333333333333333
+    },
+    "head": "LogisticRegression(C=1.0, class_weight=balanced, lbfgs, seed=42)",
+    "features": "PB-115 (tmp/249 loader), StandardScaler fit on fit rows only",
+    "folds": "5 prompt-disjoint utkarsh folds, fit 4 / predict 5th"
+  },
+  "elapsed_s": 72.2
+}

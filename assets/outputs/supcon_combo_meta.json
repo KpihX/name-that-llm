@@ -1,0 +1,24 @@
+{
+  "signal": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/supcon_oof.npy",
+  "controls": {
+    "FAM_GLM": 0.768474710891301,
+    "v49": 0.7709877925128384,
+    "FAM_GLM_repro": 0.768474710891301,
+    "v49_repro": 0.7709877925128384,
+    "FAM_GLM_repro_ok": true,
+    "v49_repro_ok": true
+  },
+  "gates": {
+    "FAM_GLM": 0.768474710891301,
+    "v49": 0.7709877925128384,
+    "FAM_GLM_SUP": 0.7504362104795621,
+    "v49_SUP": 0.7612934822076978,
+    "SUP_only": 0.7426811067019401
+  },
+  "deltas": {
+    "FAM_GLM_SUP_minus_FAM_GLM": -0.018038500411738934,
+    "v49_SUP_minus_v49": -0.009694310305140674,
+    "SUP_only_gain": -0.000973446091399377
+  },
+  "supcon_full_argmax_ba": 0.26454242311967396
+}

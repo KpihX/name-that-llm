@@ -1,0 +1,36 @@
+{
+  "signal": "sibling_gating",
+  "source_notebooks": [
+    "tmp/pubnb_goodpjw_ablate/name-that-llm-paired-lb-ablations-lb-0-730.ipynb (cells 14, 37)",
+    "tmp/pubnb_alexchilton_moved/name-that-llm-0-730-what-moved-the-board.ipynb (cells 16, 39)"
+  ],
+  "mechanism": "mass-preserving intra-family residual + sibling odds, both cross-fitted",
+  "published_constants": {
+    "strength": 0.1,
+    "gate_margin": 0.65,
+    "odds_weight": 0.55,
+    "odds_clip": 3.0,
+    "odds_margin": 0.8,
+    "style_C": 0.03,
+    "style_seed": 166
+  },
+  "base_lp": "log_softmax of frozen BASE_REFERENCE_WEIGHTS over canonical base_z (no fit)",
+  "post_lp": "assets/outputs/pb115_oof_logits.npy (prompt-grouped OOF, exp249)",
+  "fit_protocol": "4-folder fit of per-family LR style evidence, applied to held-out fold",
+  "shape": [
+    2699,
+    18
+  ],
+  "paths": {
+    "refined": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/sibling_gating_oof.npy",
+    "residual": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/sibling_gating_residual_oof.npy"
+  },
+  "n_rows": 2699,
+  "changed_by_residual": 79,
+  "changed_by_sibling_odds": 1753,
+  "changed_final_vs_base": 617,
+  "argmax_ba_base": 0.7224898110411263,
+  "argmax_ba_final": 0.618377176732123,
+  "outer0_ba_final": 0.6530612244897959,
+  "outer0_ba_residual": 0.0074211502782931356
+}

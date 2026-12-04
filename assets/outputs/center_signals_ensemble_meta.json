@@ -1,0 +1,18 @@
+{
+  "script": "82_center_signals_ensemble.py",
+  "split": "outer0 539 leak-free",
+  "results": {
+    "S1_claude_on_A": 0.7157088122605365,
+    "S2_claude_on_B": 0.7304597701149427,
+    "S3_avgcoef_avgfeat": 0.7358876117496806,
+    "S4_lora24_center_OOF": 0.7193486590038315,
+    "S5_instyle_on_B": 0.6709450830140485,
+    "E_all5": 0.7581736909323117,
+    "E_1234": 0.7379310344827588,
+    "E_124": 0.7416347381864623
+  },
+  "best": "E_all5",
+  "best_ba": 0.7581736909323117,
+  "ge_target": false,
+  "note": "ensemble of multiple center signals incl cross-transfer and lora24 OOF; no plain, no tuning"
+}

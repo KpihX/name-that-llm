@@ -1,0 +1,145 @@
+{
+  "experiment": "exp550 listwise ranking fine-tune, Qwen3-0.6B, fold-held centred balanced-ridge readout",
+  "host": "saumon",
+  "remote_meta": {
+    "script": "550_listwise_rank.py",
+    "model": "/tmp/ntl/ntl06b/model",
+    "config": {
+      "epochs": 2,
+      "batch_groups": 2,
+      "lr": 2e-05,
+      "max_len": 288,
+      "lam": 1.0,
+      "seed": 550,
+      "bf16": true,
+      "vram_cap_fraction": 0.8
+    },
+    "objective": "listwise softmax-over-18-passages CE per model query, averaged with passage-side model CE (0.5/0.5); shared 1-way bilinear scorer f_i . E[m]",
+    "readout": "label-free k=100 inferred-group centering + balanced ridge, fit on folds != f only",
+    "classes": [
+      "claude-fable-5",
+      "claude-opus-4-6",
+      "claude-opus-4-8",
+      "claude-opus-5",
+      "claude-sonnet-5",
+      "gemini-3.1-pro-preview",
+      "gemini-3.6-flash",
+      "gemini-3.7-flash",
+      "gemini-3.8-flash",
+      "glm-5.3",
+      "glm-5.3-flash",
+      "gpt-5.5",
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "kimi-k3",
+      "qwen3.8-max"
+    ],
+    "folds": {
+      "0": {
+        "n_fit": 2159,
+        "n_eval": 540,
+        "n_groups": 119,
+        "held_argmax_ba": 0.22777777777777777,
+        "peak_vram_gib": 5.586,
+        "epochs": 2
+      },
+      "1": {
+        "n_fit": 2159,
+        "n_eval": 540,
+        "n_groups": 119,
+        "held_argmax_ba": 0.2518518518518518,
+        "peak_vram_gib": 5.586,
+        "epochs": 2
+      },
+      "2": {
+        "n_fit": 2159,
+        "n_eval": 540,
+        "n_groups": 119,
+        "held_argmax_ba": 0.24074074074074073,
+        "peak_vram_gib": 5.585,
+        "epochs": 2
+      },
+      "3": {
+        "n_fit": 2160,
+        "n_eval": 539,
+        "n_groups": 120,
+        "held_argmax_ba": 0.23376623376623376,
+        "peak_vram_gib": 5.58,
+        "epochs": 2
+      },
+      "4": {
+        "n_fit": 2159,
+        "n_eval": 540,
+        "n_groups": 119,
+        "held_argmax_ba": 0.23703703703703705,
+        "peak_vram_gib": 5.584,
+        "epochs": 2
+      }
+    },
+    "full_argmax_ba": 0.23823638384586884,
+    "elapsed_s": 1347.8
+  },
+  "oof": {
+    "path": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/listwise_oof.npy",
+    "shape": [
+      2699,
+      18
+    ],
+    "finite": true,
+    "full_argmax_ba": 0.23823638384586884
+  },
+  "gate": {
+    "signal": "listwise",
+    "outer0": 0.25788497217068646,
+    "corr": 0.3485758056384398,
+    "gate": 0.742479131814763,
+    "baseline": 0.7436545527933395,
+    "gain": -0.0011754209785764802,
+    "F1": true,
+    "F2": true,
+    "F3": false,
+    "all_guards_pass": false
+  },
+  "gate_ref": 0.7436545527933395,
+  "stability_winners": [],
+  "stability_guard": {
+    "signal": "listwise",
+    "outer0": 0.25788497217068646,
+    "corr": 0.3485758056384398,
+    "gate": 0.742479131814763,
+    "baseline": 0.7436545527933395,
+    "gain": -0.0011754209785764802,
+    "F1": true,
+    "F2": true,
+    "F3": false,
+    "all_guards_pass": false
+  },
+  "combo": {
+    "signal": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/listwise_oof.npy",
+    "controls": {
+      "FAM_GLM": 0.768474710891301,
+      "v49": 0.7709877925128384,
+      "FAM_GLM_repro": 0.768474710891301,
+      "v49_repro": 0.7709877925128384,
+      "FAM_GLM_repro_ok": true,
+      "v49_repro_ok": true
+    },
+    "gates": {
+      "FAM_GLM": 0.768474710891301,
+      "v49": 0.7709877925128384,
+      "FAM_GLM_LIS": 0.75214705801302,
+      "v49_LIS": 0.7591337259440814,
+      "LISTWISE_only": 0.742479131814763
+    },
+    "deltas": {
+      "FAM_GLM_LIS_minus_FAM_GLM": -0.016327652878281085,
+      "v49_LIS_minus_v49": -0.011854066568757093,
+      "LISTWISE_only_gain": -0.0011754209785764802
+    },
+    "listwise_full_argmax_ba": 0.23823638384586884
+  },
+  "promotion": "NOT PROMOTED",
+  "elapsed_s": 165.3
+}

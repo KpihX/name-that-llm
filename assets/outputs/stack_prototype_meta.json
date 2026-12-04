@@ -1,0 +1,47 @@
+{
+  "s0.5": {
+    "guard": {
+      "signal": "stackproto0.5",
+      "outer0": 0.5899814471243042,
+      "corr": 0.7702924168834455,
+      "gate": 0.743676420336653,
+      "baseline": 0.7436545527933395,
+      "gain": 2.186754331356955e-05,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "all_guards_pass": false
+    },
+    "combo": 0.7666071392098506
+  },
+  "s1.0": {
+    "guard": {
+      "signal": "stackproto1.0",
+      "outer0": 0.5899814471243042,
+      "corr": 0.7702924164143917,
+      "gate": 0.743676420336653,
+      "baseline": 0.7436545527933395,
+      "gain": 2.186754331356955e-05,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "all_guards_pass": false
+    },
+    "combo": 0.7666071392098506
+  },
+  "s2.0": {
+    "guard": {
+      "signal": "stackproto2.0",
+      "outer0": 0.5899814471243042,
+      "corr": 0.7702924161798652,
+      "gate": 0.743676420336653,
+      "baseline": 0.7436545527933395,
+      "gain": 2.186754331356955e-05,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "all_guards_pass": false
+    },
+    "combo": 0.7666071392098506
+  }
+}

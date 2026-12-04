@@ -1,0 +1,84 @@
+{
+  "protocol": "F1 outer0 argmax<0.75 (ref 0.4838 exp62); F2 |corr| to active 8-signal k=2 gate base<0.88",
+  "note": "halley arrays permuted HALLEY->CLASSES label order (exp186 load_hal). antopil corr vs gate excluding L3 (non-circular).",
+  "outer0_rows": 539,
+  "gate_base_weights": {
+    "U": 0.021,
+    "C24": 0.203,
+    "MIS": 0.14,
+    "MB": 0.105,
+    "L3": 0.117,
+    "Q14": 0.038,
+    "Q8": 0.173,
+    "LGB": 0.093
+  },
+  "candidates": {
+    "antopil_llama3_8b_oof": {
+      "full_ba": 0.596818294804872,
+      "outer0": 0.6178107606679035,
+      "rest": 0.5916666666666667,
+      "corr": 0.9043836243596968,
+      "base": "base_excl_l3",
+      "F1": true,
+      "F2": false,
+      "survivor": false,
+      "corr_full_gate_circular": 0.9288853983723034
+    },
+    "halley_pub_ll8v5_oof_perm": {
+      "full_ba": 0.5986701466567238,
+      "outer0": 0.6178107606679035,
+      "rest": 0.5939814814814814,
+      "corr": 0.5927452128716808,
+      "base": "base_full",
+      "F1": true,
+      "F2": true,
+      "survivor": true
+    },
+    "halley_llama8b_centered_loo": {
+      "full_ba": 0.6709147402435993,
+      "outer0": 0.6827458256029685,
+      "rest": 0.6680555555555555,
+      "corr": 0.5609709038712204,
+      "base": "base_full",
+      "F1": true,
+      "F2": true,
+      "survivor": true
+    },
+    "halley_llama8b_centered_group": {
+      "full_ba": 0.6716579666915238,
+      "outer0": 0.6846011131725418,
+      "rest": 0.6685185185185185,
+      "corr": 0.5661580873974394,
+      "base": "base_full",
+      "F1": true,
+      "F2": true,
+      "survivor": true
+    },
+    "halley_llama8b_plain": {
+      "full_ba": 0.5945737012179966,
+      "outer0": 0.6289424860853432,
+      "rest": 0.5861111111111111,
+      "corr": 0.621869793266029,
+      "base": "base_full",
+      "F1": true,
+      "F2": true,
+      "survivor": true
+    },
+    "exp143_folded_llama8b_plain": {
+      "full_ba": 0.8265970668655231,
+      "outer0": 0.8200371057513914,
+      "rest": 0.8282407407407407,
+      "corr": 0.943663868386984,
+      "base": "base_full",
+      "F1": false,
+      "F2": false,
+      "survivor": false
+    }
+  },
+  "survivors": [
+    "halley_pub_ll8v5_oof_perm",
+    "halley_llama8b_centered_loo",
+    "halley_llama8b_centered_group",
+    "halley_llama8b_plain"
+  ]
+}

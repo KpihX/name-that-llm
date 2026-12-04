@@ -1,0 +1,25 @@
+{
+  "candidate": "mathleteutd/ntl-two-stage-lora24-members-q8-glm9::glm9v3",
+  "clean_ref": 0.4838,
+  "per_fold": {
+    "glm9v3_f0": {
+      "plain": 0.7458256029684601,
+      "centered": 0.5788497217068646,
+      "perm_identity": true
+    },
+    "glm9v3_f1": {
+      "plain": 0.6975881261595547,
+      "centered": 0.5732838589981447,
+      "perm_identity": true
+    }
+  },
+  "min_outer0": {
+    "plain": 0.6975881261595547,
+    "centered": 0.5732838589981447
+  },
+  "verdict": {
+    "plain": "PASS",
+    "centered": "PASS"
+  },
+  "note": "min over 5 folds = conservative leak-free F1; all>=0.75 => reject"
+}

@@ -1,0 +1,35 @@
+# Local environments and caches (regenerable, not results)
+.venv/
+.ruff_cache/
+.cursor/
+.opencode/
+__pycache__/
+*.pyc
+
+# Downloaded public datasets and model weights (large, reproducible from Kaggle/HF)
+assets/inputs/
+assets/models/
+
+# Large derived matrices and intermediate embeddings (results kept as small meta/OOF artifacts)
+assets/outputs/*.npz
+assets/outputs/*embeds*.npy
+assets/outputs/*probs*.npy
+assets/outputs/446_novel_promptkeys.parquet
+assets/outputs/cache_*/
+assets/outputs/E_*.npy
+assets/outputs/*_features.npy
+assets/outputs/llama_oof_features_f*.npy
+assets/outputs/*prompt_map.parquet
+tmp/dl_*/
+tmp/*audit_meta/
+
+# Experiment scratch: keep scripts and small meta JSONs, not raw data/logs
+tmp/*.npy
+tmp/*.npz
+tmp/*.parquet
+tmp/*.log
+tmp/*.csv
+tmp/*.json
+
+catboost_info/
+v1/

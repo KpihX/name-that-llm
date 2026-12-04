@@ -1,0 +1,231 @@
+{
+  "ref": 0.7436545527933395,
+  "cells": {
+    "t0p25_no_new_pool": {
+      "T": 0.25,
+      "guard": {
+        "signal": "t0p25_no_new_pool",
+        "outer0": 0.2894248608534323,
+        "corr": 0.5647834143826873,
+        "gate": 0.7454685862771033,
+        "baseline": 0.7436545527933395,
+        "gain": 0.001814033483763855,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "t0p5_no_new_pool": {
+      "T": 0.5,
+      "guard": {
+        "signal": "t0p5_no_new_pool",
+        "outer0": 0.2894248608534323,
+        "corr": 0.5647834598327188,
+        "gate": 0.7454685862771033,
+        "baseline": 0.7436545527933395,
+        "gain": 0.001814033483763855,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "t1p0_no_new_pool": {
+      "T": 1.0,
+      "guard": {
+        "signal": "t1p0_no_new_pool",
+        "outer0": 0.2894248608534323,
+        "corr": 0.5647835507321658,
+        "gate": 0.7454685862771033,
+        "baseline": 0.7436545527933395,
+        "gain": 0.001814033483763855,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "t2p0_no_new_pool": {
+      "T": 2.0,
+      "guard": {
+        "signal": "t2p0_no_new_pool",
+        "outer0": 0.2894248608534323,
+        "corr": 0.5647837325285934,
+        "gate": 0.7454685862771033,
+        "baseline": 0.7436545527933395,
+        "gain": 0.001814033483763855,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "t4p0_no_new_pool": {
+      "T": 4.0,
+      "guard": {
+        "signal": "t4p0_no_new_pool",
+        "outer0": 0.2894248608534323,
+        "corr": 0.5647840961115825,
+        "gate": 0.7454685862771033,
+        "baseline": 0.7436545527933395,
+        "gain": 0.001814033483763855,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "t0p25_stage1_only": {
+      "T": 0.25,
+      "guard": {
+        "signal": "t0p25_stage1_only",
+        "outer0": 0.37662337662337664,
+        "corr": 0.65748893648452,
+        "gate": 0.739156031162465,
+        "baseline": 0.7436545527933395,
+        "gain": -0.004498521630874497,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "t0p5_stage1_only": {
+      "T": 0.5,
+      "guard": {
+        "signal": "t0p5_stage1_only",
+        "outer0": 0.37662337662337664,
+        "corr": 0.6574889462437916,
+        "gate": 0.739156031162465,
+        "baseline": 0.7436545527933395,
+        "gain": -0.004498521630874497,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "t1p0_stage1_only": {
+      "T": 1.0,
+      "guard": {
+        "signal": "t1p0_stage1_only",
+        "outer0": 0.37662337662337664,
+        "corr": 0.6574889657622797,
+        "gate": 0.739156031162465,
+        "baseline": 0.7436545527933395,
+        "gain": -0.004498521630874497,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "t2p0_stage1_only": {
+      "T": 2.0,
+      "guard": {
+        "signal": "t2p0_stage1_only",
+        "outer0": 0.37662337662337664,
+        "corr": 0.6574890047990386,
+        "gate": 0.739156031162465,
+        "baseline": 0.7436545527933395,
+        "gain": -0.004498521630874497,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "t4p0_stage1_only": {
+      "T": 4.0,
+      "guard": {
+        "signal": "t4p0_stage1_only",
+        "outer0": 0.37662337662337664,
+        "corr": 0.6574890828716958,
+        "gate": 0.739156031162465,
+        "baseline": 0.7436545527933395,
+        "gain": -0.004498521630874497,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "t0p25_plus_newauth": {
+      "T": 0.25,
+      "guard": {
+        "signal": "t0p25_plus_newauth",
+        "outer0": 0.40630797773654914,
+        "corr": 0.6575903068943925,
+        "gate": 0.7407382751711795,
+        "baseline": 0.7436545527933395,
+        "gain": -0.0029162776221599573,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "t0p5_plus_newauth": {
+      "T": 0.5,
+      "guard": {
+        "signal": "t0p5_plus_newauth",
+        "outer0": 0.40630797773654914,
+        "corr": 0.6575903156986602,
+        "gate": 0.7407382751711795,
+        "baseline": 0.7436545527933395,
+        "gain": -0.0029162776221599573,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "t1p0_plus_newauth": {
+      "T": 1.0,
+      "guard": {
+        "signal": "t1p0_plus_newauth",
+        "outer0": 0.40630797773654914,
+        "corr": 0.6575903333071502,
+        "gate": 0.7407382751711795,
+        "baseline": 0.7436545527933395,
+        "gain": -0.0029162776221599573,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "t2p0_plus_newauth": {
+      "T": 2.0,
+      "guard": {
+        "signal": "t2p0_plus_newauth",
+        "outer0": 0.40630797773654914,
+        "corr": 0.6575903685239479,
+        "gate": 0.7407382751711795,
+        "baseline": 0.7436545527933395,
+        "gain": -0.0029162776221599573,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    },
+    "t4p0_plus_newauth": {
+      "T": 4.0,
+      "guard": {
+        "signal": "t4p0_plus_newauth",
+        "outer0": 0.40630797773654914,
+        "corr": 0.6575904389568191,
+        "gate": 0.7407382751711795,
+        "baseline": 0.7436545527933395,
+        "gain": -0.0029162776221599573,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      }
+    }
+  },
+  "any_pass": false
+}

@@ -1,0 +1,41 @@
+{
+  "experiment": "47_llm_likelihood_contrastive",
+  "status": "STOPPED_FOR_MEMORY_BUDGET_KpihX_80PCT",
+  "stop_reason": "Ordre KπX 2026-11-18 : RAM 30/30 Gi, règle ≤80 % des ressources libres, un seul gros modèle XPU à la fois (Qwen4B exp44 tourne).",
+  "tag": "120_quick",
+  "model": "qwen3-8b",
+  "model_path": "/home/kpihx/.cache/hf-export/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+  "device": "xpu",
+  "batch_size": 8,
+  "max_length": 512,
+  "n_rows": 126,
+  "n_classes": 18,
+  "prefixes_completed": 1,
+  "prefixes_total": 18,
+  "prefix_completed_label": "claude-fable-5",
+  "prefix_completed_seconds": 214.9,
+  "prefixes_not_scored": 17,
+  "numeric_partial_scores_persisted": false,
+  "partial_npz_written": false,
+  "partial_npz_reason": "Le script 47 n'avait pas de checkpointing : la matrice de scores [126,18] était en mémoire uniquement et a été perdue avec le process. Aucun chiffre n'a été fabriqué — seule la trace log subsiste (tmp/47_llm_likelihood_quick.log, ligne 8).",
+  "evidence_log": "tmp/47_llm_likelihood_quick.log",
+  "process_stopped": true,
+  "pids_checked": [932916, 932904],
+  "pids_alive": false,
+  "sigterm_sent": false,
+  "sigterm_reason": "Les deux PIDs étaient déjà non vivants lors de la vérification (redémarrage serveur) ; pgrep -af 47_llm_likelihood ne retourne aucune correspondance.",
+  "pgrep_confirmation": "CONFIRMED: no 47_llm_likelihood process",
+  "relaunch": false,
+  "runtime_projection_unexecuted": {
+    "seconds_per_batch_observed": 13.43,
+    "batches_for_126_rows": 16,
+    "projected_126_rows_18_prefixes_s": 3865,
+    "projected_539_rows_18_prefixes_s": 16500,
+    "note": "Projection uniquement, non mesurée intégralement — conforte la décision d'arrêt."
+  },
+  "artifacts_written": [
+    "tmp/47_llm_likelihood_quick.log",
+    "assets/outputs/llm_likelihood_quick_meta.json"
+  ],
+  "submission": "none"
+}

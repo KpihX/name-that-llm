@@ -1,0 +1,83 @@
+{
+  "script": "516_promptadv_grl.py",
+  "model": "/tmp/ntl/ntl06b/model",
+  "host": "saumon",
+  "lamb": 0.1,
+  "config": {
+    "epochs": 2,
+    "batch": 8,
+    "lr": 2e-05,
+    "max_len": 288,
+    "ridge_lam": 1.0,
+    "seed": 516,
+    "bf16": true,
+    "vram_cap_fraction": 0.7
+  },
+  "grl_definition": "loss = CE_model + CE_prompt; GRL forward=identity, backward=-lambda on prompt-head gradient to shared encoder",
+  "prompt_labels": "true prompt_ids of the 4 fit folds only; no held fold prompt/label",
+  "readout": "label-free k=100 inferred-group centering + balanced ridge, fit on folds != f only",
+  "classes": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "folds": {
+    "0": {
+      "n_fit": 2159,
+      "n_eval": 540,
+      "n_fit_prompts": 120,
+      "held_argmax_ba": 0.2111111111111111,
+      "peak_vram_gib": 5.664,
+      "epochs": 2
+    },
+    "1": {
+      "n_fit": 2159,
+      "n_eval": 540,
+      "n_fit_prompts": 120,
+      "held_argmax_ba": 0.28888888888888886,
+      "peak_vram_gib": 5.647,
+      "epochs": 2
+    },
+    "2": {
+      "n_fit": 2159,
+      "n_eval": 540,
+      "n_fit_prompts": 120,
+      "held_argmax_ba": 0.2740740740740741,
+      "peak_vram_gib": 5.649,
+      "epochs": 2
+    },
+    "3": {
+      "n_fit": 2160,
+      "n_eval": 539,
+      "n_fit_prompts": 120,
+      "held_argmax_ba": 0.2653061224489796,
+      "peak_vram_gib": 5.659,
+      "epochs": 2
+    },
+    "4": {
+      "n_fit": 2159,
+      "n_eval": 540,
+      "n_fit_prompts": 120,
+      "held_argmax_ba": 0.2759259259259259,
+      "peak_vram_gib": 5.67,
+      "epochs": 2
+    }
+  },
+  "full_argmax_ba": 0.26306039273805115,
+  "elapsed_s": 1452.6
+}

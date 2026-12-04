@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "head_format": "lr-glm-deploy-head-v1",
+  "ll_shape": [
+    2699,
+    18
+  ],
+  "ll_finite": true,
+  "marginal_nonzero_classes": 18,
+  "marginal_absmax": 15.855655859659585,
+  "note": "mechanism smoke only; gate 0.757899 from 470_fam_lrfmarg_oof.npy"
+}

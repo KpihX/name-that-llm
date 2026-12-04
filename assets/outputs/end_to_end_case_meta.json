@@ -1,0 +1,416 @@
+{
+  "artifact": "end_to_end_case",
+  "purpose": "One-script, fixed-seed rebuild of the canonical Name That LLM headline pipeline from raw + prefit assets; verifies every headline BA without stale saved probs.",
+  "generated_at": "2026-11-18T16:11:04+0100",
+  "seed": 42,
+  "runtime_seconds": 228.31,
+  "environment": {
+    "python": "3.12.12",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "data": {
+    "official_rows": 2699,
+    "matched_clean_rows": 24443,
+    "canonical_labels": [
+      "claude-fable-5",
+      "claude-opus-4-6",
+      "claude-opus-4-8",
+      "claude-opus-5",
+      "claude-sonnet-5",
+      "gemini-3.1-pro-preview",
+      "gemini-3.6-flash",
+      "gemini-3.7-flash",
+      "gemini-3.8-flash",
+      "glm-5.3",
+      "glm-5.3-flash",
+      "gpt-5.5",
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "kimi-k3",
+      "qwen3.8-max"
+    ],
+    "n_classes": 18,
+    "pool_50k_rows": 50001,
+    "external_rows": 17773,
+    "clean_rows": 7079
+  },
+  "blend_weights": {
+    "svc_prefit": 0.67,
+    "sgd": 0.01,
+    "bank": 0.25,
+    "qwen_hgb": 0.07
+  },
+  "diagnostic_blend_weights": {
+    "sgd": 0.2,
+    "bank": 0.68,
+    "qwen_hgb": 0.12
+  },
+  "calibration": {
+    "method": "logreg_logprobs_class_weight_balanced_inner_cv_C",
+    "C_grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "C_A": 0.1,
+    "C_B": 1.0,
+    "inner_cv_A": {
+      "0.01": 0.826831,
+      "0.1": 0.843711,
+      "1.0": 0.843429,
+      "10.0": 0.842493,
+      "100.0": 0.842004
+    },
+    "inner_cv_B": {
+      "0.01": 0.825928,
+      "0.1": 0.84123,
+      "1.0": 0.842605,
+      "10.0": 0.840235,
+      "100.0": 0.839993
+    },
+    "baseline_A": 0.7525769446871406,
+    "baseline_B": 0.7530378837722637,
+    "fitA_to_B": 0.8444119844141591,
+    "fitB_to_A": 0.8469441991488116,
+    "full_A": 0.8479259971889943,
+    "full_B": 0.8492766580929673
+  },
+  "rebuild_vs_saved_max_abs_diff": {
+    "sgd": 0.0,
+    "bank": 0.0,
+    "svc_prefit": 0.028685288466217207,
+    "base": 0.01921913601481201,
+    "calibrated": 0.11198611191745023,
+    "clean_indices_exact_match": true
+  },
+  "checks": [
+    {
+      "name": "base_full_ba",
+      "got": 0.75280462,
+      "target": 0.75271143,
+      "delta": 9.319e-05,
+      "tolerance": 0.005,
+      "status": "PASS"
+    },
+    {
+      "name": "calibrated_A_to_B_ba",
+      "got": 0.84441198,
+      "target": 0.84472764,
+      "delta": -0.00031566,
+      "tolerance": 0.005,
+      "status": "PASS"
+    },
+    {
+      "name": "calibrated_full_ba",
+      "got": 0.847926,
+      "target": 0.84796573,
+      "delta": -3.974e-05,
+      "tolerance": 0.005,
+      "status": "PASS"
+    },
+    {
+      "name": "calibrated_clean_ba",
+      "got": 0.83418748,
+      "target": 0.834754,
+      "delta": -0.00056652,
+      "tolerance": 0.005,
+      "status": "PASS"
+    }
+  ],
+  "overall_reproducible": true,
+  "notes": [
+    "p_qwen_hgb is loaded from assets/outputs/probs_qwen_hgb.npy (CACHED). It was produced by exp16 (Qwen3-Embedding-0.6B embeddings + HistGradientBoosting classifier) on the same matched-clean rows in canonical label order; shape is asserted here. It is the only headline component not rebuilt from raw/prefit assets in this script.",
+    "SPEC DISCREPANCY: literal 0.20/0.68/0.12 (sgd/bank/qwen_hgb) = 0.544639 (exp18 blend), not the 0.752711 headline. The headline requires the exp20 4-way blend svc_prefit=0.67, sgd=0.01, bank=0.25, qwen_hgb=0.07.",
+    "clean calibrated BA is the exp31 definition: calibrated probs (fit on all matched-clean labels by exp24) evaluated on the 7 079 exact-clean rows; it is partially in-sample. clean-only refit numbers from exp31 (0.8307/0.8300/0.8357) are a separate robustness view.",
+    "sklearn version drift: p_sgd and p_bank rebuild bit-exactly (max|diff|=0). The frozen 4-view svc_prefit TF-IDF readout, produced by exp19 on an older sklearn stack, rebuilds under the current versions with max|diff|=2.869e-02 (component BA 0.728247 vs 0.728121); downstream headline BAs remain within tolerance."
+  ],
+  "reproduction_commands": {
+    "this_case": "cd ~/Labs/Pro/Kaggle/name-that-llm && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 uv run python tmp/36_end_to_end_case.py 2>&1 | tee tmp/36_end_to_end_case.log",
+    "env_setup": "uv sync  # dependencies pinned in uv.lock; no Kaggle push/submission",
+    "upstream_cached_provenance": [
+      "tmp/16_qwen_embedding_classifier.py -> assets/outputs/probs_qwen_hgb.npy (CACHED)",
+      "tmp/18_blend_qwen_ensemble.py -> probs_sgd_pool_ext.npy, probs_svc_bank_matched.npy",
+      "tmp/19_eval_svc_prefit_readout.py -> probs_svc_prefit_matched.npy + labels",
+      "tmp/20_blend_svc_prefit.py -> probs_best_blend_matched.npy (base 0.752711)",
+      "tmp/24_finalize_calibration.py -> probs_best_calibrated_matched.npy (0.847966)",
+      "tmp/31_quantify_contamination.py -> clean_subset_indices.npy (7079 rows)"
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "assets/inputs/name-that-llm/train.csv",
+      "role": "official_train",
+      "provenance": "raw",
+      "sha256": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707",
+      "bytes": 2139418,
+      "shape": null
+    },
+    {
+      "path": "assets/inputs/matched_clean/nlm_matched_clean.parquet",
+      "role": "matched_clean_eval",
+      "provenance": "raw",
+      "sha256": "000f8d541f7c4c5942a18c4fcf557aa01756882931307414cf2530ac21980482",
+      "bytes": 11146946,
+      "shape": null
+    },
+    {
+      "path": "assets/inputs/external/ntl_extra_passages_claude.csv",
+      "role": "external_passages",
+      "provenance": "raw",
+      "sha256": "710dbe484fda23f0dee9b67c20e5bef9376bf754af05584ad142bc17845cd4b9",
+      "bytes": 4387162,
+      "shape": null
+    },
+    {
+      "path": "assets/inputs/external/passages.csv",
+      "role": "external_passages",
+      "provenance": "raw",
+      "sha256": "3ce4b1b8f981215cd326973f2de4a06f0daba2e1d5a10ed50710b94a2e964486",
+      "bytes": 12151000,
+      "shape": null
+    },
+    {
+      "path": "assets/inputs/external/ntl_gpt_passages.csv",
+      "role": "external_passages",
+      "provenance": "raw",
+      "sha256": "062e9934fa7015babdc24886b47a95b4efee0324b810b2a471f5ebc4f8dcec7c",
+      "bytes": 2257856,
+      "shape": null
+    },
+    {
+      "path": "assets/inputs/open_pool/ntl_open_pool.parquet",
+      "role": "open_pool_filtered_50k",
+      "provenance": "raw",
+      "sha256": "5a3dc82288328abedf49b7dd5e866e5c69eb922f9d6008e6fd78cf5153c12332",
+      "bytes": 112851698,
+      "shape": null
+    },
+    {
+      "path": "assets/inputs/svc_bank/prefit_198k_svc_bundle.joblib",
+      "role": "prefit_svc_bank_bundle",
+      "provenance": "prefit_asset",
+      "sha256": "e4c0e722ea2f48f34275d650f0444cff8750a9e73d36996b303a63bb3f1bb8a1",
+      "bytes": 16611089,
+      "shape": null
+    },
+    {
+      "path": "assets/inputs/svc_prefit/readout.npz",
+      "role": "prefit_readout",
+      "provenance": "prefit_asset",
+      "sha256": "0c1d617ae6530b5c815ce05f5dea5150f509d7814174352d57c081a644946087",
+      "bytes": 77761046,
+      "shape": {
+        "classes": [
+          18
+        ],
+        "coef": [
+          18,
+          540000
+        ],
+        "intercept": [
+          18
+        ]
+      }
+    },
+    {
+      "path": "assets/inputs/svc_prefit/metadata.json",
+      "role": "prefit_readout",
+      "provenance": "prefit_asset",
+      "sha256": "26f998664f8865c2105cf123e478155a75a3e40b1da1135135f351e61c987639",
+      "bytes": 861,
+      "shape": null
+    },
+    {
+      "path": "assets/inputs/svc_prefit/char-vocabulary.json",
+      "role": "prefit_vocab",
+      "provenance": "prefit_asset",
+      "sha256": "4eff32c110d1ab4985294b0ffe81617e5a75bd2e8c87123de486249bf06b0001",
+      "bytes": 2165052,
+      "shape": null
+    },
+    {
+      "path": "assets/inputs/svc_prefit/char-idf.npy",
+      "role": "prefit_idf",
+      "provenance": "prefit_asset",
+      "sha256": "0d37f2c9d715a1223796a97832a07f4d333ec4ff1e6ef4d6dc6f43d6c5a5fc77",
+      "bytes": 2000128,
+      "shape": [
+        250000
+      ]
+    },
+    {
+      "path": "assets/inputs/svc_prefit/word-vocabulary.json",
+      "role": "prefit_vocab",
+      "provenance": "prefit_asset",
+      "sha256": "da93a429101993cebfbb99895c273eb299f77d9affd66a46231fe69820b3a4bc",
+      "bytes": 2570947,
+      "shape": null
+    },
+    {
+      "path": "assets/inputs/svc_prefit/word-idf.npy",
+      "role": "prefit_idf",
+      "provenance": "prefit_asset",
+      "sha256": "c3ebad596b9420c7432a55bea429caa7e3cd4c487fd97a5f11206fa854f0abac",
+      "bytes": 1440128,
+      "shape": [
+        180000
+      ]
+    },
+    {
+      "path": "assets/inputs/svc_prefit/shape-vocabulary.json",
+      "role": "prefit_vocab",
+      "provenance": "prefit_asset",
+      "sha256": "8689dc9a023adc78f4dacd253cec128cca78d720aaf80dfb8047951d7d33df70",
+      "bytes": 544627,
+      "shape": null
+    },
+    {
+      "path": "assets/inputs/svc_prefit/shape-idf.npy",
+      "role": "prefit_idf",
+      "provenance": "prefit_asset",
+      "sha256": "ba6d9228b449dd2995729ef9386eae927403bfe8f415c2321de029c65230bbb9",
+      "bytes": 480128,
+      "shape": [
+        60000
+      ]
+    },
+    {
+      "path": "assets/inputs/svc_prefit/small-vocabulary.json",
+      "role": "prefit_vocab",
+      "provenance": "prefit_asset",
+      "sha256": "9dbc4370aa048db4f50fd67d393ab1a716ce54fb402afd83cb7bd6c4a8700e8b",
+      "bytes": 795286,
+      "shape": null
+    },
+    {
+      "path": "assets/inputs/svc_prefit/small-idf.npy",
+      "role": "prefit_idf",
+      "provenance": "prefit_asset",
+      "sha256": "2606f711aa435e3f21debe43f7c8f43809a9a6a596d6a3d90de89ed47e3ed9c8",
+      "bytes": 400128,
+      "shape": [
+        50000
+      ]
+    },
+    {
+      "path": "assets/outputs/probs_qwen_hgb.npy",
+      "role": "qwen_hgb_probs",
+      "provenance": "cached_exp16",
+      "sha256": "b3c87ab62381a4cea6ebdb0ac26311c5477dc5fc44ae60363ebe586b77dd2514",
+      "bytes": 3519920,
+      "shape": [
+        24443,
+        18
+      ]
+    },
+    {
+      "path": "assets/outputs/end_to_end_case_base_probs.npy",
+      "role": "rebuilt_base_blend_probs",
+      "provenance": "generated_by_this_script",
+      "sha256": "ded585bb6509236a47559fee9c4ecb2fcbefd0a2cfbe1dee1f314d844d5c5c3b",
+      "bytes": 1760024,
+      "shape": [
+        24443,
+        18
+      ],
+      "dtype": "float64"
+    },
+    {
+      "path": "assets/outputs/end_to_end_case_calibrated_probs.npy",
+      "role": "rebuilt_calibrated_probs",
+      "provenance": "generated_by_this_script",
+      "sha256": "4e74e728d58e11e5f7bd3d63e3b5a64e749bdfe02f44637535aa6244666e3cd3",
+      "bytes": 1760024,
+      "shape": [
+        24443,
+        18
+      ],
+      "dtype": "float64"
+    },
+    {
+      "path": "assets/outputs/probs_best_blend_matched.npy",
+      "role": "reference_base_blend_probs",
+      "provenance": "exp20_artifact",
+      "sha256": "a5ec4c8d2935356acb0e3406fd241d3d688817583125600ad51a7e9897032370",
+      "bytes": 1760024,
+      "shape": [
+        24443,
+        18
+      ]
+    },
+    {
+      "path": "assets/outputs/probs_best_calibrated_matched.npy",
+      "role": "reference_calibrated_probs",
+      "provenance": "exp24_artifact",
+      "sha256": "3d9c7cde4dc2948ea0521bab26c29b38e65d55535b1cc2cf5a5f51ca4b1f32e3",
+      "bytes": 1760024,
+      "shape": [
+        24443,
+        18
+      ]
+    },
+    {
+      "path": "assets/outputs/clean_subset_indices.npy",
+      "role": "reference_clean_indices",
+      "provenance": "exp31_artifact",
+      "sha256": "4de90ed6ee3d80d2aa5d308e236427a1a21af7e280cdf7345962c80da648ccd2",
+      "bytes": 56760,
+      "shape": [
+        7079
+      ]
+    },
+    {
+      "path": "assets/outputs/probs_sgd_pool_ext.npy",
+      "role": "reference_sgd_probs",
+      "provenance": "exp18_artifact",
+      "sha256": "cf9d91f4e1a56fe80632f84525320f199264538f4d2782b597e087dfa8490847",
+      "bytes": 3519920,
+      "shape": [
+        24443,
+        18
+      ]
+    },
+    {
+      "path": "assets/outputs/probs_svc_bank_matched.npy",
+      "role": "reference_bank_probs",
+      "provenance": "exp18_artifact",
+      "sha256": "a35d941b40caf905bc4d626140184b70e24913345fb98135a6f1f04752f036ef",
+      "bytes": 1760024,
+      "shape": [
+        24443,
+        18
+      ]
+    },
+    {
+      "path": "assets/outputs/probs_svc_prefit_matched.npy",
+      "role": "reference_svc_prefit_probs",
+      "provenance": "exp19_artifact",
+      "sha256": "01b4a70e170d3af5c92da322ffe7c15b544a3fcbf7b9639ce24ae2b7000139af",
+      "bytes": 3519920,
+      "shape": [
+        24443,
+        18
+      ]
+    },
+    {
+      "path": "assets/outputs/probs_svc_prefit_labels.json",
+      "role": "reference_svc_prefit_labels",
+      "provenance": "exp19_artifact",
+      "sha256": "344973d44ef6e6c8c4406f9747db4fa48fe3785bc13e3fee91ab5faa0f625ebb",
+      "bytes": 306,
+      "shape": null
+    }
+  ]
+}

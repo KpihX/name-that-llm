@@ -1,0 +1,41 @@
+{
+ "kind": "glm-token-likelihood",
+ "files": [
+  {
+   "file": "glm53flash_train_part000.parquet",
+   "rows": 2699,
+   "tokens": 327619,
+   "rank_min": 1.0
+  },
+  {
+   "file": "glm53_train_part000.parquet",
+   "rows": 2699,
+   "tokens": 327619,
+   "rank_min": 1.0
+  }
+ ],
+ "notebook": "nakagawaren0805/nllm-glm-lik-train",
+ "run": {
+  "glm53flash": {
+   "seconds": 4552,
+   "notebook_version": 1,
+   "build_s": 1734
+  },
+  "glm53": {
+   "seconds": 6784,
+   "notebook_version": 2,
+   "build_s": 1662
+  }
+ },
+ "columns": {
+  "id": "str",
+  "n_tok": "int32",
+  "lp": "list<float32> 実トークンの対数確率",
+  "ent": "list<float32> 予測分布のエントロピー",
+  "rank": "list<float32> 実トークンの順位（1 始まり）"
+ },
+ "models": {
+  "glm53flash": "jamesliebel/glm53-flash-iq3xxs-segs-mirror",
+  "glm53": "jamesliebel/glm53-iq3xxs-segs-a/b-mirror"
+ }
+}

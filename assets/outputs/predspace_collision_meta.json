@@ -1,0 +1,170 @@
+{
+  "rule": "prediction-space mutual top-8 cosine neighbors, jtheyogi collision cut=0.16 weight=0.5",
+  "combo": "glm_combo",
+  "T": 2.0,
+  "ref": 0.7436545527933395,
+  "ref_reproduced": 0.7436545527933395,
+  "flips": 22,
+  "outer0_delta": 0.0,
+  "in_fold": {
+    "fresh8000": {
+      "argmax": 0.7617649488970146,
+      "collision": 0.758511966019836
+    },
+    "fresh16000": {
+      "argmax": 0.7595453217646749,
+      "collision": 0.756147060550467
+    },
+    "canonical": {
+      "argmax": 0.7667926292202487,
+      "collision": 0.7627732947214028
+    }
+  },
+  "outer": {
+    "outer1": {
+      "fresh8000": {
+        "oracle": {
+          "argmax": 0.7461274519935289,
+          "collision": 0.721901713882891
+        },
+        "inferred": {
+          "argmax": 0.7359254848200065,
+          "collision": 0.7128461772637822
+        }
+      },
+      "fresh16000": {
+        "oracle": {
+          "argmax": 0.7447147493256561,
+          "collision": 0.7247818047936767
+        },
+        "inferred": {
+          "argmax": 0.738454602254675,
+          "collision": 0.7133583162721107
+        }
+      },
+      "canonical": {
+        "oracle": {
+          "argmax": 0.7466060142458445,
+          "collision": 0.7233935103857937
+        },
+        "inferred": {
+          "argmax": 0.7418153908633108,
+          "collision": 0.7182643410307621
+        }
+      }
+    },
+    "outer2": {
+      "fresh8000": {
+        "oracle": {
+          "argmax": 0.750671055031598,
+          "collision": 0.7452982097063362
+        },
+        "inferred": {
+          "argmax": 0.750159134377262,
+          "collision": 0.747420800200078
+        }
+      },
+      "fresh16000": {
+        "oracle": {
+          "argmax": 0.7434895121835035,
+          "collision": 0.7425063631434266
+        },
+        "inferred": {
+          "argmax": 0.7548780887729934,
+          "collision": 0.7459336987339917
+        }
+      },
+      "canonical": {
+        "oracle": {
+          "argmax": 0.7486648339529678,
+          "collision": 0.745585181953279
+        },
+        "inferred": {
+          "argmax": 0.7440917796516755,
+          "collision": 0.743602153462658
+        }
+      }
+    },
+    "outer3": {
+      "fresh8000": {
+        "oracle": {
+          "argmax": 0.7894078375346087,
+          "collision": 0.7647103867588703
+        },
+        "inferred": {
+          "argmax": 0.7790992550810834,
+          "collision": 0.7629073251775458
+        }
+      },
+      "fresh16000": {
+        "oracle": {
+          "argmax": 0.7890339173173215,
+          "collision": 0.7699256048398684
+        },
+        "inferred": {
+          "argmax": 0.7815453774825903,
+          "collision": 0.7685955384396235
+        }
+      },
+      "canonical": {
+        "oracle": {
+          "argmax": 0.7900211831694484,
+          "collision": 0.770683599322252
+        },
+        "inferred": {
+          "argmax": 0.7841121212959352,
+          "collision": 0.7697834323978433
+        }
+      }
+    },
+    "outer4": {
+      "fresh8000": {
+        "oracle": {
+          "argmax": 0.7461639132649587,
+          "collision": 0.7213897505616831
+        },
+        "inferred": {
+          "argmax": 0.7455746101247211,
+          "collision": 0.7201786534926471
+        }
+      },
+      "fresh16000": {
+        "oracle": {
+          "argmax": 0.7497237054544039,
+          "collision": 0.7246947933180796
+        },
+        "inferred": {
+          "argmax": 0.7500976704339143,
+          "collision": 0.7258275326189504
+        }
+      },
+      "canonical": {
+        "oracle": {
+          "argmax": 0.7536943582541391,
+          "collision": 0.7256713796498186
+        },
+        "inferred": {
+          "argmax": 0.7447559221894775,
+          "collision": 0.7183912194073232
+        }
+      }
+    }
+  },
+  "outer_fresh8000_oracle": {
+    "mean": 0.7383250152274452,
+    "npass_4": 0
+  },
+  "outer_fresh16000_oracle": {
+    "mean": 0.7404771415237629,
+    "npass_4": 1
+  },
+  "outer_canonical_oracle": {
+    "mean": 0.7413334178277857,
+    "npass_4": 1
+  },
+  "in_blocks_ge_bar": 0,
+  "outer_blocks_ge3of4": 0,
+  "stable": false,
+  "f1_delta_ok": true,
+  "elapsed_s": 60.3
+}

@@ -1,0 +1,42 @@
+{
+  "prefix": "novelmbert",
+  "folds": {
+    "fold0": {
+      "rows": 540,
+      "acc": 0.4444444444444444,
+      "uniq_argmax": 18
+    },
+    "fold1": {
+      "rows": 540,
+      "acc": 0.4777777777777778,
+      "uniq_argmax": 18
+    },
+    "fold2": {
+      "rows": 540,
+      "acc": 0.48333333333333334,
+      "uniq_argmax": 18
+    },
+    "fold3": {
+      "rows": 539,
+      "acc": 0.45640074211502785,
+      "uniq_argmax": 18
+    },
+    "fold4": {
+      "rows": 540,
+      "acc": 0.44074074074074077,
+      "uniq_argmax": 18
+    }
+  },
+  "guard": {
+    "signal": "novelmbert",
+    "outer0": 0.45454545454545453,
+    "corr": 0.8301587527265188,
+    "gate": 0.7426000922359683,
+    "baseline": 0.7436545527933395,
+    "gain": -0.0010544605573711285,
+    "F1": true,
+    "F2": true,
+    "F3": false,
+    "all_guards_pass": false
+  }
+}

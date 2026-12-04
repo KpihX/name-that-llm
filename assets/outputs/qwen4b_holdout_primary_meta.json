@@ -1,0 +1,18 @@
+{
+  "status": "PRIMARY_ONLY (optional calibration/aux still pending)",
+  "model": "Qwen3-Embedding-4B",
+  "device": "xpu",
+  "model_path": "/home/kpihx/.cache/huggingface/hub/models--Qwen--Qwen3-Embedding-4B/snapshots/5cf2132abc99cad020ac570b19d031efec650f2b",
+  "holdout_rows": 539,
+  "fit_rows": 2160,
+  "heads": {
+    "lr_official_raw": 0.26143039591315453,
+    "lr_official_scaled": 0.26340996168582376,
+    "sgd_official": 0.23033205619412517
+  },
+  "best_primary_head": "lr_official_scaled",
+  "best_primary_holdout_ba": 0.26340996168582376,
+  "reaches_target_primary": false,
+  "target": 0.765,
+  "timestamp": "2026-11-18 19:59:45"
+}

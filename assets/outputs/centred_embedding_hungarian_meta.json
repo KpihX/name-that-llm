@@ -1,0 +1,57 @@
+{
+  "script": "56_centred_embedding_hungarian.py",
+  "goal": "prompt-centred embedding probs + Hungarian one-per-prompt, leak-free 539 holdout",
+  "results": [
+    {
+      "tag": "centred_lr_C0.1",
+      "argmax_ba": 0.44316730523627074,
+      "hungarian_ba": 0.4858876117496807,
+      "delta": 0.04272030651340997,
+      "ge_target": false
+    },
+    {
+      "tag": "centred_lr_C1.0",
+      "argmax_ba": 0.44316730523627074,
+      "hungarian_ba": 0.48952745849297574,
+      "delta": 0.046360153256705006,
+      "ge_target": false
+    },
+    {
+      "tag": "centred_lr_C10.0",
+      "argmax_ba": 0.4597701149425288,
+      "hungarian_ba": 0.4895913154533844,
+      "delta": 0.029821200510855628,
+      "ge_target": false
+    },
+    {
+      "tag": "blend_ensemble_centred_w0.3",
+      "argmax_ba": 0.5061941251596422,
+      "hungarian_ba": 0.5950830140485313,
+      "delta": 0.08888888888888902,
+      "ge_target": false
+    },
+    {
+      "tag": "blend_ensemble_centred_w0.5",
+      "argmax_ba": 0.4561941251596424,
+      "hungarian_ba": 0.5562579821200511,
+      "delta": 0.10006385696040865,
+      "ge_target": false
+    },
+    {
+      "tag": "blend_ensemble_centred_w0.7",
+      "argmax_ba": 0.45057471264367815,
+      "hungarian_ba": 0.5415070242656449,
+      "delta": 0.09093231162196674,
+      "ge_target": false
+    }
+  ],
+  "best": {
+    "tag": "blend_ensemble_centred_w0.3",
+    "argmax_ba": 0.5061941251596422,
+    "hungarian_ba": 0.5950830140485313,
+    "delta": 0.08888888888888902,
+    "ge_target": false
+  },
+  "ge_target": false,
+  "caveat": "centring uses unlabeled embeddings only; Hungarian assumes one passage per model per prompt (true on 150/150 train prompts, hidden test structure unverifiable from 3-row stub)"
+}

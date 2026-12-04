@@ -1,0 +1,41 @@
+{
+  "head_path": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/nbs/famspec_center_deploy_head.json",
+  "head_sha256": "921c8dedaa2de6e0edbd706d378ad79590e702b1dd68960ead389378f8831509",
+  "format": "famspec-center-deploy-head-v1",
+  "classes": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "n_features": 115,
+  "k_groups": 100,
+  "n_rows_fit": 2699,
+  "centered_rows": 2699,
+  "families": {
+    "claude": 5,
+    "gemini": 4,
+    "glm": 2,
+    "gpt": 5,
+    "other": 2
+  },
+  "round_trip_max_abs_diff": 0.0,
+  "bytes": 59784,
+  "cv_signal": "assets/outputs/famspec_center_k100_oof.npy",
+  "cv_gate": 0.7541106081900353,
+  "stability": "fresh-seed/outer stability FAILS (winners=[]); calibration-tier candidate only"
+}

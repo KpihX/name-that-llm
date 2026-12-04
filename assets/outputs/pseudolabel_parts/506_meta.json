@@ -1,0 +1,22 @@
+{
+  "experiment": 506,
+  "hypothesis": "soft pseudo-label self-training / denoising of the noisy novel pool",
+  "teacher": "FOLD-HELD compact TF-IDF+SVD256+LR(C=1,balanced); SUBSTITUTED for the 14-signal stack",
+  "student": "Ridge(alpha=1.0) on SVD256; official one-hot + novel teacher SOFT targets",
+  "temps": [
+    0.25,
+    0.1,
+    0.05
+  ],
+  "thresholds": [
+    0.6,
+    0.8
+  ],
+  "agreement_filter": "teacher top-1 == noisy source label",
+  "ref": 0.7436545527933395,
+  "novel_rows_raw": 103369,
+  "novel_rows_deduped": 103369,
+  "novel_rows_dropped_exact_official_duplicate": 0,
+  "folds": {},
+  "elapsed_s": 874.3
+}

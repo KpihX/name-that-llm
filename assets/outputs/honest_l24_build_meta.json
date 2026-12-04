@@ -1,0 +1,159 @@
+{
+  "construction": "per-prompt worst-fit fold adapter (dataset rule), strict id alignment, CLASSES column order",
+  "label_dependence_note": "fold selection uses prompt true labels to identify the held-out adapter; predictions come from adapters that did not fit that prompt, so OOF is conservative, but selection is label-aware",
+  "candidates": {
+    "q14v5": {
+      "source": "kaushikkaushik/ntl-honest-oof-l24-readers",
+      "file": "oof_dump_q14v5.npz",
+      "folds_done": 5,
+      "ids_unique_and_complete": true,
+      "labels_match_CLASSES": true,
+      "n_prompts": 150,
+      "fold_sizes": [
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "worst_adapter_gap_mean": 0.7346076078547414,
+      "worst_adapter_gap_min": 0.10562902619335546,
+      "worst_adapter_gap_median": 0.7034561225343308,
+      "n_prompts_gap_lt_0.1": 0,
+      "fold_true_label_logp_heldout_vs_fit_mean_and_count": [
+        [
+          -1.142622948040029,
+          -0.2977573835896475,
+          540
+        ],
+        [
+          -1.0700781097786851,
+          -0.31514402695325155,
+          539
+        ],
+        [
+          -1.1524239581175684,
+          -0.3121568176740988,
+          540
+        ],
+        [
+          -1.0988249874479383,
+          -0.3204385827159153,
+          540
+        ],
+        [
+          -1.061597421251572,
+          -0.30235570376401066,
+          540
+        ]
+      ],
+      "full_argmax_acc": 0.6346795109299741,
+      "full_balanced_acc": 0.6346085011185683,
+      "outer0_argmax_acc": 0.6493506493506493,
+      "outer0_balanced_acc": 0.6492975734355044,
+      "saved": "assets/outputs/q14v5_honest_oof.npy"
+    },
+    "q8v5": {
+      "source": "kaushikkaushik/ntl-honest-oof-l24-readers",
+      "file": "oof_dump_q8v5.npz",
+      "folds_done": 5,
+      "ids_unique_and_complete": true,
+      "labels_match_CLASSES": true,
+      "n_prompts": 150,
+      "fold_sizes": [
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "worst_adapter_gap_mean": 0.6683417207397809,
+      "worst_adapter_gap_min": 0.14270756328672474,
+      "worst_adapter_gap_median": 0.6470617757255216,
+      "n_prompts_gap_lt_0.1": 0,
+      "fold_true_label_logp_heldout_vs_fit_mean_and_count": [
+        [
+          -1.04822937809709,
+          -0.3925952228748249,
+          540
+        ],
+        [
+          -1.0685381945544292,
+          -0.37569000025030413,
+          539
+        ],
+        [
+          -1.1468285792023065,
+          -0.37912687121910044,
+          540
+        ],
+        [
+          -1.181816805578718,
+          -0.37877345771146936,
+          540
+        ],
+        [
+          -1.0691898427994717,
+          -0.37132412191217995,
+          540
+        ]
+      ],
+      "full_argmax_acc": 0.614672100778066,
+      "full_balanced_acc": 0.6145985582898335,
+      "outer0_argmax_acc": 0.6326530612244898,
+      "outer0_balanced_acc": 0.6323754789272031,
+      "saved": "assets/outputs/q8v5_honest_oof.npy"
+    },
+    "ll8v5": {
+      "source": "kaushikkaushik/ntl-honest-oof-l24-readers",
+      "file": "oof_dump_ll8v5.npz",
+      "folds_done": 5,
+      "ids_unique_and_complete": true,
+      "labels_match_CLASSES": true,
+      "n_prompts": 150,
+      "fold_sizes": [
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "worst_adapter_gap_mean": 0.885602007880369,
+      "worst_adapter_gap_min": 0.2509129098536518,
+      "worst_adapter_gap_median": 0.8492947644956277,
+      "n_prompts_gap_lt_0.1": 0,
+      "fold_true_label_logp_heldout_vs_fit_mean_and_count": [
+        [
+          -1.132677303654408,
+          -0.25465144321756833,
+          540
+        ],
+        [
+          -1.2171599662841204,
+          -0.22531767749027998,
+          539
+        ],
+        [
+          -1.2129139225746668,
+          -0.2385553854197157,
+          540
+        ],
+        [
+          -1.237444088454566,
+          -0.24090368552966226,
+          540
+        ],
+        [
+          -1.1164799373503798,
+          -0.24892053361079478,
+          540
+        ]
+      ],
+      "full_argmax_acc": 0.596887736198592,
+      "full_balanced_acc": 0.596818294804872,
+      "outer0_argmax_acc": 0.6178107606679035,
+      "outer0_balanced_acc": 0.6176883780332056,
+      "saved": "assets/outputs/ll8v5_honest_oof.npy"
+    }
+  }
+}

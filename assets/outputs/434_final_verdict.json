@@ -1,0 +1,159 @@
+{
+  "experiment": "434_famspec_novelpool",
+  "reference_famspec_center_k100": {
+    "signal": "famspec_center_k100 (PB-115, original)",
+    "outer0": 0.12430426716141002,
+    "corr": 0.0986961840100773,
+    "gate": 0.7541106081900353,
+    "gain": 0.010456055396695807
+  },
+  "support_criterion": "centered all_guards_pass AND >=1 stability winner",
+  "arms": {
+    "centered": {
+      "oof": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/434_centered_oof.npy",
+      "guard": {
+        "signal": "434_centered",
+        "outer0": 0.07792207792207792,
+        "corr": 0.2531013970366095,
+        "gate": 0.7423649756198776,
+        "baseline": 0.7436545527933395,
+        "gain": -0.0012895771734618977,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      },
+      "baseline_reproduced": true,
+      "stability": {
+        "ref": 0.7436545527933395,
+        "ref_reproduced": 0.7436545527933395,
+        "winners": [],
+        "combinations": {
+          "standalone_in_base": {
+            "canonical": 0.7423649756198776,
+            "fresh8k": 0.7264017977614026,
+            "fresh16k": 0.7274059501483674,
+            "outer8k_mean": 0.720712953946046,
+            "outer8k_npass4": 0,
+            "stable": false
+          },
+          "pb115_new": {
+            "canonical": 0.7563427429420843,
+            "fresh8k": 0.7349420718255737,
+            "fresh16k": 0.7378084896363848,
+            "outer8k_mean": 0.7333695625964506,
+            "outer8k_npass4": 0,
+            "stable": false
+          },
+          "pb115_e2_new": {
+            "canonical": 0.7585463031856261,
+            "fresh8k": 0.7372104626888634,
+            "fresh16k": 0.7417699474834125,
+            "outer8k_mean": 0.7310741012261386,
+            "outer8k_npass4": 0,
+            "stable": false
+          },
+          "pb115_e2_p2x_new": {
+            "canonical": 0.7637390443445897,
+            "fresh8k": 0.7405664043710919,
+            "fresh16k": 0.7447278042372252,
+            "outer8k_mean": 0.7359264238826317,
+            "outer8k_npass4": 0,
+            "stable": false
+          },
+          "full_new": {
+            "canonical": 0.7645582869721963,
+            "fresh8k": 0.7395842651612412,
+            "fresh16k": 0.7445137142609568,
+            "outer8k_mean": 0.7380021708480845,
+            "outer8k_npass4": 1,
+            "stable": false
+          }
+        }
+      }
+    },
+    "uncentered": {
+      "oof": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/434_uncentered_oof.npy",
+      "guard": {
+        "signal": "434_uncentered",
+        "outer0": 0.04452690166975881,
+        "corr": 0.31322111939536373,
+        "gate": 0.743024102117699,
+        "baseline": 0.7436545527933395,
+        "gain": -0.0006304506756404926,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      },
+      "baseline_reproduced": true,
+      "stability": {
+        "ref": 0.7436545527933395,
+        "ref_reproduced": 0.7436545527933395,
+        "winners": [],
+        "combinations": {
+          "standalone_in_base": {
+            "canonical": 0.743024102117699,
+            "fresh8k": 0.7243904279356945,
+            "fresh16k": 0.7247089963668547,
+            "outer8k_mean": 0.7197387317919065,
+            "outer8k_npass4": 0,
+            "stable": false
+          },
+          "pb115_new": {
+            "canonical": 0.751904000431191,
+            "fresh8k": 0.7336435880381194,
+            "fresh16k": 0.7335245625238731,
+            "outer8k_mean": 0.7256762302722015,
+            "outer8k_npass4": 0,
+            "stable": false
+          },
+          "pb115_e2_new": {
+            "canonical": 0.7579817509758533,
+            "fresh8k": 0.7361097472448576,
+            "fresh16k": 0.7351890408151898,
+            "outer8k_mean": 0.7261839941416381,
+            "outer8k_npass4": 0,
+            "stable": false
+          },
+          "pb115_e2_p2x_new": {
+            "canonical": 0.7575447445760711,
+            "fresh8k": 0.7321109751665816,
+            "fresh16k": 0.7305855136404309,
+            "outer8k_mean": 0.7219590239886463,
+            "outer8k_npass4": 0,
+            "stable": false
+          },
+          "full_new": {
+            "canonical": 0.7691873816656292,
+            "fresh8k": 0.7414504143987141,
+            "fresh16k": 0.7477940889108167,
+            "outer8k_mean": 0.7375295045680308,
+            "outer8k_npass4": 1,
+            "stable": false
+          }
+        }
+      }
+    }
+  },
+  "centering_attributable": {
+    "corr_reduction_uncentered_minus_centered": 0.060119722358754235,
+    "gate_gain_centered_minus_uncentered": -0.0006591264978214051,
+    "outer0_delta_centered_minus_uncentered": 0.03339517625231911
+  },
+  "orthogonality_vs_reference": {
+    "ref_corr": 0.0986961840100773,
+    "centered_corr": 0.2531013970366095,
+    "corr_gap_to_reference": 0.1544052130265322,
+    "recreation_tolerance": 0.05,
+    "recreated": false
+  },
+  "supported": false,
+  "verdict": "not_supported",
+  "reasons": [
+    "F3 failed (gate gain <= +0.005)",
+    "no pre-declared 379 stability winner for the centered arm"
+  ],
+  "promotion": "NONE - research peer only; no docs/nbs/scripts/Kaggle writes",
+  "elapsed_s": 0.0
+}

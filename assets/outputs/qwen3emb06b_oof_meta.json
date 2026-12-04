@@ -1,0 +1,49 @@
+{
+  "architecture": "Qwen3-Embedding-0.6B full-finetune + masked-mean pool + LayerNorm + 18-way head",
+  "recipe": "tmp/346_qwen3emb06b_fold_oof.py, 2 epochs, cap 2000, batch 8, lr 2e-5, max_length 256, bf16, eager",
+  "folds": {
+    "fold0": {
+      "source": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/qwen3emb06b_fold0_check.npy",
+      "rows": 540,
+      "unique_argmax_classes": 18,
+      "argmax_accuracy": 0.4537037037037037
+    },
+    "fold1": {
+      "source": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/qwen3emb06b_oof_f1.npy",
+      "rows": 540,
+      "unique_argmax_classes": 18,
+      "argmax_accuracy": 0.49444444444444446
+    },
+    "fold2": {
+      "source": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/qwen3emb06b_oof_f2.npy",
+      "rows": 540,
+      "unique_argmax_classes": 18,
+      "argmax_accuracy": 0.5055555555555555
+    },
+    "fold3": {
+      "source": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/qwen3emb06b_oof_f3.npy",
+      "rows": 539,
+      "unique_argmax_classes": 18,
+      "argmax_accuracy": 0.45269016697588127
+    },
+    "fold4": {
+      "source": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/qwen3emb06b_oof_f4.npy",
+      "rows": 540,
+      "unique_argmax_classes": 18,
+      "argmax_accuracy": 0.4425925925925926
+    }
+  },
+  "guard": {
+    "signal": "qwen3emb06b",
+    "outer0": 0.47309833024118736,
+    "corr": 0.846020703850632,
+    "gate": 0.7435207701136008,
+    "baseline": 0.7436545527933395,
+    "gain": -0.00013378267973862545,
+    "F1": true,
+    "F2": true,
+    "F3": false,
+    "all_guards_pass": false
+  },
+  "output": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/qwen3emb06b_oof.npy"
+}

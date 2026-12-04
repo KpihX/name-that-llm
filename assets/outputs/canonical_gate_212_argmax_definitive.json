@@ -1,0 +1,38 @@
+{
+  "baseline": 0.7436545527933395,
+  "config": "avg(pin0.40,pin0.45)",
+  "selection": [
+    "lo",
+    "lg",
+    "lora14b_e2",
+    "lora14b_p2x_g1",
+    "kok",
+    "lora14b_p9"
+  ],
+  "decoder": "PLAIN ARGMAX",
+  "results": {
+    "ARGMAX_frozen_1600_8000": {
+      "mean": 0.7614371961456828,
+      "ci95": [
+        0.7608196954477653,
+        0.7620558655595184
+      ],
+      "min": 0.7416191745006084,
+      "n": 400,
+      "ge_mean": false,
+      "ge_ci_low": false
+    },
+    "ARGMAX_pooled_0_8000": {
+      "mean": 0.7613627642596876,
+      "ci95": [
+        0.7608008910460516,
+        0.7619199522793161
+      ],
+      "min": 0.7416191745006084,
+      "n": 500,
+      "ge_mean": false,
+      "ge_ci_low": false
+    }
+  },
+  "elapsed_s": 121.04841876029968
+}

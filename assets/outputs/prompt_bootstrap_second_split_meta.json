@@ -1,0 +1,21 @@
+{
+  "script": "89_prompt_bootstrap_and_second_split.py",
+  "point": 0.771264367816092,
+  "prompt_bootstrap_ci": [
+    0.7222222222222223,
+    0.8168022486772487
+  ],
+  "row_bootstrap_ci": [
+    0.7378988658881395,
+    0.8050383307597393
+  ],
+  "second_split_2699": {
+    "center_only_2699": 0.6879269202087994,
+    "plain_lora24_2699": 0.6786477752920707,
+    "plain_oof_2699": 0.6786477752920707,
+    "center_plus_2plain_2699": 0.6994133731046482
+  },
+  "composition_gain_2699": 0.01148645289584882,
+  "all_gates_corrected": false,
+  "note": "prompt-level bootstrap is the correct unit for prompt-grouped BA; 2699 tests composition reproducibility"
+}

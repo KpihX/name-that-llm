@@ -1,0 +1,246 @@
+{
+  "task": "3-way specialist for gpt-5.6 flavor trio",
+  "trio": [
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra"
+  ],
+  "trio_global_indices": [
+    12,
+    13,
+    14
+  ],
+  "n_rows": 24443,
+  "n_class": 18,
+  "baseline_ba_reference": 0.847966,
+  "baseline_ba_recomputed": 0.8479657340274781,
+  "seed": 2026,
+  "dedup": {
+    "official": {
+      "source": "official",
+      "trio_rows_start": 450,
+      "drop_exact": 0,
+      "drop_ws_normalized": 0,
+      "kept": 450
+    },
+    "pool": {
+      "source": "pool",
+      "trio_rows_start": 47931,
+      "drop_exact": 3018,
+      "drop_ws_normalized": 0,
+      "kept": 44913
+    },
+    "external": {
+      "source": "external",
+      "trio_rows_start": 3873,
+      "drop_exact": 0,
+      "drop_ws_normalized": 0,
+      "kept": 3873
+    },
+    "total_kept": 49236
+  },
+  "tuning": {
+    "split": "120/30 official prompts",
+    "val_prompts": [
+      "p003",
+      "p010",
+      "p013",
+      "p017",
+      "p021",
+      "p023",
+      "p024",
+      "p040",
+      "p041",
+      "p045",
+      "p046",
+      "p047",
+      "p058",
+      "p077",
+      "p079",
+      "p083",
+      "p088",
+      "p090",
+      "p092",
+      "p093",
+      "p097",
+      "p103",
+      "p104",
+      "p108",
+      "p111",
+      "p117",
+      "p121",
+      "p132",
+      "p137",
+      "p142"
+    ],
+    "tune_train_rows": 49146,
+    "tune_val_rows": 90,
+    "grid": [
+      {
+        "config": "char_word",
+        "clf": "LR_C1",
+        "val_acc": 0.3333333333333333,
+        "val_ba": 0.3333333333333333
+      },
+      {
+        "config": "char_word",
+        "clf": "LR_C10",
+        "val_acc": 0.3333333333333333,
+        "val_ba": 0.3333333333333333
+      },
+      {
+        "config": "char_word",
+        "clf": "SGD_mh",
+        "val_acc": 0.6111111111111112,
+        "val_ba": 0.611111111111111
+      },
+      {
+        "config": "all4",
+        "clf": "LR_C1",
+        "val_acc": 0.6555555555555556,
+        "val_ba": 0.6555555555555556
+      },
+      {
+        "config": "all4",
+        "clf": "LR_C10",
+        "val_acc": 0.5888888888888889,
+        "val_ba": 0.5888888888888889
+      },
+      {
+        "config": "all4",
+        "clf": "SGD_mh",
+        "val_acc": 0.6666666666666666,
+        "val_ba": 0.6666666666666666
+      },
+      {
+        "config": "char_word_shape",
+        "clf": "LR_C1",
+        "val_acc": 0.6333333333333333,
+        "val_ba": 0.6333333333333333
+      },
+      {
+        "config": "char_word_shape",
+        "clf": "LR_C10",
+        "val_acc": 0.6,
+        "val_ba": 0.6
+      },
+      {
+        "config": "char_word_shape",
+        "clf": "SGD_mh",
+        "val_acc": 0.6111111111111112,
+        "val_ba": 0.6111111111111112
+      }
+    ],
+    "best": {
+      "config": "all4",
+      "clf": "SGD_mh",
+      "val_acc": 0.6666666666666666,
+      "val_ba": 0.6666666666666666
+    }
+  },
+  "specialist_accuracy": {
+    "on_true_trio_rows": 0.5838523644752018,
+    "calibrated_on_true_trio_rows": 0.7935409457900807,
+    "on_cal_trio_rows_agreement": 0.6446084265651035,
+    "on_S_union_rows": 0.5540718038528897,
+    "n_true_trio": 4335,
+    "n_cal_trio": 4201,
+    "n_S_union": 4568,
+    "n_both": 3968,
+    "cal_acc_both": 0.8669354838709677,
+    "spec_acc_both": 0.6008064516129032
+  },
+  "ab_split": {
+    "A->B": {
+      "tune_split": "A",
+      "eval_split": "B",
+      "selected": "blend_0.40",
+      "selected_tune_ba": 0.8486303730490783,
+      "baseline_eval_ba": 0.8493427613130089,
+      "selected_eval_ba": 0.8513733461956131,
+      "eval_delta": 0.002030584882604214,
+      "top_tune": {
+        "blend_0.40": 0.8486303730490783,
+        "blend_0.30": 0.8484998881336915,
+        "blend_0.35": 0.8483990089191161,
+        "blend_0.25": 0.8482194579024434,
+        "blend_0.20": 0.8480737146631951
+      }
+    },
+    "B->A": {
+      "tune_split": "B",
+      "eval_split": "A",
+      "selected": "blend_0.35",
+      "selected_tune_ba": 0.8516639142269146,
+      "baseline_eval_ba": 0.8465915048394814,
+      "selected_eval_ba": 0.8483990089191161,
+      "eval_delta": 0.001807504079634703,
+      "top_tune": {
+        "blend_0.35": 0.8516639142269146,
+        "blend_0.25": 0.8515086443800127,
+        "blend_0.40": 0.8513733461956131,
+        "blend_0.30": 0.8513323842166092,
+        "blend_0.20": 0.8512984751266498
+      }
+    }
+  },
+  "stable": true,
+  "final": {
+    "policy": "blend_0.40",
+    "note": "A-selected policy (verified to improve on B); B-selected policy also improved on A",
+    "full_ba_before": 0.8479657340274781,
+    "full_ba_after": 0.8500001792161106,
+    "delta_full": 0.0020344451886324944,
+    "delta_vs_reference": 0.0020341792161105987,
+    "full_acc_before": 0.8531685963261465,
+    "full_acc_after": 0.8553778177801415,
+    "per_class_recall_before": {
+      "claude-fable-5": 0.8567916410571604,
+      "claude-opus-4-6": 0.9197080291970803,
+      "claude-opus-4-8": 0.8825363825363826,
+      "claude-opus-5": 0.943502824858757,
+      "claude-sonnet-5": 0.8759730150492995,
+      "gemini-3.1-pro-preview": 0.9207266721717589,
+      "gemini-3.6-flash": 0.8332368268674001,
+      "gemini-3.7-flash": 0.834072759538598,
+      "gemini-3.8-flash": 0.7811320754716982,
+      "glm-5.3": 0.7545839210155149,
+      "glm-5.3-flash": 0.820476858345021,
+      "gpt-5.5": 0.8778747026169706,
+      "gpt-5.6-luna": 0.7952542372881356,
+      "gpt-5.6-sol": 0.7894356005788712,
+      "gpt-5.6-terra": 0.7956698240866035,
+      "gpt-6-astra": 0.9132602193419741,
+      "kimi-k3": 0.7355126300148589,
+      "qwen3.8-max": 0.9336349924585219
+    },
+    "per_class_recall_after": {
+      "claude-fable-5": 0.8567916410571604,
+      "claude-opus-4-6": 0.9197080291970803,
+      "claude-opus-4-8": 0.8825363825363826,
+      "claude-opus-5": 0.943502824858757,
+      "claude-sonnet-5": 0.8759730150492995,
+      "gemini-3.1-pro-preview": 0.9207266721717589,
+      "gemini-3.6-flash": 0.8332368268674001,
+      "gemini-3.7-flash": 0.834072759538598,
+      "gemini-3.8-flash": 0.7811320754716982,
+      "glm-5.3": 0.7545839210155149,
+      "glm-5.3-flash": 0.820476858345021,
+      "gpt-5.5": 0.8778747026169706,
+      "gpt-5.6-luna": 0.8135593220338984,
+      "gpt-5.6-sol": 0.7901591895803184,
+      "gpt-5.6-terra": 0.8132611637347767,
+      "gpt-6-astra": 0.9132602193419741,
+      "kimi-k3": 0.7355126300148589,
+      "qwen3.8-max": 0.9336349924585219
+    },
+    "trio_misclass_before": 528,
+    "trio_misclass_after": 734
+  },
+  "artifacts": {
+    "probs": "assets/outputs/probs_gpt56_specialist_matched.npy",
+    "meta": "assets/outputs/gpt56_specialist_meta.json",
+    "log": "tmp/30_gpt56_flavor_specialist.log"
+  },
+  "recommendation": "KEEP OVERRIDE/BLEND - stable gain on both A/B directions; consider integrating into final blend."
+}

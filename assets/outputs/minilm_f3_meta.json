@@ -1,0 +1,14 @@
+{
+  "fold": 3,
+  "accuracy": 0.3692022263450835,
+  "rows": 539,
+  "train_rows": 38160,
+  "pool_rows": 36000,
+  "pool_dropped_vs_official_or_dup": 190191,
+  "epoch_done": 2,
+  "resumed": false,
+  "nan_batches_skipped": 0,
+  "vram_peak_gib": 0.76,
+  "elapsed_s": 191.2,
+  "path": "/tmp/ntl/ntl06b/out_minilm/qwen3emb06b_oof_f3.npy"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "q38_27b_fz4",
+  "source": "https://huggingface.co/datasets/halley1812/name-that-llm-artifacts/resolve/main/artifacts/oof/q38_27b_fz4.npy",
+  "shape": [
+    2699,
+    18
+  ],
+  "label_order": "project CLASSES",
+  "bytes": 388784,
+  "F1_outer0": 0.4489795918367347,
+  "F2_corr": 0.7866876373746434,
+  "F3_gain": -0.001483888694366664,
+  "guard": "exp240",
+  "F1F2_pass": true,
+  "F3_pass": false
+}

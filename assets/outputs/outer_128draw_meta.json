@@ -1,0 +1,102 @@
+{
+  "draws": 128,
+  "k": 150,
+  "combos": {
+    "base12": {
+      "folds": {
+        "outer1": {
+          "oracle": 0.731084,
+          "inferred": 0.727534
+        },
+        "outer2": {
+          "oracle": 0.728282,
+          "inferred": 0.738004
+        },
+        "outer3": {
+          "oracle": 0.763784,
+          "inferred": 0.762982
+        },
+        "outer4": {
+          "oracle": 0.688197,
+          "inferred": 0.687427
+        }
+      },
+      "oracle_mean": 0.72783675,
+      "inferred_mean": 0.72898675,
+      "oracle_npass": 0,
+      "inferred_npass": 0
+    },
+    "pb115": {
+      "folds": {
+        "outer1": {
+          "oracle": 0.729796,
+          "inferred": 0.718004
+        },
+        "outer2": {
+          "oracle": 0.730305,
+          "inferred": 0.741212
+        },
+        "outer3": {
+          "oracle": 0.761141,
+          "inferred": 0.771795
+        },
+        "outer4": {
+          "oracle": 0.687712,
+          "inferred": 0.690918
+        }
+      },
+      "oracle_mean": 0.7272384999999999,
+      "inferred_mean": 0.73048225,
+      "oracle_npass": 0,
+      "inferred_npass": 1
+    },
+    "full": {
+      "folds": {
+        "outer1": {
+          "oracle": 0.732984,
+          "inferred": 0.723695
+        },
+        "outer2": {
+          "oracle": 0.744929,
+          "inferred": 0.7516
+        },
+        "outer3": {
+          "oracle": 0.780327,
+          "inferred": 0.779521
+        },
+        "outer4": {
+          "oracle": 0.740585,
+          "inferred": 0.735801
+        }
+      },
+      "oracle_mean": 0.74970625,
+      "inferred_mean": 0.74765425,
+      "oracle_npass": 1,
+      "inferred_npass": 1
+    },
+    "full_glm": {
+      "folds": {
+        "outer1": {
+          "oracle": 0.742603,
+          "inferred": 0.729078
+        },
+        "outer2": {
+          "oracle": 0.750671,
+          "inferred": 0.758405
+        },
+        "outer3": {
+          "oracle": 0.788518,
+          "inferred": 0.787131
+        },
+        "outer4": {
+          "oracle": 0.749566,
+          "inferred": 0.747513
+        }
+      },
+      "oracle_mean": 0.7578395,
+      "inferred_mean": 0.7555317500000001,
+      "oracle_npass": 1,
+      "inferred_npass": 1
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "experiment": "420_grouped_novel_oof",
+  "hypothesis": "prompt-grouped k=2/3 sampling mirrors 1-3-passage hidden test",
+  "arms": [
+    "grouped_k2"
+  ],
+  "seed_base": 4200,
+  "max_features_per_view": 100000,
+  "classifier": "LinearSVC(C=0.5, class_weight=balanced, max_iter=3000, seed=42)",
+  "vectorizer": "word(1,2)+char_wb(3,5), sublinear_tf, min_df=2, per-fold fit",
+  "sampling": "grouped: min(k,size) per real prompt group; flat: same count uniform",
+  "eligible_novel": 80170,
+  "n_groups": 16022,
+  "size_hist": {
+    "2": 1260,
+    "3": 1714,
+    "4": 5038,
+    "5": 4776,
+    "6": 147,
+    "7": 24,
+    "8": 141,
+    "9": 2922
+  },
+  "n_novel_total": 103369,
+  "classes_source": "scripts/canonical_gate.CLASSES (imported)",
+  "provenance": "log_softmax(decision_function); official held-fold labels never in fit; novel pool decontaminated vs official (novelpool_build_meta.json)",
+  "summary": {
+    "grouped_k2": {
+      "shape": [
+        2699,
+        18
+      ],
+      "argmax_accuracy": 0.35457576880326047,
+      "source": "/tmp/ntl/ntl420/out/grouped_k2_oof.npy"
+    }
+  },
+  "elapsed_s": 272.2
+}

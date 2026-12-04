@@ -1,0 +1,60 @@
+{
+  "experiment": 521,
+  "hypothesis": "compact TF-IDF+SVD(256) novel-pool family posterior as a log-space prior on the v47 18-way mix; plus agreement-filtered arm",
+  "pool_rows": 103369,
+  "pool_family_counts": {
+    "claude": 43076,
+    "gemini": 11892,
+    "glm": 5536,
+    "gpt": 41747,
+    "kimi": 772,
+    "qwen": 346
+  },
+  "official_rows": 2699,
+  "folds": "utkarsh ntl_lora_v3/folds.npy (540/540/540/539/540), fit 4 / predict 5th",
+  "vectorizer": "word(1,2) min_df=2 max_features=200000 + char_wb(3,5) min_df=3 max_features=400000, sublinear_tf, fitted on NOVEL rows only",
+  "svd": "TruncatedSVD(n_components=256, randomized, n_iter=5, seed=42), evr_sum=0.133223",
+  "head": "LogisticRegression(C=4.0, class_weight=balanced, lbfgs, max_iter=200, tol=1e-3, seed=42) fitted ONLY on novel rows",
+  "novel_only": {
+    "family_acc_oof": 0.628380881808077,
+    "family_ba_oof": 0.4754201898828067,
+    "family_acc_per_fold": {
+      "0": 0.5981481481481481,
+      "1": 0.6518518518518519,
+      "2": 0.6444444444444445,
+      "3": 0.5974025974025974,
+      "4": 0.65
+    },
+    "family_recall": {
+      "claude": 0.6408544726301736,
+      "gemini": 0.965,
+      "glm": 0.22666666666666666,
+      "gpt": 0.6933333333333334,
+      "kimi": 0.10666666666666667,
+      "qwen": 0.22
+    }
+  },
+  "agree": {
+    "kept_rows": 70260,
+    "kept_frac": 0.6797008774390775,
+    "family_acc_oof": 0.6243052982586142,
+    "family_ba_oof": 0.46191811303960834,
+    "family_acc_per_fold": {
+      "0": 0.6259259259259259,
+      "1": 0.6462962962962963,
+      "2": 0.6277777777777778,
+      "3": 0.5788497217068646,
+      "4": 0.6425925925925926
+    },
+    "family_recall": {
+      "claude": 0.6315086782376502,
+      "gemini": 0.9466666666666667,
+      "glm": 0.24666666666666667,
+      "gpt": 0.7133333333333334,
+      "kimi": 0.10666666666666667,
+      "qwen": 0.12666666666666668
+    }
+  },
+  "leak_provenance": "vectorizers, SVD and both LR heads fitted exclusively on novel_pool.parquet rows; official passages/labels only scored, never fitted",
+  "elapsed_s": 249.5
+}

@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "novel_rows": 103369,
+  "fit_rows": 105528,
+  "scores_shape": [
+    540,
+    18
+  ],
+  "z_abs_max": 3.486801617333738,
+  "fold0_argmax_acc": 0.38333333333333336,
+  "note": "mechanism smoke only; leak-free gate is 456_combined_deploy_oof.npy"
+}

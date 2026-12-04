@@ -1,0 +1,27 @@
+{
+  "id": "sefacicek46/name-that-llm-18-model-forensic-x-ray-engine",
+  "id_no": 149132975,
+  "title": "Name That LLM | 18-Model Forensic X-Ray & Engine",
+  "code_file": "name-that-llm-18-model-forensic-x-ray-engine.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "nlp",
+    "exploratory data analysis",
+    "feature engineering"
+  ],
+  "dataset_sources": [
+    "sefacicek46/name-that-llm-18-model-forensic-xray-engine"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "name-that-llm"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "machine_shape": "None"
+}

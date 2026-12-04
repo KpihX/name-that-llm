@@ -1,0 +1,37 @@
+{
+  "ref": 0.7436545527933395,
+  "head": "LR C=0.025 balanced on 115 PB-115 features, fold-held",
+  "rule": "compute_hybrid_delta alpha=0.60 W=1.5 h_ref=0.5692304418233374 marg_w=1.2 marg_href=0.90",
+  "guard": {
+    "signal": "lr_glm_060",
+    "outer0": 0.24860853432282004,
+    "corr": 0.19214027495152405,
+    "gate": 0.7558867746751478,
+    "baseline": 0.7436545527933395,
+    "gain": 0.01223222188180828,
+    "F1": true,
+    "F2": true,
+    "F3": true,
+    "all_guards_pass": true
+  },
+  "class_order": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ]
+}

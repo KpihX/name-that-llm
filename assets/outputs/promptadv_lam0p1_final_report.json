@@ -1,0 +1,183 @@
+{
+  "experiment": "exp516 prompt-adversarial invariance by construction: Qwen3-0.6B fine-tuned with gradient reversal on a fit-fold prompt-ID classifier, 18-way model head, label-free k=100 centred balanced-ridge readout",
+  "host": "saumon",
+  "lamb": 0.1,
+  "remote_meta": {
+    "script": "516_promptadv_grl.py",
+    "model": "/tmp/ntl/ntl06b/model",
+    "host": "saumon",
+    "lamb": 0.1,
+    "config": {
+      "epochs": 2,
+      "batch": 8,
+      "lr": 2e-05,
+      "max_len": 288,
+      "ridge_lam": 1.0,
+      "seed": 516,
+      "bf16": true,
+      "vram_cap_fraction": 0.7
+    },
+    "grl_definition": "loss = CE_model + CE_prompt; GRL forward=identity, backward=-lambda on prompt-head gradient to shared encoder",
+    "prompt_labels": "true prompt_ids of the 4 fit folds only; no held fold prompt/label",
+    "readout": "label-free k=100 inferred-group centering + balanced ridge, fit on folds != f only",
+    "classes": [
+      "claude-fable-5",
+      "claude-opus-4-6",
+      "claude-opus-4-8",
+      "claude-opus-5",
+      "claude-sonnet-5",
+      "gemini-3.1-pro-preview",
+      "gemini-3.6-flash",
+      "gemini-3.7-flash",
+      "gemini-3.8-flash",
+      "glm-5.3",
+      "glm-5.3-flash",
+      "gpt-5.5",
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "kimi-k3",
+      "qwen3.8-max"
+    ],
+    "folds": {
+      "0": {
+        "n_fit": 2159,
+        "n_eval": 540,
+        "n_fit_prompts": 120,
+        "held_argmax_ba": 0.2111111111111111,
+        "peak_vram_gib": 5.664,
+        "epochs": 2
+      },
+      "1": {
+        "n_fit": 2159,
+        "n_eval": 540,
+        "n_fit_prompts": 120,
+        "held_argmax_ba": 0.28888888888888886,
+        "peak_vram_gib": 5.647,
+        "epochs": 2
+      },
+      "2": {
+        "n_fit": 2159,
+        "n_eval": 540,
+        "n_fit_prompts": 120,
+        "held_argmax_ba": 0.2740740740740741,
+        "peak_vram_gib": 5.649,
+        "epochs": 2
+      },
+      "3": {
+        "n_fit": 2160,
+        "n_eval": 539,
+        "n_fit_prompts": 120,
+        "held_argmax_ba": 0.2653061224489796,
+        "peak_vram_gib": 5.659,
+        "epochs": 2
+      },
+      "4": {
+        "n_fit": 2159,
+        "n_eval": 540,
+        "n_fit_prompts": 120,
+        "held_argmax_ba": 0.2759259259259259,
+        "peak_vram_gib": 5.67,
+        "epochs": 2
+      }
+    },
+    "full_argmax_ba": 0.26306039273805115,
+    "elapsed_s": 1452.6
+  },
+  "oof": {
+    "path": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/promptadv_oof.npy",
+    "shape": [
+      2699,
+      18
+    ],
+    "finite": true,
+    "full_argmax_ba": 0.26306039273805115
+  },
+  "gate": {
+    "signal": "promptadv",
+    "outer0": 0.26716141001855287,
+    "corr": 0.35183741840000027,
+    "gate": 0.7422912435807657,
+    "baseline": 0.7436545527933395,
+    "gain": -0.0013633092125737711,
+    "F1": true,
+    "F2": true,
+    "F3": false,
+    "all_guards_pass": false
+  },
+  "gate_ref": 0.7436545527933395,
+  "stability_winners": [],
+  "stability_guard": {
+    "signal": "promptadv",
+    "outer0": 0.26716141001855287,
+    "corr": 0.35183741840000027,
+    "gate": 0.7422912435807657,
+    "baseline": 0.7436545527933395,
+    "gain": -0.0013633092125737711,
+    "F1": true,
+    "F2": true,
+    "F3": false,
+    "all_guards_pass": false
+  },
+  "combo": [
+    {
+      "combo": [
+        "PA"
+      ],
+      "gate": 0.7422912435807657,
+      "gain": -0.0013633092125737711,
+      "outer0": 0.26716141001855287,
+      "corr": 0.3518374187378035,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "all_guards_pass": false
+    },
+    {
+      "combo": [
+        "PA",
+        "FAM"
+      ],
+      "gate": 0.7535823850373483,
+      "gain": 0.009927832244008838,
+      "outer0": 0.2857142857142857,
+      "corr": 0.3114044175533642,
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "all_guards_pass": true
+    },
+    {
+      "combo": [
+        "PA",
+        "GLM"
+      ],
+      "gate": 0.7540699388551717,
+      "gain": 0.010415386061832232,
+      "outer0": 0.3562152133580705,
+      "corr": 0.4035724080976194,
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "all_guards_pass": true
+    },
+    {
+      "combo": [
+        "PA",
+        "FAM",
+        "GLM"
+      ],
+      "gate": 0.7609532952069716,
+      "gain": 0.017298742413632162,
+      "outer0": 0.3580705009276438,
+      "corr": 0.35935839312184226,
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "all_guards_pass": true
+    }
+  ],
+  "promotion": "NOT PROMOTED",
+  "elapsed_s": 176.2
+}

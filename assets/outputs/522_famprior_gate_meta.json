@@ -1,0 +1,167 @@
+{
+  "experiment": 522,
+  "hypothesis": "SVD(256) novel-pool family posterior as a log-space prior (w*log(p_f/1/6)) on the deployed v47 18-way mix",
+  "ref": 0.7436545527933395,
+  "ref_reproduced": 0.7436545527933395,
+  "v47_frozen_k2": 0.7476654365999017,
+  "v47_recomputed_fresh": {
+    "k1": 0.7398651721740722,
+    "k2": 0.7476654365999017,
+    "k3": 0.7472120161351555
+  },
+  "w_grid": [
+    0.1,
+    0.25,
+    0.5
+  ],
+  "p_ref": 0.16666666666666666,
+  "cells": {
+    "famprior_novel_w0p1": {
+      "guard": {
+        "signal": "famprior_novel_w0p1",
+        "outer0": 0.7680890538033395,
+        "corr": 0.9772856164604541,
+        "gate": 0.7435891892636685,
+        "baseline": 0.7436545527933395,
+        "gain": -6.536352967101422e-05,
+        "F1": false,
+        "F2": false,
+        "F3": false,
+        "all_guards_pass": false
+      },
+      "fresh": {
+        "k1": 0.7414321285587371,
+        "k2": 0.7466277244101347,
+        "k3": 0.7464830658121555,
+        "gain_vs_v47_k2": -0.0010377121897670039
+      },
+      "artifact": "assets/outputs/famprior_novel_w0p1.npy",
+      "stable_gain_k2": false
+    },
+    "famprior_novel_w0p25": {
+      "guard": {
+        "signal": "famprior_novel_w0p25",
+        "outer0": 0.7217068645640075,
+        "corr": 0.9282981181678863,
+        "gate": 0.7429073401351282,
+        "baseline": 0.7436545527933395,
+        "gain": -0.0007472126582113159,
+        "F1": true,
+        "F2": false,
+        "F3": false,
+        "all_guards_pass": false
+      },
+      "fresh": {
+        "k1": 0.7175419879004439,
+        "k2": 0.7214729751074723,
+        "k3": 0.7225533031437366,
+        "gain_vs_v47_k2": -0.026192461492429375
+      },
+      "artifact": "assets/outputs/famprior_novel_w0p25.npy",
+      "stable_gain_k2": false
+    },
+    "famprior_novel_w0p5": {
+      "guard": {
+        "signal": "famprior_novel_w0p5",
+        "outer0": 0.6846011131725418,
+        "corr": 0.8554148746204716,
+        "gate": 0.7428080243671543,
+        "baseline": 0.7436545527933395,
+        "gain": -0.0008465284261851558,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      },
+      "fresh": {
+        "k1": 0.6850717970471341,
+        "k2": 0.6878224841540694,
+        "k3": 0.685054087630317,
+        "gain_vs_v47_k2": -0.059842952445832265
+      },
+      "artifact": "assets/outputs/famprior_novel_w0p5.npy",
+      "stable_gain_k2": false
+    },
+    "famprior_agree_w0p1": {
+      "guard": {
+        "signal": "famprior_agree_w0p1",
+        "outer0": 0.7142857142857143,
+        "corr": 0.954889093940577,
+        "gate": 0.7441169159793547,
+        "baseline": 0.7436545527933395,
+        "gain": 0.0004623631860152244,
+        "F1": true,
+        "F2": false,
+        "F3": false,
+        "all_guards_pass": false
+      },
+      "fresh": {
+        "k1": 0.7122742903514196,
+        "k2": 0.7172645963920636,
+        "k3": 0.7171055041383132,
+        "gain_vs_v47_k2": -0.030400840207838065
+      },
+      "artifact": "assets/outputs/famprior_agree_w0p1.npy",
+      "stable_gain_k2": false
+    },
+    "famprior_agree_w0p25": {
+      "guard": {
+        "signal": "famprior_agree_w0p25",
+        "outer0": 0.6660482374768089,
+        "corr": 0.8630236953792533,
+        "gate": 0.7428562780436249,
+        "baseline": 0.7436545527933395,
+        "gain": -0.0007982747497146114,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      },
+      "fresh": {
+        "k1": 0.6643338409729341,
+        "k2": 0.6654057976597991,
+        "k3": 0.6658962257263943,
+        "gain_vs_v47_k2": -0.08225963894010258
+      },
+      "artifact": "assets/outputs/famprior_agree_w0p25.npy",
+      "stable_gain_k2": false
+    },
+    "famprior_agree_w0p5": {
+      "guard": {
+        "signal": "famprior_agree_w0p5",
+        "outer0": 0.6159554730983302,
+        "corr": 0.754163189068339,
+        "gate": 0.74262241366454,
+        "baseline": 0.7436545527933395,
+        "gain": -0.001032139128799514,
+        "F1": true,
+        "F2": true,
+        "F3": false,
+        "all_guards_pass": false
+      },
+      "fresh": {
+        "k1": 0.6196082529971163,
+        "k2": 0.6207763909319461,
+        "k3": 0.6183775922926993,
+        "gain_vs_v47_k2": -0.12688904566795556
+      },
+      "artifact": "assets/outputs/famprior_agree_w0p5.npy",
+      "stable_gain_k2": false
+    }
+  },
+  "novel_family": {
+    "log_posterior": "521_q_novel_svd.npy",
+    "acc_oof": 0.628380881808077,
+    "acc_outer0": 0.6363636363636364,
+    "ba_oof": 0.4754201898828067
+  },
+  "agree_family": {
+    "log_posterior": "521_q_agree_svd.npy",
+    "acc_oof": 0.6243052982586142,
+    "acc_outer0": 0.6233766233766234,
+    "ba_oof": 0.46191811303960834
+  },
+  "primary": "famprior_oof.npy = famprior_novel_w0p25.npy",
+  "passing_guards": [],
+  "stable_fresh_gains": []
+}

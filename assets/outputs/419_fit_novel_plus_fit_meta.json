@@ -1,0 +1,50 @@
+{
+  "experiment": 419,
+  "arm": "novel_plus_fit",
+  "hypothesis": "novel-pool-trained 6-way family posterior as a stronger mass-preserving prior than exp409's PB-115 family head",
+  "pool": "/tmp/ntl/419_family/novel_pool.parquet",
+  "pool_rows": 103369,
+  "pool_family_counts": {
+    "claude": 43076,
+    "gemini": 11892,
+    "glm": 5536,
+    "gpt": 41747,
+    "kimi": 772,
+    "qwen": 346
+  },
+  "official_rows": 2699,
+  "folds": "utkarsh ntl_lora_v3/folds.npy (540/540/540/539/540), fit 4 / predict 5th",
+  "vectorizer": {
+    "word": "TfidfVectorizer(ngram=(1,2), min_df=2, max_features=200000, sublinear_tf)",
+    "char": "TfidfVectorizer(analyzer=char_wb, ngram=(3,5), min_df=3, max_features=400000, sublinear_tf)",
+    "fitted_on": "novel pool only (same vectorizer for both arms)"
+  },
+  "head": "LogisticRegression(C=4, class_weight=balanced, lbfgs, max_iter=200, tol=1e-3, seed=42)",
+  "family_acc_oof": 0.7350870692849203,
+  "family_ba_oof": 0.5119189289422934,
+  "family_acc_per_fold": {
+    "0": 0.75,
+    "1": 0.7462962962962963,
+    "2": 0.7592592592592593,
+    "3": 0.6790352504638218,
+    "4": 0.7407407407407407
+  },
+  "fit_seconds_per_fold": {
+    "0": 158.8,
+    "1": 163.2,
+    "2": 139.9,
+    "3": 49.8,
+    "4": 121.1
+  },
+  "family_recall": {
+    "claude": 0.8851802403204272,
+    "gemini": 0.9716666666666667,
+    "glm": 0.15333333333333332,
+    "gpt": 0.888,
+    "kimi": 0.04,
+    "qwen": 0.13333333333333333
+  },
+  "q_path": "/tmp/ntl/419_family/out/419_family_q_novel_plus_fit.npy",
+  "broadcast_path": "/tmp/ntl/419_family/out/419_family_broadcast_novel_plus_fit.npy",
+  "elapsed_s": 712.5
+}

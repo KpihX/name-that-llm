@@ -1,0 +1,55 @@
+{
+  "screened": 53,
+  "candidates": [
+    {
+      "file": "lora14b_p2x_ro_rff.npy",
+      "outer0": 0.5862708719851577,
+      "corr": 0.6729571075180882
+    },
+    {
+      "file": "lora14b_p2x_ro_layer.npy",
+      "outer0": 0.5009276437847866,
+      "corr": 0.8424246622800768
+    },
+    {
+      "file": "deberta_p2x_seed1.npy",
+      "outer0": 0.5658627087198516,
+      "corr": 0.8529960986189072
+    },
+    {
+      "file": "deberta_p2x.npy",
+      "outer0": 0.5714285714285714,
+      "corr": 0.8544908152286009
+    },
+    {
+      "file": "tfidf_svc_C0.5_pool0.15_poolv9_ex-oleg.npy",
+      "outer0": 0.5027829313543599,
+      "corr": 0.7825303940498264
+    },
+    {
+      "file": "tfidf_svc_C0.5_pool0.15_poolv4_ex-oleg.npy",
+      "outer0": 0.5194805194805194,
+      "corr": 0.7827619002169983
+    },
+    {
+      "file": "tfidf_svc_C0.5_pool0.15_poolv5_ex-oleg.npy",
+      "outer0": 0.5009276437847866,
+      "corr": 0.7829855972731351
+    },
+    {
+      "file": "tfidf_svc_C0.5_pool0.15_poolv2_ex-oleg.npy",
+      "outer0": 0.5102040816326531,
+      "corr": 0.7834012216023719
+    },
+    {
+      "file": "olmo13b_p5.npy",
+      "outer0": 0.5807050092764379,
+      "corr": 0.8749874854852309
+    },
+    {
+      "file": "olmo13b_p4.npy",
+      "outer0": 0.5732838589981447,
+      "corr": 0.8752590407786961
+    }
+  ]
+}

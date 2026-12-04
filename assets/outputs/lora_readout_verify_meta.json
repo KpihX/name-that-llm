@@ -1,0 +1,12 @@
+{
+  "script": "62_lora_readout_verify.py",
+  "split": "public lora24 outer0 val fold (539 rows, 30 prompts, LEAK-FREE wrt fold0)",
+  "ba_plain": 0.48384418901660275,
+  "ba_center": 0.6378033205619412,
+  "ba_hungarian": 0.6822477650063857,
+  "ba_hungarian_center": 0.7157088122605365,
+  "ba_claude_gate": 0.4948914431673052,
+  "best": 0.7157088122605365,
+  "ge_target": false,
+  "note": "first LoRA-feature signal tested locally; features 32768-d (8 layer mean pools x 4096)"
+}

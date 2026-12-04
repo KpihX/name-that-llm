@@ -1,0 +1,324 @@
+{
+  "audit": "new post-2026-11-21 adapter/OOF mining",
+  "date_utc": "2026-12-01T22:30Z",
+  "agent": "autonomous subagent (independent hypothesis)",
+  "scope": "HF/Kaggle artifacts created or updated 2026-11-22..2026-12-01; cross-checked against assets/inputs/",
+  "queries": [
+    "https://huggingface.co/api/datasets?search=name-that-llm&limit=100 (3 hits)",
+    "https://huggingface.co/api/datasets?search=ntl&limit=100 (19 hits)",
+    "https://huggingface.co/api/models?search=name-that-llm / ntl-lora / pb115 (no new OOF models)",
+    "kaggle datasets list -s {name that llm, ntl, ntl oof, name that llm adapter, ntl logits, ntl fold, name that llm features, ntl 27b, pb115, sibling gating}",
+    "exa search {ntl pb115, sibling gating, qwen3.8-27b lora, GLM vote, oof 0.73}"
+  ],
+  "hf_new_hits": [
+    {
+      "id": "HLDKNotFound/name-that-llm-dataset",
+      "created": "2026-11-19",
+      "last_modified": "2026-11-30"
+    },
+    {
+      "id": "halley1812/name-that-llm-artifacts",
+      "created": "2026-11-21",
+      "last_modified": "2026-11-21",
+      "note": "already in assets/inputs/halley_*"
+    }
+  ],
+  "gate_protocol": {
+    "script": "scripts/canonical_gate.py",
+    "reference": 0.7436545527933395,
+    "reference_reproduced": true,
+    "F1": "outer0 argmax < 0.75 (clean ref 0.4838)",
+    "F2": "corr to base reference < 0.88",
+    "F3": "cross-fitted gain > +0.005",
+    "decoder": "k=2 argmax, TS pinned 0.45"
+  },
+  "candidates": [
+    {
+      "id": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "platform": "Kaggle",
+      "url": "https://www.kaggle.com/datasets/lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "updated": "2026-11-22",
+      "size_bytes": 91109765807,
+      "files_checked": [
+        "ntl-native-q8-multidepth-fivefold-0679/oof_reference.npz (587711 B)",
+        "ntl-native-q8-multidepth-fivefold-0679/manifest.json",
+        "ntl-native-q8-multidepth-fivefold-0679/fold0/split.json",
+        "ntl-native-wemm4-fivefold-0679/oof_reference.npz (587711 B scale)",
+        "ntl-native-wemm4-fivefold-0679/manifest.json",
+        "ntl673-sibling/ntl673-sibling/sibling/*.npz (3-7 KB)",
+        "name-that-llm-artifacts/qwen38-27b-lora-tail8/final.safetensors (64.6 MB)"
+      ],
+      "provenance": "q8 manifest pins official_rows=2699, folds=5, original_official_sha256=29c14bc..., original_splits_sha256=47ac89e..., full_replay_uses_heldout_adapter_only=true; fold0/split.json validation_rows == canonical folds==0 (540/540), zero prompt overlap with training_rows; oof_reference.npz SHA256 matches manifest file_hashes exactly (e76067d2...). wemm4 manifest pins same official/split hashes and official_rows=2699; classes in canonical CLASSES order.",
+      "verdict": "NEW and provenance-verifiable; 4 decoded signals all PASS F1/F2 but FAIL F3. No promotion.",
+      "guards": [
+        {
+          "signal": "q8n_plain",
+          "outer0": 0.6716141001855288,
+          "corr": 0.8302326616472988,
+          "gate": 0.7478664864093786,
+          "baseline": 0.7436545527933395,
+          "gain": 0.00421193361603911,
+          "F1": true,
+          "F2": true,
+          "F3": false,
+          "all_guards_pass": false
+        },
+        {
+          "signal": "q8n_centered",
+          "outer0": 0.6530612244897959,
+          "corr": 0.8309326306316489,
+          "gate": 0.7459247409611993,
+          "baseline": 0.7436545527933395,
+          "gain": 0.0022701881678598435,
+          "F1": true,
+          "F2": true,
+          "F3": false,
+          "all_guards_pass": false
+        },
+        {
+          "signal": "wemm4_plain",
+          "outer0": 0.6382189239332097,
+          "corr": 0.8281120629323091,
+          "gate": 0.7441616804129059,
+          "baseline": 0.7436545527933395,
+          "gain": 0.0005071276195663943,
+          "F1": true,
+          "F2": true,
+          "F3": false,
+          "all_guards_pass": false
+        },
+        {
+          "signal": "wemm4_center",
+          "outer0": 0.6196660482374768,
+          "corr": 0.8313932176930326,
+          "gate": 0.7448612918547048,
+          "baseline": 0.7436545527933395,
+          "gain": 0.0012067390613653695,
+          "F1": true,
+          "F2": true,
+          "F3": false,
+          "all_guards_pass": false
+        }
+      ]
+    },
+    {
+      "id": "kaushikkaushik/ntl-honest-oof-l24-readers",
+      "platform": "Kaggle",
+      "url": "https://www.kaggle.com/datasets/kaushikkaushik/ntl-honest-oof-l24-readers",
+      "updated": "2026-11-29",
+      "size_bytes": 2677296,
+      "files_checked": [
+        "oof_dump_ll8v5.npz (890578 B)",
+        "oof_dump_q14v5.npz (890425 B)",
+        "oof_dump_q8v5.npz (892332 B)",
+        "README.md",
+        "ntl_oof_dump.py"
+      ],
+      "provenance": "Each npz: lp (5,2699,18) plain-head log-probs from public dhruvtibarewal/nlm-l24-adapters-v5 fold adapters; ids in train.csv order; labels in CLASSES order; folds_done=5. Per-prompt held-out fold inferred by lowest true-label log-prob (dataset rule) -> 30/30/30/30/30 prompts; decoded OOF correlates only 0.196-0.228 with previously local pub_*v5 matrices (different extraction). Caveat: fold inference uses prompt labels, but each row is scored by an adapter that did not fit its prompt.",
+      "verdict": "NEW per-fold dump, leak-free on F1, but redundant: all three FAIL F2 and F3. No promotion.",
+      "guards": [
+        {
+          "signal": "kaushik_q14v5",
+          "outer0": 0.6493506493506493,
+          "corr": 0.9085842719486324,
+          "gate": 0.7453963658380018,
+          "baseline": 0.7436545527933395,
+          "gain": 0.0017418130446623659,
+          "F1": true,
+          "F2": false,
+          "F3": false,
+          "all_guards_pass": false
+        },
+        {
+          "signal": "kaushik_q8v5",
+          "outer0": 0.6326530612244898,
+          "corr": 0.9078226461503186,
+          "gate": 0.7440476984775393,
+          "baseline": 0.7436545527933395,
+          "gain": 0.00039314568419979157,
+          "F1": true,
+          "F2": false,
+          "F3": false,
+          "all_guards_pass": false
+        },
+        {
+          "signal": "kaushik_ll8v5",
+          "outer0": 0.6178107606679035,
+          "corr": 0.9022081775997786,
+          "gate": 0.7456097202769996,
+          "baseline": 0.7436545527933395,
+          "gain": 0.001955167483660092,
+          "F1": true,
+          "F2": false,
+          "F3": false,
+          "all_guards_pass": false
+        }
+      ]
+    },
+    {
+      "id": "yuna5577/ntl-reference-lm-likelihood-features",
+      "platform": "Kaggle",
+      "url": "https://www.kaggle.com/datasets/yuna5577/ntl-reference-lm-likelihood-features",
+      "updated": "2026-11-27",
+      "size_bytes": 3574913,
+      "files_checked": [
+        "base_oof_qwen3_embedding_native.csv (523107 B, 2699x18)",
+        "dataset-metadata.json",
+        "ref_ll_train.py",
+        "kimi_k3_features.csv (2394x25)"
+      ],
+      "provenance": "Dataset card: calibrated log-scores from five fold heads of public Qwen3-Embedding-8B native expert; fold split NOT published, inferred by lowest true-label log-prob per prompt (30 prompts/fold); calibration uses true prompt groups -> argmax inflated from 0.650 to 0.682. Aligned by train id; CLASSES columns verified. Weaker provenance than the manifest-pinned q8 native OOF; strongly overlapping in information.",
+      "verdict": "NEW dataset, F1/F2 PASS, F3 FAIL. No promotion.",
+      "guards": [
+        {
+          "signal": "yuna_q8native_cal",
+          "outer0": 0.6846011131725418,
+          "corr": 0.8261301164073171,
+          "gate": 0.7455096953133105,
+          "baseline": 0.7436545527933395,
+          "gain": 0.001855142519970987,
+          "F1": true,
+          "F2": true,
+          "F3": false,
+          "all_guards_pass": false
+        }
+      ]
+    },
+    {
+      "id": "liuyihuileo/ntl-qwen8-external-oof-inputs",
+      "platform": "Kaggle",
+      "url": "https://www.kaggle.com/datasets/liuyihuileo/ntl-qwen8-external-oof-inputs",
+      "updated": "2026-11-23",
+      "size_bytes": 31387698,
+      "files_checked": [
+        "modernbert_oof.npz (164896 B: logits 2159x18, labels, article_ids, folds 0-4)",
+        "qwen27_oof.npz (382403 B: logits 10570x18 passage-level over 2159 articles)",
+        "experiment_config.json (validation_articles=540, train_articles=34940, split=27B original prompt holdout)",
+        "adapter_model.safetensors 31 MB"
+      ],
+      "provenance": "2159/2699 official train ids covered; the 540 holdout articles are excluded entirely (4-of-5-fold training only). Argmax on covered rows: qwen27 mean over sentences 0.5748, modernbert 0.4780; outer0-covered rows 0.5739/0.4839. No full 2699x18 OOF matrix; imputing the 540 missing rows would fabricate data.",
+      "verdict": "EXCLUDED from canonical gate (incomplete coverage). Needs a fold-held adapter replay on the missing 540 (xssh GPU), not local.",
+      "guards": []
+    },
+    {
+      "id": "teddybrown414/glm53-user-prefix-likelihood-ntl-train",
+      "platform": "Kaggle",
+      "url": "https://www.kaggle.com/datasets/teddybrown414/glm53-user-prefix-likelihood-ntl-train",
+      "updated": "2026-11-23",
+      "size_bytes": 6445057,
+      "files_checked": [
+        "glm53_prefix_scores.npz (ids 2699, scores 395617x4, offsets 2700, n_prefix 2699)",
+        "glm53flash_prefix_scores.npz",
+        "features_160/256/384.csv",
+        "run_info.json",
+        "scoring_kernel.py"
+      ],
+      "provenance": "GLM-5.3 / GLM-5.3-flash prefix likelihood on all 2699 train texts, no label columns and no fold/OOF probabilities. run_info pins upstream GLM binary hash and prefix template. PB115-style features, not a readout.",
+      "verdict": "NOT GATEABLE as a (2699,18) OOF signal; useful only as features for a future prompt-grouped CV refit.",
+      "guards": []
+    },
+    {
+      "id": "prvsiyan/ntl-own-expert-l24-filtered-20261123",
+      "platform": "Kaggle",
+      "url": "https://www.kaggle.com/datasets/prvsiyan/ntl-own-expert-l24-filtered-20261123",
+      "updated": "2026-11-23",
+      "size_bytes": 562799224,
+      "files_checked": [
+        "fold0..fold4.safetensors (121 MB each)",
+        "fold0..fold4.json",
+        "oof_report.json (939 B)",
+        "README.md",
+        "SHA256.json"
+      ],
+      "provenance": "Five fold adapters with per-fold config and OOF report; NO published OOF matrix aligned by train id. Feature extraction requires the Qwen3-8B base + GPU replay.",
+      "verdict": "NOT GATEABLE locally; candidate for xssh GPU replay only (heavy compute deferred per placement rule).",
+      "guards": []
+    },
+    {
+      "id": "justiniswara/ntllm-v6-stage2-adapter",
+      "platform": "Kaggle",
+      "url": "https://www.kaggle.com/datasets/justiniswara/ntllm-v6-stage2-adapter",
+      "updated": "2026-11-28",
+      "size_bytes": 164382447,
+      "files_checked": [
+        "adapter_model.safetensors (175 MB)",
+        "adapter_config.json",
+        "tokenizer.json",
+        "README.md"
+      ],
+      "provenance": "Single stage-2 adapter, no per-fold manifest, no OOF probabilities; effectively full_fit.",
+      "verdict": "REJECT (no provenance-verifiable OOF).",
+      "guards": []
+    },
+    {
+      "id": "liuzt123/ntllm-c-seed44",
+      "platform": "Kaggle",
+      "url": "https://www.kaggle.com/datasets/liuzt123/ntllm-c-seed44",
+      "updated": "2026-11-27",
+      "size_bytes": 1314614228,
+      "files_checked": [
+        "ckpts/fold0..fold4/model.safetensors (498 MB each)",
+        "checkpoint_meta.json",
+        "SHA256SUMS.txt"
+      ],
+      "provenance": "Fold checkpoints exist but no published OOF matrix; extraction needs base weights + GPU. Negative-control dataset (3-fold) sibling also present.",
+      "verdict": "NOT GATEABLE locally; heavy GPU extraction deferred.",
+      "guards": []
+    },
+    {
+      "id": "HLDKNotFound/name-that-llm-dataset",
+      "platform": "HuggingFace",
+      "url": "https://huggingface.co/datasets/HLDKNotFound/name-that-llm-dataset",
+      "updated": "2026-11-30",
+      "size_bytes": 75880739,
+      "files_checked": [
+        "data/train_stage1-* (41665)",
+        "train_stage1_1-* (32053)",
+        "train_stage1_2-* (9612)",
+        "train_stage2-* (14132)",
+        "val_holdout-* (810)",
+        "clean_pool-* (49050)",
+        "test-* (3)"
+      ],
+      "provenance": "Text pool with labels/prompt_id, not predictions; holdout is 810 fresh rows, not aligned to official train ids for OOF.",
+      "verdict": "REJECT as OOF signal (training text only).",
+      "guards": []
+    },
+    {
+      "id": "PB115 / sibling gating / GLM vote / Qwen3.8-27B keyword hits",
+      "platform": "Kaggle notebooks",
+      "url": "https://www.kaggle.com/code/ozertuu/0-730-residual-sibling-gating-pb115-hybrid",
+      "updated": "2026-12-01",
+      "size_bytes": null,
+      "files_checked": [
+        "mathleteutd/name-that-llm-pb115-stronger-glm-marginal-odds (LB 0.728)",
+        "mizeroluckygall/name-that-llm-pb115-hybrid-at-40-coverage",
+        "lightningv08/0-730-qwen3-8-27b-pb115-54-feature-glm-vote",
+        "ozertuu/0-730-residual-sibling-gating-pb115-hybrid"
+      ],
+      "provenance": "Exa/web search resolves the hypothesis keywords to public notebooks, not to portable OOF artifacts; audited in \u00a737 of STATE.md (forks of one pipeline, Kaggle-hosted GGUF assets).",
+      "verdict": "NO PORTABLE SIGNAL (see \u00a737).",
+      "guards": []
+    }
+  ],
+  "decoded_signals": {
+    "q8n_plain": "assets/outputs/q8n_plain_oof.npy",
+    "q8n_centered": "assets/outputs/q8n_centered_oof.npy",
+    "wemm4_plain": "assets/outputs/wemm4_plain_oof.npy",
+    "wemm4_centered": "assets/outputs/wemm4_centered_oof.npy",
+    "yuna_q8native_cal": "assets/outputs/yuna_q8native_cal_oof.npy",
+    "kaushik_q14v5": "assets/outputs/kaushik_q14v5_oof.npy",
+    "kaushik_q8v5": "assets/outputs/kaushik_q8v5_oof.npy",
+    "kaushik_ll8v5": "assets/outputs/kaushik_ll8v5_oof.npy"
+  },
+  "best_result": {
+    "name": "q8n_plain",
+    "outer0": 0.6716141001855288,
+    "corr": 0.8302326616472988,
+    "gate": 0.7478664864093786,
+    "gain": 0.00421193361603911,
+    "F3_fail_margin": 0.00078806638396089
+  },
+  "verdict": "0/8 guard-tested signals pass F3; 5 further candidates are not gateable (incomplete coverage, feature-only, adapter-only, or text-only). Gate unchanged at 0.7436545527933395; no promotion, no submission, no push.",
+  "compute": "light HTTP file-list queries and <=16 MB individual downloads/guards on local workstation only; no GPU extraction (heavy work reserved for xssh)."
+}

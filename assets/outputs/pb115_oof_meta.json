@@ -1,0 +1,11 @@
+{
+  "signal": "pb115_oof_logits",
+  "source_asset": "lumibee/ntl-prefixb-full-115 (CC0-1.0, 2.75 MB)",
+  "protocol": "prompt-grouped 5-fold, LR C=0.025 (0.55) + 3x LGB (0.45)",
+  "shape": [
+    2699,
+    18
+  ],
+  "argmax_ba": 0.23971414367387522,
+  "path": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/pb115_oof_logits.npy"
+}

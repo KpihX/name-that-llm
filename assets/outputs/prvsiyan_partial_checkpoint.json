@@ -1,0 +1,131 @@
+{
+  "dedup_prvsiyan": {
+    "input_new_new2": 4302,
+    "bad_label_dropped": 0,
+    "shared8gram_gt2_dropped": 0,
+    "empty_text_dropped": 0,
+    "holdout_exact_dropped": 0,
+    "holdout_normonly_dropped": 0,
+    "official_exact_dropped": 0,
+    "official_normonly_dropped": 0,
+    "openpool_exact_dropped": 173,
+    "openpool_normonly_dropped": 0,
+    "external_exact_dropped": 0,
+    "external_normonly_dropped": 0,
+    "matched_exact_dropped": 4116,
+    "matched_normonly_dropped": 1,
+    "union_cross_source_dropped": 4122,
+    "final_prvsiyan_rows_NO_matched_filter": 4129,
+    "intra_prvsiyan_norm_dedup_dropped": 0,
+    "final_prvsiyan_rows": 180,
+    "final_by_label": {
+      "gemini-3.1-pro-preview": 13,
+      "gemini-3.6-flash": 13,
+      "gemini-3.8-flash": 13,
+      "gpt-5.5": 13,
+      "gpt-5.6-luna": 13,
+      "gpt-5.6-sol": 13,
+      "gpt-5.6-terra": 13,
+      "gpt-6-astra": 13,
+      "qwen3.8-max": 9,
+      "claude-fable-5": 8,
+      "claude-opus-4-6": 8,
+      "claude-opus-4-8": 8,
+      "claude-opus-5": 8,
+      "claude-sonnet-5": 8,
+      "glm-5.3": 8,
+      "glm-5.3-flash": 8,
+      "kimi-k3": 8,
+      "gemini-3.7-flash": 3
+    }
+  },
+  "results": {
+    "official_fit_only__apex": {
+      "name": "official_fit_only__apex",
+      "config": "apex_char_lowerF",
+      "n_train": 2160,
+      "ba": {
+        "matched_full": 0.2714909610176888,
+        "matched_clean": 0.2742518104315128,
+        "holdout": 0.3632822477650064
+      },
+      "fast_ba": {
+        "matched_full": 0.2714909610176888,
+        "matched_clean": 0.2742518104315128,
+        "holdout": 0.3632822477650064
+      },
+      "convergence_warnings": [],
+      "runtime_s": 114.9469985961914
+    },
+    "prvsiyan_only__apex": {
+      "name": "prvsiyan_only__apex",
+      "config": "apex_char_lowerF",
+      "n_train": 180,
+      "ba": {
+        "matched_full": 0.17733930444725793,
+        "matched_clean": 0.18161972814845548,
+        "holdout": 0.1925925925925926
+      },
+      "fast_ba": {
+        "matched_full": 0.17733930444725793,
+        "matched_clean": 0.18161972814845548,
+        "holdout": 0.1925925925925926
+      },
+      "convergence_warnings": [],
+      "runtime_s": 59.58235287666321
+    },
+    "PRIMARY_official_fit+prvsiyan__apex": {
+      "name": "PRIMARY_official_fit+prvsiyan__apex",
+      "config": "apex_char_lowerF",
+      "n_train": 2340,
+      "ba": {
+        "matched_full": 0.2799868410820715,
+        "matched_clean": 0.28238137199153834,
+        "holdout": 0.3706257982120051
+      },
+      "fast_ba": {
+        "matched_full": 0.2799868410820715,
+        "matched_clean": 0.28238137199153834,
+        "holdout": 0.3706257982120051
+      },
+      "convergence_warnings": [],
+      "runtime_s": 101.16125822067261
+    },
+    "official_fit+prvsiyan__exp28": {
+      "name": "official_fit+prvsiyan__exp28",
+      "config": "exp28_charwb_lowerF",
+      "n_train": 2340,
+      "ba": {
+        "matched_full": 0.2782701313910547,
+        "matched_clean": 0.28176922563384627,
+        "holdout": 0.36692209450830143
+      },
+      "fast_ba": {
+        "matched_full": 0.2782701313910547,
+        "matched_clean": 0.28176922563384627,
+        "holdout": 0.36692209450830143
+      },
+      "convergence_warnings": [],
+      "runtime_s": 73.56905269622803
+    },
+    "FULLPOOL_official_fit+prvsiyan__apex": {
+      "name": "FULLPOOL_official_fit+prvsiyan__apex",
+      "config": "apex_char_lowerF",
+      "n_train": 6289,
+      "ba": {
+        "matched_full": 0.46358159995914594,
+        "matched_clean": 0.7451009279573543,
+        "holdout": 0.37624521072796935
+      },
+      "fast_ba": {
+        "matched_full": 0.46358159995914594,
+        "matched_clean": 0.7451009279573543,
+        "holdout": 0.37624521072796935
+      },
+      "convergence_warnings": [],
+      "runtime_s": 155.75425553321838
+    }
+  },
+  "n_variants_done": 5,
+  "n_variants_total": 5
+}

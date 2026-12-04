@@ -1,0 +1,622 @@
+{
+  "experiment": "40_linearsvc_decontaminated",
+  "goal": "controlled ablation: LinearSVC(C=0.5,balanced) prefit recipe on decontaminated rows",
+  "seed": 42,
+  "canonical_labels": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "reference": {
+    "exp28_sgd": 0.463415,
+    "prefit_readout": 0.728121,
+    "target_ge": 0.765
+  },
+  "svc": {
+    "kind": "LinearSVC",
+    "C": 0.5,
+    "class_weight": "balanced",
+    "max_iter": 5000,
+    "dual": true,
+    "loss": "squared_hinge",
+    "fit_intercept": true,
+    "random_state": 42,
+    "probs": "softmax(decision_function)"
+  },
+  "views": [
+    {
+      "name": "char",
+      "ngram_range": [
+        3,
+        5
+      ],
+      "max_features": 250000,
+      "weight": 1.0
+    },
+    {
+      "name": "word",
+      "ngram_range": [
+        1,
+        3
+      ],
+      "max_features": 180000,
+      "weight": 0.7
+    },
+    {
+      "name": "shape",
+      "ngram_range": [
+        2,
+        6
+      ],
+      "max_features": 60000,
+      "weight": 0.5
+    },
+    {
+      "name": "small",
+      "ngram_range": [
+        1,
+        3
+      ],
+      "max_features": 50000,
+      "weight": 0.5
+    }
+  ],
+  "configs": [
+    {
+      "key": "apex_char_lowerF",
+      "char_analyzer": "char",
+      "lowercase": false,
+      "word_pattern": "(?u)\\b\\w+\\b|[^\\w\\s]",
+      "note": "faithful prefit/apex recipe: analyzer='char', lowercase=False, token \\b\\w+\\b"
+    },
+    {
+      "key": "exp28_charwb_lowerF",
+      "char_analyzer": "char_wb",
+      "lowercase": false,
+      "word_pattern": "(?u)\\b\\w+\\b|[^\\w\\s]",
+      "note": "exp28/exp38 view spec: char_wb, lowercase=False"
+    },
+    {
+      "key": "recon_charwb_lowerT",
+      "char_analyzer": "char_wb",
+      "lowercase": true,
+      "word_pattern": "(?u)\\b\\w\\w+\\b|[^\\w\\s]",
+      "note": "exp19 readout reconstruction: char_wb, lowercase=True, token \\b\\w\\w+\\b"
+    }
+  ],
+  "dedup": {
+    "raw_rows": 246124,
+    "bad_label_dropped": 0,
+    "holdout_exact_dropped": 0,
+    "holdout_normonly_dropped": 0,
+    "matched_exact_dropped": 22238,
+    "matched_normonly_dropped": 1,
+    "total_dropped_union": 22239,
+    "intra_train_dedup_dropped": 11847,
+    "final_train_rows": 212038,
+    "final_by_source": {
+      "pool": 208939,
+      "official_fit": 2160,
+      "external": 939
+    }
+  },
+  "split": {
+    "n_fit_prompts": 120,
+    "n_holdout_prompts": 30,
+    "n_fit_rows": 2160,
+    "n_holdout_rows": 539,
+    "prompt_sets_disjoint": true,
+    "row_sets_disjoint": true
+  },
+  "n_eval": {
+    "matched_full": 24443,
+    "matched_clean": 7079,
+    "holdout": 539,
+    "official_full": 2699
+  },
+  "per_view_headline": {
+    "char": {
+      "matched_full": 0.45641317974145107,
+      "holdout": 0.4395913154533844
+    },
+    "word": {
+      "matched_full": 0.46991614753666433,
+      "holdout": 0.4634099616858238
+    },
+    "shape": {
+      "matched_full": 0.212872247396778,
+      "holdout": 0.22822477650063855
+    },
+    "small": {
+      "matched_full": 0.34592937064303797,
+      "holdout": 0.39476372924648784
+    }
+  },
+  "results": {
+    "apex_char_lowerF": {
+      "note": "faithful prefit/apex recipe: analyzer='char', lowercase=False, token \\b\\w+\\b",
+      "config": {
+        "char_analyzer": "char",
+        "lowercase": false,
+        "word_pattern": "(?u)\\b\\w+\\b|[^\\w\\s]"
+      },
+      "ba": {
+        "matched_full": 0.48324666947718725,
+        "matched_clean": 0.48256303771098463,
+        "holdout": 0.46347381864623244,
+        "official_full": 0.8877206065125528
+      },
+      "per_class": {
+        "matched_full": {
+          "claude-fable-5": {
+            "support": 1627,
+            "correct": 567,
+            "recall": 0.3484941610325753
+          },
+          "claude-opus-4-6": {
+            "support": 1918,
+            "correct": 1158,
+            "recall": 0.6037539103232534
+          },
+          "claude-opus-4-8": {
+            "support": 1924,
+            "correct": 774,
+            "recall": 0.4022869022869023
+          },
+          "claude-opus-5": {
+            "support": 1770,
+            "correct": 1205,
+            "recall": 0.6807909604519774
+          },
+          "claude-sonnet-5": {
+            "support": 1927,
+            "correct": 1169,
+            "recall": 0.6066424494032174
+          },
+          "gemini-3.1-pro-preview": {
+            "support": 1211,
+            "correct": 929,
+            "recall": 0.7671345995045417
+          },
+          "gemini-3.6-flash": {
+            "support": 1727,
+            "correct": 1088,
+            "recall": 0.629994209612044
+          },
+          "gemini-3.7-flash": {
+            "support": 1127,
+            "correct": 95,
+            "recall": 0.08429458740017746
+          },
+          "gemini-3.8-flash": {
+            "support": 1855,
+            "correct": 1247,
+            "recall": 0.6722371967654986
+          },
+          "glm-5.3": {
+            "support": 709,
+            "correct": 178,
+            "recall": 0.25105782792665726
+          },
+          "glm-5.3-flash": {
+            "support": 713,
+            "correct": 207,
+            "recall": 0.2903225806451613
+          },
+          "gpt-5.5": {
+            "support": 1261,
+            "correct": 834,
+            "recall": 0.6613798572561459
+          },
+          "gpt-5.6-luna": {
+            "support": 1475,
+            "correct": 849,
+            "recall": 0.5755932203389831
+          },
+          "gpt-5.6-sol": {
+            "support": 1382,
+            "correct": 587,
+            "recall": 0.4247467438494935
+          },
+          "gpt-5.6-terra": {
+            "support": 1478,
+            "correct": 713,
+            "recall": 0.4824086603518268
+          },
+          "gpt-6-astra": {
+            "support": 1003,
+            "correct": 789,
+            "recall": 0.7866400797607178
+          },
+          "kimi-k3": {
+            "support": 673,
+            "correct": 99,
+            "recall": 0.14710252600297177
+          },
+          "qwen3.8-max": {
+            "support": 663,
+            "correct": 188,
+            "recall": 0.28355957767722473
+          }
+        },
+        "matched_clean": {
+          "claude-fable-5": {
+            "support": 316,
+            "correct": 142,
+            "recall": 0.44936708860759494
+          },
+          "claude-opus-4-6": {
+            "support": 466,
+            "correct": 292,
+            "recall": 0.6266094420600858
+          },
+          "claude-opus-4-8": {
+            "support": 474,
+            "correct": 227,
+            "recall": 0.47890295358649787
+          },
+          "claude-opus-5": {
+            "support": 316,
+            "correct": 227,
+            "recall": 0.7183544303797469
+          },
+          "claude-sonnet-5": {
+            "support": 479,
+            "correct": 301,
+            "recall": 0.6283924843423799
+          },
+          "gemini-3.1-pro-preview": {
+            "support": 430,
+            "correct": 312,
+            "recall": 0.7255813953488373
+          },
+          "gemini-3.6-flash": {
+            "support": 562,
+            "correct": 327,
+            "recall": 0.5818505338078291
+          },
+          "gemini-3.7-flash": {
+            "support": 244,
+            "correct": 21,
+            "recall": 0.0860655737704918
+          },
+          "gemini-3.8-flash": {
+            "support": 616,
+            "correct": 393,
+            "recall": 0.637987012987013
+          },
+          "glm-5.3": {
+            "support": 320,
+            "correct": 84,
+            "recall": 0.2625
+          },
+          "glm-5.3-flash": {
+            "support": 319,
+            "correct": 83,
+            "recall": 0.2601880877742947
+          },
+          "gpt-5.5": {
+            "support": 290,
+            "correct": 215,
+            "recall": 0.7413793103448276
+          },
+          "gpt-5.6-luna": {
+            "support": 434,
+            "correct": 256,
+            "recall": 0.5898617511520737
+          },
+          "gpt-5.6-sol": {
+            "support": 440,
+            "correct": 162,
+            "recall": 0.36818181818181817
+          },
+          "gpt-5.6-terra": {
+            "support": 443,
+            "correct": 200,
+            "recall": 0.45146726862302483
+          },
+          "gpt-6-astra": {
+            "support": 297,
+            "correct": 215,
+            "recall": 0.7239057239057239
+          },
+          "kimi-k3": {
+            "support": 319,
+            "correct": 23,
+            "recall": 0.07210031347962383
+          },
+          "qwen3.8-max": {
+            "support": 314,
+            "correct": 89,
+            "recall": 0.28343949044585987
+          }
+        },
+        "holdout": {
+          "claude-fable-5": {
+            "support": 29,
+            "correct": 8,
+            "recall": 0.27586206896551724
+          },
+          "claude-opus-4-6": {
+            "support": 30,
+            "correct": 18,
+            "recall": 0.6
+          },
+          "claude-opus-4-8": {
+            "support": 30,
+            "correct": 13,
+            "recall": 0.43333333333333335
+          },
+          "claude-opus-5": {
+            "support": 30,
+            "correct": 21,
+            "recall": 0.7
+          },
+          "claude-sonnet-5": {
+            "support": 30,
+            "correct": 19,
+            "recall": 0.6333333333333333
+          },
+          "gemini-3.1-pro-preview": {
+            "support": 30,
+            "correct": 24,
+            "recall": 0.8
+          },
+          "gemini-3.6-flash": {
+            "support": 30,
+            "correct": 21,
+            "recall": 0.7
+          },
+          "gemini-3.7-flash": {
+            "support": 30,
+            "correct": 1,
+            "recall": 0.03333333333333333
+          },
+          "gemini-3.8-flash": {
+            "support": 30,
+            "correct": 24,
+            "recall": 0.8
+          },
+          "glm-5.3": {
+            "support": 30,
+            "correct": 8,
+            "recall": 0.26666666666666666
+          },
+          "glm-5.3-flash": {
+            "support": 30,
+            "correct": 12,
+            "recall": 0.4
+          },
+          "gpt-5.5": {
+            "support": 30,
+            "correct": 16,
+            "recall": 0.5333333333333333
+          },
+          "gpt-5.6-luna": {
+            "support": 30,
+            "correct": 15,
+            "recall": 0.5
+          },
+          "gpt-5.6-sol": {
+            "support": 30,
+            "correct": 9,
+            "recall": 0.3
+          },
+          "gpt-5.6-terra": {
+            "support": 30,
+            "correct": 11,
+            "recall": 0.36666666666666664
+          },
+          "gpt-6-astra": {
+            "support": 30,
+            "correct": 13,
+            "recall": 0.43333333333333335
+          },
+          "kimi-k3": {
+            "support": 30,
+            "correct": 6,
+            "recall": 0.2
+          },
+          "qwen3.8-max": {
+            "support": 30,
+            "correct": 11,
+            "recall": 0.36666666666666664
+          }
+        },
+        "official_full": {
+          "claude-fable-5": {
+            "support": 149,
+            "correct": 126,
+            "recall": 0.8456375838926175
+          },
+          "claude-opus-4-6": {
+            "support": 150,
+            "correct": 138,
+            "recall": 0.92
+          },
+          "claude-opus-4-8": {
+            "support": 150,
+            "correct": 133,
+            "recall": 0.8866666666666667
+          },
+          "claude-opus-5": {
+            "support": 150,
+            "correct": 141,
+            "recall": 0.94
+          },
+          "claude-sonnet-5": {
+            "support": 150,
+            "correct": 138,
+            "recall": 0.92
+          },
+          "gemini-3.1-pro-preview": {
+            "support": 150,
+            "correct": 143,
+            "recall": 0.9533333333333334
+          },
+          "gemini-3.6-flash": {
+            "support": 150,
+            "correct": 139,
+            "recall": 0.9266666666666666
+          },
+          "gemini-3.7-flash": {
+            "support": 150,
+            "correct": 121,
+            "recall": 0.8066666666666666
+          },
+          "gemini-3.8-flash": {
+            "support": 150,
+            "correct": 143,
+            "recall": 0.9533333333333334
+          },
+          "glm-5.3": {
+            "support": 150,
+            "correct": 128,
+            "recall": 0.8533333333333334
+          },
+          "glm-5.3-flash": {
+            "support": 150,
+            "correct": 131,
+            "recall": 0.8733333333333333
+          },
+          "gpt-5.5": {
+            "support": 150,
+            "correct": 136,
+            "recall": 0.9066666666666666
+          },
+          "gpt-5.6-luna": {
+            "support": 150,
+            "correct": 131,
+            "recall": 0.8733333333333333
+          },
+          "gpt-5.6-sol": {
+            "support": 150,
+            "correct": 129,
+            "recall": 0.86
+          },
+          "gpt-5.6-terra": {
+            "support": 150,
+            "correct": 130,
+            "recall": 0.8666666666666667
+          },
+          "gpt-6-astra": {
+            "support": 150,
+            "correct": 133,
+            "recall": 0.8866666666666667
+          },
+          "kimi-k3": {
+            "support": 150,
+            "correct": 125,
+            "recall": 0.8333333333333334
+          },
+          "qwen3.8-max": {
+            "support": 150,
+            "correct": 131,
+            "recall": 0.8733333333333333
+          }
+        }
+      },
+      "convergence_warnings": [],
+      "runtime_s": 2235.01464343071
+    },
+    "exp28_charwb_lowerF": {
+      "note": "exp28/exp38 view spec: char_wb, lowercase=False",
+      "config": {
+        "char_analyzer": "char_wb",
+        "lowercase": false,
+        "word_pattern": "(?u)\\b\\w+\\b|[^\\w\\s]"
+      },
+      "ba": {
+        "matched_full": 0.48588637450829913,
+        "matched_clean": 0.492456345341287,
+        "holdout": 0.48020434227330777,
+        "official_full": 0.8795724583644047
+      },
+      "per_class": {},
+      "convergence_warnings": [],
+      "runtime_s": 894.6513042449951
+    },
+    "recon_charwb_lowerT": {
+      "note": "exp19 readout reconstruction: char_wb, lowercase=True, token \\b\\w\\w+\\b",
+      "config": {
+        "char_analyzer": "char_wb",
+        "lowercase": true,
+        "word_pattern": "(?u)\\b\\w\\w+\\b|[^\\w\\s]"
+      },
+      "ba": {
+        "matched_full": 0.4815290665738216,
+        "matched_clean": 0.48725205352683854,
+        "holdout": 0.4782886334610472,
+        "official_full": 0.8780884911757395
+      },
+      "per_class": {},
+      "convergence_warnings": [],
+      "runtime_s": 840.3038849830627
+    }
+  },
+  "calibration": {
+    "fit_on": "matched_clean STRICT-CLEAN (clean_subset_indices.npy) only",
+    "n_rows": 7079,
+    "method": "logreg_logprobs_balanced_innerCV_C (exp24-style)",
+    "C_A": 0.1,
+    "C_B": 100.0,
+    "inner_cv_A": {
+      "0.01": 0.5188569269486981,
+      "0.1": 0.53440149942865,
+      "1.0": 0.5276090555417868,
+      "10.0": 0.526561427959016,
+      "100.0": 0.5233705835145431
+    },
+    "inner_cv_B": {
+      "0.01": 0.4964224485720514,
+      "0.1": 0.5186626137320199,
+      "1.0": 0.5193725355740186,
+      "10.0": 0.5192236881904483,
+      "100.0": 0.5212953445456542
+    },
+    "base_A": 0.4748819470858354,
+    "base_B": 0.49025192346020874,
+    "fitA_B": 0.5316174712138824,
+    "fitB_A": 0.5297909223781079,
+    "stable_on_clean": true,
+    "holdout_before": 0.46347381864623244,
+    "holdout_after_A": 0.4598339719029374,
+    "holdout_delta": -0.0036398467432950388
+  },
+  "verdict": {
+    "primary": "COLLAPSES to exp28 SGD 0.46 -> prefit strength is data-overlap-specific",
+    "matched_clean": "COLLAPSES to exp28 SGD 0.46 -> prefit strength is data-overlap-specific",
+    "holdout": "COLLAPSES to exp28 SGD 0.46 -> prefit strength is data-overlap-specific",
+    "headline_matched_full": 0.48324666947718725,
+    "headline_matched_clean": 0.48256303771098463,
+    "headline_holdout": 0.46347381864623244,
+    "headline_official_full_contaminated": 0.8877206065125528,
+    "holdout_ge_target_before": false,
+    "holdout_ge_target_after": false,
+    "combined_ge_best_single_view": true
+  },
+  "caveats": [
+    "official FULL 2699 includes the 2160 train fit rows: contaminated, not an eval",
+    "only the 539-row prompt-disjoint holdout and the deduped matched-clean rows are honest",
+    "prefit pool_v4n raw text unavailable: its 0.728 may itself be an overlap artifact",
+    "no apex source weights (pool x0.35) used; class_weight='balanced' only, for a controlled ablation",
+    "single 30-prompt holdout slice (seed 42): small-sample variance, no multi-seed CI",
+    "no Kaggle push / no submission"
+  ],
+  "runtime_s": 3998.410145044327
+}

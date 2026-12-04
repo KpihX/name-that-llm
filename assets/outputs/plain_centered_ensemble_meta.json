@@ -1,0 +1,46 @@
+{
+  "script": "70_plain_on_centered_ensemble.py",
+  "fold": "539 outer0 leak-free",
+  "results": {
+    "ch_plain_raw": {
+      "argmax": 0.48384418901660275,
+      "hung": 0.6822477650063857
+    },
+    "ch_plain_centered": {
+      "argmax": 0.5266922094508302,
+      "hung": 0.6822477650063857
+    },
+    "ch_center_centered": {
+      "argmax": 0.6378033205619412,
+      "hung": 0.7157088122605365
+    },
+    "ens_plain_centered": {
+      "argmax": 0.5603448275862069,
+      "hung": 0.7452745849297575
+    },
+    "ens_plain_centered+oof": {
+      "argmax": 0.5751596424010217,
+      "hung": 0.748978288633461
+    },
+    "ens_plain_raw+oof": {
+      "argmax": 0.5432950191570881,
+      "hung": 0.748978288633461
+    },
+    "ens_center_centered+oof": {
+      "argmax": 0.6268199233716475,
+      "hung": 0.7432950191570882
+    },
+    "ens_all5": {
+      "argmax": 0.6306513409961686,
+      "hung": 0.7489144316730524
+    }
+  },
+  "best_tag": "ens_plain_centered+oof",
+  "best": 0.748978288633461,
+  "bootstrap_ci": [
+    0.7166503355650933,
+    0.7822964301152916
+  ],
+  "ge_target": false,
+  "note": "plain-on-centered is label-free structural (prompt mean subtraction); equal-weight ensembles, no tuning"
+}

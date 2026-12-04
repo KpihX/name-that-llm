@@ -1,0 +1,70 @@
+{
+  "script": "60_sibling_stylometry.py",
+  "oof_bench": {
+    "claude": {
+      "chance": 0.2,
+      "oof_ba": 0.43499999999999994,
+      "gain": 0.23499999999999993,
+      "best_C": 0.01
+    },
+    "gemini": {
+      "chance": 0.25,
+      "oof_ba": 0.45,
+      "gain": 0.2,
+      "best_C": 0.01
+    },
+    "gpt": {
+      "chance": 0.2,
+      "oof_ba": 0.4,
+      "gain": 0.2,
+      "best_C": 0.001
+    },
+    "glm": {
+      "chance": 0.5,
+      "oof_ba": 0.5791666666666666,
+      "gain": 0.07916666666666661,
+      "best_C": 0.1
+    }
+  },
+  "results": {
+    "exp56_best_s0.25": {
+      "base_ba": 0.4950830140485313,
+      "ba": 0.3056832694763729,
+      "delta": -0.18939974457215836,
+      "ge_target": false
+    },
+    "exp56_best_s0.5": {
+      "base_ba": 0.4950830140485313,
+      "ba": 0.326117496807152,
+      "delta": -0.16896551724137926,
+      "ge_target": false
+    },
+    "exp56_best_s1.0": {
+      "base_ba": 0.4950830140485313,
+      "ba": 0.34291187739463597,
+      "delta": -0.1521711366538953,
+      "ge_target": false
+    },
+    "best_linear_s0.25": {
+      "base_ba": 0.48020434227330777,
+      "ba": 0.3019795657726692,
+      "delta": -0.17822477650063856,
+      "ge_target": false
+    },
+    "best_linear_s0.5": {
+      "base_ba": 0.48020434227330777,
+      "ba": 0.32982120051085567,
+      "delta": -0.1503831417624521,
+      "ge_target": false
+    },
+    "best_linear_s1.0": {
+      "base_ba": 0.48020434227330777,
+      "ba": 0.35025542784163477,
+      "delta": -0.129948914431673,
+      "ge_target": false
+    }
+  },
+  "best": "best_linear_s1.0",
+  "ge_target": false,
+  "note": "feature-side sibling residual; family LogSumExp conserved; no holdout label used"
+}

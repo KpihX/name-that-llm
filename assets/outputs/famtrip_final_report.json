@@ -1,0 +1,152 @@
+{
+  "experiment": "exp490 family-level contrastive triplet fine-tune (Qwen3-0.6B, fold-held centred ridge readout)",
+  "host": "saumon",
+  "remote_scratch": "/tmp/ntl/famtrip",
+  "config": {
+    "epochs": 2,
+    "batch": 4,
+    "lr": 2e-05,
+    "margin": 0.5,
+    "max_len": 288,
+    "lam": 1.0,
+    "seed": 490,
+    "bf16": true,
+    "vram_cap_fraction": 0.8
+  },
+  "oof": {
+    "path": "assets/outputs/490_oof.npy",
+    "shape": [
+      2699,
+      18
+    ],
+    "finite": true,
+    "assembled_from_5_fold_fragments": true,
+    "bitwise_equal_to_remote_full": true,
+    "full_argmax_ba": 0.2901074472026677
+  },
+  "gate": {
+    "signal": "famtrip",
+    "outer0": 0.29684601113172543,
+    "corr": 0.3843372567044615,
+    "gate": 0.7471961910921776,
+    "baseline": 0.7436545527933395,
+    "gain": 0.0035416382988381345,
+    "F1": true,
+    "F2": true,
+    "F3": false,
+    "all_guards_pass": false
+  },
+  "stability": {
+    "winners": []
+  },
+  "combo": {
+    "ref": 0.7436545527933395,
+    "elapsed_s": 44.2,
+    "best_passing": {
+      "combo": [
+        "FAM",
+        "GLM"
+      ],
+      "gate": 0.768474710891301,
+      "gain": 0.024820158097961564,
+      "outer0": 0.23191094619666047,
+      "corr": 0.2206859885522846,
+      "F1": true,
+      "F2": true,
+      "F3": true
+    },
+    "all": [
+      {
+        "combo": [
+          "FAM",
+          "GLM"
+        ],
+        "gate": 0.768474710891301,
+        "gain": 0.024820158097961564,
+        "outer0": 0.23191094619666047,
+        "corr": 0.2206859885522846,
+        "F1": true,
+        "F2": true,
+        "F3": true
+      },
+      {
+        "combo": [
+          "FAM",
+          "FTR",
+          "GLM"
+        ],
+        "gate": 0.7611418237433861,
+        "gain": 0.01748727095004665,
+        "outer0": 0.35435992578849723,
+        "corr": 0.37466319375588253,
+        "F1": true,
+        "F2": true,
+        "F3": true
+      },
+      {
+        "combo": [
+          "GLM"
+        ],
+        "gate": 0.7550773067907718,
+        "gain": 0.011422753997432311,
+        "outer0": 0.2597402597402597,
+        "corr": 0.24875585679797227,
+        "F1": true,
+        "F2": true,
+        "F3": true
+      },
+      {
+        "combo": [
+          "FTR",
+          "GLM"
+        ],
+        "gate": 0.7545792710602759,
+        "gain": 0.010924718266936417,
+        "outer0": 0.37291280148423006,
+        "corr": 0.4232547256073043,
+        "F1": true,
+        "F2": true,
+        "F3": true
+      },
+      {
+        "combo": [
+          "FAM"
+        ],
+        "gate": 0.7541106081900353,
+        "gain": 0.010456055396695807,
+        "outer0": 0.12430426716141002,
+        "corr": 0.0986961840100773,
+        "F1": true,
+        "F2": true,
+        "F3": true
+      },
+      {
+        "combo": [
+          "FAM",
+          "FTR"
+        ],
+        "gate": 0.7535691636029412,
+        "gain": 0.009914610809601765,
+        "outer0": 0.30241187384044527,
+        "corr": 0.333417460685015,
+        "F1": true,
+        "F2": true,
+        "F3": true
+      },
+      {
+        "combo": [
+          "FTR"
+        ],
+        "gate": 0.7471961910921776,
+        "gain": 0.0035416382988381345,
+        "outer0": 0.29684601113172543,
+        "corr": 0.3843372567044615,
+        "F1": true,
+        "F2": true,
+        "F3": false
+      }
+    ]
+  },
+  "promotion": "NOT PROMOTED",
+  "note": "F1/F2 pass, F3 fails (+0.003542 < +0.005); stability winners empty; FAM+FTR+GLM 0.761142 < FAM+GLM 0.768475."
+}

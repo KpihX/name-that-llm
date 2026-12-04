@@ -1,0 +1,43 @@
+{
+  "experiment": "453_followup_balanced_kbracket",
+  "status": "COMPLETE",
+  "kind": "unseen-prompt deployment proxy, append-only interpretation note",
+  "compute": "harpie (xssh), CPU-only, scratch /tmp/ntl/453 cleaned after MD5-verified copyback",
+  "protocol_fidelity": {
+    "weird_note": "Cross-run reproduction of exp446 was NOT bit-exact: max abs diff 0.0053949 on pooled BA and 0.0036667 on group accuracy (remote numpy 2.5.5 / pandas 3.1.2 vs local 2.5.4 / 3.1.1, plus BLAS/threading). All TEST 1 deltas are WITHIN this single run (balanced vs unbalanced c fitted on the same host, same versions, same eval), so they are unaffected. Cross-run deltas quoted against the exp446 JSON should carry a +/-0.005 tolerance."
+  },
+  "test1_class_balanced": {
+    "cap": 2487,
+    "cap_definition": "minimum per-class count of the unbalanced (c) fit frame = qwen3.8-max; all 18 classes capped to 2487",
+    "rows": "196954 -> 44766 (77.2% removed); official FIT rows fully preserved (~120/class < cap)",
+    "balanced_k2_group_acc": 0.38766666666666666,
+    "balanced_k2_pooled_ba": 0.38921596150211424,
+    "balanced_rare_mean_recall": 0.2575029123153864,
+    "delta_vs_unbalanced_c_group_acc": -0.1530833333333333,
+    "delta_vs_unbalanced_c_pooled_ba": -0.08162802092731014,
+    "delta_vs_unbalanced_c_rare_recall": 0.07634557044005863,
+    "rare_class_detail": {
+      "kimi-k3": "0.0682 unbalanced -> 0.1591 balanced (+0.0909)",
+      "qwen3.8-max": "0.1905 -> 0.4286 (+0.2381)",
+      "glm-5.3-flash": "0.2205 -> 0.1850 (-0.0236)",
+      "glm-5.3": "0.2573 -> 0.2573 (0.0000)"
+    },
+    "row_matched_control_not_predeclared": {
+      "group_acc": 0.4266666666666667,
+      "pooled_ba": 0.3550648260744866,
+      "rare_mean_recall": 0.06934162386400264,
+      "reading": "At identical 44,766 rows, balancing costs only -0.039 group acc vs the random subsample but gains +0.188 rare recall. Therefore most of the -0.153 group-acc drop vs unbalanced (c) is the 4.4x row-count reduction, NOT class balancing per se."
+    }
+  },
+  "test2_k_bracket": {
+    "eligible_k3_prompts": 1782,
+    "group_acc_k1_k2_k3_by_arm": {
+      "official_only": [0.21066666666666667, 0.21041666666666667, 0.204950741987779],
+      "official_plus_old100k": [0.38933333333333336, 0.401, 0.4079685746352413],
+      "official_plus_old100k_plus_novel": [0.5343333333333332, 0.54075, 0.5619778027185435],
+      "official_plus_novel": [0.5318333333333333, 0.5350833333333334, 0.5520014964459409]
+    },
+    "reading": "Group accuracy rises modestly with k (+0.019 to +0.028 from k=1 to k=3), while pooled balanced accuracy FALLS (-0.007 to -0.026). Hungarian gain is 0 at k=1, ~+0.010 at k=2, ~+0.021 at k=3 -- consistent with the documented k=18 factorial artifact shrinking at test-realistic k. Best k=3 group acc = 0.562, far below 0.765."
+  },
+  "verdict": "Class balancing recovers rare-class recall but does not beat the unbalanced (c) arm on overall k=2 group accuracy; the large apparent loss is mostly a row-count effect. k=1/2/3 confirms no gate-like behavior at test-realistic k. Deployment proxy only: no canonical gate, no LB claim, no promotion, no Kaggle write."
+}

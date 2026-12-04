@@ -1,0 +1,29 @@
+{
+  "status": "retired_by_watchdog",
+  "experiment": "nonlinear HGB stack on base12 + pb115 + e2 + lo + lg + p2x_g1 (+ q8n variant)",
+  "script": "tmp/253_pb115_hgb_stack.py",
+  "log": "tmp/253_pb115_hgb_stack.log",
+  "baseline_ref": 0.7436545527933395,
+  "baseline_reproduced_from_log": 0.743654552793,
+  "linear_reference_939": {
+    "signals": ["pb115", "lo", "lg", "e2", "p2x_g1", "q8n_plain"],
+    "gate_from_log": 0.768610197667,
+    "value_reproduced_exactly_in_prior_standalone_check": 0.7686101976670298
+  },
+  "configs_computed": {
+    "l15_ml60": {
+      "gate_canonical_seeds_0_15": 0.063783,
+      "gate_fresh_seeds_8000_19984": 0.061132,
+      "gain_vs_linear": -0.704827,
+      "valid": false,
+      "reason": "k2_oof indexed the full-length OOF log-prob matrix with fold-local positions instead of subsetting L[te] first; printed numbers are VOID, not evidence for or against the hypothesis."
+    }
+  },
+  "configs_not_computed": ["l31_ml60", "l31_ml20", "l31_ml60_q8n"],
+  "best_in_fold": "NOT_COMPUTED",
+  "prompt_disjoint_outer1_4": "NOT_COMPUTED",
+  "full_atomic_meta": "NOT_COMPUTED (process terminated by SIGTERM before cg.atomic write)",
+  "fix_applied_but_not_rerun": "k2_oof now uses lte = L[te] before fold-local loc indexing; watchdog forbade any re-run or local HGB compute",
+  "compute_state": "local run terminated twice; final watchdog order: HGB check NON-ESSENTIAL, no local HGB, no multi-threaded local job",
+  "submission": "NONE"
+}

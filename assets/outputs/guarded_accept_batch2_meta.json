@@ -1,0 +1,56 @@
+{
+  "baseline_12": 0.7436545527933395,
+  "reference_exp152": 0.7436545527933395,
+  "results": {
+    "olmo13b_p5_centered": {
+      "outer0": 0.6549165120593692,
+      "corr": 0.8679317616201524,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "gate": 0.7454879331362174,
+      "gain": 0.0018333803428779438,
+      "guard_pass": false
+    },
+    "gemma9b_v1_centered": {
+      "outer0": 0.660482374768089,
+      "corr": 0.8650807519274236,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "gate": 0.7447186016767817,
+      "gain": 0.001064048883442248,
+      "guard_pass": false
+    },
+    "glm9b_p4_centered": {
+      "outer0": 0.6883116883116883,
+      "corr": 0.8679755215127707,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "gate": 0.7448971487900715,
+      "gain": 0.0012425959967320432,
+      "guard_pass": false
+    },
+    "q27b_p2x_centered": {
+      "outer0": 0.6753246753246753,
+      "corr": 0.861811778704219,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "gate": 0.7457763610073659,
+      "gain": 0.0021218082140264105,
+      "guard_pass": false
+    },
+    "llama8b_centered": {
+      "outer0": 0.6846011131725418,
+      "corr": 0.8667397336758408,
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "gate": 0.748021014076927,
+      "gain": 0.0043664612835875305,
+      "guard_pass": false
+    }
+  }
+}

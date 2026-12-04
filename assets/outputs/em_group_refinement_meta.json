@@ -1,0 +1,16 @@
+{
+  "script": "103_em_group_refinement.py",
+  "oracle": 0.7701913994531444,
+  "results": {
+    "iter0": 0.5867959234402187,
+    "iter1": 0.5827218493661447,
+    "iter2": 0.5797588864031817,
+    "iter3": 0.578279890628884,
+    "iter4": 0.5756848123291076,
+    "iter5": 0.5771662938105893
+  },
+  "best": 0.5867959234402187,
+  "best_key": "iter0",
+  "ge_target": false,
+  "note": "EM-style transductive group refinement enforcing one-predicted-model-per-group"
+}

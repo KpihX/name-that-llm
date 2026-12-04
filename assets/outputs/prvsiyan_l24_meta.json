@@ -1,0 +1,115 @@
+{
+  "status": "REJECTED_AT_PROVENANCE",
+  "section": "docs/STATE.md §70",
+  "timestamp_utc": "2026-12-02T19:34:47Z",
+  "dataset": "prvsiyan/ntl-own-expert-l24-filtered-20261123",
+  "license": "CC-BY-SA-4.0",
+  "hypothesis": "Five fold-held Qwen3-8B L24 adapters shipped 2026-11-23 (§38 deferred: fold adapters, no OOF matrix) might yield a leak-free (2699,18) OOF signal by GPU replay and pass F1/F2/F3.",
+  "verdict": "REJECTED before any GPU dispatch. No verifiable per-fold held-out id list, split hash or fold manifest exists. No OOF matrix was built; no F1/F2/F3 guard was applicable (N/A, not pass). No fold assignment was inferred from labels.",
+  "dsi_window": {
+    "command": "OMP_NUM_THREADS=1 .venv/bin/python scripts/check_window.py",
+    "is_open": true,
+    "current_time": "2026-12-02 20:32:27",
+    "timezone": "Europe/Paris",
+    "next_boundary": "2026-12-03 07:45:00",
+    "seconds_remaining": 40352
+  },
+  "file_inventory": {
+    "command": "kaggle datasets files prvsiyan/ntl-own-expert-l24-filtered-20261123 --page-size 100",
+    "n_files": 13,
+    "pagination": "No Next Page Token at --page-size 100; a --page-size 5 token was followed with --page-token at --page-size 100 and returned only files 5..13 (no new file). Inventory is complete.",
+    "files": [
+      "README.md (1,989 B)",
+      "SHA256.json (878 B)",
+      "oof_report.json (939 B)",
+      "fold0.json (1,421 B) .. fold4.json (1,421/1,419 B)",
+      "fold0.safetensors .. fold4.safetensors (121,412,400 B each)"
+    ]
+  },
+  "downloaded_small_files": [
+    "README.md",
+    "SHA256.json",
+    "oof_report.json",
+    "fold0.json",
+    "fold1.json",
+    "fold2.json",
+    "fold3.json",
+    "fold4.json",
+    "dataset-metadata.json (kaggle datasets metadata, moved into assets/inputs/prvsiyan_l24/)"
+  ],
+  "download_dir": "assets/inputs/prvsiyan_l24/",
+  "sha256_check": {
+    "source": "SHA256.json pinned hashes",
+    "fold0.json": "MATCH e6c9e80826c88f6b",
+    "fold1.json": "MATCH a33f9a3b24d0185c",
+    "fold2.json": "MATCH 2b9da423d648f387",
+    "fold3.json": "MATCH 3b746376a82a2223",
+    "fold4.json": "MATCH 22098166d88fac62"
+  },
+  "provenance_evidence": {
+    "fold_json_keys": [
+      "base_dir",
+      "best_step",
+      "best_val_nll",
+      "bos_id_used",
+      "cfg",
+      "ctr",
+      "fold",
+      "hp",
+      "init_adapter",
+      "kind",
+      "labels",
+      "n_layers",
+      "pool_file",
+      "pool_layers",
+      "seed",
+      "steps",
+      "torch"
+    ],
+    "fold_json_content": "All five are hyperparameter/checkpoint configs only: kind='cv', fold=0..4, seed=0, cfg='q8b_L24_ctr', 18 labels already in canonical CLASSES order, pool_layers=[2,4,6,8,12,16,20,24], n_layers=24, best_step/best_val_nll, init_adapter, pool_file=null. NO held-out id vector, NO validation prompt list, NO split hash, NO original_splits_sha256, NO row count per fold.",
+    "readme_claim": "README.md / dataset subtitle: 'stage 2 used the competition training data with prompt-grouped splits' / 'Five prompt-grouped folds from filtered pool and competition data'. The split itself is never defined or pinned.",
+    "oof_report": "oof_report.json reports fold BA 0.588477/0.556110/0.576132/0.606996/0.545267, oof_ba=0.574593 over 2,429 'nonsealed' competition rows, sealed_ba=0.562963 over 270 sealed rows, rows=2699, labels in canonical order; its `inputs` point to results/baseline_predictions_20261122/fold{0..4}.npz, which are NOT in the dataset. No per-row fold assignment is shipped.",
+    "sha256_json": "Pins only foldN.json and foldN.safetensors. No split hash is pinned anywhere.",
+    "missing": [
+      "per-fold held-out train id list",
+      "split hash / original_splits_sha256",
+      "split.json / folds.npy / prompts-per-fold file",
+      "oof probability matrix or readout",
+      "adapter_config.json"
+    ],
+    "failure_mode": "Mapping any of the 2699 train rows to the adapter that did not fit it would require assuming the publisher's seed=0 prompt-grouped split is byte-identical to assets/inputs/utkarsh/ntl_lora_v3/folds.npy. That assumption is unverifiable and is exactly the provenance failure that invalidated shadowes (outer0 0.9314, §38), folded ll8v5 (outer0 0.820, §3) and exp83 (0.9366); §49 rejected tarunnn123/ntl-gemma4-12b-reader-run5a on the identical grounds. Stage-1 pool training (54,000 open-pool passages) adds a further unverifiable overlap risk: the README states source/overlap flags 'do not prove all semantic overlap or provenance has been detected'."
+  },
+  "guard": {
+    "applicable": false,
+    "F1_outer0": null,
+    "F2_corr": null,
+    "F3_gain": null,
+    "note": "N/A — candidate count = 0. No (2699,18) matrix was written; no guarded_accept() call was made."
+  },
+  "canonical_gate_baseline": {
+    "command": "OMP_NUM_THREADS=1 .venv/bin/python scripts/canonical_gate.py --out assets/outputs/canonical_gate_prvsiyan_l24_probe_baseline.json",
+    "artifact": "assets/outputs/canonical_gate_prvsiyan_l24_probe_baseline.json",
+    "baseline_nm": 0.7436545527933395,
+    "reference": 0.7436545527933395,
+    "distinct": 0.7426185151143792,
+    "per_fold": {
+      "0": 0.7366198475918145,
+      "1": 0.7764757673902895,
+      "2": 0.7232135258617336,
+      "3": 0.7771233319716775,
+      "4": 0.7048402911511826
+    }
+  },
+  "signal_artifact": null,
+  "compute": {
+    "xssh_scan": "NOT RUN (provenance gate fails first; §49 precedent)",
+    "gpu_dispatch": false,
+    "weights_downloaded": false,
+    "remote_scratch_created": false,
+    "local_workload": "Kaggle CLI file listing/metadata + eight small (<2 KB) text files + canonical gate (10.6 s, OMP_NUM_THREADS=1). No LLM inference/training, no multi-gigabyte download, no matrix build."
+  },
+  "revisit_condition": "The publisher ships a per-fold held-out train-id list (or a fold manifest pinning original_splits_sha256) AND confirms stage-1/head fitting never saw a held-out row's label. Only then dispatch replay on a free xssh 24 GB host (scratch strictly /tmp/ntl/, <=80% RAM/VRAM, DSI window checked), assemble a CLASSES-ordered (2699,18) matrix and run scripts/canonical_gate.py --signal.",
+  "submission": "NONE",
+  "push": "NONE",
+  "question_tool_used": false
+}

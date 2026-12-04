@@ -1,0 +1,215 @@
+{
+  "signal": "glm_marginal_delta",
+  "source_notebook": "tmp/pubnb_goodpjw_ablate/name-that-llm-paired-lb-ablations-lb-0-730.ipynb",
+  "source_cells": [
+    33,
+    35
+  ],
+  "functions": [
+    "entropy",
+    "match_temperature",
+    "marginal_logodds",
+    "compute_hybrid_delta"
+  ],
+  "constants": {
+    "W": 1.5,
+    "entropy_ref": 0.5692304418233374,
+    "marg_w": 1.2,
+    "marg_href": 0.9,
+    "alphas": [
+      0.0,
+      0.3,
+      0.5,
+      0.6
+    ]
+  },
+  "inputs": {
+    "ll_18": "assets/outputs/pb115_oof_logits.npy (prompt-grouped OOF, exp249)",
+    "zl": "log_softmax of frozen BASE_REFERENCE_WEIGHTS over canonical base_z (no fit)"
+  },
+  "leakage_statement": "PB115 head is the only fitted estimator and was cross-fit on prompt-disjoint utkarsh folds in exp249. marginal_logodds/compute_hybrid_delta are deterministic functions of logits only; temperatures are matched on held-out-fold unlabeled logits; no labels, no fitted parameter, no outer0 tuning.",
+  "paths": {
+    "0.00": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/glm_marginal_0.00_oof.npy",
+    "0.30": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/glm_marginal_0.30_oof.npy",
+    "0.50": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/glm_marginal_0.50_oof.npy",
+    "0.60": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/glm_marginal_0.60_oof.npy"
+  },
+  "diagnostics": {
+    "0.00": {
+      "alpha": 0.0,
+      "per_fold_temperatures": {
+        "0": {
+          "tp18": 4.943249096194935,
+          "w18": 0.30344414590691465,
+          "tp3": null,
+          "w3": 0.0,
+          "hybrid_alpha": 0.0
+        },
+        "1": {
+          "tp18": 4.690480144633789,
+          "w18": 0.3197966847202405,
+          "tp3": null,
+          "w3": 0.0,
+          "hybrid_alpha": 0.0
+        },
+        "2": {
+          "tp18": 4.9021395113611135,
+          "w18": 0.3059888435495616,
+          "tp3": null,
+          "w3": 0.0,
+          "hybrid_alpha": 0.0
+        },
+        "3": {
+          "tp18": 4.792679614943696,
+          "w18": 0.3129773155132177,
+          "tp3": null,
+          "w3": 0.0,
+          "hybrid_alpha": 0.0
+        },
+        "4": {
+          "tp18": 4.998557664483559,
+          "w18": 0.30008656510217074,
+          "tp3": null,
+          "w3": 0.0,
+          "hybrid_alpha": 0.0
+        }
+      },
+      "entropy_zl": 2.4304415413706777,
+      "argmax_ba_full": 0.23971841422749166,
+      "argmax_ba_outer0": 0.2634508348794063,
+      "changed_vs_pb115_argmax": 0
+    },
+    "0.30": {
+      "alpha": 0.3,
+      "per_fold_temperatures": {
+        "0": {
+          "tp18": 4.943249096194935,
+          "w18": 0.30344414590691465,
+          "tp3": 3.2220379762151303,
+          "w3": 0.3724350888655938,
+          "hybrid_alpha": 0.3
+        },
+        "1": {
+          "tp18": 4.690480144633789,
+          "w18": 0.3197966847202405,
+          "tp3": 3.0871061470672876,
+          "w3": 0.38871355335157004,
+          "hybrid_alpha": 0.3
+        },
+        "2": {
+          "tp18": 4.9021395113611135,
+          "w18": 0.3059888435495616,
+          "tp3": 3.1820792627577505,
+          "w3": 0.3771119135982865,
+          "hybrid_alpha": 0.3
+        },
+        "3": {
+          "tp18": 4.792679614943696,
+          "w18": 0.3129773155132177,
+          "tp3": 3.1305881258097825,
+          "w3": 0.38331455681018356,
+          "hybrid_alpha": 0.3
+        },
+        "4": {
+          "tp18": 4.998557664483559,
+          "w18": 0.30008656510217074,
+          "tp3": 3.2122256117099477,
+          "w3": 0.3735727638885271,
+          "hybrid_alpha": 0.3
+        }
+      },
+      "entropy_zl": 2.4304415413706777,
+      "argmax_ba_full": 0.23897739903668025,
+      "argmax_ba_outer0": 0.25788497217068646,
+      "changed_vs_pb115_argmax": 99
+    },
+    "0.50": {
+      "alpha": 0.5,
+      "per_fold_temperatures": {
+        "0": {
+          "tp18": 4.943249096194935,
+          "w18": 0.30344414590691465,
+          "tp3": 3.2220379762151303,
+          "w3": 0.3724350888655938,
+          "hybrid_alpha": 0.5
+        },
+        "1": {
+          "tp18": 4.690480144633789,
+          "w18": 0.3197966847202405,
+          "tp3": 3.0871061470672876,
+          "w3": 0.38871355335157004,
+          "hybrid_alpha": 0.5
+        },
+        "2": {
+          "tp18": 4.9021395113611135,
+          "w18": 0.3059888435495616,
+          "tp3": 3.1820792627577505,
+          "w3": 0.3771119135982865,
+          "hybrid_alpha": 0.5
+        },
+        "3": {
+          "tp18": 4.792679614943696,
+          "w18": 0.3129773155132177,
+          "tp3": 3.1305881258097825,
+          "w3": 0.38331455681018356,
+          "hybrid_alpha": 0.5
+        },
+        "4": {
+          "tp18": 4.998557664483559,
+          "w18": 0.30008656510217074,
+          "tp3": 3.2122256117099477,
+          "w3": 0.3735727638885271,
+          "hybrid_alpha": 0.5
+        }
+      },
+      "entropy_zl": 2.4304415413706777,
+      "argmax_ba_full": 0.23860689144127453,
+      "argmax_ba_outer0": 0.2597402597402597,
+      "changed_vs_pb115_argmax": 171
+    },
+    "0.60": {
+      "alpha": 0.6,
+      "per_fold_temperatures": {
+        "0": {
+          "tp18": 4.943249096194935,
+          "w18": 0.30344414590691465,
+          "tp3": 3.2220379762151303,
+          "w3": 0.3724350888655938,
+          "hybrid_alpha": 0.6
+        },
+        "1": {
+          "tp18": 4.690480144633789,
+          "w18": 0.3197966847202405,
+          "tp3": 3.0871061470672876,
+          "w3": 0.38871355335157004,
+          "hybrid_alpha": 0.6
+        },
+        "2": {
+          "tp18": 4.9021395113611135,
+          "w18": 0.3059888435495616,
+          "tp3": 3.1820792627577505,
+          "w3": 0.3771119135982865,
+          "hybrid_alpha": 0.6
+        },
+        "3": {
+          "tp18": 4.792679614943696,
+          "w18": 0.3129773155132177,
+          "tp3": 3.1305881258097825,
+          "w3": 0.38331455681018356,
+          "hybrid_alpha": 0.6
+        },
+        "4": {
+          "tp18": 4.998557664483559,
+          "w18": 0.30008656510217074,
+          "tp3": 3.2122256117099477,
+          "w3": 0.3735727638885271,
+          "hybrid_alpha": 0.6
+        }
+      },
+      "entropy_zl": 2.4304415413706777,
+      "argmax_ba_full": 0.23749536865505744,
+      "argmax_ba_outer0": 0.2560296846011132,
+      "changed_vs_pb115_argmax": 218
+    }
+  }
+}

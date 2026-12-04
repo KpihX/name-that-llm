@@ -1,0 +1,61 @@
+{
+  "signal": "novelmbert",
+  "ref": 0.7436545527933395,
+  "status": {
+    "complete": true,
+    "tag": "novelmbert",
+    "available": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "missing": [],
+    "errors": {},
+    "fold_accuracy": {
+      "0": 0.4444444444444444,
+      "1": 0.4777777777777778,
+      "2": 0.48333333333333334,
+      "3": 0.45640074211502785,
+      "4": 0.44074074074074077
+    },
+    "fold_rows": {
+      "0": 540,
+      "1": 540,
+      "2": 540,
+      "3": 539,
+      "4": 540
+    },
+    "fold_corr_to_c24": {
+      "0": 0.7504093404789253,
+      "1": 0.7458291252983263,
+      "2": 0.7515298103388391,
+      "3": 0.7334653542635321,
+      "4": 0.7522192929909723
+    }
+  },
+  "matrix_path": "assets/outputs/novelpool_modernbert_oof.npy",
+  "matrix_sha256": "514cc6e48efcfe6bef351d7af97f946d4b3c51fc006ef4cb3a63acb5bb80b991",
+  "matrix_shape": [
+    2699,
+    18
+  ],
+  "plain_argmax_ba": 0.46054094108929233,
+  "gate": {
+    "signal": "novelmbert",
+    "outer0": 0.45454545454545453,
+    "corr": 0.8301587527265188,
+    "gate": 0.7426000922359683,
+    "baseline": 0.7436545527933395,
+    "gain": -0.0010544605573711285,
+    "F1": true,
+    "F2": true,
+    "F3": false,
+    "all_guards_pass": false
+  },
+  "gate_cli_report": "/home/kpihx/Labs/Pro/Kaggle/name-that-llm/assets/outputs/canonical_gate_novelmbert.json",
+  "ge_target_0_765": false,
+  "verdict": "GUARD_REJECT",
+  "elapsed_s": 32.9
+}

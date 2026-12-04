@@ -1,0 +1,41 @@
+{
+  "script": "124_lexical_k2_eval.py",
+  "by_signal": {
+    "probs_leakfree_official_char.npy": {
+      "full_argmax": 0.4311757394978872,
+      "k2_argmax": 0.4356546936670468,
+      "k2_std": 0.023017810039083483
+    },
+    "probs_leakfree_official_word.npy": {
+      "full_argmax": 0.47710166542381316,
+      "k2_argmax": 0.47983835912452444,
+      "k2_std": 0.026022149179454154
+    },
+    "probs_leakfree_official_shape.npy": {
+      "full_argmax": 0.19562515535669897,
+      "k2_argmax": 0.19965294677336856,
+      "k2_std": 0.018076623800740193
+    },
+    "probs_leakfree_official_function.npy": {
+      "full_argmax": 0.3548521004225702,
+      "k2_argmax": 0.35194984893878395,
+      "k2_std": 0.025725491504219967
+    },
+    "probs_leakfree_official_combined.npy": {
+      "full_argmax": 0.47902560278399203,
+      "k2_argmax": 0.4878020409939299,
+      "k2_std": 0.029042488771696795
+    },
+    "probs_leakfree_official_calibrated_A.npy": {
+      "full_argmax": 0.38266964951528704,
+      "k2_argmax": 0.38244969049037947,
+      "k2_std": 0.028322297133438177
+    },
+    "probs_leakfree_official_calibrated_B.npy": {
+      "full_argmax": 0.3963534675615213,
+      "k2_argmax": 0.39191618261531186,
+      "k2_std": 0.02019875252553498
+    }
+  },
+  "note": "lexical views first evaluated in deployable k=2 regime"
+}
