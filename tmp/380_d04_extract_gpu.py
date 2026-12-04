@@ -69,8 +69,12 @@ texts = train["text"].astype(str).tolist()
 N = len(texts)
 folds = np.load(ROOT / "assets/inputs/utkarsh/ntl_lora_v3/folds.npy")
 assert folds.shape == (N,)
-POOL = [1, 3, 5, 7, 11, 15, 19, 23]
-KEEP = 24
+# Configurable for the geometry probe: two candidate layer-index conventions
+# exist for the published head (1-indexed 1,3,...,23 or 2,4,...,24). Both are
+# valid hidden_states indices for a 24-layer trunk; the probe decides.
+POOL = [int(x) for x in os.environ.get("D04_POOL", "1,3,5,7,11,15,19,23").split(",")]
+KEEP = int(os.environ.get("D04_KEEP", "24"))
+GEOM = "_".join(str(x) for x in POOL) + f"_k{KEEP}"
 PROBE = os.environ.get("D04_PROBE", "") == "1"
 BS = 2 if not PROBE else 2
 MAXLEN = 447
@@ -90,7 +94,7 @@ cfg.use_cache = False
 LOG = np.full((N, K), np.nan)
 
 for f in range(5):
-    outf = OUT / f"d04_logits_f{f}.npy"
+    outf = OUT / f"d04_logits_f{f}_{GEOM}.npy"
     if outf.exists():
         LOG[folds == f] = np.load(outf)
         print(f"fold{f} reuse {outf}", flush=True)
@@ -128,7 +132,7 @@ for f in range(5):
     rows = np.where(folds == f)[0]
     if PROBE:
         rows = rows[:8]
-    CACHE = OUT / f"cache_d04_f{f}"
+    CACHE = OUT / f"cache_d04_f{f}_{GEOM}"
     CACHE.mkdir(exist_ok=True, parents=True)
     Zs = []
     for s in range(0, len(rows), BS):
