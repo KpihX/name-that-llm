@@ -101,11 +101,11 @@ for f in range(5):
     (adp / "adapter_model.safetensors").write_bytes((ROOT / f"fold{f}_adapter_model.safetensors").read_bytes())
 
     t0 = time.time()
-    # strict=False: the trimmed index omits model.norm.weight / lm_head (never
-    # read for output_hidden_states), so missing-key warnings are expected.
+    # The trimmed base24 index omits model.norm.weight / lm_head (never read
+    # for output_hidden_states); transformers initialises them to defaults and
+    # logs missing-key warnings, which is harmless here.
     trunk = AutoModel.from_pretrained(
-        BASE, config=cfg, dtype=torch.bfloat16, device_map={"": "cuda:0"},
-        strict=False,
+        BASE, config=cfg, dtype=torch.bfloat16, device_map={"": "cuda:0"}
     ).eval()
     lm = PeftModel.from_pretrained(trunk, str(adp)).eval()
     h = torch.load(ROOT / f"fold{f}_head.pt", map_location="cpu", weights_only=True)
