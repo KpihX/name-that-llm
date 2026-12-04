@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 105. DEBERTA_FT OOF CACHE REJECTED (2026-12-04T22:2xZ)
+
+Distinct family `deberta_ft__outer{0..4}.npz` (41 KB/fold, single `proba` 539×18 — unlike the `last/early/joint` DeBERTa cache of §104), assembled to full (2699,18) OOF by id: outer0 0.2672 (F1 PASS, clean), corr 0.678, F3 −0.00042. Rejected — fine-tuned DeBERTa adds nothing. No promotion.
+
+---
+
 ## 104. DEBERTA OOF CACHE REJECTED — CLEAN BUT NEGATIVE (2026-12-04T22:1xZ)
 
 New artifact family: `lightningv08/.../ntl-oof-validation-cache/deberta__outer{0..4}.npz` (0 prior mentions), each 539 ids × 3 scenarios × 18 logits. Assembled to a full aligned (2699,18) OOF and gated all 3 scenarios × 3 variants: all identical within scenario — `last` outer0 0.3785 / F3 −0.00714, `early` 0.3822 / −0.00448, `joint` 0.3896 / −0.00610. All F1-pass (clean, no contamination) but F3 strongly negative — the DeBERTa document-encoder signal is redundant/harmful against the deployed stack. Rejected; no promotion, no notebook.

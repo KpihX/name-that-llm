@@ -1,6 +1,6 @@
 {
   "ref": "59360654",
   "status": "pending",
-  "utc": "2026-12-04T21:52:09.463683+00:00",
+  "utc": "2026-12-04T21:55:57.938323+00:00",
   "cli_row": "59360654  submission.parquet  2026-12-04 19:49:08.303000  Calibration v50 - lambda=3 class-prior bias, k2 CV 0.761885                                                     SubmissionStatus.PENDING"
 }

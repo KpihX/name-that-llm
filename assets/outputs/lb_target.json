@@ -1,6 +1,6 @@
 {
   "competition": "name-that-llm",
-  "captured_at_utc": "2026-12-04T21:52:10+00:00",
+  "captured_at_utc": "2026-12-04T21:55:58+00:00",
   "source": "kaggle-cli:name-that-llm",
   "row_count": 20,
   "top1": {
@@ -81,7 +81,7 @@
       "rank": 10,
       "team": "Xiaoh",
       "public_score": 0.799,
-      "submission_date": "2026-12-04 09:04:02.653000"
+      "submission_date": "2026-12-04 16:41:05.980000"
     },
     {
       "rank": 11,
