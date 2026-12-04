@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 101. ENS-CORRECTED-TARGET DISTILLATION REFUTED (2026-12-04, inline gate)
+
+Cross-fitted Ridge from the full 14×18=252-dim deployable stack to the *corrected* centered7 ENS target (`centered7_ensemble_cls_oof.npy`, CLASSES order — distinct from the earlier failed L24-target distillation): α∈{1,10,100} gives outer0 0.7403/0.7384/0.7477, corr 0.842/0.852/0.887, F3 +0.00137/−0.00032/+0.00189. All fail F3 (and F2 at α=100). The corrected ENS direction is already represented in the base stack; no deployable approximation. No promotion. Bug fixed in `tmp/393_q35_components.py` (`len` on int removed; exit 0 confirmed).
+
+---
+
 ## 100. Q35 COMPONENT SWEEP CLOSED — 0/111 PASS (2026-12-04T22:3xZ)
 
 All 37×3 q35 component matrices were gated after id-alignment. Best F3 +0.00324 (`q35_center_joint_2`, outer0 0.5399, corr 0.737), then +0.00283 (`q35_center_geometric_1`), +0.00270, +0.00208 (`qwen14_center_2`) — **every one fails the guards** (F3 < +0.005 and/or corr ≥ 0.88). This definitively closes the stale §83/§120 INCONCLUSIVE status: the q35 Qwen3.5 head bank is clean (no contamination, outer0 0.37–0.55) but non-additive. No LOCAL_BEST row, no promotion, no notebook. `tmp/393_q35_components.py` persists the verdict atomically to `q35_components_meta.json`.
