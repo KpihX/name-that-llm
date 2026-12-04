@@ -2757,6 +2757,12 @@ Window CLOSED: check_window.py is_open=false, current_time 2026-12-03 07:46:53 C
 
 ---
 
+## 47. COLUMN-ORDER BUG SCOPE CONFIRMED (2026-12-04T18:42Z)
+
+Verified the deployable bases are NOT affected by the HALLEY/CLASSES permutation: `oof_stack_logits.npy` argmax 0.637154 as-is vs 0.163023 permuted; `famspec_center_k100_oof.npy` 0.117778 vs 0.047136; `glm_marginal_0.50_oof.npy` 0.238588 vs 0.085978; `glm_folded_bias_oof.npy` 0.242274 vs 0.084502. All are correctly CLASSES-ordered. The defect is confined to halley-derived artifacts (§41); all dual-base and inferred-group proxy numbers that used these base/fam/glm matrices remain valid. Only the centered7/halley-signal claims were invalidated and re-gated in §40–45.
+
+---
+
 ## 46. PUBLIC KERNEL SWEEP — NO NEW DEPLOYABLE SIGNAL (2026-12-04T18:40Z)
 
 `kaggle kernels list -s 'name that llm'` / `-s 'ntl'` surfaced two public kernels scored 0.730 (`lightningv08/0-730-qwen3-8-27b-pb115-54-feature-glm-vote`, `ozertuu/0-730-residual-sibling-gating-pb115-hybrid`) and `goodpjw2008/...paired-lb-ablations-lb-0-730`, all already covered in prior sections. The only genuinely unexamined one, `zayd88903/0-721-name-that-llm` (1.02 MB, 57 cells, last run 2026-11-23), was pulled to `/tmp/opencode/zayd721/`. Its distinctive `prefix_decisions.fable_return` guard (keep Fable when likelihood raises its lead over GLM by >=0.30 logit, final >=0.25) and `pngy_residual` mass-preserving sibling residual are the SAME mechanism already tested and falsified at §817/829 ("sibling-residual/sibling-odds rule is not a portable orthogonal signal on this OOF stack: ~94% correlated with base; residual gain +0.00004"). No new signal; no action. Note: kernel is a fork of `ranjeet258/name-that-llm-sibling-odds` (already covered).
