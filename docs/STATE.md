@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 69. ANONYMOUS PUBLIC LEADERBOARD READ (2026-12-04T19:23Z)
+
+Browser-proxy read of `https://www.kaggle.com/competitions/name-that-llm/leaderboard` (anonymous, `logged_in:false`) shows top-1 NguyenThanhNhan 0.825, top-2 UC Berkeley 0.816, top-3 YK 0.813; top-4 0.810. This is a page-only reading: rule 3 requires CLI + page agreement for a status/score claim, and the CLI is down (OAuth 404), so live state remains `unverified` by the two-channel rule and no new target claim is made. The confirmed Top-3 value is unchanged at 0.813.
+
+---
+
 ## 67. KAGGLE CLI AUTH ROOT CAUSE (2026-12-04T19:20Z)
 
 Kaggle CLI 2.2.5 (latest via `uv tool upgrade kaggle`) still fails at OAuth refresh: `POST https://api.kaggle.com/v1/users.AccountService/GenerateAccessToken` returns 404. Clearing proxy/TLS env did not help. Unauthenticated curl to three endpoint shapes returned 404/404/302, so the endpoint is externally unavailable. SDK exposes only `KAGGLE_API_ENVIRONMENT`, no production endpoint override. No secret file was read; no local fix exists. Blocker parked with the 15-min auto-retry (`aut_242702fd…`).
