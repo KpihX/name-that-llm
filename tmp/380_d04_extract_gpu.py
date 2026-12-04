@@ -76,10 +76,16 @@ POOL = [int(x) for x in os.environ.get("D04_POOL", "1,3,5,7,11,15,19,23").split(
 KEEP = int(os.environ.get("D04_KEEP", "24"))
 GEOM = "_".join(str(x) for x in POOL) + f"_k{KEEP}"
 PROBE = os.environ.get("D04_PROBE", "") == "1"
+# One fold per process avoids GPU memory accumulating across folds (a single
+# process OOMs at fold 2 because PeftModel keeps refs to the trunk).
+ONLY_FOLD = int(os.environ.get("D04_FOLD", "-1"))
 BS = 2 if not PROBE else 2
 MAXLEN = 447
 
-tok = AutoTokenizer.from_pretrained(BASE)
+# local_files_only: base24 holds all tokenizer/config files on NVMe; without
+# this, a missing optional file triggers an HF xet download into the NFS home
+# and fails with "Disk quota exceeded".
+tok = AutoTokenizer.from_pretrained(BASE, local_files_only=True)
 tok.padding_side = "right"
 if tok.pad_token is None:
     tok.pad_token = tok.eos_token
@@ -88,12 +94,14 @@ ids = [
 ]
 print(f"tokenized {N} probe={PROBE}", flush=True)
 
-cfg = AutoConfig.from_pretrained(BASE)
+cfg = AutoConfig.from_pretrained(BASE, local_files_only=True)
 cfg.num_hidden_layers = KEEP
 cfg.use_cache = False
 LOG = np.full((N, K), np.nan)
 
 for f in range(5):
+    if ONLY_FOLD >= 0 and f != ONLY_FOLD:
+        continue
     outf = OUT / f"d04_logits_f{f}_{GEOM}.npy"
     if outf.exists():
         LOG[folds == f] = np.load(outf)
@@ -108,9 +116,12 @@ for f in range(5):
     # The trimmed base24 index omits model.norm.weight / lm_head (never read
     # for output_hidden_states); transformers initialises them to defaults and
     # logs missing-key warnings, which is harmless here.
+    # Load on CPU then move to GPU: device_map triggers a 16 GiB caching
+    # allocator warmup that OOMs alongside the 16.6 GiB model on a 24 GiB card.
     trunk = AutoModel.from_pretrained(
-        BASE, config=cfg, dtype=torch.bfloat16, device_map={"": "cuda:0"}
+        BASE, config=cfg, dtype=torch.bfloat16, local_files_only=True,
     ).eval()
+    trunk = trunk.to("cuda:0")
     lm = PeftModel.from_pretrained(trunk, str(adp)).eval()
     h = torch.load(ROOT / f"fold{f}_head.pt", map_location="cpu", weights_only=True)
     W = h["classifier.weight"].float().cuda()
@@ -182,11 +193,12 @@ for f in range(5):
         f"range=[{Lfull.min():.2f},{Lfull.max():.2f}]",
         flush=True,
     )
-    del lm, trunk, W, B, norms
-    gc.collect()
+    del Lfull, lm, trunk, W, B, norms
+    lm = trunk = W = B = norms = None
+    gc.collect(); gc.collect()
     torch.cuda.empty_cache()
 
-if not PROBE and np.isfinite(LOG).all():
+if ONLY_FOLD < 0 and not PROBE and np.isfinite(LOG).all():
     tmp = str(OUT / "cedricyux_v33_oof.npy") + ".tmp"
     with open(tmp, "wb") as fh:
         np.save(fh, LOG)
