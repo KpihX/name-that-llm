@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 124. V51 BLEND BEHAVIOUR SMOKE-TESTED (2026-12-04T22:47Z)
+
+Extracted `blend()` from v51 notebook and ran it on synthetic logits with `comp_w=0.0`, `COMP_P=None`: the comp branch is skipped and the posterior is **bit-identical** to the plain sk_div softmax blend (row sums 1) — exactly the public 0.728 kernel behaviour. This validates that the one-line change removes the weaker family-gate component without altering the rest of the decision path. No state change; kernel v30 `RUNNING`, v50 score `PENDING`.
+
+---
+
 ## 123. V51 SUBMIT PATH MOCK-TESTED — CORRECT VERSION 30 (2026-12-04T22:46Z)
 
 Smoke-tested `tmp/396_v51_auto_submit.py`'s submit branch with mocked kaggle responses (window open, COMPLETE kernel, preflight ALLOWED): it issues `kaggle competitions submit ... -v 30 -f submission.parquet -m 'Calibration v51 - drop weaker comp blend, k2 CV 0.761885'` and records the ref atomically. This confirms the automation will submit the **corrected v30**, not the buggy v29. No real submission made; mock marker deleted. v50 score still `PENDING`, kernel v30 `RUNNING`, quota resets midnight UTC.
