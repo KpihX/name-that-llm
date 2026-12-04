@@ -2757,6 +2757,12 @@ Window CLOSED: check_window.py is_open=false, current_time 2026-12-03 07:46:53 C
 
 ---
 
+## 48. CLOSE GUARANTEE REBUILT FOR REOPENED WINDOW (2026-12-04T17:45Z)
+
+`automation.list` returned empty after the window reopened (all prior close triggers spent/removed), so three fresh one-offs were armed for the new boundary 2026-12-07 06:45 UTC: `aut_242285854001GnbN9soJTJsy3i` (06:44Z prompt), `aut_24228585e001Kk8Hibo5y00iD1` (06:46Z prompt), `aut_24228586a001WMo01kYvdTnOtE` (06:47Z shell executing `tmp/521_close_protocol.sh` to `/tmp/opencode/ntl_close_20261207.log`). They re-check `check_window.py`, run the protocol only at `is_open=false`, and stop at scheduler on_close.
+
+---
+
 ## 47. COLUMN-ORDER BUG SCOPE CONFIRMED (2026-12-04T18:42Z)
 
 Verified the deployable bases are NOT affected by the HALLEY/CLASSES permutation: `oof_stack_logits.npy` argmax 0.637154 as-is vs 0.163023 permuted; `famspec_center_k100_oof.npy` 0.117778 vs 0.047136; `glm_marginal_0.50_oof.npy` 0.238588 vs 0.085978; `glm_folded_bias_oof.npy` 0.242274 vs 0.084502. All are correctly CLASSES-ordered. The defect is confined to halley-derived artifacts (§41); all dual-base and inferred-group proxy numbers that used these base/fam/glm matrices remain valid. Only the centered7/halley-signal claims were invalidated and re-gated in §40–45.
