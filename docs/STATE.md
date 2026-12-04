@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 92. D04 BASE READY — SHARD 2 ASSEMBLED, PROBE RUNNING (2026-12-04T20:58Z)
+
+The 8-way parallel shard-2 download completed after repeated fresh-connection resumes (§91). The assembler was killed with its last curl but had already written a size-correct 3,963,750,816-byte `.tmp`; safetensors verification passed (66 tensors, first `model.layers.3.input_layernorm.weight`), then an atomic `mv` produced the final shard and the `ALL SHARDS READY` signal was written manually. The detached pipeline detected it: `base24` built (5 shards, 265 keys), all 5 shards load OK, and the geometry probe started. `UNEXPECTED` layers 24-27 / `MISSING norm.weight` warnings are expected from the 24-layer trimmed index and harmless for `output_hidden_states`. No OOF or gate result yet.
+
+---
+
 ## 91. D04 SHARD-2 RESUME VIA FRESH CONNECTIONS (2026-12-04T20:54Z)
 
 The 8-way parallel shard-2 download stalls on individual long-lived curl connections (mirror serves fresh 1–2 MB ranges fine but a single sustained range decays to ~50 KB/s). Killing only the stalled curl PIDs (verified by /proc/*/cmdline range) lets `fetch_part` retry each range by append from its current byte offset on a fresh connection: pr_2 208→419 MB, pr_5 16→60 MB, pr_7 33→48 MB in one cycle, total 3.10/3.96 GB. Completed ranges are untouched. No new signal or result yet.
