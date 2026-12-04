@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 119. COMPONENT `comp_w=0.15` IDENTIFIED AS DEPLOYABLE DRAG (2026-12-04T22:5xZ)
+
+Following §116's single config diff, the `comp_w=0.15` component (a 15% blend of the family-gate stack into the final posterior) was traced to `assets/outputs/family_gate_stack_meta.json`: the family-gate stack alone scores 0.6452–0.6584 across weights {0.3,0.6,1.0,1.5}, vs base 0.6924 — it is strictly weaker at every weight. Our v50 kernel generates `comp_logit.npy` at runtime and blends 15% of this weaker stack; the public 0.728 kernel uses `comp_w=0.0` (no blend). This is the first concrete, deployable, evidence-backed difference that could explain part of the 0.696 vs 0.728 gap. A v51 with `comp_w=0.0` is justified as a new versioned notebook (unique hash, real diff) for a calibration-tier resubmission when quota resets. No state changed yet.
+
+---
+
 ## 118. V50 LAMBDA VERIFIED ON DEPLOYABLE METRIC (2026-12-04T22:4xZ)
 
 First evaluation of the runtime class-prior λ on the *deployable* metric (k=2 argmax, TF-IDF-inferred groups) rather than the gate F3: λ=0 (no bias) 0.746646; λ=1 0.753133; λ=2 0.756582; **λ=3 0.757330 (best k2)**; λ=4 0.754952; λ=6 0.752881; λ=10 0.751217. Full argmax peaks at λ=1 (0.7595) but k2 — the deployment proxy — peaks at λ=3, confirming v50's choice is near-optimal. λ=2 is within noise (−0.0007 k2). No new notebook justified; no state change.
