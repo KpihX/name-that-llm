@@ -1,6 +1,6 @@
 {
   "competition": "name-that-llm",
-  "captured_at_utc": "2026-12-04T06:29:20+00:00",
+  "captured_at_utc": "2026-12-04T06:45:43+00:00",
   "source": "kaggle-cli:name-that-llm",
   "row_count": 20,
   "top1": {
@@ -117,7 +117,7 @@
       "rank": 16,
       "team": "mirza sorguç",
       "public_score": 0.788,
-      "submission_date": "2026-12-03 00:07:01.136000"
+      "submission_date": "2026-12-04 00:05:13.170000"
     },
     {
       "rank": 17,
