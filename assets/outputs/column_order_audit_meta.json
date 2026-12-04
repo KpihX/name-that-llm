@@ -1,0 +1,143 @@
+{
+  "screened": 361,
+  "flagged": [
+    {
+      "file": "centered7_ensemble_oof.npy",
+      "as_is": 0.18148396718866516,
+      "permuted": 0.7220507084265475,
+      "delta": 0.5405667412378823
+    },
+    {
+      "file": "q27b_p2x_centered_group_oof.npy",
+      "as_is": 0.1637061894108874,
+      "permuted": 0.678319661943823,
+      "delta": 0.5146134725329355
+    },
+    {
+      "file": "lora14b_p9_centered_loo_oof.npy",
+      "as_is": 0.1703703703703704,
+      "permuted": 0.6820159085259756,
+      "delta": 0.5116455381556052
+    },
+    {
+      "file": "lora14b_p9_centered_group_oof.npy",
+      "as_is": 0.17,
+      "permuted": 0.6801640566741237,
+      "delta": 0.5101640566741237
+    },
+    {
+      "file": "lora14b_p2x_h2_centered_group_oof.npy",
+      "as_is": 0.17815063385533184,
+      "permuted": 0.6850012428535919,
+      "delta": 0.5068506089982601
+    },
+    {
+      "file": "lora14b_p2x_h2_centered_loo_oof.npy",
+      "as_is": 0.17778026348496145,
+      "permuted": 0.6838876460352971,
+      "delta": 0.5061073825503356
+    },
+    {
+      "file": "lora14b_e2_centered_loo_oof.npy",
+      "as_is": 0.17407407407407408,
+      "permuted": 0.6801814566244095,
+      "delta": 0.5061073825503355
+    },
+    {
+      "file": "lora14b_p10_centered_group_oof.npy",
+      "as_is": 0.17444693015162815,
+      "permuted": 0.6801889137459607,
+      "delta": 0.5057419835943325
+    },
+    {
+      "file": "lora14b_e2_centered_group_oof.npy",
+      "as_is": 0.17481481481481478,
+      "permuted": 0.6801814566244098,
+      "delta": 0.505366641809595
+    },
+    {
+      "file": "lora14b_p10_centered_loo_oof.npy",
+      "as_is": 0.17407655978125777,
+      "permuted": 0.6787049465572954,
+      "delta": 0.5046283867760376
+    },
+    {
+      "file": "glm9b_p4_centered_group_oof.npy",
+      "as_is": 0.17185433755903556,
+      "permuted": 0.6694282873477504,
+      "delta": 0.49757394978871483
+    },
+    {
+      "file": "olmo13b_p5_centered_group_oof.npy",
+      "as_is": 0.1703703703703704,
+      "permuted": 0.6675764354958986,
+      "delta": 0.49720606512552823
+    },
+    {
+      "file": "lora14b_p2x_g1_centered_group_oof.npy",
+      "as_is": 0.1788913745960726,
+      "permuted": 0.6746159582401193,
+      "delta": 0.4957245836440467
+    },
+    {
+      "file": "lora14b_p2x_g1_centered_loo_oof.npy",
+      "as_is": 0.1788913745960726,
+      "permuted": 0.6742431021625651,
+      "delta": 0.4953517275664925
+    },
+    {
+      "file": "lora14b_v1_centered_loo_oof.npy",
+      "as_is": 0.16852100422570224,
+      "permuted": 0.6568332090479743,
+      "delta": 0.488312204822272
+    },
+    {
+      "file": "lora14b_v1_centered_group_oof.npy",
+      "as_is": 0.1685210042257022,
+      "permuted": 0.6560924683072336,
+      "delta": 0.48757146408153135
+    },
+    {
+      "file": "gemma9b_v1_centered_group_oof.npy",
+      "as_is": 0.17555804126273925,
+      "permuted": 0.6571911508824261,
+      "delta": 0.48163310961968686
+    },
+    {
+      "file": "glm9b_p4_centered_pref_oof.npy",
+      "as_is": 0.14777777777777779,
+      "permuted": 0.5352597564006961,
+      "delta": 0.38748197862291833
+    },
+    {
+      "file": "q27b_p2x_centered_pref_oof.npy",
+      "as_is": 0.12185185185185182,
+      "permuted": 0.5090479741486453,
+      "delta": 0.3871961222967935
+    },
+    {
+      "file": "491_triple_full_oof.npy",
+      "as_is": 0.22519264230673622,
+      "permuted": 0.5856674123788218,
+      "delta": 0.3604747700720856
+    },
+    {
+      "file": "olmo13b_p5_centered_pref_oof.npy",
+      "as_is": 0.14555555555555555,
+      "permuted": 0.49344021874223226,
+      "delta": 0.3478846631866767
+    },
+    {
+      "file": "gemma9b_v1_centered_pref_oof.npy",
+      "as_is": 0.15444444444444444,
+      "permuted": 0.4938652746706438,
+      "delta": 0.33942083022619934
+    },
+    {
+      "file": "sibling_gating_residual_oof.npy",
+      "as_is": 0.004074074074074074,
+      "permuted": 0.024814814814814817,
+      "delta": 0.020740740740740744
+    }
+  ]
+}

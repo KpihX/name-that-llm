@@ -2757,6 +2757,18 @@ Window CLOSED: check_window.py is_open=false, current_time 2026-12-03 07:46:53 C
 
 ---
 
+## 42. CORRECTED MINIMAL-SET RE-GATE (2026-12-04T17:28Z)
+
+Re-gated the permutation-corrected halley signals with the canonical harness: e2_alone guards PASS F3 +0.017049 / outer0 0.690167 / corr 0.608707, gate v48 0.782699 / v49 0.782614; e2_p9 F3 +0.019597 outer0 0.729128, gate 0.781998/0.780009; all7 F3 +0.018292 outer0 0.740260, gate **0.785859**/0.783249. Every corrected subset passes F1/F2/F3 and clears the 0.776648 final-tier CV threshold, but none is deployable at Kaggle runtime (no halley adapters in kernel-metadata, no test fold manifest) and strict stability remains `WINNERS=[]`. Research-only; no submission, no promotion.
+
+---
+
+## 41. SYSTEMATIC COLUMN-ORDER AUDIT (2026-12-04T17:25Z, `tmp/571_column_order_audit.py`, `column_order_audit_meta.json`)
+
+Screened all 361 (2699,18) OOF matrices in assets/outputs by argmax BA as-is vs after HALLEY→CLASSES permutation: **23 flagged** with delta > +0.02 — essentially the entire halley centered readout family (lora14b e2/p9/p10/p2x_g1/p2x_h2/v1, glm9b_p4, olmo13b_p5, gemma9b_v1, q27b_p2x, centered_pref variants, 491_triple_full). E.g. q27b_p2x_centered_group 0.1637→0.6783 (+0.5146), lora14b_p9_centered_loo 0.1704→0.6820 (+0.5116). Every earlier gate/combo result that added these raw matrices to CLASSES-order logits is invalid and must be re-run with the permutation. This is a provenance/alignment defect in how the artifacts were saved, NOT a model gain. Corrected centered7 already re-gated in §40; remaining signals need the same treatment before any claim.
+
+---
+
 ## 40. CORRECTION — CENTERED7 WAS COLUMN-MISALIGNED (2026-12-04T17:20Z)
 
 **⚠️ FALSEHOOD CORRECTED:** `assets/outputs/centered7_ensemble_oof.npy` is in HALLEY column order, but every earlier experiment (§563–570, v48+ENS "LOCAL_BEST") added it directly to CLASSES-order base logits. Independent verification: raw ENS argmax BA **0.181484** as-is vs **0.722051** after `ens[:, [HALLEY.index(c) for c in CLASSES]]` (outer0 0.174074 → 0.705556). All prior centered7 gate numbers (0.770427 etc.) and dual-base/k/all-k/inferred-half/skewed-prior claims are **INVALID** as deployable evidence.
