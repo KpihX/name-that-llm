@@ -2757,6 +2757,12 @@ Window CLOSED: check_window.py is_open=false, current_time 2026-12-03 07:46:53 C
 
 ---
 
+## 61. V50 AUTO-RETRY CONFIRMED ACTIVE (2026-12-04T19:06Z)
+
+`automation.list` confirms four active automations: three close triggers for 2026-12-07 06:44/06:46/06:47Z and `ntl-v50-auto-submit-retry` every 15 min until 06:40Z. The retry marker is `auth_blocked` with the exact OAuth 404; dry-run correctly refused to push. No score claim, no promotion. Kaggle CLI still raises the 404 at token refresh; campus fleet still unreachable.
+
+---
+
 ## 60. RANK-FUSION/BORDA DECODER REFUTED (2026-12-04T19:10Z, inline gate)
 
 The playbook's least-tested "rank fusion / non-linear stacking" direction was tested by converting each deployable signal to z-scored per-row class ranks (Borda) and recombining with frozen base weights. All three variants failed: base outer0 0.0 / corr −0.963 / F3 +0.00085; base+FAM+GLM outer0 0.0 / corr −0.960 / F3 −0.00144; base+FAM+GLMb outer0 0.0 / corr −0.960 / F3 +0.00158. `all_guards_pass=False` throughout. No deployable gain; no promotion.
