@@ -2757,6 +2757,12 @@ Window CLOSED: check_window.py is_open=false, current_time 2026-12-03 07:46:53 C
 
 ---
 
+## 64. V50 AUTO-RESUME LOGIC VERIFIED (2026-12-04T19:10Z)
+
+Simulated Kaggle recovery (fake `run()` only; no real push/submit) drove `tmp/577_v50_auto_submit.py` through four cycles: `pushed version=28` → `submitted ref=59999999` → `already_submitted` twice; final marker status `submitted`. This proves the atomic marker prevents duplicates and the guarded chain executes when auth returns. No real ref/score claimed; the simulation marker was removed from `/tmp/opencode/`.
+
+---
+
 ## 63. CROSS-FITTED CLASS-PRIOR CORRECTION REFUTED (2026-12-04T19:12Z, inline gate)
 
 Per-class prior bias fitted on four folds and applied to the fifth, on the deployable v48 mix, with pre-declared rho grid: rho=0.1 outer0 0.7774 / corr 0.994 / F3 +0.00168; rho=0.25 0.7755 / 0.994 / +0.00198; rho=0.5 0.7755 / 0.991 / +0.00095; rho=1.0 0.7254 / 0.978 / +0.00379. All fail guards (F2 >= 0.88 and F3 <= +0.005). No deployable gain; no promotion.
