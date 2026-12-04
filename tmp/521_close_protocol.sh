@@ -55,4 +55,12 @@ make check
 uv run ruff check scripts tests
 make smoke-scripts
 opencode-task doctor
+echo "=== FINAL COMMIT (live snapshot refreshed by this protocol) ==="
+if [ -n "$(git status --porcelain)" ]; then
+  git add -A
+  git -c user.name="KpihX" -c user.email="kapoivha@gmail.com" commit -q -m "Final DSI close: refreshed authoritative live state snapshot" || true
+else
+  echo "tree already clean"
+fi
+echo "git status lines: $(git status --porcelain | wc -l)"
 echo "=== CLOSE PROTOCOL COMPLETE: $(date -u '+%Y-%m-%dT%H:%M:%SZ') ==="
