@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 88. WEIGHT-BAGGING (DIRICHLET) REFUTED (2026-12-04, inline gate)
+
+Averaging softmax posteriors over 64 Dirichlet draws around the frozen signal weights (α∈{50,20,10}, label-free) on the 14-signal stack: argmax BA 0.731, outer0 0.731–0.733, corr 0.902, F3 −0.00007→+0.00047. All fail — signal-weight uncertainty adds nothing beyond the fixed z-sum. No promotion.
+
+---
+
 ## 87. COSINE-SIMILARITY SIGNAL MERGE REFUTED (2026-12-04, inline gate)
 
 Per-row L2-normalised shifted signals averaged with frozen weights (cosine-space merge instead of z-sum): eps∈{0.1,1,10} gives outer0 0.6122→0.1818, corr 0.918→0.357, F3 +0.00139→−0.00305. All fail — cosine merging destroys the decision structure. No promotion.
