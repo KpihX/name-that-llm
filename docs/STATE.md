@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 91. D04 SHARD-2 RESUME VIA FRESH CONNECTIONS (2026-12-04T20:54Z)
+
+The 8-way parallel shard-2 download stalls on individual long-lived curl connections (mirror serves fresh 1–2 MB ranges fine but a single sustained range decays to ~50 KB/s). Killing only the stalled curl PIDs (verified by /proc/*/cmdline range) lets `fetch_part` retry each range by append from its current byte offset on a fresh connection: pr_2 208→419 MB, pr_5 16→60 MB, pr_7 33→48 MB in one cycle, total 3.10/3.96 GB. Completed ranges are untouched. No new signal or result yet.
+
+---
+
 ## 90. RANK-SOFTMAX FUSION REFUTED (2026-12-04, inline gate)
 
 Weighted rank-softmax fusion (per-signal class ranks 0..17, `W0·exp(-rank/T)` normalised per row, T∈{0.5,1,2}): outer0 0.7087→0.6809, corr 0.702→0.825, F3 +0.00001→+0.00129. All fail — rank-space fusion loses the margin information the z-sum carries. No promotion.
