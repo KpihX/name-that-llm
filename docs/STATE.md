@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 114. QDA CROSS-FITED — GUARD-PASS ARTEFACT, DEPLOYABLE RULE WORSE (2026-12-04T22:4xZ)
+
+New hypothesis: cross-fitted Quadratic Discriminant Analysis on the 14-signal stack (252 features → TruncatedSVD 64 to avoid singular per-class covariance), reg_param∈{0.1,0.5,0.9}. The gate reports **F1/F2/F3 all PASS** at reg=0.5 (outer0 0.7477, corr 0.592, F3 +0.02360) and 0.9 (+0.02186). But the deployed rule is *worse*: full argmax BA 0.7109 vs base 0.7320; k=2 with inferred groups 0.7099/0.7100 vs base 0.7324/0.7275; k=2 with oracle groups 0.7475 vs base ~0.77+. This is the §78 trap again — the gate's F3 measures an OOF score matrix, not the argmax rule the kernel ships. Rejected; no LOCAL_BEST, no promotion. Confirms no generative/prototype head beats the frozen z-sum.
+
+---
+
 ## 113. PROMOTION OPERATOR BUILT AND SMOKE-TESTED (2026-12-04T22:3xZ)
 
 Closed the gap found in §112 at the root: `scripts/promote_submission.py` promotes an already-registered submission row to BASELINE in place (preflight `--set-baseline` cannot, since it appends a new row and blocks duplicate hashes). The operator **requires** identical CLI and live-page scores (`--cli-score`/`--page-score`), requires the score to strictly beat the current BASELINE, requires the target row to be `submitted` with no existing LB, preserves the old BASELINE as `superseded`, and asserts exactly one BASELINE row before atomic save. Smoke-tested on a **copy** of the ledger: mismatched channels refused (exit 2), hypothetical 0.701 promoted (exit 0, exactly one baseline, v50 row updated). Real ledger untouched (1 baseline, v50 `submitted`). When v50 truly scores, run: `.venv/bin/python scripts/promote_submission.py --ref 59360654 --cli-score <CLI> --page-score <PAGE>` after rule-3 dual verification.
