@@ -175,12 +175,16 @@ for f in range(5):
         torch.cuda.empty_cache()
         if (s // BS) % 50 == 49:
             print(f"  fold{f} {e}/{len(rows)} GPU={torch.cuda.mem_get_info()[0]/1e9:.1f}GB", flush=True)
-    if len(Zs) < (len(rows) + BS - 1) // BS:
+    # Verify every batch cache file exists rather than counting Zs (newly
+    # computed batches are written to cache but not appended to Zs).
+    n_batches = (len(rows) + BS - 1) // BS
+    if not all((CACHE / f"z_{s}.npy").exists() for s in range(0, len(rows), BS)):
         print(f"fold{f} INCOMPLETE - resuming from cache", flush=True)
         continue
     Lfull = np.concatenate(
         [np.load(CACHE / f"z_{s}.npy") for s in range(0, len(rows), BS)], axis=0
     )
+    assert Lfull.shape == (len(rows), K), (f, Lfull.shape, len(rows))
     if not PROBE:
         LOG[rows] = Lfull
         tmp = str(outf) + ".tmp"

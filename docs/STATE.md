@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 94. D04 EXTRACTION GUARD BUG FIXED — FOLD0 DONE (2026-12-04T21:07Z)
+
+The first per-fold run stalled after fold0: the guard `len(Zs) < n_batches` was wrong because newly computed batches are written to cache but never appended to `Zs` — with only the 4 probe batches in `Zs`, it printed `INCOMPLETE` and `continue`d without writing the fold file. Fixed to check that every `z_{s}.npy` cache file exists (and added a shape assert). Runner relaunched: **fold0 DONE (540,18) acc=0.4185** (realistic full-fold accuracy, consistent with a non-contaminated signal), fold1 onwards running. No OOF or gate result yet.
+
+---
+
 ## 93. D04 PROBE PASSES GEOMETRY, OOM FIXED VIA PER-FOLD PROCESSES (2026-12-04T21:04Z)
 
 After the base24 model loaded (§92), three runtime blockers were fixed in sequence: (1) tokenizer/config downloads into the quota-limited NFS home → `local_files_only=True` + `HF_HUB_OFFLINE=1` + generated `special_tokens_map.json`; (2) corrupt CUDA `rotary` kernel digest → `DISABLE_KERNEL_MAPPING=1`; (3) CUDA OOM at fold 2 (model not released between folds) → load on CPU then `.to("cuda:0")` and, decisively, **one process per fold** via `D04_FOLD` env var + `tmp/391_d04_folds_run.sh`, which runs folds 0-4 sequentially and assembles the (2699,18) OOF from the per-fold matrices. Geometry probe: fold0 and fold1 both `acc=0.5000` on 8 rows with `POOL=[1,3,5,7,11,15,19,23]` — the layer-index convention is correct (no leakage; ~chance×9). Full extraction running. No OOF or gate result yet.
