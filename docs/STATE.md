@@ -2757,6 +2757,12 @@ Window CLOSED: check_window.py is_open=false, current_time 2026-12-03 07:46:53 C
 
 ---
 
+## 63. CROSS-FITTED CLASS-PRIOR CORRECTION REFUTED (2026-12-04T19:12Z, inline gate)
+
+Per-class prior bias fitted on four folds and applied to the fifth, on the deployable v48 mix, with pre-declared rho grid: rho=0.1 outer0 0.7774 / corr 0.994 / F3 +0.00168; rho=0.25 0.7755 / 0.994 / +0.00198; rho=0.5 0.7755 / 0.991 / +0.00095; rho=1.0 0.7254 / 0.978 / +0.00379. All fail guards (F2 >= 0.88 and F3 <= +0.005). No deployable gain; no promotion.
+
+---
+
 ## 62. LOGIT CLIPPING REFUTED (2026-12-04T19:08Z, inline gate)
 
 Fixed-weight deployable mix clipped to [-c, c] was gated: c=1 outer0 0.4045 / corr 0.961 / F3 +0.00185; c=2 outer0 0.7737 / corr 0.993 / F3 +0.00131; c=3/5 outer0 0.7699 / corr 0.994 / F3 +0.00036. All fail guards (F1 and F2 and/or F3). No deployable gain; no promotion.
