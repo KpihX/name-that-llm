@@ -1,7 +1,7 @@
 {
  "id": "ivannkamdem/name-that-llm",
  "title": "Name That LLM",
- "code_file": "Name_That_LLM_v49_biasglm.ipynb",
+ "code_file": "Name_That_LLM_v50_lam3bias.ipynb",
  "language": "python",
  "kernel_type": "notebook",
  "is_private": true,
