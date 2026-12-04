@@ -2757,6 +2757,12 @@ Window CLOSED: check_window.py is_open=false, current_time 2026-12-03 07:46:53 C
 
 ---
 
+## 68. CROSS-FITTED PER-CLASS THRESHOLD REFUTED (2026-12-04T19:24Z, inline gate)
+
+Per-class thresholds fitted on four folds and applied to the fifth on the v48 deployable mix: BA 0.729843, `all_guards_pass=False`, F3 +0.00704. The rho parameter was unused; the single result is valid as a threshold experiment and fails the combined guards. No deployable gain; no promotion.
+
+---
+
 ## 67. KAGGLE CLI AUTH ROOT CAUSE (2026-12-04T19:20Z)
 
 Kaggle CLI 2.2.5 (latest via `uv tool upgrade kaggle`) still fails at OAuth refresh: `POST https://api.kaggle.com/v1/users.AccountService/GenerateAccessToken` returns 404. Clearing proxy/TLS env did not help. Unauthenticated curl to three endpoint shapes returned 404/404/302, so the endpoint is externally unavailable. SDK exposes only `KAGGLE_API_ENVIRONMENT`, no production endpoint override. No secret file was read; no local fix exists. Blocker parked with the 15-min auto-retry (`aut_242702fd…`).
