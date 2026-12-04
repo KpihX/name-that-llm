@@ -2757,6 +2757,12 @@ Window CLOSED: check_window.py is_open=false, current_time 2026-12-03 07:46:53 C
 
 ---
 
+## 50. TEXT-ONLY DISTILLATION REFUTED (2026-12-04T17:55Z, `tmp/574_text_distill_head.py`, `text_distill_head_meta.json`)
+
+A genuinely different deployment route — TF-IDF word+char + balanced LogisticRegression on train TEXT to predict the permutation-corrected centered7 ENS label — needs no new Kaggle datasets at runtime. Prompt-disjoint 5-fold cross-fit: agreement with the ENS target only 0.2738/0.3147/0.3134 for C=0.1/1/10; all three settings have `guards=False`, F3 −0.00924/−0.00839/−0.00549, gates 0.7593–0.7618 (< v49 0.770988). Text alone cannot carry the backbone's decision; no deployable path from distillation. No promotion, no submission.
+
+---
+
 ## 49. FABLE-GUARD PROXY REFUTED (2026-12-04T17:50Z, `tmp/573_fable_guard.py`, `fable_guard_meta.json`)
 
 The unexamined public 0.721 kernel's distinctive `fable_return` rule (keep claude-fable-5 when likelihood raises its lead over GLM by >=0.30 logit and final lead >=0.25) was tested as a proxy on v49 deployable logits with corrected ENS as `post`. It changed only 4 of 2699 rows and k=2 BA stayed 0.779513 → 0.779513 (delta 0.0). No gain; the sibling-residual/fable-guard family remains closed. No promotion, no submission.
