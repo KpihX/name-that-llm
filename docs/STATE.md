@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 128. SIGNAL WEIGHT CONSTANTS MATCH PUBLIC 0.728 (2026-12-04T22:51Z)
+
+Extended the config audit to all module-level weight constants: 16 common constants (`TWIN_W`, `LORA_TWIN_W`, `W`, etc.) compared between our v51 kernel and `asteriospanoras/0-728` — **all identical**. No evidence-backed weight difference exists; v51's single `comp_w` change remains the sole deployable lever. No state change; v50 score `PENDING`, kernel v30 `RUNNING`, quota resets midnight UTC.
+
+---
+
 ## 127. PROMOTION BOUNDARY VERIFIED — SCORE == BASELINE REFUSED (2026-12-04T22:50Z)
 
 Edge case of `scripts/promote_submission.py`: a dual-verified score exactly equal to the current BASELINE LB (0.696) is **refused** (`REFUSED: score 0.696 does not beat BASELINE 0.696`, exit 2), with the ledger copy unchanged (exactly one BASELINE row). Combined with §113 (mismatch refused, >baseline promoted), the promotion operator's decision boundaries are fully smoke-tested. No state change; real marker v51 `pushed` v30, v50 score `PENDING`.
