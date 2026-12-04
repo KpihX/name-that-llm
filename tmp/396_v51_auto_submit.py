@@ -17,10 +17,14 @@ from __future__ import annotations
 import json
 import re
 import subprocess
+import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from preflight_kaggle import DEFAULT_LEDGER, load_ledger, save_ledger  # noqa: E402
+
 MARK = ROOT / "assets" / "outputs" / "v51_auto_submit_marker.json"
 KERNEL = "ivannkamdem/name-that-llm"
 CV = "0.761885"
@@ -86,6 +90,32 @@ def state() -> dict[str, object]:
     return {"status": "new"}
 
 
+def record_ref(ref: str) -> None:
+    """Record a successfully submitted ref on the existing v51 ledger row.
+
+    Uses the shared ledger helpers so the row is rendered atomically and the
+    preamble/history preserved. A local_best row without a real ref would make
+    promote_submission.py refuse later promotion.
+
+    Args:
+        ref: Real Kaggle submission ref from the CLI.
+
+    Returns:
+        None.
+
+    Examples::
+
+        >>> record_ref("59360654")  # doctest: +SKIP
+    """
+    rows, preamble = load_ledger(DEFAULT_LEDGER)
+    target = [r for r in rows if r["version"] == "v51"]
+    if len(target) != 1:
+        raise RuntimeError(f"expected exactly one v51 ledger row, got {len(target)}")
+    target[0]["status"] = "submitted"
+    target[0]["ref"] = ref
+    save_ledger(DEFAULT_LEDGER, rows, preamble)
+
+
 def main() -> None:
     """Run exactly one guarded cycle of the v51 push/submit protocol.
 
@@ -148,9 +178,11 @@ def main() -> None:
         print("submit_failed")
         return
     m = re.search(r"Submission ref:\s*(\d+)", out)
-    write("submitted", kernel_version=version, ref=(m.group(1) if m else "-"),
-          stdout=out, stderr=err)
-    print(f"submitted ref={m.group(1) if m else '-'}")
+    ref = m.group(1) if m else "-"
+    if ref != "-":
+        record_ref(ref)
+    write("submitted", kernel_version=version, ref=ref, stdout=out, stderr=err)
+    print(f"submitted ref={ref}")
 
 
 if __name__ == "__main__":

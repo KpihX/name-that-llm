@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 129. V51 LEDGER-REF GAP CLOSED; KERNEL v30 COMPLETE (2026-12-04T22:52Z)
+
+Kernel v30 reached `KernelWorkerStatus.COMPLETE`. Found a gap in the promotion path: `tmp/396_v51_auto_submit.py` wrote the ref only to its marker, leaving the v51 ledger row `local_best` with ref `-` — `promote_submission.py` would refuse to promote such a row later (requires `status == submitted`). Fixed by adding `record_ref()` (reusing shared `load_ledger`/`save_ledger`) called on successful submit; smoke-tested on a ledger copy (v51 row → `submitted` + ref, true ledger untouched). The running 15-min automation loads the script fresh each cycle, so it will use the corrected version. Quota still resets at midnight UTC (~1 h). No state change.
+
+---
+
 ## 128. SIGNAL WEIGHT CONSTANTS MATCH PUBLIC 0.728 (2026-12-04T22:51Z)
 
 Extended the config audit to all module-level weight constants: 16 common constants (`TWIN_W`, `LORA_TWIN_W`, `W`, etc.) compared between our v51 kernel and `asteriospanoras/0-728` — **all identical**. No evidence-backed weight difference exists; v51's single `comp_w` change remains the sole deployable lever. No state change; v50 score `PENDING`, kernel v30 `RUNNING`, quota resets midnight UTC.
