@@ -26,9 +26,10 @@ else
   echo "none"
 fi
 
-echo "=== REMOTE GPU (must be 0 MB / 0 compute apps) ==="
+echo "=== REMOTE GPU on NTL hosts (must be 0 MB / 0 NTL compute apps) ==="
+# Other hosts may carry unrelated jobs (e.g. bmuon.train) - they are not NTL state.
 VRAM_CLEAN=true
-for h in lotte saumon baudroie requin gymnote barbue barbeau raie quiscale carrelet sole; do
+for h in saumon lotte; do
   echo -n "$h: "
   OUT_GPU=$(xssh -m "$h" run 'nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader | head -3' 2>&1 | tail -3 | tr '\n' ' ')
   echo "$OUT_GPU"
