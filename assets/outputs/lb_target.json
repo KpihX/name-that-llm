@@ -1,6 +1,6 @@
 {
   "competition": "name-that-llm",
-  "captured_at_utc": "2026-12-04T19:49:06+00:00",
+  "captured_at_utc": "2026-12-04T20:50:51+00:00",
   "source": "kaggle-cli:name-that-llm",
   "row_count": 20,
   "top1": {
@@ -75,7 +75,7 @@
       "rank": 9,
       "team": "Takoi",
       "public_score": 0.799,
-      "submission_date": "2026-12-04 05:36:47.400000"
+      "submission_date": "2026-12-04 11:28:22.723000"
     },
     {
       "rank": 10,
@@ -117,7 +117,7 @@
       "rank": 16,
       "team": "David Austin",
       "public_score": 0.789,
-      "submission_date": "2026-12-04 08:48:04.273000"
+      "submission_date": "2026-12-04 19:32:32.096000"
     },
     {
       "rank": 17,
