@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 131. LAST CODE-AUDIT ANGLE: V1 SECONDARY ENGINE (2026-12-04T22:56Z)
+
+Compared the ~280 KB of extra code in `asteriospanoras/0-728` vs our kernel: same LP keys (`distort`, `svc4`, `tfidf`), same adapters (`ll8v5`, `q14v5`, `q8v5`), same 16 weight constants. The public kernel additionally uses `prefix-votes.npz` + `prefix_decisions.py::fable_return` + `read_confirmation` as a secondary V1 decision stage (≈40% coverage, `P_final[sel_mask] = _pp[sel_mask]`); our embedded V1 tar has only `v1_stage.py` and never calls those. However these exact mechanisms were already gated and refuted locally (§817/829: fable_return + sibling residual; §88: V1 status skipped in our runs), so no new notebook is justified. This closes the code-comparison angle. No state change.
+
+---
+
 ## 130. V51 FULL SUBMIT PATH SMOKE-TESTED END-TO-END (2026-12-04T22:54Z)
 
 Combined test of the complete critical path with mocked kaggle responses and a ledger copy: one `tmp/396` cycle from marker `pushed` v30 → successful submit produced marker `submitted` ref 59999999 v30 **and** ledger row v51 `submitted` ref 59999999, with exactly one BASELINE row unchanged. This closes the marker/ledger divergence gap end-to-end (§129 + §123). No real submission made; mocks deleted. Kernel v30 `COMPLETE`, v50 score `PENDING`, quota resets midnight UTC.
