@@ -1,35 +1,57 @@
-# Local environments and caches (regenerable, not results)
+# Local virtual environment - example value: .venv/bin/python (regenerable via uv sync)
 .venv/
+# Ruff cache directory - example value: .ruff_cache/2026-12-04T06:00
 .ruff_cache/
+# Editor state - example value: .cursor/workspace.json
 .cursor/
+# Agent workspace state - example value: .opencode/session.json
 .opencode/
+# Python bytecode caches - example value: scripts/__pycache__/canonical_gate.cpython-312.pyc
 __pycache__/
+# Bytecode files - example value: tmp/558_maximin_weights.cpython-312.pyc
 *.pyc
 
-# Downloaded public datasets and model weights (large, reproducible from Kaggle/HF)
+# Downloaded public datasets, never versioned - example value: assets/inputs/name-that-llm/train.csv
 assets/inputs/
+# Model weights, never versioned - example value: assets/models/qwen3-embedding-0.6b/model.safetensors
 assets/models/
 
-# Large derived matrices and intermediate embeddings (results kept as small meta/OOF artifacts)
+# Large derived matrices - example value: assets/outputs/embeds_matched.npz
 assets/outputs/*.npz
+# Embedding matrices - example value: assets/outputs/qwen4b_embeds.npy
 assets/outputs/*embeds*.npy
+# Probability arrays - example value: assets/outputs/probs_best_calibrated_matched.npy
 assets/outputs/*probs*.npy
+# Large prompt-key table - example value: assets/outputs/446_novel_promptkeys.parquet (49 MB)
 assets/outputs/446_novel_promptkeys.parquet
+# Intermediate cache dirs - example value: assets/outputs/cache_46/Xtr.npz (1.3 GB)
 assets/outputs/cache_*/
+# Held-out embedding matrices - example value: assets/outputs/E_holdout.npy (5.5 MB)
 assets/outputs/E_*.npy
+# Feature matrices - example value: assets/outputs/449_official_features.npy (11 MB)
 assets/outputs/*_features.npy
+# Llama fold feature arrays - example value: assets/outputs/llama_oof_features_f0.npy (70 MB)
 assets/outputs/llama_oof_features_f*.npy
+# Prompt map parquet - example value: assets/outputs/novelpool_qwen3emb_prompt_map.parquet (42 MB)
 assets/outputs/*prompt_map.parquet
-tmp/dl_*/
-tmp/*audit_meta/
 
-# Experiment scratch: keep scripts and small meta JSONs, not raw data/logs
+# Raw experiment arrays under tmp - example value: tmp/550_oof.npy
 tmp/*.npy
+# Raw experiment matrices under tmp - example value: tmp/cache/X.npz
 tmp/*.npz
+# Raw experiment tables under tmp - example value: tmp/446_novel_pool.parquet
 tmp/*.parquet
+# Run logs under tmp - example value: tmp/550_listwise_rank.log
 tmp/*.log
+# Raw CSV under tmp - example value: tmp/14_eval.csv
 tmp/*.csv
+# Experiment meta JSONs under tmp - example value: tmp/558_fit_meta.json
 tmp/*.json
-
+# Downloaded dataset trees under tmp - example value: tmp/dl_olmo2_native24/notebook-inputs/
+tmp/dl_*/
+# Adapter audit trees under tmp - example value: tmp/q14b_audit_meta/q14v5_f0/adapter_model.safetensors
+tmp/*audit_meta/
+# CatBoost training artifacts - example value: catboost_info/catboost_training.json
 catboost_info/
+# Legacy scratch dir - example value: v1/probe.ipynb
 v1/
