@@ -54,7 +54,7 @@ def main() -> None:
     t = p.with_suffix(".json.tmp")
     t.write_text(json.dumps(meta, indent=2) + "\n")
     t.replace(p)
-    print(f"n={len(meta['n'])} any_pass={meta['any_pass']}")
+    print(f"n={meta['n']} any_pass={meta['any_pass']}")
     for r in meta["best"][:8]:
         print(f"{r['name'][:34]:34s} F3={r['gain']:+.5f} "
               f"outer0={r['outer0']:.4f} corr={r['corr']:.3f} pass={r['pass']}")

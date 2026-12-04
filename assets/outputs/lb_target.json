@@ -1,6 +1,6 @@
 {
   "competition": "name-that-llm",
-  "captured_at_utc": "2026-12-04T20:50:51+00:00",
+  "captured_at_utc": "2026-12-04T21:38:55+00:00",
   "source": "kaggle-cli:name-that-llm",
   "row_count": 20,
   "top1": {
@@ -19,7 +19,7 @@
     "rank": 3,
     "team": "YK",
     "public_score": 0.813,
-    "submission_date": "2026-12-04 07:05:51.413000"
+    "submission_date": "2026-12-04 14:37:41.783000"
   },
   "target_top3": 0.813,
   "snapshot": [
@@ -39,7 +39,7 @@
       "rank": 3,
       "team": "YK",
       "public_score": 0.813,
-      "submission_date": "2026-12-04 07:05:51.413000"
+      "submission_date": "2026-12-04 14:37:41.783000"
     },
     {
       "rank": 4,
