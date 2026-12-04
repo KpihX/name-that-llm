@@ -2763,6 +2763,12 @@ Per-class thresholds fitted on four folds and applied to the fifth on the v48 de
 
 ---
 
+## 86. D04 GATE CHAIN SMOKE-TESTED (2026-12-04T20:4xZ)
+
+With the D04 OOF not yet landed, the three tools behind `tmp/385_d04_gate.sh` were smoke-tested on an existing OOF redirected to `/tmp/opencode` (ledger/artifacts untouched): `canonical_gate.py --signal` (exit 0, guards reported), `tmp/379_signal_stability.py` (exit 0, `WINNERS=[]`), `tmp/381_d04_combo.py` (exit 0, control FAM+GLM 0.768474711 reproduced exactly). No execution errors await the real D04 OOF; all smoke artifacts were deleted. Parallel shard-2 download at 2.61/3.96 GB.
+
+---
+
 ## 85. ENTROPY-CONFIDENCE SIGNAL WEIGHTING REFUTED (2026-12-04, inline gate)
 
 Per-row signal weights `W0 · (1 − H(softmax(s))/log K)^γ` (γ∈{0.5,1,2}, label-free confidence) on the 14-signal stack: outer0 0.7440→0.7570, corr 0.980→0.967, F3 +0.00395→+0.00239. All fail F3/F2 — entropy-based confidence does not beat the frozen weights. No promotion.
