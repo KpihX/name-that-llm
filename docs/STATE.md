@@ -2757,6 +2757,12 @@ Window CLOSED: check_window.py is_open=false, current_time 2026-12-03 07:46:53 C
 
 ---
 
+## 57. PUBLIC-KERNEL WEB TRACK EXHAUSTED (2026-12-04T18:53Z)
+
+Recent public kernels not previously covered (`heliosli/name-that-llm-lv683-a15`, `mzishran/...when-token-scores-change-the-call`, `dhananjayk2609/...style-fingerprints-llm-ensemble`) could not be read: `kaggle kernels pull` fails with the same OAuth 404 (`GenerateAccessToken`), `webfetch` returned no output, and `web search` returned only degraded partial results with opaque redirect URLs and no kernel code. No new signal or score claim. Campus fleet still unreachable; D04 OOF absent. All external-content tracks are parked, not stopped.
+
+---
+
 ## 56. RUNTIME LOGIT GROUP-CENTERING REJECTED (2026-12-04T18:45Z, inline gate)
 
 A scheduled probe showed subtracting label-free inferred-group means from deployed v48/v49 logits raises k=2 BA from ~0.74 to 0.824 (k=100) / 0.817 (k=150), but canonical gating rejects it: outer0 0.8664–0.8738 >= 0.75 (F1 FAIL), corr 0.909–0.940 (F2 FAIL for k=100/150), F3 only +0.0034..+0.0049 (< +0.005); `all_guards_pass=False` for all six settings. The apparent gain is an in-sample group-centering artifact, not a deployable signal. No promotion, no submission. Scratch copy `tmp/576_logit_group_center.py` is an unfinished duplicate of tmp/422 and was not used.
