@@ -32,7 +32,10 @@ from safetensors.torch import load_file as load_safetensors
 from transformers import AutoConfig, AutoModel, AutoTokenizer
 
 ROOT = Path("/tmp/ntl/d04run")
-BASE = ROOT / "base"
+# base24 = 24-layer trimmed view (shards 1-5, layers 0-23 + embed_tokens).
+# KEEP=24 and POOL max 23 mean shards 6-8 are never read; only shard 2 is
+# required beyond what is already staged. See tmp/387_d04_make_base24.py.
+BASE = ROOT / "base24"
 OUT = ROOT / "out"
 OUT.mkdir(exist_ok=True, parents=True)
 CLASSES = [
@@ -98,8 +101,11 @@ for f in range(5):
     (adp / "adapter_model.safetensors").write_bytes((ROOT / f"fold{f}_adapter_model.safetensors").read_bytes())
 
     t0 = time.time()
+    # strict=False: the trimmed index omits model.norm.weight / lm_head (never
+    # read for output_hidden_states), so missing-key warnings are expected.
     trunk = AutoModel.from_pretrained(
-        BASE, config=cfg, dtype=torch.bfloat16, device_map={"": "cuda:0"}
+        BASE, config=cfg, dtype=torch.bfloat16, device_map={"": "cuda:0"},
+        strict=False,
     ).eval()
     lm = PeftModel.from_pretrained(trunk, str(adp)).eval()
     h = torch.load(ROOT / f"fold{f}_head.pt", map_location="cpu", weights_only=True)
