@@ -101,7 +101,9 @@ def main(argv: list[str] | None = None) -> int:
 
     baselines = [r for r in rows if r["status"] == "baseline"]
     if len(baselines) != 1:
-        print(f"REFUSED: expected exactly one BASELINE row, found {len(baselines)}", file=sys.stderr)
+        print(
+            f"REFUSED: expected exactly one BASELINE row, found {len(baselines)}", file=sys.stderr
+        )
         return 2
     old = baselines[0]
     try:
@@ -115,22 +117,32 @@ def main(argv: list[str] | None = None) -> int:
 
     targets = [r for r in rows if r["ref"].strip() == args.ref.strip()]
     if len(targets) != 1:
-        print(f"REFUSED: expected exactly one row with ref {args.ref}, found {len(targets)}", file=sys.stderr)
+        print(
+            f"REFUSED: expected exactly one row with ref {args.ref}, found {len(targets)}",
+            file=sys.stderr,
+        )
         return 2
     target = targets[0]
     if target["status"] != "submitted":
-        print(f"REFUSED: target row status is {target['status']!r}, expected 'submitted'", file=sys.stderr)
+        print(
+            f"REFUSED: target row status is {target['status']!r}, expected 'submitted'",
+            file=sys.stderr,
+        )
         return 2
     if target["lb_score"].strip() != "-":
-        print(f"REFUSED: target row already has LB {target['lb_score']!r} — no re-promotion", file=sys.stderr)
+        print(
+            f"REFUSED: target row already has LB {target['lb_score']!r} — no re-promotion",
+            file=sys.stderr,
+        )
         return 2
 
     # Promote in place: exact dual-verified score, one BASELINE, history kept.
     target["lb_score"] = f"{cli:.6f}"
     target["status"] = "baseline"
-    target["notes"] = (target["notes"].rstrip()
-                        + f" PROMOTED: dual-verified CLI {cli} + page {page} > {old_lb}; "
-                          f"no preflight --set-baseline (hash already registered).")
+    target["notes"] = (
+        target["notes"].rstrip() + f" PROMOTED: dual-verified CLI {cli} + page {page} > {old_lb}; "
+        f"no preflight --set-baseline (hash already registered)."
+    )
     old["status"] = "superseded"
     if tuple(target) != COLUMNS or tuple(old) != COLUMNS:
         print("REFUSED: ledger row schema mismatch", file=sys.stderr)
