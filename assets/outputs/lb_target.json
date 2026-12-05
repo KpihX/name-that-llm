@@ -1,6 +1,6 @@
 {
   "competition": "name-that-llm",
-  "captured_at_utc": "2026-12-05T02:27:14+00:00",
+  "captured_at_utc": "2026-12-05T04:14:54+00:00",
   "source": "kaggle-cli:name-that-llm",
   "row_count": 20,
   "top1": {
@@ -141,7 +141,7 @@
       "rank": 20,
       "team": "任時光匆匆流去 我只在乎Name That LLM",
       "public_score": 0.775,
-      "submission_date": "2026-12-04 20:41:16.386000"
+      "submission_date": "2026-12-04 22:03:33.923000"
     }
   ]
 }
