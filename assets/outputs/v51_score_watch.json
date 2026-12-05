@@ -1,6 +1,7 @@
 {
   "ref": "59365124",
-  "status": "pending",
-  "utc": "2026-12-05T06:00:00.472014+00:00",
-  "cli_row": "59365124  submission.parquet  2026-12-04 23:00:02.237000  Calibration v51 - drop weaker comp blend, k2 CV 0.761885                                                        SubmissionStatus.PENDING"
+  "status": "scored",
+  "utc": "2026-12-05T06:58:08.619967+00:00",
+  "public_score": 0.693,
+  "cli_row": "59365124  submission.parquet  2026-12-04 23:00:02.237000  Calibration v51 - drop weaker comp blend, k2 CV 0.761885                                                        SubmissionStatus.COMPLETE  0.693"
 }
