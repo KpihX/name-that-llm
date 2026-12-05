@@ -3452,3 +3452,7 @@ All 5 own fold-held adapters trained on ombrette (loss −2.26…−3.36, 19 MB 
 ## 145. OWN-ADAPTER v1 NOISE — TRAINING LOSS ROOT CAUSE FOUND AND FIXED (2026-12-05T01:1xZ)
 
 The fully assembled own-adapter OOF (2699×18, coverage True) was gated: outer0 0.0519 (~chance for 18 classes), corr 0.105, F3 −0.00042 — all guards but F3 pass, but the signal is noise. Root cause in `tmp/401` training loss: it supervised ONLY the anchor's class (`lp[0,y0] - lp[1,y0]`, `lp[0,y0] - lp[2,y0]`), never the true class of the positive/negative passages, so the head never learned to discriminate the 18 models. Fixed to CE on all three samples + a same-prompt margin (anchor beats sibling on its own row and vice versa). v1 OOF retained as `assets/outputs/own_adapter_oof.npy` (rejected); v2 retraining of all 5 folds in progress on ombrette. No promotion.
+
+## 146. OWN-ADAPTER v2 OOF — STALE CACHE BUG FIXED (2026-12-05T01:1xZ)
+
+After the v2 loss fix and 5-fold retraining, the first v2 assembly silently reused the five v1 per-fold logit caches (`own_f{f}_logits.npy`) — log showed "foldN reuse" for all folds, so the resulting OOF was still v1 noise. Root fix: deleted all five per-fold caches plus the OOF on ombrette (verified 0 remaining), then relaunched `tmp/402`. Clean log confirms 0 "reuse" lines and active recomputation (GPU 97%). No gate verdict yet; no promotion.
