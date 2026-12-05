@@ -23,6 +23,7 @@ import numpy as np
 import pandas as pd
 import torch
 from peft import PeftModel
+from safetensors.torch import load_file
 from transformers import AutoConfig, AutoModel, AutoTokenizer
 
 ROOT = Path("/tmp/ntl/ownadapter")
@@ -73,7 +74,9 @@ def main() -> None:
             continue
         trunk = AutoModel.from_pretrained(str(BASE), config=cfg, local_files_only=True).eval()
         model = PeftModel.from_pretrained(trunk, str(ad)).eval().to("cuda:0")
-        h = torch.load(ad / "heads.pt", map_location="cpu", weights_only=True)
+        # heads.pt is written with safetensors.save_file in the training script,
+        # so it must be read with safetensors.load_file, not torch.load (pickle).
+        h = load_file(str(ad / "heads.pt"), device="cpu")
         w = h["head.weight"].float().cuda()
         b = h["head.bias"].float().cuda()
         norms = torch.nn.ModuleList([torch.nn.LayerNorm(1024) for _ in POOL])

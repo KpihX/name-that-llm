@@ -3444,3 +3444,7 @@ Decisive untested check: the corrected centered7 ENS (research gate 0.786) had n
 ## 143. OWN FOLD-HELD ADAPTER TRAINING LAUNCHED (2026-12-05T01:5xZ)
 
 Genuinely new backbone path: xssh scan showed 8 idle 24 GB GPU hosts (ombrette/nandou/harpie/coucou/quetzal/sitelle/rouloul at 0% util). Trained our OWN fold-held LoRA reader on the local Qwen3-0.6B (1.2 GB, causal arch, trainable) using the same-prompt-triplet recipe that produced the strongest prior signal: 5 adapters (fold f trained on the other four prompt-disjoint folds), r=16/alpha=32, 9 pooled layers with LayerNorm, 2 epochs. Fold 0 completed on ombrette (loss −2.71, 19 MB adapter+head), folds 1-4 running in background. peft==0.22.0 installed in the remote venv via `uv pip install` with UV_CACHE_DIR on NVMe (NFS home quota was full). Scratch = /tmp/ntl/ownadapter/ only. Next: assemble OOF via tmp/402, gate with canonical_gate.py F1/F2/F3 + tmp/379; deployable because we control the adapters (unlike HF halley). No promotion until verified.
+
+## 144. OWN-ADAPTER OOF EXTRACTION — SAFETENSORS LOADER BUG FIXED (2026-12-05T02:0xZ)
+
+All 5 own fold-held adapters trained on ombrette (loss −2.26…−3.36, 19 MB each). First OOF assembly crashed: `tmp/401` writes `heads.pt` with `safetensors.save_file`, but `tmp/402` read it with `torch.load` (pickle) → `UnpicklingError: Unsupported operand 8`. Root fix: import `safetensors.torch.load_file` and use it for heads.pt. Re-launched; extraction running. No OOF/gate result yet, no promotion.
