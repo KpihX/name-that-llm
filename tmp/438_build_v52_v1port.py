@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import base64
 import gzip
+import hashlib
 import io
 import json
 import re
@@ -67,10 +68,19 @@ def main() -> None:
             info.size = len(data)
             tf.addfile(info, io.BytesIO(data))
     new_payload = base64.b64encode(buf.getvalue()).decode()
+    new_raw_hash = hashlib.sha256(base64.b64decode(new_payload)).hexdigest()
     for i, c in enumerate(nb["cells"]):
         s = "".join(c.get("source", []))
         if old in s:
-            nb["cells"][i]["source"] = s.replace(old, new_payload).splitlines(keepends=True)
+            # The V1 setup cell asserts the payload sha256 — update it to the
+            # new payload or the kernel fails with AssertionError at startup.
+            s = s.replace(old, new_payload)
+            s = re.sub(
+                r'==\s*"[0-9a-f]{64}"',
+                f'== "{new_raw_hash}"',
+                s,
+            )
+            nb["cells"][i]["source"] = s.splitlines(keepends=True)
             break
     # cell 33 command: add the 4 flags + post-logits + pb115-dir + train-csv.
     for i, c in enumerate(nb["cells"]):
@@ -150,7 +160,6 @@ def main() -> None:
     t.write_text(json.dumps(nb, indent=1) + "\n")
     t.replace(DST)
     # hash code cells only (matches preflight)
-    import hashlib
     code = "\n".join("".join(c.get("source", [])) for c in nb["cells"] if c["cell_type"] == "code")
     print("built", DST, "bytes", DST.stat().st_size,
           "hash", hashlib.sha256(code.encode()).hexdigest())
