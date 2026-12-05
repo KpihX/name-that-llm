@@ -1,0 +1,115 @@
+{
+  "generated_at": "2026-12-05T01:24:04.203978Z",
+  "task": "research-only incremental sweep of genuinely NEW public Kaggle/HuggingFace artifacts updated after 2026-12-05T00:20Z; no promotion, no push/submit, no STATE/SUBMISSIONS/nbs/scripts edits",
+  "cutoff_utc": "2026-12-05T00:20:00Z",
+  "previous_sweep": "assets/outputs/public_artifact_sweep_meta.json (2026-12-05T00:20:45Z, 19 artifacts, only tail64 fold-held family, 24 matrices, 0 pass)",
+  "gate": {
+    "ref": 0.7436545527933395,
+    "active_gate_from_previous_meta": 0.7465,
+    "F1": "outer0 < 0.75 (clean ref 0.4838)",
+    "F2": "corr < 0.88",
+    "F3": "cross-fitted gain > +0.005",
+    "shared": "scripts/canonical_gate.py"
+  },
+  "compute_placement_note": "No GPU work required: zero artifacts satisfied both the post-cutoff timestamp filter and fold-held OOF provenance. All work was local CLI/metadata/notebook inspection (orchestration-only). DSI window checked open (Saturday, ~53h remaining) before any remote work; no xssh dispatch made.",
+  "search_coverage": {
+    "kaggle_datasets": [
+      "kaggle datasets list -s 'ntl' --sort-by updated --page-size 100",
+      "kaggle datasets list -s 'name that llm' --sort-by updated --page-size 100",
+      "kaggle datasets list -s ntllm --sort-by updated --page-size 50",
+      "kaggle datasets list -s '2699' --sort-by updated --page-size 50",
+      "kaggle datasets list -s 'ntl readout' --sort-by updated --page-size 50",
+      "kaggle datasets list -s 'ntl adapter' --sort-by updated --page-size 50",
+      "kaggle datasets list -s 'name that llm oof' --sort-by updated --page-size 100",
+      "kaggle datasets list -s 'fold held' --sort-by updated --page-size 100",
+      "kaggle datasets list -s ntl --sort-by published --page-size 100"
+    ],
+    "kaggle_models": [
+      "kaggle models list -s ntl --sort-by createTime (page-size 20, -v and --format json)",
+      "kaggle models list -s ntl --sort-by createTime (full first page)"
+    ],
+    "kaggle_kernels": [
+      "kaggle kernels list -s 'name that llm' --sort-by dateRun --page-size 50 (p1 and p2)",
+      "kaggle kernels list -s 'name that llm' --sort-by dateCreated --page-size 40",
+      "kaggle kernels list -s ntl --sort-by dateRun --page-size 60",
+      "kaggle kernels list -s 'ntl oof' --sort-by dateRun --page-size 40",
+      "kaggle kernels list -s 'name that llm oof' --sort-by dateRun --page-size 40"
+    ],
+    "huggingface_api": [
+      "GET /api/datasets?search=name-that-llm|namethatllm|llm-authorship|llm-attribution|ntl|oof|logits|'name%20that%20llm'&sort=lastModified|createdAt&limit<=100",
+      "GET /api/models?search=same set&sort=lastModified|createdAt&limit<=100",
+      "GET /api/datasets?search=name%20that%20llm&full=true&sort=lastModified",
+      "GET /api/datasets|models?sort=createdAt&direction=-1&limit=100 (unfiltered newest, id regex filter for ntl|name.that.llm|authorship|attribution|fingerprint|logits|oof)"
+    ],
+    "note": "kaggle datasets list --sort-by lastUpdated is INVALID in CLI 2.2.5 (valid: hottest/votes/updated/active/published); 'updated' used as equivalent."
+  },
+  "summary": {
+    "artifacts_examined": 24,
+    "timestamp_qualified_after_cutoff": 3,
+    "timestamp_qualified_with_fold_held_oof": 0,
+    "real_fold_held_2699_OOF_families_found_new": 0,
+    "matrices_gated": 0,
+    "all_guards_pass": 0,
+    "stability_runs": 0,
+    "any_passed_all_guards_and_stability": false,
+    "promotion": "NONE",
+    "verdict": "NO NEW QUALIFYING ARTIFACT. Every NTL dataset/model surfaced has lastUpdated/createdAt strictly before 2026-12-05T00:20Z; the only three NTL-related artifacts with runs after the cutoff are two already-examined kernels (souhardyatalukdar/ntl-data-prep, sachin9305/qwen3-8-27b-ollama-mtp-64k) and one unrelated CASMI26 kernel. Neither NTL kernel carries a (2699,18) fold-held OOF matrix aligned by id, so no gating or stability run was possible."
+  },
+  "artifacts": [
+    {
+      "ref": "kaggle:datasets search 'ntl' / 'name that llm' / ntllm / '2699' / 'ntl readout' / 'ntl adapter' / 'name that llm oof' / 'fold held'",
+      "updated": "latest NTL dataset = 2026-12-04T13:38:56Z (mikhailgolubchik/ntl-glm53-flash-iq3xxs-b), next 2026-12-04T08:37:40Z (ystsuji/ntl-stage1-pool-union-meta), 2026-12-04T02:26:36Z (lightningv08/ntl-olmo2-native24-final-inference-assets)",
+      "verdict": "TIMESTAMP FAIL — all NTL datasets predate cutoff; not re-audited. GGUF/weight mirrors, text pools and already-mined lightningv08 caches (tail32/tail64/q35/deberta/deberta_ft and prior OOF caches) are explicitly excluded."
+    },
+    {
+      "ref": "kaggle:models list -s ntl --sort-by createTime",
+      "updated": "top page ids 798358..790985 (rameshln/ntl-kimi-k3-q3-store, naotaka1128/* mirrors, ymgpalaqs/*, yukitake93/*, ffatty/ntl-integrity); CLI exposes no createTime column",
+      "verdict": "EXCLUDED FAMILY — quantized/base weight stores and mirrors, no OOF matrix. Metadata-only rejection, no download, no GPU."
+    },
+    {
+      "ref": "souhardyatalukdar/ntl-data-prep",
+      "channel": "kaggle kernel",
+      "updated": "2026-12-05T01:11:51.750Z",
+      "timestamp_qualified": true,
+      "keys": "pulled /tmp/opencode/sweep_incremental/souhardya/ntl-data-prep.ipynb (156,662 bytes, 16 cells): stage1 global validation v7, fivefold prompt-disjoint masks, stage1_train_official2699.parquet / stage1_valid_official2699.parquet, verified_*.npz (provenance fingerprints), fold manifests, no (2699,18) probability/logit matrix",
+      "verdict": "NOT GATEABLE — training corpus / fold-mask data-prep notebook; 1 'oof' and 1 '.npz' mention are provenance cache, not predictions. No id-aligned OOF logits, no fold-held readout. Previously in prior-sweep kernel list; re-inspected only because run time is post-cutoff. No matrix written, no GPU."
+    },
+    {
+      "ref": "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+      "channel": "kaggle kernel",
+      "updated": "2026-12-05T01:19:33.403Z",
+      "timestamp_qualified": true,
+      "keys": "pulled /tmp/opencode/sweep_incremental/sachin/qwen3-8-27b-ollama-mtp-64k.ipynb (18,125 bytes, 35 cells): 0 occurrences of oof / 2699 / npz / logits / fold / validation_features",
+      "verdict": "NOT GATEABLE — Ollama serving/MTP notebook, not an attribution OOF artifact. No matrix written."
+    },
+    {
+      "ref": "gloriachen0816/casmi26-as355-e2c1b2-0522",
+      "channel": "kaggle kernel",
+      "updated": "2026-12-05T00:53:39.967Z",
+      "timestamp_qualified": true,
+      "verdict": "IRRELEVANT — CASMI26 competition kernel surfaced by fuzzy search; no NTL content. Not pulled."
+    },
+    {
+      "ref": "huggingface api datasets+models: name-that-llm / namethatllm / ntnl / ntl / oof / logits / llm-authorship / llm-attribution / authorship-attribution / llm-fingerprint / model-attribution",
+      "updated": "newest relevant HF artifact = HLDKNotFound/name-that-llm-dataset 2026-12-02T11:06:35Z; halley1812 2026-11-21T18:20:36Z; yauwes 2026-11-02T19:47:54Z; winterandchaiyun/ntl-colab-checkpoints 2026-11-30T20:27:20Z",
+      "verdict": "TIMESTAMP FAIL / EXCLUDED — all relevant HF datasets/models predate cutoff; HLDKNotFound/halley1812/winterandchaiyun/yauwes explicitly excluded. Unfiltered newest-100 createdAt scan returned zero rows matching ntl|name-that-llm|authorship|attribution|fingerprint|logits|oof."
+    },
+    {
+      "ref": "excluded families (task + docs/STATE.md last ~40 sections)",
+      "verdict": "NOT RE-AUDITED — tail32, tail64, samyuktha12v, tarunnn123, justiniswara, clustifier, HLDKNotFound, winterandchaiyun, halley1812, cedricyux/D04, q14v4, q35, gsq120k, deberta*, prvsiyan, shadowes, ll8v5, TS14B, kaushikkaushik, yuna5577, jane96ss, lightningv08 older caches, aur OOF vagues, all PB115/0.730/ntl724a forks, own-adapter Qwen3-0.6B (STATE §147)."
+    }
+  ],
+  "gating": {
+    "performed": false,
+    "reason": "No timestamp-qualified artifact contained a real (2699,18) fold-held OOF matrix aligned to ctx['id2row']; F1/F2/F3 and tmp/379 stability were therefore not applicable.",
+    "canonical_gate_invocations": 0,
+    "stability_invocations": 0
+  },
+  "hygiene": {
+    "scratch": "/tmp/opencode/sweep_incremental (two pulled notebooks only, 174,787 bytes total, no model/data downloads)",
+    "purge": "scratch directory removed after meta write; no downloads left in assets/inputs or assets/outputs",
+    "project_files_touched": ["assets/outputs/public_artifact_sweep_incremental_meta.json"],
+    "no_push_no_submit": true,
+    "no_question_tool": true
+  }
+}
