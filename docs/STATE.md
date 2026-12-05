@@ -3630,3 +3630,7 @@ Kaggle CLI credentials recovered spontaneously (as they did twice earlier). Park
 ### 179. HYBRID-ALPHA COMPONENT REFUTED ON DEPLOYABLE BASE (2026-12-05T08:1xZ)
 
 Last undelivered component of the scored 0.730 kernel: `compute_hybrid_delta`'s 3-way marginal GLM calibration (alpha 0.2/0.35/0.5). v42 (scored 0.692) applied a PB-115 head but had ZERO hybrid occurrences. Tested on the v51-like deployable proxy (4 honest backbones 3/2/1/1 + FAM 0.02671 + GLM 0.07963, base k2 fresh48 0.698194): naive gains ≤+0.0044 (alpha 0.2 wd 0.05), but STRICT cross-fit (weights/alpha fit on 4 folds, applied to 5th) gives +0.002083 with 2/5 folds NEGATIVE — noise, below the ~0.003 LB noise floor. Combined with §178 (reader14b undeployable) and §3349 (decision-layer closed), the 0.696->0.730 gap is confirmed non-portable without the full private V1 stack. No notebook, no promotion, no submission.
+
+### 179b. Zg 9218-ROW ID HUNT — NO LOCAL SOURCE MATCH (2026-12-05T08:1xZ)
+
+Tested whether Zg's 9218 rows map to a local source with ids: external CSV counts 4998+2003+10772+1000; sums 8004 / 6000 / 3005 / 9388.5 — none equal 9218. No cached 40960-d pool feature matrix exists (only 18-class OOFs). HF `search=ntl` post-04:00Z shows only taylorseries/ntl-reader14b itself. Fresh sweep cutoff 08:15Z delegated with explicit 9218-id companion hunt. No promotion, no submission.
