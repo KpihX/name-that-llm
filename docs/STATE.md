@@ -3578,3 +3578,7 @@ Last creative path: repeat the corrected fold-held triplet recipe (tmp/401/402) 
 ## 176. LAST GUARD-PASSING SIGNAL CHECKED — pb115_center_k150 NEVER SUBMITTED BECAUSE NON-TRANSFERRING (2026-12-05T07:1xZ)
 
 Final check for an unclaimed deployable candidate: `pb115_center_k150` is guard-passing (F1 0.2746, F2 0.3865, F3 +0.00908) and was never submitted. History shows why: §969 — centring does NOT recover transfer (inferred k=150 combos Δ −0.002 to −0.005, only pb115 alone improves); §1571 — with all guard-passing signals (incl. pb115_center_k150) the 0.765 gate is a proven unstable ceiling (winners=[] across fresh/outer blocks). No v52 candidate remains. Both refs now scored (v50 0.691, v51 0.693), no pending submission, no watcher. No promotion, no submission.
+
+## 177. INVERSE-VARIANCE BACKBONE WEIGHTING REFUTED (2026-12-05T07:2xZ)
+
+New weight derivation: inverse-variance `w_j ∝ 1/std_j^alpha` over the 4 honest backbones on fit folds, applied to the LB-calibrated proxy. Naive fresh48 = 0.703611 vs fixed 0.698194 (+0.00542), but all four z-scored signals have std=1.0 by construction, so inverse-variance collapses to EQUAL weights — the §156/§164 signature again. Cross-fit (fit 4 folds, apply 5th) gives +0.001042 (fold2 −0.0115, only 3/5 positive), identical to §164. The fixed deployed 3/2/1/1 remain near-optimal. No promotion, no submission.
