@@ -1,6 +1,6 @@
 {
   "competition": "name-that-llm",
-  "captured_at_utc": "2026-12-05T08:23:39+00:00",
+  "captured_at_utc": "2026-12-05T08:32:59+00:00",
   "source": "kaggle-cli:name-that-llm",
   "row_count": 20,
   "top1": {
@@ -45,7 +45,7 @@
       "rank": 4,
       "team": "Ngo Dinh Luan",
       "public_score": 0.81,
-      "submission_date": "2026-12-02 02:46:07.183000"
+      "submission_date": "2026-12-05 01:00:04.276000"
     },
     {
       "rank": 5,
@@ -87,7 +87,7 @@
       "rank": 11,
       "team": "Takoi",
       "public_score": 0.799,
-      "submission_date": "2026-12-04 13:28:46.073000"
+      "submission_date": "2026-12-05 00:00:06.220000"
     },
     {
       "rank": 12,
