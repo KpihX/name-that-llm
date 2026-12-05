@@ -3552,3 +3552,7 @@ Delegated k-context log update (curator) verified: `SKILL.md` 74 lines (≤90), 
 ## 170. PROMOTE OPERATOR VALIDATED IN REAL CONDITIONS ON LEDGER COPIES (2026-12-05T05:2xZ)
 
 To guarantee instant correct promotion when/if a scored LB >0.696 arrives, tested `scripts/promote_submission.py` on COPIES of the live ledger: ref 59365124 with cli/page score 0.700 → `PROMOTED ... LB=0.700000 (old BASELINE superseded)`; ref 59360654 with 0.691 → `REFUSED: score 0.691 does not beat BASELINE 0.696`. Live ledger untouched (exactly one BASELINE v8 row; 15 baseline refs total across history). Test copies purged. v51 still PENDING at 05:22Z; watcher PID 4046085 active 1h39. No state change.
+
+## 171. LOOM + AST + PUBLIC COLLISION RULE ON DEPLOYABLE PROXY — ALL CLOSED (2026-12-05T05:5xZ)
+
+Mandated structural tracks finally executed: LOOM index initialized (1599 files, 5030 nodes, 84493 edges; stats + sync clean), opencode-ast outline of `scripts/canonical_gate.py` confirmed no hidden symbols/entry points. New decision test: the public 0.730 kernel's `family_update.collision` (verbatim `blind_neighbors` TF-IDF mutual top-4, GPT-family cols 11–15, cut 0.12, weight 0.5) applied to the LB-calibrated deployable proxy — only 4/2699 rows flip (the kernel needs confirmation channels absent here), k2 0.698194 → 0.699167 = **+0.000972** (noise). Another public decision mechanism closed on the deployable yardstick. No promotion, no submission.
