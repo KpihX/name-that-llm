@@ -3634,3 +3634,7 @@ Last undelivered component of the scored 0.730 kernel: `compute_hybrid_delta`'s 
 ### 179b. Zg 9218-ROW ID HUNT — NO LOCAL SOURCE MATCH (2026-12-05T08:1xZ)
 
 Tested whether Zg's 9218 rows map to a local source with ids: external CSV counts 4998+2003+10772+1000; sums 8004 / 6000 / 3005 / 9388.5 — none equal 9218. No cached 40960-d pool feature matrix exists (only 18-class OOFs). HF `search=ntl` post-04:00Z shows only taylorseries/ntl-reader14b itself. Fresh sweep cutoff 08:15Z delegated with explicit 9218-id companion hunt. No promotion, no submission.
+
+### 180. READER14B CENTRED READOUT — F3 +0.0108 BUT F1 FAILS (2026-12-05T08:2xZ)
+
+Fixed the §178 index bug (centre full X by label-free k=100 text-group means BEFORE the fold split) and rebuilt the reader14b readout: per-fold argmax 0.709–0.757 (vs plain 0.657–0.676). Canonical gate: F1 outer0 **0.7644 FAIL** (>=0.75), F2 corr 0.6149 PASS, F3 **+0.01080** (best gain of the session, >+0.005). Signal ALONE outer0 0.7644 and row-permutation collapses it to 0.06 → genuine feature signal, not order memorisation; but the 0.7644 outer0 is inflated by the TRANSDUCTIVE centring statistic (group means over all 2699 rows include outer0 features). Decisive fit-only re-centring (groups over the 4 fit folds only, applied to the held-out fold) running on ombrette to separate transductive artefact from real leakage. NO promotion without F1 pass; if F1 still fails the signal is disqualified. Not deployable regardless (§178).
