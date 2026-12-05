@@ -3670,3 +3670,7 @@ The v32 submit watcher was killed by a 400 s shell timeout set by mistake (not a
 ### 186. KAGGLE API 404 OUTAGE — v32 RUNNING, SUBMIT WATCHER PARKED ROBUSTLY (2026-12-05T09:19Z)
 
 Kaggle API returned `404 Client Error: Not Found` on ALL endpoints (kernels status, submissions, quota) despite valid credentials (`kaggle config view` shows the correct username) — a transient Kaggle-side API outage, NOT a missing resource or credential failure. Live browser (separate session) confirms the kernel exists and is RUNNING: code page shows "Version 30 of 32", T4 x2, 8m29s elapsed; submissions page still ends at Version 30 (v51 0.693) — v32 NOT submitted. The v52 submit watcher (PID 384416, 32 min) keeps polling every 60 s and will detect COMPLETE and submit as soon as the API recovers — robust to this outage. No manual submit attempted (kernel output not ready). No state change.
+
+### 186b. WATCHER ROBUSTNESS VERIFIED AGAINST API 404 (2026-12-05T09:20Z)
+
+Confirmed exactly ONE real v52 submit watcher (PID 384416, 33 min); the second PID seen was a `ps` self-match. Audited its error handling: `grep -q 'ERROR'` (line 32) does NOT match the Kaggle 404 output (verified `grep -c ERROR` = 0 on the 404 response), so the outage cannot prematurely terminate the watcher — it keeps polling until COMPLETE or the ~55 h timeout. No premature submit (no marker, kernel still RUNNING per live browser at 09:19Z). Blocker parked, not terminal.
