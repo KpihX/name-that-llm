@@ -1,7 +1,7 @@
 {
   "ref": "59360654",
   "status": "scored",
-  "utc": "2026-12-05T06:30:00.453468+00:00",
+  "utc": "2026-12-05T07:00:00.592134+00:00",
   "public_score": 0.691,
   "cli_row": "59360654  submission.parquet  2026-12-04 19:49:08.303000  Calibration v50 - lambda=3 class-prior bias, k2 CV 0.761885                                                     SubmissionStatus.COMPLETE  0.691"
 }
