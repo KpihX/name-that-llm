@@ -3614,3 +3614,7 @@ CORRECTION to §178f: the last VALID live Top-3 snapshot timestamp is `2026-12-0
 ### 178g. NO GENERATING KERNEL — reader14b DEPLOYMENT CLOSED FOR GOOD (2026-12-05T07:3xZ)
 
 Browser session search: `kaggle.com/search?q=ntl-reader14b` returns ONLY our own private mirror; `kaggle.com/taylorseries/code` shows "No results found" (account last seen 7 years ago). No generating kernel exists that could reveal Zg's row order / id mapping. Local scratch `/tmp/opencode/ntl_reader14b_dataset` + metadata JSONs purged (no credentials needed). The Kaggle private mirror purge remains parked on CLI credentials. The +0.034 reader14b gain is definitively non-deployable; no notebook v52. No promotion, no submission.
+
+### 178h. READER14B DISTILLATION INTO DEPLOYABLE FEATURES REFUTED (2026-12-05T07:4xZ)
+
+Tested whether the +0.034 reader14b gain can be distilled into a head over the 4 honest deployable OOFs + FAM + GLM (108 features, cross-fitted Ridge alpha=10). Distilled signal alone k2 0.6485 (vs base 0.6982); blended at w=0.1/0.2/0.3 gives Δ +0.00056 / −0.00153 / −0.00063 — noise. Consistent with §3386 (distilling ENS recovers ~1/3 but non-additive). The reader14b gain cannot be captured from already-computable runtime features; full feature reproduction at Kaggle runtime is the only remaining route (delegated recipe reverse-engineering). No promotion, no submission.
