@@ -3646,3 +3646,7 @@ Decisive test of §180: re-centring with group means over FIT rows only (fold-he
 ### 181b. LOCAL_BEST REGISTERED — SMOKE-FIXTURE TOP-3 NOT A LIVE CLAIM (2026-12-05T08:23Z)
 
 Registered the clean fit-only centred reader14b signal as `local_best` in docs/SUBMISSIONS.md (4th local_best row; exactly one BASELINE row preserved; preflight parses ledger cleanly). Mandatory checks green: ruff, smoke-scripts (28), task doctor, project check. NOTE: `make smoke-scripts` again printed its mocked fixture 0.781/0.776/0.776 — per §152 this is NOT a live Top-3; authoritative `scripts/lb_target.py` re-read at 08:23:39Z gives 0.825/0.816/0.813 unchanged. No promotion (no real LB > 0.696), no submission.
+
+### 181c. CANONICAL GATE COMBINATION WITH reader14b — NO CLEAN WIN (2026-12-05T08:3xZ)
+
+Tested adding reader14b variants to the 14-signal research gate via gate_nm: fit-only centred OOF gives 0.741241 (gain −0.00241 vs REF 0.743655, and −0.01041 vs BASELINE CV 0.751648) — no canonical-gate win. The transductive centred OOF gives 0.754454 (> REF) but F1 outer0 0.7644 fails (§180) — leakage, disqualified. The +0.0102 gain exists ONLY on the §162 LB-calibrated deployable proxy, where the signal is clean but unshippable (§181). No promotion, no submission.
