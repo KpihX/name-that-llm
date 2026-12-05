@@ -3570,3 +3570,7 @@ The single-ref watcher (`tmp/409` ref 59365124) detected v51's score after 384 c
 ## 174. UNTESTED v52 COMBO (comp_w=0 + λ CLASS BIAS) REFUTED ON PROXY (2026-12-05T07:0xZ)
 
 Since v51 (comp_w=0, no bias) scored 0.693 > v50 (comp_w=0.15, λ=3 bias) 0.691, the one genuinely untested combination is comp_w=0 + class-prior bias. Measured cross-fitted additive bias on the LB-calibrated deployable proxy: base fresh48 0.698194 / canon16 0.687708; λ=1/2/3/4 give fresh 0.677292 / 0.624375 / 0.577639 / 0.526875, i.e. Δ −0.021 / −0.074 / −0.121 / −0.171, monotonically WORSE; F1 drops 0.692→0.549. Matches the real LB (v50 λ=3 → 0.691 < v51 no-bias → 0.693). No v52 from this route; no promotion, no submission.
+
+## 175. STRONGER OWN-ADAPTER BACKBONE INFEASIBLE — NO CACHED 8B/14B ON IDLE HOSTS (2026-12-05T07:1xZ)
+
+Last creative path: repeat the corrected fold-held triplet recipe (tmp/401/402) on a much stronger backbone than Qwen3-0.6B (whose signal k2 0.128 was too weak). Audit of local + xssh caches: no Qwen3-8B/14B weights cached locally (`~/.cache/hf-export` empty, only 0.6B in assets/models); xssh `models--Qwen--Qwen3-14B-Base` is a config-only stub (8 KB / 481 MiB) on idle hosts (ombrette/nandou/coucou at 0%), while the real 17 GB shards sit on harpie/quetzal/rouloul/traquet at 100% GPU under OTHER users' jobs (joao PPO, thomas bmuon) — not to be touched. Multi-GB Kaggle model downloads to 5 hosts would be costly with no evidence the backbone (vs the already-refuted recipe) is the blocker. No GPU dispatch, no notebook, no promotion, no submission.
