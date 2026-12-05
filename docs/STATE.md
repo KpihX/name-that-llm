@@ -3650,3 +3650,7 @@ Registered the clean fit-only centred reader14b signal as `local_best` in docs/S
 ### 181c. CANONICAL GATE COMBINATION WITH reader14b — NO CLEAN WIN (2026-12-05T08:3xZ)
 
 Tested adding reader14b variants to the 14-signal research gate via gate_nm: fit-only centred OOF gives 0.741241 (gain −0.00241 vs REF 0.743655, and −0.01041 vs BASELINE CV 0.751648) — no canonical-gate win. The transductive centred OOF gives 0.754454 (> REF) but F1 outer0 0.7644 fails (§180) — leakage, disqualified. The +0.0102 gain exists ONLY on the §162 LB-calibrated deployable proxy, where the signal is clean but unshippable (§181). No promotion, no submission.
+
+### 182. HF GIT HISTORY CLOSES reader14b ID HUNT (2026-12-05T08:2xZ)
+
+Last unblocking attempt: inspected the git commit history of `taylorseries/ntl-reader14b` via HF API. Exactly 2 commits — initial (04:51:59Z, only `.gitattributes`) and "Upload features.npz" (04:56:53Z). Both trees contain ONLY `.gitattributes` + `features.npz`; no id/text/manifest file ever existed, deleted or otherwise. Combined with 5 consecutive negative sweeps (cutoffs 00:20→08:25Z), the 9218-id companion will not appear from this author/repo. reader14b stays a real-but-undeployable LOCAL_BEST (§181), never promoted. No submission.

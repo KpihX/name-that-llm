@@ -1,0 +1,155 @@
+{
+  "generated_at": "2026-12-05T08:27:23Z",
+  "cutoff_utc": "2026-12-05T08:25:00Z",
+  "task": "fresh incremental research-only public-artifact sweep for Name That LLM; ONLY artifacts created/updated/run strictly after 2026-12-05T08:25Z are gate-eligible. HUNT: (a) a companion artifact carrying 9218 ids / 9218 text rows / a row-order manifest that maps taylorseries/ntl-reader14b Zg to the hidden test (~4000 passages with ids), or (b) any genuinely new fold-held OOF aligned by id to the 2699 official train rows. NO promotion, no push/submit, no edits to docs/nbs/scripts/SUBMISSIONS.md.",
+  "prior_context_read": [
+    "assets/outputs/public_artifact_sweep_meta.json (00:20:45Z; 19 artifacts, tail64 fold-held family only, 24 matrices gated, 0 pass)",
+    "assets/outputs/public_artifact_sweep_incremental_meta.json (01:24:04Z; cutoff 00:20Z; 24 artifacts, 3 timestamp-qualified, 0 fold-held OOF)",
+    "assets/outputs/public_artifact_sweep_0230_meta.json (02:33:00Z; cutoff 02:30Z; 27 artifacts, 0 timestamp-qualified)",
+    "assets/outputs/public_artifact_sweep_0700_meta.json (07:08:00Z; cutoff 07:00Z; 114 datasets/28 models/500 kernels/725 HF rows; taylorseries/ntl-reader14b first noted at 04:51Z, out of window)",
+    "assets/outputs/public_artifact_sweep_0815_meta.json (08:16:07Z; cutoff 08:15Z; 114 datasets/28 models/1000 kernels/725 HF rows; only post-cutoff artifact BigRatz/ntl-competition-data = official train/test mirror, no OOF/9218; taylorseries author inventory negative)",
+    "docs/STATE.md last 50 sections (§138-181b), notably §178/178b (reader14b +0.034/+0.0403 cross-fit deployment gain), §178d/e/g (Zg 9218 rows have NO ids, no companion artifact, no generating kernel), §179b (no local 9218-row source), §180/181 (centred readout F1 fail then fit-only clean +0.0102 LOCAL_BEST, still undeployable), §181b (local_best registered, live Top-3 0.825/0.816/0.813 at 08:23:39Z)"
+  ],
+  "window_check": {
+    "checked_at_utc": "2026-12-05T08:25:47Z",
+    "is_open": true,
+    "current_time": "2026-12-05 09:25:47 Europe/Paris",
+    "weekday": "Saturday",
+    "seconds_remaining": 166752,
+    "note": "Weekend DSI window open. No remote GPU work needed or dispatched; check performed before any compute decision."
+  },
+  "compute_placement": "Heavy work only on remote campus GPUs via xssh (remote /tmp/ntl/ NVMe scratch, <=80% RAM/VRAM, DSI window via scripts/check_window.py, atomic checkpoints); the local workstation is orchestration-only and no sub-agent may run long inference/training/downloads locally. All work this sweep was light local CLI/API metadata reads; no xssh dispatch, no artifact download, no GPU.",
+  "gate": {
+    "ref": 0.7436545527933395,
+    "active_gate_from_prior_meta": 0.7465,
+    "F1": "outer0 < 0.75 (clean ref 0.4838)",
+    "F2": "corr < 0.88",
+    "F3": "cross-fitted gain > +0.005",
+    "note": "No candidate reached the gate: zero timestamp-qualified artifacts had fold-held OOF provenance aligned by id. F1/F2/F3 and scripts/canonical_gate.py not applicable."
+  },
+  "search_coverage": {
+    "kaggle_datasets": [
+      "datasets list -s ntl --sort-by updated --page-size 100",
+      "datasets list -s 'name that llm' --sort-by updated --page-size 100",
+      "datasets list -s ntllm --sort-by updated --page-size 100",
+      "datasets list -s 'ntl adapter' --sort-by updated --page-size 100",
+      "datasets list -s 'ntl oof' --sort-by updated --page-size 100",
+      "datasets list -s 'fold held' --sort-by updated --page-size 100",
+      "datasets list -s 9218 --sort-by updated --page-size 100",
+      "supplementary: -s reader14b (0 hits), -s 2699, -s namethatllm, -s 'ntl logits', -s 'ntl reader'",
+      "note: CLI 2.2.5 rejects --sort-by lastUpdated for datasets; 'updated' used as equivalent. 122 dataset rows scanned across 12 searches (CLI caps at 20 rows/page in this environment)."
+    ],
+    "kaggle_models": [
+      "models list -s ntl --sort-by createTime --page-size 100 (29 rows; top id 798358 rameshln/ntl-kimi-k3-q3-store unchanged from prior sweeps; CLI exposes no createTime column)",
+      "models list -s reader14b --sort-by createTime (0 hits)"
+    ],
+    "kaggle_kernels": [
+      "kernels list -s 'name that llm' --sort-by dateRun --page-size 100 (pages 1-2)",
+      "kernels list -s 'name that llm' --sort-by dateCreated --page-size 100",
+      "kernels list -s ntl --sort-by dateRun --page-size 100",
+      "kernels list -s ntl --sort-by dateCreated --page-size 100",
+      "kernels list -s reader14b --sort-by dateRun (0 hits)",
+      "496 kernel rows scanned; zero lastRunTime strictly after 08:25:00Z"
+    ],
+    "huggingface_api": [
+      "datasets/models search=name-that-llm|llm-authorship|ntl|reader14b|9218|ntl-reader, sort=lastModified and sort=createdAt, direction=-1, limit=100 (1107 rows total across 12 search files)",
+      "datasets?author=taylorseries&full=true and models?author=taylorseries&full=true",
+      "datasets/models?sort=createdAt&direction=-1&limit=100 and ?sort=lastModified&direction=-1&limit=100 (unfiltered newest)",
+      "regex ntl|name.that.llm|namethatllm|authorship|attribution|fingerprint|logits|oof|reader14b|9218 applied to unfiltered scans",
+      "direct GET /api/datasets/taylorseries/ntl-reader14b and /tree/main?recursive=true&expand=true",
+      "unfiltered newest scans reached 2026-12-05T08:26:32Z (dataset createdAt) / 08:26:41Z (model createdAt, dataset+model lastModified) — beyond the cutoff"
+    ]
+  },
+  "summary": {
+    "kaggle_dataset_rows_scanned": 122,
+    "kaggle_model_rows_scanned": 29,
+    "kaggle_kernel_rows_scanned": 496,
+    "hf_api_rows_scanned": 1107,
+    "timestamp_qualified_after_cutoff": 0,
+    "timestamp_qualified_with_fold_held_oof": 0,
+    "real_fold_held_2699_OOF_families_found_new": 0,
+    "companion_9218_id_artifacts_found": 0,
+    "matrices_gated": 0,
+    "all_guards_pass": 0,
+    "stability_runs": 0,
+    "any_passed_all_guards_and_stability": false,
+    "promotion": "NONE",
+    "verdict": "NO NEW QUALIFYING ARTIFACT. Zero NTL-attribution dataset, model or kernel across any channel has a timestamp strictly after 2026-12-05T08:25Z. Newest NTL Kaggle dataset remains 2026-12-04T13:38:56Z (mikhailgolubchik GGUF part B); newest NTL Kaggle model ids unchanged (weight stores/mirrors, top id 798358); newest NTL kernel run is hhhhhhyc/ntl-0730-a55-v1 at 08:10:26Z (pre-cutoff, 0.730-fork family, not re-pulled). HF unfiltered newest-100 scans extended to 08:26:32-08:26:41Z with zero NTL/reader14b/9218 matches (the sole regex hit, fansunqi/IntentLoc-GUI-7B, is a false positive: 'ntl' substring of 'IntentLoc'). SPECIFIC HUNT NEGATIVE: taylorseries/ntl-reader14b is unchanged (created 04:51:59Z, lastModified 04:56:53Z, 2 files: .gitattributes + features.npz); HF author=taylorseries still has exactly 4 datasets and 5 unrelated models with no companion ids/text/manifest; search=reader14b/ntl-reader14b returns only that repo; search=9218 returns only old unrelated numeric-hash artifacts on HF and Kaggle; -s 9218 on Kaggle returns 5 unrelated datasets. No (2699,18) fold-held OOF aligned by id appeared. The reader14b +0.034/+0.0102 gains stay real-but-undeployable (Zg 9218 rows have no test-id mapping). No gating, no GPU."
+  },
+  "artifacts": [
+    {
+      "ref": "Kaggle datasets: mikhailgolubchik/ntl-glm53-flash-iq3xxs-{a,b}, ystsuji/ntl-stage1-pool-union-meta, lightningv08/ntl-olmo2-native24-final-inference-assets, hotwheels/ntl-kimik3-iq2-2l-{a..f}, cedricyux/ntl-v33-m6-d04-adapters-public, coiland1/ntl-newauth-cg, jane96ss/ntl-qwen3-14b-reader, tarunnn123/ntl-gemma4-12b-reader-run5a, samyuktha12v/ntl-v6-ckpts, colajia/ntllm-vertex-gemini-aug, kilupy/ntl-glm53-q8-{2,4,5}, plus kaushikkaushik/liuyihuileo/gougou1/emmanuelocheme/dariushafshar/utkarshkviim/anilmittal/ortimusprime/markbarney via supplementary terms",
+      "channel": "12 Kaggle dataset searches, --sort-by updated",
+      "newest_ntl": "2026-12-04T13:38:56.413Z mikhailgolubchik part B; 2026-12-04T08:37:40Z ystsuji pool-union-meta; 2026-12-04T02:26:36Z lightningv08",
+      "verdict": "TIMESTAMP FAIL + EXCLUDED FAMILY — all predate cutoff by >=18h. GGUF/weight mirrors, external text pools, tail32/tail64/q35/deberta caches and explicitly excluded families. Metadata-only rejection, no download, no GPU."
+    },
+    {
+      "ref": "Kaggle datasets surfaced by 'name that llm' / 'namethatllm' fuzzy search",
+      "channel": "updated-sorted searches",
+      "newest": "carsonrodrigues/kaggle-medal-line-tracker 2026-12-05T07:35:46Z (unrelated); antriksht/llm-api-pricing 01:21Z; lilambd/world-ai-signals 00:15Z",
+      "verdict": "IRRELEVANT + TIMESTAMP FAIL — unrelated medal/pricing/signals datasets; no NTL (2699,18) OOF."
+    },
+    {
+      "ref": "-s 9218 (Kaggle) and search=9218 (HF)",
+      "channel": "Kaggle datasets / HF datasets+models",
+      "verdict": "SPECIFIC HUNT NEGATIVE — Kaggle: nahidhossainredom/ext-stpath-full-0011-9218a0db40bf (2026-09-24), rsnaaichallenges/...pm-92183682... (2026-06-29), and 3 older unrelated datasets. HF: only old numeric-hash UUID repos (aleegis, dic216, cimol, irishprancer, taopanda-2, thalllsssss, etc.) and jaffer9218/jaffer (2024). Zero post-cutoff rows, zero 9218-id/text/manifest companions."
+    },
+    {
+      "ref": "Kaggle models: rameshln/ntl-kimi-k3-q3-store (id 798358), naotaka1128/*, ymgpalaqs/ntl-seg*, yukitake93/ntl-glm53-iq3xxs-segs, ffatty/ntl-integrity, rameshln/ntl-*-int4-store, ortimusprime/ntl-gemma4-12b-lora-reader-a2",
+      "channel": "models list -s ntl --sort-by createTime (29 rows)",
+      "verdict": "EXCLUDED FAMILY — quantized/base weight stores and LoRA weights, top ids identical to prior sweeps; no id-aligned (2699,18) OOF matrix; CLI exposes no createTime. Metadata-only rejection."
+    },
+    {
+      "ref": "Kaggle kernels (496 rows): hhhhhhyc/ntl-0730-a55-v1 08:10:26Z, hhhhhhyc/ntl-0730-fc15-v1 08:04:06Z, hhhhhhyc/ntl-0730-nogsq-v1 08:02:35Z, ianchute/transductive-char-n-gram-member-lb-0-721 08:18:19Z, sachin9305/qwen3-8-27b-ollama-mtp-64k, divyanshurathore0008/ntl-0730-fork, huanansu/ntl-*, habiburrahman153, chenyingolivia qwen8-v19, gloriachen/dovydigital/coder057 CASMI26 kernels",
+      "channel": "kernel dateRun + dateCreated (5 searches)",
+      "verdict": "TIMESTAMP FAIL (all lastRunTime strictly before 08:25Z) + EXCLUDED FAMILIES — 0.730/PB115/ntl724a forks, Ollama serving, decision-rule/local-reader notebooks, unrelated CASMI26. None attaches a fold-held OOF matrix or a 9218-id manifest. No re-pull, no GPU."
+    },
+    {
+      "ref": "HF datasets/models: HLDKNotFound/name-that-llm-dataset 2026-12-02T11:06Z, halley1812/name-that-llm-artifacts 2026-11-21T18:20Z, yauwes/name-that-llm-sota-artifacts 2026-11-02T19:47Z, HLDKNotFound deBERTa v2/v3 2026-12-02T20:11Z, winterandchaiyun/ntl-colab-checkpoints 2026-11-30T20:27Z, RoschildRui/namethatllm_e36 2026-11-18T14:50Z; llm-authorship -> ArjunGangwar1 2026-06-07; llm-attribution/ntl -> unrelated night-light, NTLNP, NTLBG-VideoQA, nguyenhuucongzz01/ntl-pool-nuri-v1, rijal028/ntl-balanced-80-20 (all old)",
+      "channel": "HF API 12 term searches x 2 sorts, lastModified + createdAt",
+      "verdict": "TIMESTAMP FAIL + EXCLUDED FAMILY — all predate cutoff; no new fold-held OOF artifact."
+    },
+    {
+      "ref": "taylorseries/ntl-reader14b (author re-check)",
+      "channel": "HF API direct repo + tree + author=taylorseries",
+      "created": "2026-12-05T04:51:59Z",
+      "last_modified": "2026-12-05T04:56:53Z",
+      "downloads": 0,
+      "keys": [
+        ".gitattributes (2504 B)",
+        "features.npz (1952481774 B)"
+      ],
+      "author_inventory": "4 datasets (grpo_data, pathpal-planner-data, pathpal-planner-eval, ntl-reader14b) + 5 unrelated models (grpo_data, pathpal-planner-sft/grpo/spot, planner-sft)",
+      "verdict": "SPECIFIC HUNT NEGATIVE — unchanged since the 07:00Z sweep (no new commit, no companion file, no ids/text/manifest). Excluded from re-audit per task; no 9218-id companion from this author before or after the cutoff."
+    },
+    {
+      "ref": "HF unfiltered newest-100 scans (datasets/models, sort=createdAt and sort=lastModified, direction=-1), re-run after cutoff",
+      "channel": "HuggingFace API",
+      "reached": "datasets createdAt 2026-12-05T08:26:32Z; models createdAt 08:26:41Z; datasets lastModified 08:26:41Z; models lastModified 08:26:41Z",
+      "post_cutoff_rows": "15 createdAt>08:25Z rows (cn-hezhu/sg15976-1205{d,e}, DarkKitsune/Qwen4-..., DSADCZC12/nyleeaa0503 Annoy-PyEdu-Rs*, ise-e/dual_so102_nest_yellow, LeeYuChul/game_violence-fear, lexi-starikova/MyAwesomeModel-TestRepo, MSIMALIK/Two-level-multimodal-..., nhuduong2621/photon, pradeepbord/qwen3-4b-circuit-sft-merged, thanhhuynh56679/basalt, zhide730/Fast-RUA-Qwen4-...SFT) — all unrelated",
+      "verdict": "NO MATCHES — the only NTL-regex hit among all unfiltered scans is fansunqi/IntentLoc-GUI-7B, a false positive ('ntl' substring of 'IntentLoc'). Zero reader14b/9218/OOF/Logits NTL artifacts. Scans extended beyond the cutoff; nothing NTL published in it."
+    },
+    {
+      "ref": "Task + docs/STATE.md exclusions (not re-audited)",
+      "verdict": "NOT RE-AUDITED — tail32/tail64, samyuktha12v, tarunnn123, justiniswara, clustifier, HLDKNotFound, winterandchaiyun, halley1812, cedricyux/D04, q14v4, q35, gsq120k, deberta*, prvsiyan, shadowes, ll8v5, TS14B, ENS/halley, nischaydnk 27B, PB115 forks, souhardyatalukdar/ntl-data-prep, sachin9305 ollama, habiburrahman153, gloriachen casmi26, taylorseries/ntl-reader14b itself, BigRatz/ntl-competition-data (08:15Z, official train/test mirror), and all pre-cutoff artifacts."
+    }
+  ],
+  "gating": {
+    "performed": false,
+    "reason": "Zero artifacts satisfied both the strictly-post-08:25Z timestamp filter and explicit fold-held (2699,18) OOF provenance aligned by id to ctx['id2row']. The 9218-id companion hunt was also negative. canonical_gate.py F1/F2/F3, tmp/379 stability and deployable-proxy tests were therefore not applicable.",
+    "canonical_gate_invocations": 0,
+    "stability_invocations": 0,
+    "deployable_proxy_invocations": 0
+  },
+  "hygiene": {
+    "scratch": "/tmp/opencode/sweep_0825 (CLI text logs + HF JSON only; no artifact/model/data downloads)",
+    "purge": "scratch directory purged after meta write; no files written under assets/inputs or assets/outputs except this meta",
+    "project_files_touched": [
+      "assets/outputs/public_artifact_sweep_0825_meta.json"
+    ],
+    "no_push_no_submit": true,
+    "no_question_tool": true,
+    "no_gpu_dispatch": true,
+    "no_docs_nbs_scripts_or_ledger_edits": true
+  }
+}
