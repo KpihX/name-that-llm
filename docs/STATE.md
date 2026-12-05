@@ -3662,3 +3662,7 @@ Revisited the "non-portable" verdict §159: built `nbs/Name_That_LLM_v52_v1port.
 ### 184. v52 PUSHED — KERNEL v31, SUBMIT WATCHER ARMED (2026-12-05T08:34Z)
 
 Executed the objective's push/submit path: v52 (§183) passed calibration preflight with `--action push`; `kaggle kernels push -p nbs -t 5000` → **Kernel version 31 successfully pushed**. `nbs/kernel-metadata.json` code_file repointed to v52, title exactly `Name That LLM`, README updated, ledger unchanged. Kernel `QUEUED`; `tmp/439_submit_v52_watch.sh` (PID 362714) polls 60 s, fetches kernel output on COMPLETE, REFUSES a <100-row fast-commit stub, submits with `-f submission.parquet` + zero-PII description, records ref atomically in `assets/outputs/v52_submit_marker.json`. Live Top-3 0.825/0.816/0.813 at 08:32:59Z. No promotion (no real LB > 0.696 yet).
+
+### 185b. SUBMIT WATCHER TIMEOUT CORRECTED (2026-12-05T08:46Z)
+
+The v32 submit watcher was killed by a 400 s shell timeout set by mistake (not a kernel failure). Kernel v32 remained `QUEUED` throughout, no submission was made, marker absent. Relaunched `tmp/439_submit_v52_watch.sh` with a ~55 h timeout (PID 384416). It polls kernel status every 60 s, fetches output on COMPLETE, refuses a <100-row fast-commit stub, submits with `-f submission.parquet`, and records the ref atomically. No state change.
