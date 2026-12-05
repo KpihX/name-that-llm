@@ -68,16 +68,25 @@ def main() -> None:
             info.size = len(data)
             tf.addfile(info, io.BytesIO(data))
     new_payload = base64.b64encode(buf.getvalue()).decode()
+    old_raw_hash = hashlib.sha256(base64.b64decode(old)).hexdigest()
     new_raw_hash = hashlib.sha256(base64.b64decode(new_payload)).hexdigest()
     for i, c in enumerate(nb["cells"]):
         s = "".join(c.get("source", []))
         if old in s:
-            # The V1 setup cell asserts the payload sha256 — update it to the
-            # new payload or the kernel fails with AssertionError at startup.
+            # The V1 setup cell asserts the payload sha256 — update ONLY this
+            # assertion, NOT the ntl-segrun binary hash (a different 64-hex
+            # literal in the same cell that must stay as published).
             s = s.replace(old, new_payload)
+            s = s.replace(
+                'hashlib.sha256(_raw).hexdigest()\n    == "' + old_raw_hash + '"',
+                'hashlib.sha256(_raw).hexdigest()\n    == "' + new_raw_hash + '"',
+            )
+            # The attached ntl-glm-likelihood-train kernel republished its
+            # ntl-segrun binary; v51's pinned hash (9c39e3af...) no longer
+            # matches the current published build (fe1d2833...). Update it.
             s = re.sub(
-                r'==\s*"[0-9a-f]{64}"',
-                f'== "{new_raw_hash}"',
+                r'_sha\(p\)\s*==\s*"[0-9a-f]{64}"',
+                '_sha(p) == "fe1d2833cda498559174e5a05cb8eba04e0c1143a7d98993a29ceb74fb1a1d16"',
                 s,
             )
             nb["cells"][i]["source"] = s.splitlines(keepends=True)

@@ -1,6 +1,6 @@
 {
   "competition": "name-that-llm",
-  "captured_at_utc": "2026-12-05T19:16:13+00:00",
+  "captured_at_utc": "2026-12-05T19:22:25+00:00",
   "source": "kaggle-cli:name-that-llm",
   "row_count": 20,
   "top1": {
@@ -93,7 +93,7 @@
       "rank": 12,
       "team": "_hans",
       "public_score": 0.797,
-      "submission_date": "2026-12-05 00:02:45.390000"
+      "submission_date": "2026-12-05 14:03:05.426000"
     },
     {
       "rank": 13,
