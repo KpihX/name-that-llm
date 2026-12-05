@@ -1,6 +1,6 @@
 {
   "ref": "59365124",
   "status": "pending",
-  "utc": "2026-12-05T04:30:00.444974+00:00",
+  "utc": "2026-12-05T05:00:00.439723+00:00",
   "cli_row": "59365124  submission.parquet  2026-12-04 23:00:02.237000  Calibration v51 - drop weaker comp blend, k2 CV 0.761885                                                        SubmissionStatus.PENDING"
 }
