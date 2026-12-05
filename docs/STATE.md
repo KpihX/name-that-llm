@@ -3468,3 +3468,7 @@ New hypothesis: replace additive class-bias correction with a multiplicative per
 ## 149. V1_STAGE PORT REJECTED — NO UNVERIFIED MASSIVE PIPELINE CHANGE (2026-12-05T01:1xZ)
 
 Investigated the public 0.728-kernel audit (`/tmp/opencode/newkernel_audit/asterios/...`): its 0.728 is a QUOTED score of lightningv08's pipeline, not the analysis notebook's own result. Its robustness gain comes from a 19 KB embedded `prefix_variant_stage.py` with `--priority-order --shrink` (V1_ROBUST=True). Our v8-derived kernel (v51) embeds NO such stage (0 occurrences; only v1_token_features.py). Porting the whole V1 stage would be a pipeline rewrite — exactly the v10 failure mode (−0.26 LB from replacing a 230 KB pipeline with a 7 KB one) — with zero verified CV gain. Decision: no v52 from this route, no redundant submission while quota is precious and v50/v51 are still PENDING. Score watches stay armed.
+
+## 150. CLUSTERING-COUNT SENSITIVITY RULED OUT AS PROXY-LB GAP CAUSE (2026-12-05T01:2xZ)
+
+Diagnostic on the exact deployed 14-signal + fam + glm stack: k=2 BA with TF-IDF-inferred groups for k in {100,130,150,165,180,200,222,250} → 0.73861 / 0.74291 / 0.73111 / 0.72577 / 0.72223 / 0.72034 / 0.72056 / 0.72632. The metric stays in a tight 0.720–0.743 band; the deployed k=150 reference (0.73111) is neither a peak nor a cliff. Therefore the proxy→LB gap (0.732 proxy vs 0.696 real v8) is NOT explained by the inferred group count on the test distribution — it is a genuine backbone/decision gap. No promotion, no artifact.
