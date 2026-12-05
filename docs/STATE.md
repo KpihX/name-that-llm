@@ -3602,3 +3602,7 @@ Critical deployment check: `features.npz` has `Zt` (2699, train-order, known lab
 ### 178e. NO COMPANION ID/TEXT ARTIFACT — MIRROR PURGE PARKED ON CLI AUTH (2026-12-05T07:4xZ)
 
 Final deployment attempt: HF `author=taylorseries` has only 4 datasets (3 unrelated PathPal/GRPO, this one) and 5 unrelated models — NO companion ids/text file for `Zg`. The feature layout (8x5120 Qwen3-14B) matches no kernel-attached reader (those use 46080-d halley / 54-d ll_model heads); distilling into an already-computable head is impossible. The +0.034 gain is REAL but permanently UNDEPLOYABLE. Kaggle CLI auth remains expired (checked 07:34Z) — the private mirror `ivannkamdem/ntl-reader14b-features` and local `/tmp/opencode/ntl_reader14b_dataset` purge is PARKED until auth recovers. No promotion, no submission.
+
+### 178f. KAGGLE CLI AUTH EXPIRED — LIVE TOP-3 RE-READ BLOCKED (2026-12-05T07:35Z)
+
+`kaggle competitions submissions` AND `scripts/lb_target.py` both fail with `Authentication required to call the Kaggle API` — the CLI token expired mid-session (it had recovered twice earlier). Last VALID live Top-3 snapshot remains `2026-12-05T02:27:14Z`: 0.825/0.816/0.813. No live claim made from the stale snapshot; Top-3 re-read is PARKED until CLI auth recovers. Browser session is still authenticated (verified earlier) — status page checks remain possible. No state change.
