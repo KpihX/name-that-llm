@@ -1,0 +1,100 @@
+{
+  "task": "Reverse-engineer taylorseries/ntl-reader14b Zt feature recipe for Kaggle-runtime deployment",
+  "date_utc": "2026-12-05T09:10Z",
+  "host": "ombrette.polytechnique.fr",
+  "window_check": {
+    "is_open": true,
+    "checked_at": "2026-12-05T08:40:00 Europe/Paris",
+    "hours_remaining": 47.08
+  },
+  "artifact": {
+    "features": "/tmp/ntl/reader14b/features.npz",
+    "Zt_shape": [2699, 40960],
+    "Zg_shape": [9218, 40960],
+    "layout": "8 blocks x 5120 = 8 selected hidden layers of a 5120-d Qwen3-14B-class model",
+    "Zt_row_norms": "mean 9.338, std 0.821; per-block norms [3.62, 3.73, 4.41, 0.98, 1.53, 2.11, 2.24, 5.20]",
+    "alignment": "row order = official train.csv (validated by independent fold-held ridge argmax 0.657-0.676 vs chance 0.056)"
+  },
+  "tested_recipes": [
+    {
+      "model": "Qwen/Qwen3-14B-Base",
+      "input": "raw train text, tokenizer BOS, max_length 768, attention-mask padding",
+      "pooling": ["masked_mean", "raw_mean", "last_token", "RMSNorm-then-masked_mean", "RMSNorm-then-raw_mean"],
+      "layers": "all 41 hidden states (embedding + 40 layers)",
+      "subset": 64,
+      "best_raw_cosine": 0.44081,
+      "best_centered_cosine": 0.7683,
+      "best_centered_mean_over_grid": 0.665,
+      "artifact": "probe_64.npz / match_64.json"
+    },
+    {
+      "model": "Qwen/Qwen3-14B (Instruct)",
+      "input": "raw train text, same tokenisation",
+      "pooling": "identical five variants",
+      "layers": "all 41 hidden states",
+      "subset": 64,
+      "best_raw_cosine": 0.48358,
+      "best_centered_cosine": 0.8356,
+      "best_centered_mean_over_grid": 0.6864,
+      "artifact": "probe_inst_64.npz / match_inst_64.json"
+    },
+    {
+      "model": "Qwen/Qwen3-14B-Base",
+      "input": "generic chat-template instruction + passage; 'Text: <passage>\\nModel:' prefix",
+      "pooling": ["masked_mean", "RMSNorm-then-masked_mean"],
+      "layers": [2, 4, 6, 8, 12, 16, 20, 24],
+      "subset": 64,
+      "best_centered_cosine": 0.8114,
+      "artifact": "prompt_probe_chat_64.npz / prompt_probe_simple_64.npz"
+    },
+    {
+      "diagnostic": "centred per-dimension Pearson and regularised CCA",
+      "best_per_dim_correlation": 0.8776,
+      "best_first_canonical_correlation": 0.935,
+      "note": "CCA values are optimistic at n=64 in 5120-d; far below the 1.0 expected for an exact fixed linear map"
+    }
+  ],
+  "structural_finding": {
+    "inferred_layer_grid": [2, 4, 6, 8, 12, 16, 20, 24],
+    "evidence": "Hungarian block-to-layer assignment under centred cosine selects exactly this increasing grid for both Qwen3-14B-Base and Qwen3-14B-Instruct, with RMSNorm-then-masked-mean pooling; raw cosine assignment also concentrates on the same layers",
+    "caveat": "the grid is suggested but NOT verified at >0.95 correlation; absolute feature values do not match any public model"
+  },
+  "best_result": {
+    "metric": "mean per-row cosine over all 8 blocks, centred per dimension",
+    "value": 0.6864,
+    "model": "Qwen/Qwen3-14B (Instruct)",
+    "pooling": "RMSNorm-then-attention-masked-mean",
+    "target_threshold": 0.95,
+    "threshold_met": false
+  },
+  "verdict": {
+    "deployable": false,
+    "reason": "No public Qwen3-14B-Base / Qwen3-14B-Instruct configuration, pooling, normalisation, layer subset or prompt format reproduces Zt above 0.95 cosine. Best centred cosine is 0.69 over all blocks (0.84 on a single easiest block); per-dimension correlation ~0.88 early layers and 0.41 for the deepest block. The generator is most likely a private fine-tuned 'reader' adapter or learned task-specific projection not published on HF. Test-time features therefore cannot be reproduced, and the +0.034 cross-fit gain cannot be deployed at Kaggle runtime from public assets."
+  },
+  "compute": {
+    "vram_cap_gib": 10,
+    "vram_total_gib": 24.5,
+    "co_tenant_vram_peak_gib": 8.7,
+    "combined_vram_peak_gib_estimated": 18.7,
+    "vram_80_percent_limit_gib": 19.6,
+    "ram_total_gib": 62,
+    "ram_peak_gib_estimated": 24,
+    "ram_80_percent_limit_gib": 49.6,
+    "memory_note": "device_map auto offloaded 28 CPU layers; peaks estimated from max_memory caps and observed free memory, not instrumented per-step",
+    "elapsed_seconds": {
+      "download_base": 265.5,
+      "download_instruct": 258.2,
+      "probe_base": 235.9,
+      "probe_instruct": 227.0,
+      "prompt_probe": 215.4,
+      "total_compute_plus_download": 1202
+    }
+  },
+  "cleanup": {
+    "purged_dirs": ["/tmp/ntl/qwen14b", "/tmp/ntl/qwen14binst"],
+    "purged_gb": 56,
+    "retained_small_artifacts": "/tmp/ntl/reader14b/probe_*.npz, prompt_probe_*.npz, match_*.json, logs",
+    "no_project_files_modified": ["docs", "nbs", "scripts", "SUBMISSIONS.md"],
+    "no_push_or_submit": true
+  }
+}
