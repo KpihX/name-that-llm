@@ -3436,3 +3436,7 @@ Delegated public-artifact sweep found one genuinely new fold-held family: `light
 ## 141. CROSS-FOLD PREDICTION-STABILITY WEIGHTING REFUTED (2026-12-05T00:5xZ)
 
 New label-free hypothesis: weight each of the 14 signals by its prediction stability under Gaussian perturbation of its own logits (measured on fit folds), gamma in {0.5,1,2}, applied to held-out fold. Canonical gate: outer0 0.7495–0.7662, corr 0.994–0.995 (F2 FAIL, circular), F3 −0.00106…+0.00004 (F3 FAIL). Another robustness transform with no orthogonal decision mass. No promotion, no artifact.
+
+## 142. CORRECTED ENS ON DEPLOYABLE k2 — LEAKAGE CONFIRMED, FAMILY CLOSED (2026-12-05T01:0xZ)
+
+Decisive untested check: the corrected centered7 ENS (research gate 0.786) had never been scored on the actual deployment metric (k=2, TF-IDF-inferred groups). Measured: base k2 0.732390, ENS alone 0.721624, ENS blended at w=0.1 → **0.776104** (+0.0437), w=0.2 → 0.768022. Tempting, but the canonical gate rejects every mix: outer0 0.7774 (w=0.05) / 0.8033 (w=0.1) / 0.8126 (w=0.15), all >= 0.75 (F1 FAIL), corr 0.976–0.979 (F2 FAIL), F3 +0.003…+0.0058. The halley fold adapters saw outer0 during training, so the k2 gain is a leakage artifact — exactly the exp83/143 signature. This definitively closes the ENS path; no notebook, no promotion. xssh scan shows 8 idle 24 GB hosts (ombrette, nandou, harpie, coucou, quetzal, sitelle, rouloul) — fleet available for a future own-adapter experiment.
