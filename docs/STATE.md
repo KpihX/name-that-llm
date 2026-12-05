@@ -3606,3 +3606,7 @@ Final deployment attempt: HF `author=taylorseries` has only 4 datasets (3 unrela
 ### 178f. KAGGLE CLI AUTH EXPIRED — LIVE TOP-3 RE-READ BLOCKED (2026-12-05T07:35Z)
 
 `kaggle competitions submissions` AND `scripts/lb_target.py` both fail with `Authentication required to call the Kaggle API` — the CLI token expired mid-session (it had recovered twice earlier). Last VALID live Top-3 snapshot remains `2026-12-05T02:27:14Z`: 0.825/0.816/0.813. No live claim made from the stale snapshot; Top-3 re-read is PARKED until CLI auth recovers. Browser session is still authenticated (verified earlier) — status page checks remain possible. No state change.
+
+### 178f-CORRECTION (2026-12-05T07:36Z)
+
+CORRECTION to §178f: the last VALID live Top-3 snapshot timestamp is `2026-12-05T04:14:54+00:00` (not 02:27:14Z as first written); values unchanged 0.825/0.816/0.813 (top1 NguyenThanhNhan, top2 UC Berkeley). Append-only correction per zero-deletion rule.
