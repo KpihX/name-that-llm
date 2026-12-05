@@ -69,9 +69,12 @@ def main() -> None:
                     B[ii] -= X[ii].mean(0)
             mu, sd = A.mean(0), A.std(0) + 1e-6
             As, Bs = (A - mu) / sd, (B - mu) / sd
-            W = np.linalg.solve(As.T @ As + 1.0 * np.eye(As.shape[1]),
-                                As.T @ np.eye(len(classes))[y[tr]])
-            oof[te] = Bs @ W
+            # Dual-form ridge: W = A.T @ (A @ A.T + lambda I)^-1 @ Y.
+            # A @ A.T is (n_fit, n_fit) = 2160^2 ~= 37 MB, versus
+            # A.T @ A = 40960^2 ~= 13 GB (which blew past the 80% RAM guard).
+            Y = np.eye(len(classes))[y[tr]]
+            U = As @ As.T + 1.0 * np.eye(As.shape[0])
+            oof[te] = (Bs @ As.T) @ np.linalg.solve(U, Y)
             print(f"{mode} fold{f} argmax={float((oof[te].argmax(1) == y[te]).mean()):.4f}",
                   flush=True)
         p = OUT / f"reader14b_{mode}_oof.npy"
