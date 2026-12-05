@@ -3464,3 +3464,7 @@ The clean v2 OOF (loss fixed, stale caches purged, coverage True) gates F1/F2 PA
 ## 148. DIAGONAL PER-CLASS SCALING REFUTED (2026-12-05T01:1xZ)
 
 New hypothesis: replace additive class-bias correction with a multiplicative per-class scale fitted cross-fitted (fitted class frequency / uniform, shrunk toward 1 by rho in {0.05,0.1,0.2}). Canonical gate: outer0 0.7347, corr 0.979 (F2 FAIL), F3 +0.00395 (F3 FAIL, < +0.005). Identical for all rho → the operation is a row-independent column scaling, mathematically a class bias already absorbed by the base's `raw = -log(pc)` correction, hence a no-op. No promotion, no artifact.
+
+## 149. V1_STAGE PORT REJECTED — NO UNVERIFIED MASSIVE PIPELINE CHANGE (2026-12-05T01:1xZ)
+
+Investigated the public 0.728-kernel audit (`/tmp/opencode/newkernel_audit/asterios/...`): its 0.728 is a QUOTED score of lightningv08's pipeline, not the analysis notebook's own result. Its robustness gain comes from a 19 KB embedded `prefix_variant_stage.py` with `--priority-order --shrink` (V1_ROBUST=True). Our v8-derived kernel (v51) embeds NO such stage (0 occurrences; only v1_token_features.py). Porting the whole V1 stage would be a pipeline rewrite — exactly the v10 failure mode (−0.26 LB from replacing a 230 KB pipeline with a 7 KB one) — with zero verified CV gain. Decision: no v52 from this route, no redundant submission while quota is precious and v50/v51 are still PENDING. Score watches stay armed.
