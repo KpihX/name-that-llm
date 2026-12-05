@@ -3480,3 +3480,7 @@ Audited the deployed notebook's group inference: `infer.py` uses an adaptive dis
 ## 152. SMOKE-TEST TOP-3 FIXTURE MISTAKEN FOR LIVE — CORRECTED (2026-12-05T01:19Z)
 
 `make smoke-scripts` printed "top1=0.781 top2=0.776 top3=0.776" from its mocked `tests/test_lb_target.py` fixture (which hardcodes 0.776/0.781 rows). Authoritative re-read via `scripts/lb_target.py` at 01:19:04Z gives **0.825 / 0.816 / 0.813 unchanged** (top3 team YK, 2026-12-04 14:37). Rule reaffirmed: only `scripts/lb_target.py` output into `assets/outputs/lb_target.json` is a live Top-3 claim; test fixtures and sub-agent figures are void. No tier/state change.
+
+## 153. CONFIDENCE-WEIGHTED FUSION REFUTED (2026-12-05T01:2xZ)
+
+New hypothesis: reintroduce per-row logit dispersion (row std) discarded by `normz`, scaling each of the 14 z-scored signals by `(std/mean_std)^alpha`, alpha in {−0.5,0,0.5,1}. Result: argmax BA rises 0.7436→0.7540 as alpha grows, but outer0 rises 0.7644→0.7737 (>= 0.75, F1 FAIL) and corr stays 0.993–0.994 (F2 FAIL). The transform amplifies the existing decision without orthogonal information — confidence is derived from the same logits, so it is circular, not additive. No promotion, no artifact. Also verified deployed `RUN_LIMIT_S=7.5h` > public 0.728 kernel's 7.0h: no execution-budget deficit. Kaggle kernel status `KernelWorkerStatus.COMPLETE`; v50/v51 submissions still PENDING (scoring queue, not kernel failure).
