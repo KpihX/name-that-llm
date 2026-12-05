@@ -1,6 +1,6 @@
 {
   "competition": "name-that-llm",
-  "captured_at_utc": "2026-12-04T23:00:01+00:00",
+  "captured_at_utc": "2026-12-05T00:21:27+00:00",
   "source": "kaggle-cli:name-that-llm",
   "row_count": 20,
   "top1": {
@@ -73,15 +73,15 @@
     },
     {
       "rank": 9,
-      "team": "Takoi",
-      "public_score": 0.799,
-      "submission_date": "2026-12-04 13:28:46.073000"
+      "team": "Xiaoh",
+      "public_score": 0.801,
+      "submission_date": "2026-12-04 18:40:32.836000"
     },
     {
       "rank": 10,
-      "team": "Xiaoh",
+      "team": "Takoi",
       "public_score": 0.799,
-      "submission_date": "2026-12-04 16:41:05.980000"
+      "submission_date": "2026-12-04 13:28:46.073000"
     },
     {
       "rank": 11,
@@ -98,8 +98,8 @@
     {
       "rank": 13,
       "team": "Santos x Cantone",
-      "public_score": 0.791,
-      "submission_date": "2026-12-02 20:58:23.226000"
+      "public_score": 0.794,
+      "submission_date": "2026-12-04 16:08:43.496000"
     },
     {
       "rank": 14,

@@ -3428,3 +3428,7 @@ New hypothesis: greedy forward selection of the 8 best signals on fit folds only
 ## 139. INTER-FOLD WEIGHT CONSENSUS REJECTED BY F1/F2 (2026-12-05T00:1xZ)
 
 Variant of weight stacking: instead of fitting weights on 4 folds and applying to the 5th, average the weights fitted on each of the four non-eval folds (coordinate-descent argmax-BA, 3 passes). Canonical gate: outer0 0.7774 >= 0.75 (F1 FAIL), corr 0.987 (F2 FAIL), F3 +0.00089. Same leakage/circularity signature as §138 forward selection — any per-fold label-driven weight adaptation inflates outer0 and duplicates the active gate. No promotion, no artifact.
+
+## 140. TAIL64 OOF FAMILY CLOSED; SUB-AGENT TOP-3 CLAIM CORRECTED (2026-12-05T00:22Z)
+
+Delegated public-artifact sweep found one genuinely new fold-held family: `lightningv08/.../ntl-remote-tail-oof/tail64/outer{0..4}.npz` (2699 unique ids, folds disjoint, labels == CLASSES). 24 matrices (8 variants x 3 scenarios) assembled and gated: F1 all pass (outer0 0.4045–0.4712), F2 all pass (corr 0.5811–0.7396), F3 ALL FAIL (best tail64_center_joint_s3 gain −0.000965, gate 0.742690). Clean but non-additive — tail64 joins tail32 as exhausted. Meta preserved at `assets/outputs/public_artifact_sweep_meta.json` (19 artifacts examined, 24 matrices, 0 pass); 48 redundant per-matrix npy/json files purged (workspace clean). CORRECTION: sub-agent reported live Top-3 = 0.776 at 00:20:56Z — re-read authoritative `scripts/lb_target.py` at 00:21:27Z gives **0.825/0.816/0.813 unchanged**; the sub-agent figure is void. Both v50/v51 still PENDING.

@@ -1,0 +1,467 @@
+{
+  "generated_at": "2026-12-05T00:20:45.275299+00:00",
+  "task": "research-only new public fold-held OOF artifact sweep; no promotion, no push/submit, no STATE/SUBMISSIONS/nbs edits",
+  "gate": {
+    "ref": 0.7436545527933395,
+    "current_gate": 0.7465,
+    "F1": "outer0 < 0.75",
+    "F2": "corr < 0.88",
+    "F3": "gain > +0.005"
+  },
+  "search_coverage": {
+    "kaggle": [
+      "datasets list -s ntl|'name that llm'|ntllm|'ntl fold'|'name that llm oof'|oof|logits|'fold held'|2699|'ntl readout'|'ntl adapter' --sort-by updated --page-size 100",
+      "datasets list -s ntl --sort-by published",
+      "kernels list -s 'name that llm'|ntl --sort-by dateRun|dateCreated --page-size 60",
+      "models list -s ntl|'name that llm' --sort-by createTime"
+    ],
+    "hf": [
+      "api/datasets?search=name-that-llm|llm-authorship|ntl|namethatllm|llm-attribution|ntl%20oof|ntl%20logits&sort=lastModified",
+      "api/models?search=ntl|name-that-llm|namethatllm|llm-attribution&sort=lastModified",
+      "recursive tree of halley1812/name-that-llm-artifacts, winterandchaiyun/ntl-colab-checkpoints, HLDKNotFound deBERTa v2/v3"
+    ],
+    "lightningv08_full_manifest_pages": 6,
+    "note": "Only artifacts published/updated >= 2026-11-20 considered; families listed in task and docs/STATE.md excluded up front."
+  },
+  "summary": {
+    "artifacts_examined": 19,
+    "real_fold_held_2699_OOF_families_found_new": 1,
+    "matrices_gated": 24,
+    "all_guards_pass": 0,
+    "best_F3": -0.000965074,
+    "any_passed_all_guards_and_stability": false,
+    "promotion": "NONE"
+  },
+  "artifacts": [
+    {
+      "ref": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "subpath": "notebook-inputs/notebook-inputs/ntl-remote-tail-oof/tail64/outer{0..4}.npz",
+      "updated": "2026-12-04",
+      "kind": "per-outer-fold validation cache",
+      "keys": [
+        "ids",
+        "labels",
+        "train_sha256",
+        "scenarios",
+        "center",
+        "center_joint",
+        "hierarchy_joint",
+        "joint_c002",
+        "plain",
+        "plain_joint",
+        "project",
+        "project_joint"
+      ],
+      "shape": "(3, 539|540, 18) per fold; 539+540*4 = 2699 unique ids, disjoint folds, labels == CLASSES",
+      "alignment": "2699/2699 ids matched to train.csv id2row; train_sha256 40a22ce8... consistent across folds",
+      "verdict": "REAL FOLD-HELD OOF \u2014 gated 24 matrices (8 variants x 3 scenarios): F1 and F2 all pass, F3 all FAIL (best gain -0.000965). REJECT non-additive, no promotion.",
+      "guards": [
+        {
+          "signal": "tail64_center_joint_s1",
+          "signal_path": "assets/outputs/tail64_center_joint_s1.npy",
+          "outer0": 0.413729,
+          "corr": 0.703777,
+          "gate": 0.737678,
+          "gain": -0.005976866,
+          "F1": true,
+          "F2": true,
+          "F3": false,
+          "all_guards_pass": false
+        },
+        {
+          "signal": "tail64_center_joint_s3",
+          "signal_path": "assets/outputs/tail64_center_joint_s3.npy",
+          "outer0": 0.404453,
+          "corr": 0.581111,
+          "gate": 0.742689,
+          "gain": -0.000965074,
+          "F1": true,
+          "F2": true,
+          "F3": false,
+          "all_guards_pass": false
+        },
+        {
+          "signal": "tail64_center_joint_s6",
+          "signal_path": "assets/outputs/tail64_center_joint_s6.npy",
+          "outer0": 0.471243,
+          "corr": 0.61212,
+          "gate": 0.740699,
+          "gain": -0.002955137,
+          "F1": true,
+          "F2": true,
+          "F3": false,
+          "all_guards_pass": false
+        },
+        {
+          "signal": "tail64_center_s1",
+          "signal_path": "assets/outputs/tail64_center_s1.npy",
+          "outer0": 0.423006,
+          "corr": 0.714435,
+          "gate": 0.735169,
+          "gain": -0.008485851,
+          "F1": true,
+          "F2": true,
+          "F3": false,
+          "all_guards_pass": false
+        },
+        {
+          "signal": "tail64_center_s3",
+          "signal_path": "assets/outputs/tail64_center_s3.npy",
+          "outer0": 0.424861,
+          "corr": 0.590275,
+          "gate": 0.741535,
+          "gain": -0.002119089,
+          "F1": true,
+          "F2": true,
+          "F3": false,
+          "all_guards_pass": false
+        },
+        {
+          "signal": "tail64_center_s6",
+          "signal_path": "assets/outputs/tail64_center_s6.npy",
+          "outer0": 0.454545,
+          "corr": 0.626399,
+          "gate": 0.738188,
+          "gain": -0.005466493,
+          "F1": true,
+          "F2": true,
+          "F3": false,
+          "all_guards_pass": false
+        },
+        {
+          "signal": "tail64_hierarchy_joint_s1",
+          "signal_path": "assets/outputs/tail64_hierarchy_joint_s1.npy",
+          "outer0": 0.428571,
+          "corr": 0.681073,
+          "gate": 0.732338,
+          "gain": -0.011316296,
+          "F1": true,
+          "F2": true,
+          "F3": false,
+          "all_guards_pass": false
+        },
+        {
+          "signal": "tail64_hierarchy_joint_s3",
+          "signal_path": "assets/outputs/tail64_hierarchy_joint_s3.npy",
+          "outer0": 0.428571,
+          "corr": 0.681073,
+          "gate": 0.732338,
+          "gain": -0.011316296,
+          "F1": true,
+          "F2": true,
+          "F3": false,
+          "all_guards_pass": false
+        },
+        {
+          "signal": "tail64_hierarchy_joint_s6",
+          "signal_path": "assets/outputs/tail64_hierarchy_joint_s6.npy",
+          "outer0": 0.428571,
+          "corr": 0.681073,
+          "gate": 0.732338,
+          "gain": -0.011316296,
+          "F1": true,
+          "F2": true,
+          "F3": false,
+          "all_guards_pass": false
+        },
+        {
+          "signal": "tail64_joint_c002_s1",
+          "signal_path": "assets/outputs/tail64_joint_c002_s1.npy",
+          "outer0": 0.413729,
+          "corr": 0.665214,
+          "gate": 0.737811,
+          "gain": -0.005843825,
+          "F1": true,
+          "F2": true,
+          "F3": false,
+          "all_guards_pass": false
+        },
+        {
+          "signal": "tail64_joint_c002_s3",
+          "signal_path": "assets/outputs/tail64_joint_c002_s3.npy",
+          "outer0": 0.413729,
+          "corr": 0.665214,
+          "gate": 0.737811,
+          "gain": -0.005843825,
+          "F1": true,
+          "F2": true,
+          "F3": false,
+          "all_guards_pass": false
+        },
+        {
+          "signal": "tail64_joint_c002_s6",
+          "signal_path": "assets/outputs/tail64_joint_c002_s6.npy",
+          "outer0": 0.413729,
+          "corr": 0.665214,
+          "gate": 0.737811,
+          "gain": -0.005843825,
+          "F1": true,
+          "F2": true,
+          "F3": false,
+          "all_guards_pass": false
+        },
+        {
+          "signal": "tail64_plain_joint_s1",
+          "signal_path": "assets/outputs/tail64_plain_joint_s1.npy",
+          "outer0": 0.413729,
+          "corr": 0.719408,
+          "gate": 0.73846,
+          "gain": -0.005194733,
+          "F1": true,
+          "F2": true,
+          "F3": false,
+          "all_guards_pass": false
+        },
+        {
+          "signal": "tail64_plain_joint_s3",
+          "signal_path": "assets/outputs/tail64_plain_joint_s3.npy",
+          "outer0": 0.413729,
+          "corr": 0.719408,
+          "gate": 0.73846,
+          "gain": -0.005194733,
+          "F1": true,
+          "F2": true,
+          "F3": false,
+          "all_guards_pass": false
+        },
+        {
+          "signal": "tail64_plain_joint_s6",
+          "signal_path": "assets/outputs/tail64_plain_joint_s6.npy",
+          "outer0": 0.413729,
+          "corr": 0.719408,
+          "gate": 0.73846,
+          "gain": -0.005194733,
+          "F1": true,
+          "F2": true,
+          "F3": false,
+          "all_guards_pass": false
+        },
+        {
+          "signal": "tail64_plain_s1",
+          "signal_path": "assets/outputs/tail64_plain_s1.npy",
+          "outer0": 0.423006,
+          "corr": 0.730045,
+          "gate": 0.734875,
+          "gain": -0.008779969,
+          "F1": true,
+          "F2": true,
+          "F3": false,
+          "all_guards_pass": false
+        },
+        {
+          "signal": "tail64_plain_s3",
+          "signal_path": "assets/outputs/tail64_plain_s3.npy",
+          "outer0": 0.423006,
+          "corr": 0.730045,
+          "gate": 0.734875,
+          "gain": -0.008779969,
+          "F1": true,
+          "F2": true,
+          "F3": false,
+          "all_guards_pass": false
+        },
+        {
+          "signal": "tail64_plain_s6",
+          "signal_path": "assets/outputs/tail64_plain_s6.npy",
+          "outer0": 0.423006,
+          "corr": 0.730045,
+          "gate": 0.734875,
+          "gain": -0.008779969,
+          "F1": true,
+          "F2": true,
+          "F3": false,
+          "all_guards_pass": false
+        },
+        {
+          "signal": "tail64_project_joint_s1",
+          "signal_path": "assets/outputs/tail64_project_joint_s1.npy",
+          "outer0": 0.424861,
+          "corr": 0.729258,
+          "gate": 0.739815,
+          "gain": -0.00383933,
+          "F1": true,
+          "F2": true,
+          "F3": false,
+          "all_guards_pass": false
+        },
+        {
+          "signal": "tail64_project_joint_s3",
+          "signal_path": "assets/outputs/tail64_project_joint_s3.npy",
+          "outer0": 0.424861,
+          "corr": 0.729258,
+          "gate": 0.739815,
+          "gain": -0.00383933,
+          "F1": true,
+          "F2": true,
+          "F3": false,
+          "all_guards_pass": false
+        },
+        {
+          "signal": "tail64_project_joint_s6",
+          "signal_path": "assets/outputs/tail64_project_joint_s6.npy",
+          "outer0": 0.424861,
+          "corr": 0.729258,
+          "gate": 0.739815,
+          "gain": -0.00383933,
+          "F1": true,
+          "F2": true,
+          "F3": false,
+          "all_guards_pass": false
+        },
+        {
+          "signal": "tail64_project_s1",
+          "signal_path": "assets/outputs/tail64_project_s1.npy",
+          "outer0": 0.423006,
+          "corr": 0.739611,
+          "gate": 0.738605,
+          "gain": -0.005049461,
+          "F1": true,
+          "F2": true,
+          "F3": false,
+          "all_guards_pass": false
+        },
+        {
+          "signal": "tail64_project_s3",
+          "signal_path": "assets/outputs/tail64_project_s3.npy",
+          "outer0": 0.423006,
+          "corr": 0.739611,
+          "gate": 0.738605,
+          "gain": -0.005049461,
+          "F1": true,
+          "F2": true,
+          "F3": false,
+          "all_guards_pass": false
+        },
+        {
+          "signal": "tail64_project_s6",
+          "signal_path": "assets/outputs/tail64_project_s6.npy",
+          "outer0": 0.423006,
+          "corr": 0.739611,
+          "gate": 0.738605,
+          "gain": -0.005049461,
+          "F1": true,
+          "F2": true,
+          "F3": false,
+          "all_guards_pass": false
+        }
+      ]
+    },
+    {
+      "ref": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "subpath": "ntl-oof-validation-cache/diverse_oof.npz + finetuned_oof.npz, q35/tail32/deberta/deberta_ft/qwen14/qwen8 caches",
+      "verdict": "EXCLUDED \u2014 previously mined; STATE \u00a7123 (154 matrices, 0 pass), \u00a799/100, \u00a7104/105, \u00a7106, \u00a7108, \u00a72109. No re-audit."
+    },
+    {
+      "ref": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "subpath": "ntl-remote-tail-oof/tail_oof.npz (53 MB) and outer*_inner*.npz",
+      "verdict": "NOT GATEABLE here \u2014 tail_oof exceeds the 50 MB download limit; *_inner* files validate training folds, not official held-out rows. tail64 cache covers the official 5-fold OOF."
+    },
+    {
+      "ref": "winterandchaiyun/ntl-colab-checkpoints (HF model)",
+      "updated": "2026-11-30",
+      "verdict": "EXCLUDED \u2014 already audited STATE \u00a72714: 41 (2699,18) OOF matrices gated, F1/F2 pass, 0/41 F3 pass (best +0.0042119). No re-audit."
+    },
+    {
+      "ref": "halley1812/name-that-llm-artifacts (HF dataset)",
+      "updated": "2026-11-21",
+      "verdict": "EXCLUDED \u2014 71 fold-verified OOF matrices already mined and gated across STATE \u00a768 onward (deberta_p2x, gemma9b_v1, glm9b_p4, lora14b_*, etc.). No re-audit."
+    },
+    {
+      "ref": "samyuktha12v/ntl-v6-ckpts",
+      "updated": "2026-12-02",
+      "keys": [
+        "ckpt_q3_4b/eval_logp.npy (540,18)",
+        "ckpt_q3_8b/eval_logp.npy (540,18)",
+        "reader_io/pred_q3_4b.npy (543,18)",
+        "reader_io/hold.parquet (540 rows: text,y)"
+      ],
+      "verdict": "NOT GATEABLE \u2014 only one 540-row holdout, no id column (text+y only), no 5-fold (2699,18) OOF; metadata shows single full-fit checkpoints. No matrix written."
+    },
+    {
+      "ref": "tarunnn123/ntl-gemma4-12b-reader-run5a",
+      "updated": "2026-12-02",
+      "keys": [
+        "metrics.json: passages=2699, fold_balanced_accuracy 0.5857-0.6222, balanced_accuracy 0.6057",
+        "fold0..fold4.safetensors (168 MB each)"
+      ],
+      "verdict": "NOT GATEABLE \u2014 self-reported 5-fold BA but no OOF matrix and no fold->held-out-id manifest; GPU replay would require assuming the publisher split (shadowes/ll8v5 rejection pattern). Rejected before any GPU work."
+    },
+    {
+      "ref": "justiniswara/ntllm-v6-artifacts",
+      "updated": "2026-11-28",
+      "keys": [
+        "embeddings_v6_all.npz: X (2699,4096), y (2699), ids (2699)",
+        "gaussian_head_v6.npz (67 MB)"
+      ],
+      "verdict": "NOT GATEABLE \u2014 embeddings on all 2699 official rows (full-fit risk), no (2699,18) OOF logits/probabilities. No matrix written."
+    },
+    {
+      "ref": "clustifier/ntl-v21-8depth-readouts",
+      "updated": "2026-11-22",
+      "keys": [
+        "labels (18)",
+        "twin_coef (18,32768)",
+        "twin_intercept (18)",
+        "g_W (32768,256)",
+        "g_m (18,256)"
+      ],
+      "verdict": "NOT GATEABLE \u2014 readout weights only, no per-row OOF matrix; GPU feature replay required. No matrix written."
+    },
+    {
+      "ref": "HLDKNotFound/name-that-llm-expert1-deBERTa-v3|v2 (HF models)",
+      "updated": "2026-12-02",
+      "keys": [
+        "deberta_val_meta.npz: probs (5481,18)",
+        "deberta_stage2_meta.npz: probs (13045,18)"
+      ],
+      "verdict": "NOT GATEABLE \u2014 already audited STATE \u00a71950/1951; no 2699 coverage, no train id vector, no fold manifest; full-fit weights. No re-audit."
+    },
+    {
+      "ref": "HLDKNotFound/name-that-llm-dataset (HF dataset)",
+      "updated": "2026-12-02",
+      "verdict": "NOT GATEABLE \u2014 text/labels splits only, no prediction column (STATE \u00a7903)."
+    },
+    {
+      "ref": "jane96ss/ntl-qwen3-14b-reader",
+      "updated": "2026-12-03",
+      "verdict": "EXCLUDED \u2014 STATE \u00a72383: meta.json one full-fit adapter, val_bacc 0.611111, no OOF/no ids. No re-audit."
+    },
+    {
+      "ref": "kaushikkaushik/ntl-honest-oof-l24-readers",
+      "updated": "2026-11-29",
+      "keys": [
+        "lp (5,2699,18) per dump"
+      ],
+      "verdict": "EXCLUDED \u2014 already mined STATE \u00a7687 (q14v5/q8v5/ll8v5 honest OOF), all rejected. No re-audit."
+    },
+    {
+      "ref": "yuna5577/ntl-reference-lm-likelihood-features",
+      "updated": "2026-11-27",
+      "verdict": "EXCLUDED \u2014 already gated STATE \u00a7739: yuna_q8native_cal F3 +0.001855 FAIL. No re-audit."
+    },
+    {
+      "ref": "cedricyux/ntl-v33-m6-d04-adapters-public",
+      "updated": "2026-12-03",
+      "verdict": "EXCLUDED \u2014 D04 family explicitly excluded by task; STATE \u00a797/\u00a7D04 ungated. No re-audit."
+    },
+    {
+      "ref": "abrkclk/ntl-c1-havuzlar + ystsuji/ntl-stage1-pool-union-meta + hark99/name-that-llm-datasets + coiland1/ntl-newauth-cg + colajia/ntllm-vertex-gemini-aug + rushkiller/name-that-llm-v2-r22 + sefacicek46/forensic-xray-engine",
+      "updated": "2026-11-20..2026-12-04",
+      "verdict": "NOT GATEABLE \u2014 raw text pools / feature-only CSVs; no OOF probabilities (STATE \u00a7901 etc.)."
+    },
+    {
+      "ref": "naotaka1128/* + ymgpalaqs/* + rameshln/* + kilupy/* + mikhailgolubchik/* + hotwheels/* Kaggle model/dataset mirrors",
+      "updated": "2026-12-01..2026-12-04",
+      "verdict": "NOT GATEABLE \u2014 quantized/base weight mirrors and GGUF segments; no OOF matrix (STATE \u00a7904)."
+    },
+    {
+      "ref": "new kernels: ozertuu/0-730..., shinningtian/pb115-fork-clean, sachin9305/qwen3-8-27b-ollama-mtp-64k, souhardyatalukdar/ntl-data-prep, divyanshurathore0008/tf-idf-baseline, dedisandoro/ntl-v{2,3,4}*, ievafil/ntl-k3off-*, jessiemccree/zangty/ntl724a-*",
+      "updated": "2026-12-04..2026-12-05",
+      "verdict": "NOT GATEABLE \u2014 pulled sources; forks of already-mined PB115/0.730 pipelines or local reader experiments; no new dataset/model attachment with fold-held OOF."
+    },
+    {
+      "ref": "task-designated exclusions",
+      "verdict": "NOT RE-AUDITED \u2014 D04, q14v4, q35 (oof_predictions.npz and q35__outer cache), gsq120k, deberta/deberta_ft/tail32, prvsiyan, shadowes, ll8v5, TS14B."
+    }
+  ]
+}
