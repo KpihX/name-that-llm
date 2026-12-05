@@ -105,9 +105,17 @@ def main() -> None:
                            for L, nm in zip(POOL, norms)], -1)
             logits = head(z)
             lp = torch.log_softmax(logits, 1)
-            # Triplet loss: anchor's class logprob > positive's, negative's lower.
-            loss = -(lp[0, y[batch[0]]] - lp[1, y[batch[0]]]) - (
-                lp[0, y[batch[0]]] - lp[2, y[batch[0]]])
+            # Root fix (v2): the previous loss supervised only the anchor's class,
+            # so the head never learned to discriminate the positive/negative
+            # models (outer0 collapsed to chance ~0.05). Supervise the true class
+            # of ALL three passages with CE, then add the same-prompt margin:
+            # anchor class must beat the sibling on the anchor row and vice versa.
+            ce = -(lp[0, y[batch[0]]] + lp[1, y[batch[1]]] + lp[2, y[batch[2]]]) / 3.0
+            margin = (
+                torch.clamp(lp[1, y[batch[0]]] - lp[0, y[batch[0]]] + 0.5, min=0.0)
+                + torch.clamp(lp[0, y[batch[1]]] - lp[1, y[batch[1]]] + 0.5, min=0.0)
+            )
+            loss = ce + margin
             opt.zero_grad()
             loss.backward()
             opt.step()

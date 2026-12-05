@@ -3448,3 +3448,7 @@ Genuinely new backbone path: xssh scan showed 8 idle 24 GB GPU hosts (ombrette/n
 ## 144. OWN-ADAPTER OOF EXTRACTION — SAFETENSORS LOADER BUG FIXED (2026-12-05T02:0xZ)
 
 All 5 own fold-held adapters trained on ombrette (loss −2.26…−3.36, 19 MB each). First OOF assembly crashed: `tmp/401` writes `heads.pt` with `safetensors.save_file`, but `tmp/402` read it with `torch.load` (pickle) → `UnpicklingError: Unsupported operand 8`. Root fix: import `safetensors.torch.load_file` and use it for heads.pt. Re-launched; extraction running. No OOF/gate result yet, no promotion.
+
+## 145. OWN-ADAPTER v1 NOISE — TRAINING LOSS ROOT CAUSE FOUND AND FIXED (2026-12-05T01:1xZ)
+
+The fully assembled own-adapter OOF (2699×18, coverage True) was gated: outer0 0.0519 (~chance for 18 classes), corr 0.105, F3 −0.00042 — all guards but F3 pass, but the signal is noise. Root cause in `tmp/401` training loss: it supervised ONLY the anchor's class (`lp[0,y0] - lp[1,y0]`, `lp[0,y0] - lp[2,y0]`), never the true class of the positive/negative passages, so the head never learned to discriminate the 18 models. Fixed to CE on all three samples + a same-prompt margin (anchor beats sibling on its own row and vice versa). v1 OOF retained as `assets/outputs/own_adapter_oof.npy` (rejected); v2 retraining of all 5 folds in progress on ombrette. No promotion.
