@@ -3540,3 +3540,7 @@ Located `assets/inputs/new_oof5/glm53_prefix_scores.npz` (395617×4 token scores
 ## 167. DUAL VERIFICATION CLI + LIVE PAGE — BOTH REFS STILL RUNNING (2026-12-05T03:39Z)
 
 Mandatory dual verification executed: CLI `kaggle competitions submissions name-that-llm` shows `59365124` (v51) and `59360654` (v50) both `SubmissionStatus.PENDING` with empty publicScore; the live submissions page via browser-proxy shows **Version 30 / Version 28 both "Notebook Running"** (5h/8h ago), with no public score. Both sources agree — no score posted, so no promotion (nothing >0.696). The page confirms all 8 prior calibrations Succeeded at 0.691–0.695 and v8 at 0.696. Browser tab restored to its original competition URL after the check. No state change.
+
+## 168. v50 SCORED 0.691 — BELOW BASELINE, NO PROMOTION (2026-12-05T03:42Z)
+
+The long watcher (`tmp/409`) detected the first posted score after 221 checks: **v50 `59360654` = 0.691** `SubmissionStatus.COMPLETE` at 03:41:59Z. Mandatory dual verification succeeded — CLI `publicScore=0.691` AND live page "Version 28 Succeeded 0.691". v51 `59365124` remains PENDING ("Version 30 Notebook Running"). v50 CV 0.761885 → LB 0.691 (gap −0.071), the ninth calibration in 0.691–0.695, all below BASELINE v8 0.696. Ledger v50 row updated `submitted → scored 0.691`; BASELINE untouched (requires strict LB > 0.696). Watcher re-armed for v51; browser tab restored. No promotion, no submission.
