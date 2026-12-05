@@ -107,6 +107,7 @@ def main() -> None:
     # written with Path.write_text -- NOT as a notebook magic mid-cell.
     vtf_body = "\n".join(vtf_src.split("\n")[1:])
     write_stmt = (
+        'Path("/kaggle/temp/v1").mkdir(parents=True, exist_ok=True)\n'
         'Path("/kaggle/temp/v1/v1_token_features.py").write_text('
         + repr(vtf_body) + ')\n'
     )

@@ -1,6 +1,7 @@
 {
   "ref": "59365124",
-  "status": "check_failed",
-  "utc": "2026-12-05T12:00:00.645754+00:00",
-  "error": "Found for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/ListSubmissions\n\nThe resource was not found. Check the spelling of the reference you passed.\nReferences are usually '<owner>/<slug>', which you can find in the resource's URL.\nTo search for one, try 'kaggle search <query>'.\n"
+  "status": "scored",
+  "utc": "2026-12-05T19:00:00.530062+00:00",
+  "public_score": 0.693,
+  "cli_row": "59365124  submission.parquet  2026-12-04 23:00:02.237000  Calibration v51 - drop weaker comp blend, k2 CV 0.761885                                                        SubmissionStatus.COMPLETE  0.693"
 }

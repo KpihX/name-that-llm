@@ -1,6 +1,7 @@
 {
   "ref": "59360654",
-  "status": "check_failed",
-  "utc": "2026-12-05T12:00:00.652450+00:00",
-  "error": "Found for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/ListSubmissions\n\nThe resource was not found. Check the spelling of the reference you passed.\nReferences are usually '<owner>/<slug>', which you can find in the resource's URL.\nTo search for one, try 'kaggle search <query>'.\n"
+  "status": "scored",
+  "utc": "2026-12-05T19:00:00.506623+00:00",
+  "public_score": 0.691,
+  "cli_row": "59360654  submission.parquet  2026-12-04 19:49:08.303000  Calibration v50 - lambda=3 class-prior bias, k2 CV 0.761885                                                     SubmissionStatus.COMPLETE  0.691"
 }
