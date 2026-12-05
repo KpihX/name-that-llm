@@ -3524,3 +3524,7 @@ New methodology: instead of gating against the 14 research OOF signals (unshippa
 ## 163. PUBLIC 0.730 DECISION RULES TESTED ON THE LB-CALIBRATED DEPLOYABLE PROXY — BOTH FAIL (2026-12-05T02:4xZ)
 
 First opportunity to test the public 0.730 kernel's label-free rules on the new deployable proxy that tracks the real LB (§162, k2 0.698 vs LB 0.696). `fable_return` (69 flips) gives +0.0026 — inside noise and consistent with §3281's 0-flip result. `sibling_agreement` (171 selected rows, GLM-marginal as likelihood post, log(2) close margin, family/claude-gpt-gemini guard) gives **−0.01969** (0.6949 → 0.6752) with F1 outer0 0.7124 → 0.6976. The public rules' +0.034 LB uplift therefore does NOT come from these portable decision rules; it is the non-portable structural V1 stage (§159). Both rules rejected again; no promotion, no submission.
+
+## 164. DEPLOYABLE WEIGHT SWEEP ON LB-CALIBRATED PROXY — GAIN COLLAPSES TO NOISE (2026-12-05T02:5xZ)
+
+New experiment on the LB-tracking proxy (§162): grid over the full deployed stack weights (q14/q8/ll8/deb/FAM/GLM). Naive fresh-seed best = 0.700556 vs deployed 0.694583 (+0.00597), but the optimum again collapses to EQUAL backbone weights (§156 signature). Decisive cross-fit (weights fit on 4 folds, applied to 5th): deployed 0.692292 vs crossfit 0.693333 = **+0.00104**, with fold2 −0.0115 and only 3/5 folds positive. The deployed 3/2/1/1 + FAM 0.02671 + GLM 0.07963 are confirmed near-optimal; no shippable weight gain exists. No promotion, no submission.
