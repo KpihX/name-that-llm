@@ -3610,3 +3610,7 @@ Final deployment attempt: HF `author=taylorseries` has only 4 datasets (3 unrela
 ### 178f-CORRECTION (2026-12-05T07:36Z)
 
 CORRECTION to §178f: the last VALID live Top-3 snapshot timestamp is `2026-12-05T04:14:54+00:00` (not 02:27:14Z as first written); values unchanged 0.825/0.816/0.813 (top1 NguyenThanhNhan, top2 UC Berkeley). Append-only correction per zero-deletion rule.
+
+### 178g. NO GENERATING KERNEL — reader14b DEPLOYMENT CLOSED FOR GOOD (2026-12-05T07:3xZ)
+
+Browser session search: `kaggle.com/search?q=ntl-reader14b` returns ONLY our own private mirror; `kaggle.com/taylorseries/code` shows "No results found" (account last seen 7 years ago). No generating kernel exists that could reveal Zg's row order / id mapping. Local scratch `/tmp/opencode/ntl_reader14b_dataset` + metadata JSONs purged (no credentials needed). The Kaggle private mirror purge remains parked on CLI credentials. The +0.034 reader14b gain is definitively non-deployable; no notebook v52. No promotion, no submission.
