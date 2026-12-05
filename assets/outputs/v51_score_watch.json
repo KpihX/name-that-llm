@@ -1,6 +1,6 @@
 {
   "ref": "59365124",
   "status": "check_failed",
-  "utc": "2026-12-05T09:30:00.830039+00:00",
+  "utc": "2026-12-05T10:00:00.738841+00:00",
   "error": "Found for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/ListSubmissions\n\nThe resource was not found. Check the spelling of the reference you passed.\nReferences are usually '<owner>/<slug>', which you can find in the resource's URL.\nTo search for one, try 'kaggle search <query>'.\n"
 }
