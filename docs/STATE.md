@@ -3432,3 +3432,7 @@ Variant of weight stacking: instead of fitting weights on 4 folds and applying t
 ## 140. TAIL64 OOF FAMILY CLOSED; SUB-AGENT TOP-3 CLAIM CORRECTED (2026-12-05T00:22Z)
 
 Delegated public-artifact sweep found one genuinely new fold-held family: `lightningv08/.../ntl-remote-tail-oof/tail64/outer{0..4}.npz` (2699 unique ids, folds disjoint, labels == CLASSES). 24 matrices (8 variants x 3 scenarios) assembled and gated: F1 all pass (outer0 0.4045–0.4712), F2 all pass (corr 0.5811–0.7396), F3 ALL FAIL (best tail64_center_joint_s3 gain −0.000965, gate 0.742690). Clean but non-additive — tail64 joins tail32 as exhausted. Meta preserved at `assets/outputs/public_artifact_sweep_meta.json` (19 artifacts examined, 24 matrices, 0 pass); 48 redundant per-matrix npy/json files purged (workspace clean). CORRECTION: sub-agent reported live Top-3 = 0.776 at 00:20:56Z — re-read authoritative `scripts/lb_target.py` at 00:21:27Z gives **0.825/0.816/0.813 unchanged**; the sub-agent figure is void. Both v50/v51 still PENDING.
+
+## 141. CROSS-FOLD PREDICTION-STABILITY WEIGHTING REFUTED (2026-12-05T00:5xZ)
+
+New label-free hypothesis: weight each of the 14 signals by its prediction stability under Gaussian perturbation of its own logits (measured on fit folds), gamma in {0.5,1,2}, applied to held-out fold. Canonical gate: outer0 0.7495–0.7662, corr 0.994–0.995 (F2 FAIL, circular), F3 −0.00106…+0.00004 (F3 FAIL). Another robustness transform with no orthogonal decision mass. No promotion, no artifact.
