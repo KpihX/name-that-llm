@@ -3536,3 +3536,7 @@ Per the "explore every track" mandate, ran the previously-unused research tools:
 ## 166. V1 RAW FEATURES FOUND BUT ALREADY-EXHAUSTED MECHANISMS — NO NEW GATE (2026-12-05T03:3xZ)
 
 Located `assets/inputs/new_oof5/glm53_prefix_scores.npz` (395617×4 token scores, 2699 ids) and `lumibee_prefixb115/{flash,glm53}_features.csv` + `paired_token_features.parquet` — the raw V1 likelihood material. Checked history before re-testing: `compute_hybrid_delta`/`hybrid_alpha` already gated at 4 alphas × 24 combos (§979), the GLM queue ramp/curly mechanism at 9/10 cells (§1597) and full coverage (§1647), PB115 head variants exhaustively (§§782/2340/3281). No untested mechanism remains in these artifacts (scores are 4-column token features, not 18-class logits, and need the multi-GB GGUF pair to regenerate). No new gate, no promotion, no submission. Scores v50/v51 still PENDING.
+
+## 167. DUAL VERIFICATION CLI + LIVE PAGE — BOTH REFS STILL RUNNING (2026-12-05T03:39Z)
+
+Mandatory dual verification executed: CLI `kaggle competitions submissions name-that-llm` shows `59365124` (v51) and `59360654` (v50) both `SubmissionStatus.PENDING` with empty publicScore; the live submissions page via browser-proxy shows **Version 30 / Version 28 both "Notebook Running"** (5h/8h ago), with no public score. Both sources agree — no score posted, so no promotion (nothing >0.696). The page confirms all 8 prior calibrations Succeeded at 0.691–0.695 and v8 at 0.696. Browser tab restored to its original competition URL after the check. No state change.
