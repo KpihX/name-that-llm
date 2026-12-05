@@ -3666,3 +3666,7 @@ Executed the objective's push/submit path: v52 (§183) passed calibration prefli
 ### 185b. SUBMIT WATCHER TIMEOUT CORRECTED (2026-12-05T08:46Z)
 
 The v32 submit watcher was killed by a 400 s shell timeout set by mistake (not a kernel failure). Kernel v32 remained `QUEUED` throughout, no submission was made, marker absent. Relaunched `tmp/439_submit_v52_watch.sh` with a ~55 h timeout (PID 384416). It polls kernel status every 60 s, fetches output on COMPLETE, refuses a <100-row fast-commit stub, submits with `-f submission.parquet`, and records the ref atomically. No state change.
+
+### 186. KAGGLE API 404 OUTAGE — v32 RUNNING, SUBMIT WATCHER PARKED ROBUSTLY (2026-12-05T09:19Z)
+
+Kaggle API returned `404 Client Error: Not Found` on ALL endpoints (kernels status, submissions, quota) despite valid credentials (`kaggle config view` shows the correct username) — a transient Kaggle-side API outage, NOT a missing resource or credential failure. Live browser (separate session) confirms the kernel exists and is RUNNING: code page shows "Version 30 of 32", T4 x2, 8m29s elapsed; submissions page still ends at Version 30 (v51 0.693) — v32 NOT submitted. The v52 submit watcher (PID 384416, 32 min) keeps polling every 60 s and will detect COMPLETE and submit as soon as the API recovers — robust to this outage. No manual submit attempted (kernel output not ready). No state change.
