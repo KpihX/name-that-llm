@@ -103,6 +103,13 @@ def main() -> None:
             break
     if vtf_src is None:
         raise RuntimeError("v1_token_features writer not found")
+    # Strip the %%writefile magic line and embed the module as a Python string
+    # written with Path.write_text -- NOT as a notebook magic mid-cell.
+    vtf_body = "\n".join(vtf_src.split("\n")[1:])
+    write_stmt = (
+        'Path("/kaggle/temp/v1/v1_token_features.py").write_text('
+        + repr(vtf_body) + ')\n'
+    )
     for i, c in enumerate(nb["cells"]):
         s = "".join(c.get("source", []))
         if 'V1_TEST_CSV = os.path.join(DATA, "test.csv")' in s:
@@ -111,12 +118,27 @@ def main() -> None:
                 'V1_TEST_CSV = os.path.join(DATA, "test.csv")\n'
                 'PB115_DIR = os.path.dirname(glob.glob("/kaggle/input/**/paired_token_features.parquet", recursive=True)[0])\n'
                 'assert os.path.isfile(os.path.join(PB115_DIR, "spec.json")), PB115_DIR\n'
-                + vtf_src,
+                + write_stmt,
             )
             nb["cells"][i]["source"] = s2.splitlines(keepends=True)
             break
     else:
         raise RuntimeError("V1 setup cell not found")
+    # Disable the four post-V1 delta cells: in v51 they REWRITE submission.parquet
+    # after the V1 stage, overwriting its output. The scored 0.730 public kernel
+    # has NO such cells -- its last write IS the V1 stage. Our v43/v46/v48/v49
+    # deltas all scored 0.691-0.695 (below BASELINE 0.696), so letting them
+    # overwrite a 0.730-class stage would destroy the port's entire gain.
+    for c in nb["cells"]:
+        if c["cell_type"] != "code":
+            continue
+        s = "".join(c.get("source", []))
+        orig = s
+        for fn in ("_v43_apply()", "_v46_apply()", "_v47_apply()", "_v49_apply()"):
+            # only disable the bare invocation line, not the def
+            s = s.replace("\n" + fn + "\n", "\n# v52: disabled (V1 stage is final writer)\n" + fn.replace("_apply", "_apply_DISABLED") + "\n")
+        if s != orig:
+            c["source"] = s.splitlines(keepends=True)
     # register markdown note
     nb["cells"].insert(1, {
         "cell_type": "markdown",
