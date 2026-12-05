@@ -3472,3 +3472,7 @@ Investigated the public 0.728-kernel audit (`/tmp/opencode/newkernel_audit/aster
 ## 150. CLUSTERING-COUNT SENSITIVITY RULED OUT AS PROXY-LB GAP CAUSE (2026-12-05T01:2xZ)
 
 Diagnostic on the exact deployed 14-signal + fam + glm stack: k=2 BA with TF-IDF-inferred groups for k in {100,130,150,165,180,200,222,250} → 0.73861 / 0.74291 / 0.73111 / 0.72577 / 0.72223 / 0.72034 / 0.72056 / 0.72632. The metric stays in a tight 0.720–0.743 band; the deployed k=150 reference (0.73111) is neither a peak nor a cliff. Therefore the proxy→LB gap (0.732 proxy vs 0.696 real v8) is NOT explained by the inferred group count on the test distribution — it is a genuine backbone/decision gap. No promotion, no artifact.
+
+## 151. DEPLOYED GROUP COUNT VALIDATED — NO BUG, NO RETUNE (2026-12-05T01:2xZ)
+
+Audited the deployed notebook's group inference: `infer.py` uses an adaptive distance threshold (`fcluster(..., .90, 'distance')`), and the embedded V43 head fixes `k_groups=100` for its label-free centred specialist. Our §150 8-seed sweep showed a tempting peak at k=130 (0.74291 vs 0.73861 at k=100), but a 64-seed re-run collapses it into noise: k=100 0.72473, k=130 0.72605 (+0.0013), k=150 0.72123. Conclusion: the deployed k=100 is correct and at the plateau; retuning it would be seed-noise fitting (the v49 lesson: CV gain does not transfer to LB). Also verified both auto-submit automations are guarded by atomic `already_submitted` markers (25/11 runs, zero duplicate submissions) and the three on-close automations are active. No state change.
