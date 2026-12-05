@@ -3476,3 +3476,7 @@ Diagnostic on the exact deployed 14-signal + fam + glm stack: k=2 BA with TF-IDF
 ## 151. DEPLOYED GROUP COUNT VALIDATED — NO BUG, NO RETUNE (2026-12-05T01:2xZ)
 
 Audited the deployed notebook's group inference: `infer.py` uses an adaptive distance threshold (`fcluster(..., .90, 'distance')`), and the embedded V43 head fixes `k_groups=100` for its label-free centred specialist. Our §150 8-seed sweep showed a tempting peak at k=130 (0.74291 vs 0.73861 at k=100), but a 64-seed re-run collapses it into noise: k=100 0.72473, k=130 0.72605 (+0.0013), k=150 0.72123. Conclusion: the deployed k=100 is correct and at the plateau; retuning it would be seed-noise fitting (the v49 lesson: CV gain does not transfer to LB). Also verified both auto-submit automations are guarded by atomic `already_submitted` markers (25/11 runs, zero duplicate submissions) and the three on-close automations are active. No state change.
+
+## 152. SMOKE-TEST TOP-3 FIXTURE MISTAKEN FOR LIVE — CORRECTED (2026-12-05T01:19Z)
+
+`make smoke-scripts` printed "top1=0.781 top2=0.776 top3=0.776" from its mocked `tests/test_lb_target.py` fixture (which hardcodes 0.776/0.781 rows). Authoritative re-read via `scripts/lb_target.py` at 01:19:04Z gives **0.825 / 0.816 / 0.813 unchanged** (top3 team YK, 2026-12-04 14:37). Rule reaffirmed: only `scripts/lb_target.py` output into `assets/outputs/lb_target.json` is a live Top-3 claim; test fixtures and sub-agent figures are void. No tier/state change.
