@@ -3456,3 +3456,7 @@ The fully assembled own-adapter OOF (2699×18, coverage True) was gated: outer0 
 ## 146. OWN-ADAPTER v2 OOF — STALE CACHE BUG FIXED (2026-12-05T01:1xZ)
 
 After the v2 loss fix and 5-fold retraining, the first v2 assembly silently reused the five v1 per-fold logit caches (`own_f{f}_logits.npy`) — log showed "foldN reuse" for all folds, so the resulting OOF was still v1 noise. Root fix: deleted all five per-fold caches plus the OOF on ombrette (verified 0 remaining), then relaunched `tmp/402`. Clean log confirms 0 "reuse" lines and active recomputation (GPU 97%). No gate verdict yet; no promotion.
+
+## 147. OWN FOLD-HELD ADAPTER (Qwen3-0.6B) DEFINITIVELY REJECTED (2026-12-05T01:1xZ)
+
+The clean v2 OOF (loss fixed, stale caches purged, coverage True) gates F1/F2 PASS but F3 FAIL: outer0 0.1224 (above chance 0.056, so genuinely clean), corr 0.294, gain −0.000556. Deployable k2: own signal alone 0.1276 vs base 0.7311; mixing at w=0.05/0.1/0.2/0.3 gives 0.7296/0.7271/0.7126/0.6863 — monotonically WORSE than base. Root cause: Qwen3-0.6B with 2 epochs and ~75 triplets/epoch is far too weak a backbone/readout to carry class signal (0.6B embeddings already gave 0.31 raw / 0.44 centred in exp16/54). No deployment, no Kaggle dataset packaging, no notebook, no promotion. The own-adapter path via a lightweight local model is closed; only a fundamentally stronger backbone (27B/GLM, unavailable) could move the ceiling. No state change.
