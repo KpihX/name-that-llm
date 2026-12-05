@@ -1,0 +1,149 @@
+{
+  "generated_at": "2026-12-05T02:33:00Z",
+  "cutoff_utc": "2026-12-05T02:30:00Z",
+  "task": "fresh incremental research-only public-artifact sweep; ONLY artifacts updated strictly after 2026-12-05T02:30Z considered; no promotion, no push/submit, no STATE/SUBMISSIONS/nbs/scripts edits",
+  "prior_context_read": [
+    "assets/outputs/public_artifact_sweep_meta.json (2026-12-05T00:20:45Z; 19 artifacts, only tail64 fold-held family, 24 matrices gated, 0 pass)",
+    "assets/outputs/public_artifact_sweep_incremental_meta.json (2026-12-05T01:24:04Z; cutoff 00:20Z, 24 artifacts, 3 timestamp-qualified, 0 fold-held OOF)",
+    "docs/STATE.md last 40 sections (through §162 at 02:3xZ)"
+  ],
+  "window_check": {
+    "is_open": true,
+    "current_time": "2026-12-05 03:30 (Europe/Paris)",
+    "weekday": "Saturday",
+    "seconds_remaining": 188071,
+    "note": "Open weekend window; no remote GPU work was needed or dispatched."
+  },
+  "compute_placement": "Heavy work only on remote campus GPUs via xssh (remote /tmp/ntl/ NVMe scratch, <=80% RAM/VRAM, DSI window via scripts/check_window.py, atomic checkpoints); the local workstation is orchestration-only and no sub-agent may run long inference/training/downloads locally. No GPU work, no downloads, no xssh dispatch: all channels resolved at light local CLI/metadata level.",
+  "gate": {
+    "ref": 0.7436545527933395,
+    "active_gate_from_prior_meta": 0.7465,
+    "F1": "outer0 < 0.75 (clean ref 0.4838)",
+    "F2": "corr < 0.88",
+    "F3": "cross-fitted gain > +0.005"
+  },
+  "search_coverage": {
+    "kaggle_datasets": [
+      "datasets list -s 'ntl' --sort-by updated --page-size 50",
+      "datasets list -s 'name that llm' --sort-by updated --page-size 50",
+      "datasets list -s ntllm --sort-by updated --page-size 50",
+      "datasets list -s 'name that llm oof' --sort-by updated --page-size 50",
+      "datasets list -s 'ntl oof' / 'fold held' / 'ntl readout' / 'ntl adapter' / 'ntl logits' --sort-by updated --page-size 15"
+    ],
+    "kaggle_models": [
+      "models list -s ntl --sort-by createTime (first page, 20 rows; next-page token present)"
+    ],
+    "kaggle_kernels": [
+      "kernels list -s 'name that llm' --sort-by dateRun --page-size 50",
+      "kernels list -s ntl --sort-by dateRun --page-size 60",
+      "kernels list -s 'name that llm' --sort-by dateCreated --page-size 40",
+      "kernels list -s 'ntl oof' / 'name that llm oof' --sort-by dateRun --page-size 20"
+    ],
+    "huggingface_api": [
+      "/api/datasets?search=name-that-llm&sort=lastModified&direction=-1&limit=50",
+      "/api/datasets?search=name%20that%20llm&sort=lastModified&direction=-1&limit=50",
+      "/api/datasets?search=llm-authorship&sort=lastModified&direction=-1&limit=50",
+      "/api/datasets?search=ntl&sort=lastModified&direction=-1&limit=60",
+      "/api/models?search=name-that-llm&sort=lastModified&direction=-1&limit=50",
+      "/api/models?search=ntl&sort=lastModified&direction=-1&limit=50",
+      "/api/datasets?sort=createdAt&direction=-1&limit=100 (unfiltered newest; regex ntl|name.that.llm|authorship|attribution|fingerprint|logits|oof)",
+      "/api/models?sort=createdAt&direction=-1&limit=100 (same unfiltered newest-100 regex scan)"
+    ],
+    "note": "kaggle datasets list --sort-by lastUpdated is invalid in CLI 2.2.5 (valid: hottest/votes/updated/active/published); 'updated' used as equivalent."
+  },
+  "summary": {
+    "artifacts_examined": 27,
+    "timestamp_qualified_after_0230z": 0,
+    "timestamp_qualified_with_fold_held_oof": 0,
+    "real_fold_held_2699_OOF_families_found_new": 0,
+    "matrices_gated": 0,
+    "all_guards_pass": 0,
+    "stability_runs": 0,
+    "any_passed_all_guards_and_stability": false,
+    "promotion": "NONE",
+    "verdict": "NO NEW QUALIFYING ARTIFACT. No NTL-related dataset, model, or kernel across any channel has lastUpdated/createdAt/lastRunTime strictly after 2026-12-05T02:30Z. The newest NTL dataset is 2026-12-04T13:38:56Z (mikhailgolubchik GGUF weight part B), newest NTL model entries are quantized/base weight mirrors with no OOF, and newest NTL kernel run is sachin9305/qwen3-8-27b-ollama-mtp-64k at 2026-12-05T02:26:23Z (pre-cutoff, excluded family). Unfiltered HF newest-100 scans reached 02:30:22Z/02:29:59Z but zero matches to the NTL regex. No gating or tmp/379 stability run was applicable."
+  },
+  "artifacts": [
+    {
+      "ref": "Kaggle datasets: mikhailgolubchik/ntl-glm53-flash-iq3xxs-{a,b}, ystsuji/ntl-stage1-pool-union-meta, lightningv08/ntl-olmo2-native24-final-inference-assets, hotwheels/ntl-kimik3-iq2-2l-{a..f}, cedricyux/ntl-v33-m6-d04-adapters-public, verracodeguacas/glm53-segments-resolver, coiland1/ntl-newauth-cg, jane96ss/ntl-qwen3-14b-reader, tarunnn123/ntl-gemma4-12b-reader-run5a, samyuktha12v/ntl-v6-ckpts, colajia/ntllm-vertex-gemini-aug, kilupy/ntl-glm53-q8-{2,4,5}",
+      "channel": "kaggle datasets list -s 'ntl' / 'name that llm' --sort-by updated",
+      "updated": "newest 2026-12-04T13:38:56.413Z (mikhailgolubchik part B); all others <= 2026-12-04T13:03Z",
+      "verdict": "TIMESTAMP FAIL + EXCLUDED FAMILY — all predate 02:30Z. GGUF/segment weight mirrors, text pools, already-mined lightningv08 caches (tail32/tail64/q35/deberta) and explicitly excluded D04/jane96ss/tarunnn123/samyuktha12v. No download, no GPU."
+    },
+    {
+      "ref": "Kaggle datasets: antriksht/llm-api-pricing (2026-12-05T01:21Z), lilambd/world-ai-signals (2026-12-05T00:15Z), plus casmi26/squares/RAG datasets surfaced by 'name that llm' fuzzy search",
+      "channel": "kaggle datasets list -s 'name that llm' --sort-by updated",
+      "verdict": "IRRELEVANT + TIMESTAMP FAIL — not NTL attribution artifacts; newest still predate 02:30Z."
+    },
+    {
+      "ref": "Kaggle datasets via 'ntl oof' / 'fold held' / 'ntl readout' / 'ntl adapter' / 'ntl logits': lightningv08/ntl-olmo2-native24-final-inference-assets, kaushikkaushik/ntl-honest-oof-l24-readers, liuyihuileo/ntl-qwen8-external-oof-inputs, gougou1/ntl-4b-oof5-adapters, zhurunda/s6e12-attrition-oof-bank, clustifier/ntl-v21-8depth-readouts, anilmittal/ntl-deberta-frozen-gemini-features, emmanuelocheme/ntl-oof-mistral-olmo-lora, dariushafshar/ntl-oof-logits-one-public-lora24-run, utkarshkviim/ntl-lora-v3-qwen3-artifacts",
+      "channel": "kaggle datasets supplementary term scans",
+      "updated": "newest 2026-12-04T02:26:36Z; all predate cutoff",
+      "verdict": "TIMESTAMP FAIL + EXCLUDED FAMILY — all pre-cutoff and previously mined (STATE §§68-162, prior sweeps). 'fold held' top hits are an unrelated S6E12 attrition OOF bank. No re-audit."
+    },
+    {
+      "ref": "Kaggle models: rameshln/ntl-kimi-k3-q3-store, naotaka1128/* mirrors, ymgpalaqs/ntl-seg{d,a,b,c,e}-20261201, yukitake93/ntl-glm53-iq3xxs-segs, ffatty/ntl-integrity, rameshln/ntl-kimi-k3-q2-store, rameshln/ntl-glm53{,-flash}-int4-store",
+      "channel": "kaggle models list -s ntl --sort-by createTime",
+      "verdict": "EXCLUDED FAMILY — quantized/base weight stores and mirrors (prior sweeps §904); no (2699,18) OOF matrix, CLI exposes no createTime column. Metadata-only rejection, no download, no GPU."
+    },
+    {
+      "ref": "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+      "channel": "kaggle kernel",
+      "lastRunTime": "2026-12-05T02:26:23.023Z",
+      "timestamp_qualified": false,
+      "verdict": "TIMESTAMP FAIL (pre-cutoff by ~4 min) + EXCLUDED FAMILY — Ollama serving/MTP notebook, previously inspected in incremental sweep (18,125 bytes, 35 cells, zero oof/npz/logits). Not re-pulled."
+    },
+    {
+      "ref": "habiburrahman153/ntl-qwen3-4b-lora-infer",
+      "channel": "kaggle kernel",
+      "lastRunTime": "2026-12-05T01:37:55.033Z",
+      "timestamp_qualified": false,
+      "verdict": "TIMESTAMP FAIL — appeared after the prior sweep (01:24Z) but predates this sweep's 02:30Z cutoff, so explicitly out of scope. Single LoRA inference kernel; no post-cutoff update. Not pulled, no GPU."
+    },
+    {
+      "ref": "Other post-00:20Z kernels surfaced by kernel searches (all pre-cutoff or unrelated): xinghe0124/casmi26-*, dovydigital/casmi26-*, jaxa623/casmi26-lb-0-522, xuchentao/casmi26-0521, gloriachen0816/casmi26-*, jiyuhao1213/casmi26-*, orecord/lost-in-the-middle-benchmark, amiOghosh/golperjhuri-streamlit-app, masum1834e/retrieval-augmented-generation",
+      "channel": "kaggle kernels list -s 'name that llm' / ntl --sort-by dateRun|dateCreated",
+      "verdict": "IRRELEVANT / TIMESTAMP FAIL — CASMI26 and unrelated kernels matched by fuzzy search; no NTL OOF. Newest NTL kernel run is 02:26:23Z, strictly before cutoff."
+    },
+    {
+      "ref": "Other NTL kernels (all pre-cutoff): ozertuu/0-730-*, asteriospanoras/0-728-*, shinningtian/name-that-llm-pb115-fork-clean, ievafil/ntl-k3off-*, dedisandoro/ntl-v{2,3,4,4b,4c}*, huanansu/ntl-{hh,tk}, jessiemccree/zangty/ntl724a-*, flexonafft/ntl-when-the-ensemble-disagrees, heliosli/name-that-llm-lv683-a15, dailconcierge/ntl-option2-fork-*, devraai/ntl-public-in-style-pool-v1-1b3353f4, kozykappa/0-730-glm-queue-ramp, mzishran/name-that-llm-when-token-scores-change-the-call",
+      "channel": "kaggle kernels lists",
+      "updated": "all lastRunTime <= 2026-12-04T21:39:10Z",
+      "verdict": "EXCLUDED FAMILY / TIMESTAMP FAIL — PB115/0.730/ntl724a forks and local reader experiments already covered in STATE; no new artifact with fold-held OOF. No re-audit."
+    },
+    {
+      "ref": "HF datasets: HLDKNotFound/name-that-llm-dataset (lastModified 2026-12-02T11:06:35Z), halley1812/name-that-llm-artifacts (2026-11-21T18:20:36Z), yauwes/name-that-llm-sota-artifacts (2026-11-02T19:47:54Z) — via name-that-llm / 'name that llm' / llm-authorship (0 hits) / ntl searches",
+      "channel": "huggingface API datasets",
+      "verdict": "TIMESTAMP FAIL + EXCLUDED FAMILY — all predate cutoff; HLDKNotFound/halley1812/yauwes explicitly excluded. llm-authorship search returned 0 datasets."
+    },
+    {
+      "ref": "HF models: HLDKNotFound/name-that-llm-expert1-deBERTa-v{2,3} (2026-12-02T20:11:03Z), RoschildRui/namethatllm_e36 (2026-11-18T14:50:33Z), yauwes/name-that-llm-sota-artifacts (2026-11-01), winterandchaiyun/ntl-colab-checkpoints (2026-11-30T20:27:20Z), Ntlakanipho/whisper-small-isixhosa (2026-12-02T20:21:56Z)",
+      "channel": "huggingface API models search=name-that-llm|ntl",
+      "verdict": "TIMESTAMP FAIL + EXCLUDED FAMILY — all predate cutoff; Ntlakanipho whisper is unrelated (name collision). No OOF artifact."
+    },
+    {
+      "ref": "HF unfiltered newest-100 scans (datasets and models, sort=createdAt&direction=-1)",
+      "channel": "huggingface API",
+      "updated": "newest dataset 2026-12-05T02:29:59Z (Liuyuan103/shapes-olmo3-7b-s1-32000-A), newest model 2026-12-05T02:30:22Z (anak10thn/unsensor-qwen2.5-3b-v4-oproj-ns)",
+      "verdict": "NO MATCHES — 0/100 datasets and 0/100 models matched regex ntl|name.that.llm|namethatllm|authorship|attribution|fingerprint|logits|oof. Scan reached the cutoff boundary; nothing NTL published in it."
+    },
+    {
+      "ref": "Task + docs/STATE.md exclusions (not re-audited)",
+      "verdict": "NOT RE-AUDITED — tail32, tail64, samyuktha12v, tarunnn123, justiniswara, clustifier, HLDKNotFound, winterandchaiyun, halley1812, cedricyux/D04, q14v4, q35, gsq120k, deberta*, prvsiyan, shadowes, ll8v5, TS14B, ENS/halley, nischaydnk 27B, PB115 forks, souhardyatalukdar/ntl-data-prep, sachin9305 ollama, all pre-cutoff artifacts."
+    }
+  ],
+  "gating": {
+    "performed": false,
+    "reason": "Zero artifacts satisfied both the strictly-post-02:30Z timestamp filter and explicit fold-held (2699,18) OOF provenance aligned by id; canonical_gate.py F1/F2/F3 and tmp/379 stability were therefore not applicable.",
+    "canonical_gate_invocations": 0,
+    "stability_invocations": 0
+  },
+  "hygiene": {
+    "scratch": "none created (all reads were local CLI/API metadata; nothing downloaded)",
+    "purge": "no downloads to purge; no files written under assets/inputs or assets/outputs except this meta",
+    "project_files_touched": ["assets/outputs/public_artifact_sweep_0230_meta.json"],
+    "no_push_no_submit": true,
+    "no_question_tool": true,
+    "no_gpu_dispatch": true
+  }
+}
