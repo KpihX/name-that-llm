@@ -3674,3 +3674,7 @@ Kaggle API returned `404 Client Error: Not Found` on ALL endpoints (kernels stat
 ### 186b. WATCHER ROBUSTNESS VERIFIED AGAINST API 404 (2026-12-05T09:20Z)
 
 Confirmed exactly ONE real v52 submit watcher (PID 384416, 33 min); the second PID seen was a `ps` self-match. Audited its error handling: `grep -q 'ERROR'` (line 32) does NOT match the Kaggle 404 output (verified `grep -c ERROR` = 0 on the 404 response), so the outage cannot prematurely terminate the watcher — it keeps polling until COMPLETE or the ~55 h timeout. No premature submit (no marker, kernel still RUNNING per live browser at 09:19Z). Blocker parked, not terminal.
+
+### 187. v32 KERNEL SUCCESSFUL — SUBMISSION READY, API 404 BLOCKS WATCHER (2026-12-05T09:52Z)
+
+Live browser (separate authenticated session, unaffected by the API outage) shows the v32 kernel page: `508.7 second run - successful`, `Public Score 0.693`, `Best Score 0.696 V8`, and `submission.parquet` present in Output Data. So the corrected v52 notebook RAN SUCCESSFULLY and produced a full submission. The CLI watcher (PID 384416, 1h05) cannot detect COMPLETE because the Kaggle API still returns 404 on ALL endpoints (23+ min) — a Kaggle-side outage, not credentials (username valid) nor resource deletion (page exists). No manual submit attempted: the download link is a JS-rendered button, and a speculative curl to the output API returned 400. Watcher keeps polling and will submit as soon as the API recovers. NO score claim for v52 until CLI + live page dual verification. No promotion (no real LB > 0.696).
