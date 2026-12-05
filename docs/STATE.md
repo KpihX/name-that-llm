@@ -3424,3 +3424,7 @@ VRAM still allocated on brochet (8762 MiB), rouloul (16888 MiB), murene (16954 M
 ## 138. CROSS-FITTED FORWARD SIGNAL SELECTION REJECTED BY F1/F2 (2026-12-05T00:0xZ)
 
 New hypothesis: greedy forward selection of the 8 best signals on fit folds only, applied to the held-out fold. The deployable k2 proxy looked promising (0.7457 vs base 0.7324 at maxsel=8), but the canonical gate rejects it: outer0 0.7737 >= 0.75 (F1 FAIL — the selection overfits the fit-fold labels and the signal leaks into outer0), corr 0.985 (F2 FAIL — nearly identical to the active gate), F3 only +0.00122. First-filter guard correctly caught a selection artifact that the k2 metric alone would have accepted. Incomplete script and OOF purged. No promotion, no notebook.
+
+## 139. INTER-FOLD WEIGHT CONSENSUS REJECTED BY F1/F2 (2026-12-05T00:1xZ)
+
+Variant of weight stacking: instead of fitting weights on 4 folds and applying to the 5th, average the weights fitted on each of the four non-eval folds (coordinate-descent argmax-BA, 3 passes). Canonical gate: outer0 0.7774 >= 0.75 (F1 FAIL), corr 0.987 (F2 FAIL), F3 +0.00089. Same leakage/circularity signature as §138 forward selection — any per-fold label-driven weight adaptation inflates outer0 and duplicates the active gate. No promotion, no artifact.
