@@ -1,6 +1,6 @@
 {
   "competition": "name-that-llm",
-  "captured_at_utc": "2026-12-05T08:32:59+00:00",
+  "captured_at_utc": "2026-12-05T08:39:21+00:00",
   "source": "kaggle-cli:name-that-llm",
   "row_count": 20,
   "top1": {
@@ -69,7 +69,7 @@
       "rank": 8,
       "team": "Team Green Button",
       "public_score": 0.802,
-      "submission_date": "2026-12-04 01:41:31.860000"
+      "submission_date": "2026-12-05 00:28:04.613000"
     },
     {
       "rank": 9,
