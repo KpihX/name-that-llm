@@ -4,7 +4,7 @@
 set -uo pipefail
 cd /home/kpihx/Labs/Pro/Kaggle/name-that-llm || exit 1
 MARK=assets/outputs/v52_submit_marker.json
-for i in $(seq 1 600); do
+for i in $(seq 1 1800); do
   st=$(kaggle kernels status ivannkamdem/name-that-llm 2>&1)
   if printf '%s' "$st" | grep -q 'COMPLETE'; then
     echo "kernel COMPLETE after $i checks ($(date -u '+%Y-%m-%dT%H:%M:%SZ'))"
