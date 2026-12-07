@@ -3710,3 +3710,13 @@ Kernel v34 ERROR root cause: `AssertionError: V1: no ntl-segrun with the expecte
 ### 194. KERNEL v35 SUCCESSFUL — SUBMIT WATCHER LOOP EXTENDED (2026-12-06T05:33Z)
 
 Date rolled to Dec 6; the submit watcher had timed out after 600 checks (10 h) during the Kaggle API 404 outage. Live browser confirmed: kernel v35 = "Version 30 of 35", "508.7 second run - successful", NO ERROR — the corrected v52 notebook (both hashes fixed) RAN SUCCESSFULLY. Submissions page still ends at v51 (0.693) — v52 NOT submitted. Root cause of missed submission: watcher loop too short (10 h) for the remaining window + API outage. Fixed: `tmp/439` loop 600 → 1800 checks (30 h), relaunched (PID 2932551). Scores v50 0.691 / v51 0.693 unchanged; no LB > 0.696; no promotion. Window open ~25 h to 2026-12-07 07:45 CET.
+
+### 195. DSI on_close — FINAL VERIFIED STATE (2026-12-07T06:46Z)
+
+Scheduler `on_close` arrived (`is_open=false`, current 07:46 CET, next boundary 18:10 CET). `tmp/521_close_protocol.sh` executed EXACTLY. Final authoritative state:
+- **Live Top-3** (snapshot `2026-12-07T06:46:27+00:00`): 0.827 / 0.825 / 0.815 — never beaten.
+- **All posted scores** (CLI `SubmissionStatus.COMPLETE`): v8 0.696 (BASELINE, ref 58520656); v42 0.692, v43 0.694, v44 0.691, v45 0.693, v46 0.695, v47 0.692, v48 0.692, v49 0.692, v50 0.691, v51 0.693. NO real LB > 0.696 → no promotion, BASELINE untouched (single row).
+- **v52** (V1-stage port, kernel v35 ran successfully 508.7 s) was NEVER submitted — the submit watcher expired during a multi-hour global Kaggle API 404 outage; no ref, no score, no quota consumed. Its clean reader14b +0.0102 cross-fit signal stays `LOCAL_BEST` (non-deployable: no test-id map, private feature recipe).
+- **Cleanup**: `VRAM_CLEAN=true`, zero watchers, workspace clean (`git status lines: 0`).
+- **Verification**: `make check` passed, `ruff check scripts tests` passed, `make smoke-scripts` 28/28 OK, `opencode-task doctor` all ok.
+FINAL OUTCOME: objective NOT achieved — BASELINE v8 LB 0.696 unbeaten, live Top-3 0.815 unbeaten. All technical avenues exhausted with evidence (§§138–194). Stop is solely the scheduler on_close, as required.
