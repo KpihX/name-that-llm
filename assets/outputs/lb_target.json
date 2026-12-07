@@ -1,147 +1,147 @@
 {
   "competition": "name-that-llm",
-  "captured_at_utc": "2026-12-05T19:22:25+00:00",
+  "captured_at_utc": "2026-12-07T06:45:42+00:00",
   "source": "kaggle-cli:name-that-llm",
   "row_count": 20,
   "top1": {
     "rank": 1,
+    "team": "UC Berkeley",
+    "public_score": 0.827,
+    "submission_date": "2026-12-06 17:03:52.973000"
+  },
+  "top2": {
+    "rank": 2,
     "team": "NguyenThanhNhan",
     "public_score": 0.825,
     "submission_date": "2026-12-02 23:11:15.616000"
   },
-  "top2": {
-    "rank": 2,
-    "team": "UC Berkeley",
-    "public_score": 0.818,
-    "submission_date": "2026-12-05 02:09:58.896000"
-  },
   "top3": {
     "rank": 3,
-    "team": "刘子小分队",
-    "public_score": 0.814,
-    "submission_date": "2026-12-05 05:21:44.230000"
+    "team": "Nicshant",
+    "public_score": 0.815,
+    "submission_date": "2026-12-06 17:30:31.380000"
   },
-  "target_top3": 0.814,
+  "target_top3": 0.815,
   "snapshot": [
     {
       "rank": 1,
+      "team": "UC Berkeley",
+      "public_score": 0.827,
+      "submission_date": "2026-12-06 17:03:52.973000"
+    },
+    {
+      "rank": 2,
       "team": "NguyenThanhNhan",
       "public_score": 0.825,
       "submission_date": "2026-12-02 23:11:15.616000"
     },
     {
-      "rank": 2,
-      "team": "UC Berkeley",
-      "public_score": 0.818,
-      "submission_date": "2026-12-05 02:09:58.896000"
-    },
-    {
       "rank": 3,
-      "team": "刘子小分队",
-      "public_score": 0.814,
-      "submission_date": "2026-12-05 05:21:44.230000"
+      "team": "Nicshant",
+      "public_score": 0.815,
+      "submission_date": "2026-12-06 17:30:31.380000"
     },
     {
       "rank": 4,
-      "team": "YK",
+      "team": "刘子小分队",
       "public_score": 0.814,
-      "submission_date": "2026-12-05 05:06:28.860000"
+      "submission_date": "2026-12-06 21:09:01.606000"
     },
     {
       "rank": 5,
-      "team": "Ngo Dinh Luan",
-      "public_score": 0.81,
-      "submission_date": "2026-12-05 01:26:09.480000"
+      "team": "YK",
+      "public_score": 0.814,
+      "submission_date": "2026-12-06 13:12:26.110000"
     },
     {
       "rank": 6,
-      "team": "minhtu.mt.mt",
-      "public_score": 0.809,
-      "submission_date": "2026-12-05 02:21:02.703000"
+      "team": "Harveen Singh Chadha",
+      "public_score": 0.811,
+      "submission_date": "2026-12-06 01:59:58.686000"
     },
     {
       "rank": 7,
-      "team": "Nicshant",
-      "public_score": 0.809,
-      "submission_date": "2026-12-04 22:36:25.310000"
+      "team": "Ngo Dinh Luan",
+      "public_score": 0.81,
+      "submission_date": "2026-12-07 02:31:35.993000"
     },
     {
       "rank": 8,
-      "team": "Team Green Button",
-      "public_score": 0.802,
-      "submission_date": "2026-12-05 04:40:05.143000"
+      "team": "minhtu.mt.mt",
+      "public_score": 0.809,
+      "submission_date": "2026-12-06 01:26:29.303000"
     },
     {
       "rank": 9,
       "team": "Xiaoh",
-      "public_score": 0.802,
-      "submission_date": "2026-12-05 10:36:07.943000"
+      "public_score": 0.807,
+      "submission_date": "2026-12-06 16:38:44.363000"
     },
     {
       "rank": 10,
-      "team": "Harveen Singh Chadha",
-      "public_score": 0.799,
-      "submission_date": "2026-12-05 09:37:20.080000"
+      "team": "Team Green Button",
+      "public_score": 0.802,
+      "submission_date": "2026-12-06 13:38:13.653000"
     },
     {
       "rank": 11,
+      "team": "Santos x Cantone",
+      "public_score": 0.801,
+      "submission_date": "2026-12-06 22:45:09.930000"
+    },
+    {
+      "rank": 12,
+      "team": "_hans",
+      "public_score": 0.8,
+      "submission_date": "2026-12-06 11:33:28.933000"
+    },
+    {
+      "rank": 13,
       "team": "Takoi",
       "public_score": 0.799,
       "submission_date": "2026-12-05 09:47:21.723000"
     },
     {
-      "rank": 12,
-      "team": "_hans",
-      "public_score": 0.797,
-      "submission_date": "2026-12-05 14:03:05.426000"
-    },
-    {
-      "rank": 13,
+      "rank": 14,
       "team": "Team Aillis",
       "public_score": 0.796,
-      "submission_date": "2026-12-05 08:26:56.113000"
-    },
-    {
-      "rank": 14,
-      "team": "Santos x Cantone",
-      "public_score": 0.794,
-      "submission_date": "2026-12-04 16:08:43.496000"
+      "submission_date": "2026-12-06 12:31:08.620000"
     },
     {
       "rank": 15,
+      "team": "David Austin",
+      "public_score": 0.791,
+      "submission_date": "2026-12-06 22:10:55.630000"
+    },
+    {
+      "rank": 16,
       "team": "mirza sorguç",
       "public_score": 0.791,
       "submission_date": "2026-12-05 00:04:55.620000"
     },
     {
-      "rank": 16,
+      "rank": 17,
       "team": "Hod Carriers",
       "public_score": 0.791,
       "submission_date": "2026-11-26 18:20:16.610000"
     },
     {
-      "rank": 17,
-      "team": "David Austin",
-      "public_score": 0.789,
-      "submission_date": "2026-12-05 05:30:42.813000"
-    },
-    {
       "rank": 18,
-      "team": "Le Viet",
-      "public_score": 0.78,
-      "submission_date": "2026-12-04 08:54:25.343000"
+      "team": "da-ob",
+      "public_score": 0.781,
+      "submission_date": "2026-12-07 03:25:06.333000"
     },
     {
       "rank": 19,
-      "team": "Youssef Nader",
-      "public_score": 0.779,
-      "submission_date": "2026-12-04 21:07:35.330000"
+      "team": "任時光匆匆流去 我只在乎Name That LLM",
+      "public_score": 0.781,
+      "submission_date": "2026-12-07 05:38:54.470000"
     },
     {
       "rank": 20,
-      "team": "Matt Motoki",
-      "public_score": 0.778,
-      "submission_date": "2026-12-03 14:49:21.510000"
+      "team": "Le Viet",
+      "public_score": 0.78,
+      "submission_date": "2026-12-04 08:54:25.343000"
     }
   ]
 }
