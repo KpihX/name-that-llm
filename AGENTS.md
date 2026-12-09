@@ -13,6 +13,12 @@ For specialized operational guidance, refer to the documentation suite in `docs/
 - **`scripts/`** : Canonical operators — `lb_target.py` (live Top-3), `canonical_gate.py` (single CV gate), `preflight_kaggle.py` (push/submit blocker), `check_window.py` (timezone-aware DSI window).
 - **`tests/`** : Lightweight stdlib smoke checks for the scripts (run `make smoke-scripts`).
 
+## Status snapshot (2026-12-09, Kaggle CLI read-only) — full tables in `docs/STATUS.md`, overview in `README.md`
+- Slug `name-that-llm`, deadline 2027-01-14 23:59:00.817 UTC, 8839 teams, our `userRank` **3182**, top visible public score 0.835.
+- 13 submissions, all COMPLETE. Best public **0.696** (ref 58520656, APEX v8, 2026-11-18). Latest **ref 59365124 (v51), 2026-12-04 23:00:02 UTC, public 0.693**; v50 0.691.
+- Kernel `ivannkamdem/name-that-llm`: `KernelWorkerStatus.ERROR`, last run 2026-12-04 22:43:27 UTC.
+- Repo: git `main`; remotes `github` / `gitlab` (private, `name-that-llm`).
+
 ## Overview
 - **Competition:** Kaggle [Name That LLM](https://www.kaggle.com/competitions/name-that-llm/overview) (18-class LLM authorship attribution)
 - **Metric:** Balanced accuracy (18 models)
