@@ -1,0 +1,171 @@
+{
+  "classes": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "n": 2699,
+  "n_prompts": 150,
+  "folds": "GroupKFold-style: 150 prompts shuffled seed 0, 30 prompts/fold (same as phase 1)",
+  "signals": [
+    "lora_fivefold_center",
+    "lora_s7_center",
+    "lora_utkarsh",
+    "lora_dariush",
+    "lora_tokattn_debl23",
+    "lora_fivefold_plain",
+    "tfidf_word_char_logreg"
+  ],
+  "f1": "all 6 lora signals F1-PASS (outer-fold acc < 0.75), see night_phase2_f1.json; tfidf is a fresh in-fold fit, no outer provenance to check",
+  "single_signal_grouped_ba": {
+    "lora_fivefold_center": 0.5964280387770322,
+    "lora_s7_center": 0.596047725577927,
+    "lora_utkarsh": 0.5593686303753418,
+    "lora_dariush": 0.4804424558786976,
+    "lora_tokattn_debl23": 0.4108153119562516,
+    "lora_fivefold_plain": 0.48156350981854334,
+    "tfidf_word_char_logreg": 0.29705940840169026
+  },
+  "tfidf_oof_grouped": {
+    "per_fold": {
+      "0": 0.3,
+      "1": 0.2796934865900383,
+      "2": 0.31666666666666665,
+      "3": 0.30370370370370364,
+      "4": 0.28518518518518515
+    },
+    "overall": 0.29705940840169026
+  },
+  "configs": {
+    "i100_l31": {
+      "cfg": [
+        100,
+        31,
+        1.0,
+        0.1
+      ],
+      "grouped": {
+        "per_fold": {
+          "0": 0.6166666666666667,
+          "1": 0.6098978288633461,
+          "2": 0.5796296296296295,
+          "3": 0.5796296296296296,
+          "4": 0.6129629629629629
+        },
+        "overall": 0.5997489435744471
+      },
+      "k2": {
+        "per_fold": {
+          "0": 0.6139415314737006,
+          "1": 0.6089576687156344,
+          "2": 0.5878685710395269,
+          "3": 0.5648673054291161,
+          "4": 0.6272508656240274
+        },
+        "mean": 0.6005771884564011,
+        "ci95": [
+          0.5792824037601152,
+          0.6182684925822182
+        ]
+      }
+    },
+    "i200_l31": {
+      "cfg": [
+        200,
+        31,
+        1.0,
+        0.1
+      ],
+      "grouped": {
+        "per_fold": {
+          "0": 0.6222222222222222,
+          "1": 0.598786717752235,
+          "2": 0.5888888888888889,
+          "3": 0.5814814814814815,
+          "4": 0.6203703703703703
+        },
+        "overall": 0.6023539647029579
+      },
+      "k2": {
+        "per_fold": {
+          "0": 0.6217439406318083,
+          "1": 0.5979968260452329,
+          "2": 0.5956103135698723,
+          "3": 0.5749163250369593,
+          "4": 0.6336924700435731
+        },
+        "mean": 0.6047919750654891,
+        "ci95": [
+          0.5878100206517791,
+          0.62368633286648
+        ]
+      }
+    }
+  },
+  "best_key": "i200_l31",
+  "best_cfg": [
+    200,
+    31,
+    1.0,
+    0.1
+  ],
+  "per_family_recall_best": {
+    "Claude": 0.6675567423230975,
+    "Gemini": 0.6533333333333333,
+    "GLM": 0.31666666666666665,
+    "GPT": 0.5853333333333334,
+    "Kimi": 0.5866666666666667,
+    "Qwen": 0.7466666666666667
+  },
+  "per_class_recall_best": {
+    "claude-fable-5": 0.35570469798657717,
+    "claude-opus-4-6": 0.8066666666666666,
+    "claude-opus-4-8": 0.7066666666666667,
+    "claude-opus-5": 0.8466666666666667,
+    "claude-sonnet-5": 0.62,
+    "gemini-3.1-pro-preview": 0.8333333333333334,
+    "gemini-3.6-flash": 0.6666666666666666,
+    "gemini-3.7-flash": 0.5,
+    "gemini-3.8-flash": 0.6133333333333333,
+    "glm-5.3": 0.32,
+    "glm-5.3-flash": 0.31333333333333335,
+    "gpt-5.5": 0.5866666666666667,
+    "gpt-5.6-luna": 0.58,
+    "gpt-5.6-sol": 0.4,
+    "gpt-5.6-terra": 0.48,
+    "gpt-6-astra": 0.88,
+    "kimi-k3": 0.5866666666666667,
+    "qwen3.8-max": 0.7466666666666667
+  },
+  "f2_corr_vs_stack": {
+    "lora_fivefold_center": 0.6639698419812662,
+    "lora_s7_center": 0.6653464182059092,
+    "lora_utkarsh": 0.6154026468447199,
+    "lora_dariush": 0.6050417454601037,
+    "lora_tokattn_debl23": 0.5700789404053764,
+    "lora_fivefold_plain": 0.6011785658808971,
+    "tfidf": 0.4672564883073414
+  },
+  "references": {
+    "phase1_20signal_grouped": 0.854,
+    "phase1_20signal_k2": 0.8563,
+    "tfidf_prototype_grouped": 0.2993,
+    "baseline_cv_to_beat": 0.751648
+  },
+  "runtime_s": 445.9
+}
