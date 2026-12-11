@@ -1,0 +1,269 @@
+[sim] train=/tmp/ntl-night/sim/train.csv repo=/tmp/ntl-night/sim k=100
+[sim] tfidf (2699, 48824) in 0s
+[sim] fidelity ARI=0.0276 NMI=0.6085 purity=0.3246 pairP=0.0202 pairR=0.8861 pairF1=0.0396 (1s)
+[sim] single lora_fivefold_center   plain=0.4816 stored=0.5964 recent-true=0.5268 recent-inf=0.4667
+[sim] single lora_s7_center         plain=0.4804 stored=0.5960 recent-true=0.5301 recent-inf=0.4630
+[sim] single s421                   plain=0.2634 stored=0.2682 recent-true=0.2626 recent-inf=0.2407
+[sim] single s434                   plain=0.0637 stored=0.0959 recent-true=0.1656 recent-inf=0.1493
+[sim] X shapes (2699, 162) (10 signals x 18 + tfidf)
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[sim] [true_centered_baseline] 19s grouped=0.6094 per-fold=[0.6222, 0.6414, 0.5815, 0.5852, 0.6167] k2=0.6090 CI95=[0.5846,0.6304]
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[sim] [mismatch_train-true_test-inferred] 18s grouped=0.5075 per-fold=[0.563, 0.5077, 0.4722, 0.4796, 0.5148] k2=0.5126 CI95=[0.4799,0.5493]
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[sim] [retrain_inferred] 20s grouped=0.5271 per-fold=[0.537, 0.5523, 0.5037, 0.5093, 0.5333] k2=0.5257 CI95=[0.5044,0.5496]
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/tmp/ntl-night/venv-sim/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[sim] [recentered_true_formula-check] 19s grouped=0.5983 per-fold=[0.6241, 0.6024, 0.5704, 0.5741, 0.6204] k2=0.6055 CI95=[0.5865,0.6245]
+# Simulation de regroupement test — stack propre +3 (sans prompt_id)
+
+Date : 2026-12-10 (nuit, avant fermeture 07:30). Protocole : prompt_id caché
+sur le train, groupes inférés par TF-IDF word 1-2gram + MiniBatchKMeans k=100
+(seed 0, recette v43). HGB i200_l31, folds groupés seed 0 (identiques partout,
+seul le centrage utilise les groupes inférés).
+
+## Fidélité du regroupement (vs 150 vrais prompts)
+- ARI = 0.0276 ; NMI = 0.6085 ; pureté = 0.3246
+- Paires : précision = 0.0202 ; rappel = 0.8861 ; F1 = 0.0396
+- Clusters inférés : 100, taille min 1, max 1389, moyenne 27.0, singletons 53
+
+## Stack propre +3, balanced accuracy groupée
+- Référence (vrais groupes) : 0.6094 (attendu 0,6650)
+- MISMATCH train-vrai / test-inféré (cas réel au test) : 0.5075 (delta -0.1019)
+- RETRAIN tout-inféré : 0.5271 (delta -0.0823)
+- Contrôle formule (re-centrage vrai) : 0.5983
+- k2 : baseline 0.6090 ; mismatch 0.5126 ; retrain 0.5257
+
+## Verdict centrage sans prompt_id : NO-GO
+- GO si le mismatch tient à moins de 0,02 de la référence ; CONDITIONAL si seul
+  le retrain tient (il faudrait alors entraîner le stack sur groupes inférés) ;
+  NO-GO sinon. Rappel : la barre de soumission reste 0,7516 — le stack propre
+  +3 est à 0,6650 même avec les vrais groupes, donc ce verdict ne porte que
+  sur la faisabilité du centrage, pas sur la soumission.
+- Caveat : les fichiers *_center stockés ne sont pas reproduits exactement
+  par soustraction de la moyenne de groupe des fichiers plain (fivefold :
+  corr 0,916). Les BA inférées utilisent la définition « soustraction de la
+  moyenne de groupe » du design v52.
+
+Métriques JSON : grouping_sim_metrics.json. Durée : 76.8 s.
+
+SIM-DONE

@@ -1,0 +1,202 @@
+{
+ "tbn12321/glm53-iq3xxs-segs-a-mirror2": {
+  "status": "failed",
+  "detail": "download",
+  "ts": "2026-12-10T21:45:35"
+ },
+ "tbn12321/glm53-iq3xxs-segs-b-mirror2": {
+  "status": "failed",
+  "detail": "download",
+  "ts": "2026-12-10T22:38:17"
+ },
+ "tbn12321/glm53-flash-iq3xxs-segs-mirror2": {
+  "status": "failed",
+  "detail": "download",
+  "ts": "2026-12-10T23:24:54"
+ },
+ "crtproduction/name-that-llm-open-pool": {
+  "status": "failed",
+  "detail": "download",
+  "ts": "2026-12-10T23:25:59"
+ },
+ "seyitkaangunes/ntl-extra-api-passages": {
+  "status": "failed",
+  "detail": "download",
+  "ts": "2026-12-10T23:27:00"
+ },
+ "abdullah1afify/ntl-generations": {
+  "status": "failed",
+  "detail": "download",
+  "ts": "2026-12-10T23:28:02"
+ },
+ "dophuchung/ntl-proxy-generations": {
+  "status": "failed",
+  "detail": "download",
+  "ts": "2026-12-10T23:29:03"
+ },
+ "zbigniewkirchner/ntl-qwen3-8b-lora-claude-head": {
+  "status": "failed",
+  "detail": "download",
+  "ts": "2026-12-10T23:30:11"
+ },
+ "dhruvtibarewal/nlm-matched-clean": {
+  "status": "failed",
+  "detail": "download",
+  "ts": "2026-12-10T23:31:14"
+ },
+ "dhruvtibarewal/nlm-offline-wheels": {
+  "status": "failed",
+  "detail": "download",
+  "ts": "2026-12-10T23:32:16"
+ },
+ "josephadamski91/ntl-atlas-qwen3-8b-v1": {
+  "status": "failed",
+  "detail": "download",
+  "ts": "2026-12-10T23:33:34"
+ },
+ "lucasboesen/ntl-free-proxy-generations": {
+  "status": "failed",
+  "detail": "download",
+  "ts": "2026-12-10T23:34:35"
+ },
+ "nuridudak/ntl-q14-lora": {
+  "status": "failed",
+  "detail": "download",
+  "ts": "2026-12-10T23:35:40"
+ },
+ "nuridudak/ntl-q14-lora-v4": {
+  "status": "failed",
+  "detail": "download",
+  "ts": "2026-12-10T23:36:45"
+ },
+ "kirilltym/ntl-spectral-style-heads-paired-4404": {
+  "status": "failed",
+  "detail": "download",
+  "ts": "2026-12-10T23:37:48"
+ },
+ "nuridudak/ntl-svc-prefit-pool-v4n": {
+  "status": "failed",
+  "detail": "download",
+  "ts": "2026-12-10T23:38:52"
+ },
+ "qwen-lm/qwen-3/Transformers/8b-base/1": {
+  "status": "failed",
+  "detail": "download",
+  "ts": "2026-12-10T23:44:48"
+ },
+ "qwen-lm/qwen-3/Transformers/14b-base/1": {
+  "status": "failed",
+  "detail": "download",
+  "ts": "2026-12-10T23:55:22"
+ },
+ "qwen-lm/qwen2.5/Transformers/14b/1": {
+  "status": "failed",
+  "detail": "download",
+  "ts": "2026-12-11T00:05:57"
+ },
+ "dhruvtibarewal/nlm-enc-v5": {
+  "status": "failed",
+  "detail": "download",
+  "ts": "2026-12-11T00:07:13"
+ },
+ "alexchilton/llama-3-1-8b-base/Transformers/default/1": {
+  "status": "failed",
+  "detail": "download",
+  "ts": "2026-12-11T00:13:26"
+ },
+ "qwen-lm/qwen-3-embedding/Transformers/8b/1": {
+  "status": "failed",
+  "detail": "download",
+  "ts": "2026-12-11T00:18:58"
+ },
+ "lucasboesen/name-that-llm-glm4-9b-trunc25": {
+  "status": "done",
+  "detail": "t\u00e9l\u00e9charg\u00e9",
+  "ts": "2026-12-11T00:27:35"
+ },
+ "lucasboesen/name-that-llm-extract-encoders2": {
+  "status": "done",
+  "detail": "t\u00e9l\u00e9charg\u00e9",
+  "ts": "2026-12-11T00:29:11"
+ },
+ "lucasboesen/name-that-llm-electra-large-weights": {
+  "status": "done",
+  "detail": "t\u00e9l\u00e9charg\u00e9",
+  "ts": "2026-12-11T00:30:11"
+ },
+ "lucasboesen/name-that-llm-desklib-weights": {
+  "status": "done",
+  "detail": "t\u00e9l\u00e9charg\u00e9",
+  "ts": "2026-12-11T00:31:28"
+ },
+ "lucasboesen/name-that-llm-train-lora24-s7": {
+  "status": "done",
+  "detail": "t\u00e9l\u00e9charg\u00e9",
+  "ts": "2026-12-11T00:31:56"
+ },
+ "lucasboesen/name-that-llm-train-tokattn": {
+  "status": "done",
+  "detail": "t\u00e9l\u00e9charg\u00e9",
+  "ts": "2026-12-11T00:31:58"
+ },
+ "nuridudak/ntl-two-stage-encoders": {
+  "status": "failed",
+  "detail": "download",
+  "ts": "2026-12-11T00:33:33"
+ },
+ "lucasboesen/name-that-llm-train-tokattn2": {
+  "status": "done",
+  "detail": "t\u00e9l\u00e9charg\u00e9",
+  "ts": "2026-12-11T00:33:36"
+ },
+ "vnton37nguyn/ntl-train-lora-qwen25-instyle": {
+  "status": "done",
+  "detail": "t\u00e9l\u00e9charg\u00e9",
+  "ts": "2026-12-11T00:33:58"
+ },
+ "estopadilla/ntl-glm-likelihood-train": {
+  "status": "done",
+  "detail": "t\u00e9l\u00e9charg\u00e9",
+  "ts": "2026-12-11T00:34:34"
+ },
+ "nishantdahal/ntl-two-stage-lora": {
+  "status": "failed",
+  "detail": "download",
+  "ts": "2026-12-11T00:35:42"
+ },
+ "dhruvtibarewal/nlm-l24-adapters-v5": {
+  "status": "failed",
+  "detail": "download",
+  "ts": "2026-12-11T00:37:33"
+ },
+ "prvsiyan/prvsiyans-extended-name-that-llm-dataset": {
+  "status": "failed",
+  "detail": "download",
+  "ts": "2026-12-11T00:38:35"
+ },
+ "bbucxi/qwen35-9b-safetensors": {
+  "status": "failed",
+  "detail": "download",
+  "ts": "2026-12-11T00:45:19"
+ },
+ "lumibee/ntl-prefixb-full-115": {
+  "status": "failed",
+  "detail": "download",
+  "ts": "2026-12-11T00:46:20"
+ },
+ "ystsuji/ntl-stage1-pool-union-meta": {
+  "status": "failed",
+  "detail": "download",
+  "ts": "2026-12-11T00:47:26"
+ },
+ "coiland1/ntl-newauth-cg": {
+  "status": "failed",
+  "detail": "download",
+  "ts": "2026-12-11T00:48:27"
+ },
+ "__total__": {
+  "status": "done",
+  "detail": "94 ok / 30 \u00e9checs",
+  "ts": "2026-12-11T00:48:27"
+ }
+}

@@ -1,0 +1,99 @@
+{
+  "protocol": "hide prompt_id, TF-IDF word 1-2gram + MiniBatchKMeans k=100 seed 0; HGB i200_l31, seed-0 prompt-grouped folds",
+  "reference_grouped_ba_true_groups": 0.665,
+  "fidelity": {
+    "ari": 0.027601922543059234,
+    "nmi": 0.6084644603757567,
+    "purity": 0.3245646535753983,
+    "pairwise_precision": 0.020240987376899118,
+    "pairwise_recall": 0.8861029956830768,
+    "pairwise_f1": 0.03957790835594214,
+    "n_true_groups": 150,
+    "n_inferred_clusters": 100,
+    "inferred_cluster_sizes": {
+      "min": 1,
+      "max": 1389,
+      "mean": 26.99,
+      "n_singletons": 53
+    }
+  },
+  "single_signal_ba": {
+    "lora_fivefold_center": {
+      "plain": 0.48156350981854334,
+      "stored_center": 0.5964280387770322,
+      "recentered_true": 0.5267511807109122,
+      "recentered_inferred": 0.46674123788217753
+    },
+    "lora_s7_center": {
+      "plain": 0.4804424558786976,
+      "stored_center": 0.596047725577927,
+      "recentered_true": 0.5300994282873478,
+      "recentered_inferred": 0.4630325627641064
+    },
+    "s421": {
+      "plain": 0.2633631618195376,
+      "stored_center": 0.26817300521998505,
+      "recentered_true": 0.2625950782997763,
+      "recentered_inferred": 0.24074819786229185
+    },
+    "s434": {
+      "plain": 0.06370370370370369,
+      "stored_center": 0.09592841163310963,
+      "recentered_true": 0.16555804126273926,
+      "recentered_inferred": 0.14926920208799402
+    }
+  },
+  "stack_grouped_ba": {
+    "true_centered_baseline": 0.6093910017399949,
+    "mismatch_train-true_test-inferred": 0.5074546358438977,
+    "retrain_inferred": 0.5271140939597315,
+    "recentered_true_formula-check": 0.5982575192642308
+  },
+  "stack_k2_mean": {
+    "true_centered_baseline": 0.6090243699910519,
+    "mismatch_train-true_test-inferred": 0.5126138798111837,
+    "retrain_inferred": 0.5256674544817928,
+    "recentered_true_formula-check": 0.6055382329436405
+  },
+  "stack_grouped_per_fold": {
+    "true_centered_baseline": {
+      "0": 0.6222222222222222,
+      "1": 0.6414431673052362,
+      "2": 0.5814814814814814,
+      "3": 0.585185185185185,
+      "4": 0.6166666666666667
+    },
+    "mismatch_train-true_test-inferred": {
+      "0": 0.562962962962963,
+      "1": 0.5076628352490421,
+      "2": 0.4722222222222222,
+      "3": 0.47962962962962963,
+      "4": 0.5148148148148147
+    },
+    "retrain_inferred": {
+      "0": 0.5370370370370371,
+      "1": 0.5522988505747126,
+      "2": 0.5037037037037037,
+      "3": 0.5092592592592593,
+      "4": 0.5333333333333332
+    },
+    "recentered_true_formula-check": {
+      "0": 0.624074074074074,
+      "1": 0.60242656449553,
+      "2": 0.5703703703703703,
+      "3": 0.5740740740740741,
+      "4": 0.6203703703703703
+    }
+  },
+  "per_family_recall_mismatch": {
+    "Claude": 0.5740987983978638,
+    "Gemini": 0.565,
+    "GLM": 0.21,
+    "GPT": 0.496,
+    "Kimi": 0.5,
+    "Qwen": 0.6066666666666667
+  },
+  "runtime_s": 76.8,
+  "caveat": "stored *_center files are readouts applied to group-centered FEATURES (repo exp62/65b), not centered logits, so they are NOT reproduced by group-mean subtraction of plain files (fivefold corr 0.916); inferred-centered BAs use logit-space group-mean subtraction as the operational approximation.",
+  "prior_art": "repo exp73 (TF-IDF inferred groups, Hungarian 0.6438 vs oracle 0.6786), exp96-99 (inferred groups on 2699 max 0.7557, under 0.765), exp110 (cross-fitted inferred groups outer0 0.782 / outer1 0.722 / outer2 0.765 / outer3 0.743). This sim is the first test of inferred grouping for the clean+3 HGB stack's CENTERED signals (0.6650 baseline), not for Hungarian assignment."
+}

@@ -1,0 +1,45 @@
+{
+ "slug": "dophuchung/ntl-proxy-generations",
+ "totalBytes": 891947,
+ "n_files": 2,
+ "files": [
+  {
+   "nameNullable": "README.md",
+   "ref": "",
+   "datasetRef": "",
+   "hasDatasetRef": false,
+   "ownerRef": "",
+   "hasOwnerRef": false,
+   "name": "README.md",
+   "hasName": true,
+   "creationDate": "2026-10-17T07:22:35.889Z",
+   "description": "",
+   "hasDescription": false,
+   "fileType": "",
+   "hasFileType": false,
+   "url": "",
+   "hasUrl": false,
+   "totalBytes": 2556,
+   "columns": []
+  },
+  {
+   "nameNullable": "ntl_proxy_generations.csv",
+   "ref": "",
+   "datasetRef": "",
+   "hasDatasetRef": false,
+   "ownerRef": "",
+   "hasOwnerRef": false,
+   "name": "ntl_proxy_generations.csv",
+   "hasName": true,
+   "creationDate": "2026-10-17T07:22:36.171Z",
+   "description": "",
+   "hasDescription": false,
+   "fileType": "",
+   "hasFileType": false,
+   "url": "",
+   "hasUrl": false,
+   "totalBytes": 889391,
+   "columns": []
+  }
+ ]
+}

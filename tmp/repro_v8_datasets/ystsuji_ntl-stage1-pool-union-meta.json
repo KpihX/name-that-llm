@@ -1,0 +1,45 @@
+{
+ "slug": "ystsuji/ntl-stage1-pool-union-meta",
+ "totalBytes": 170690992,
+ "n_files": 2,
+ "files": [
+  {
+   "nameNullable": "build_stats.json",
+   "ref": "",
+   "datasetRef": "",
+   "hasDatasetRef": false,
+   "ownerRef": "",
+   "hasOwnerRef": false,
+   "name": "build_stats.json",
+   "hasName": true,
+   "creationDate": "2026-12-07T17:07:33.779Z",
+   "description": "",
+   "hasDescription": false,
+   "fileType": "",
+   "hasFileType": false,
+   "url": "",
+   "hasUrl": false,
+   "totalBytes": 1248,
+   "columns": []
+  },
+  {
+   "nameNullable": "ntl_stage1_pool_union.parquet",
+   "ref": "",
+   "datasetRef": "",
+   "hasDatasetRef": false,
+   "ownerRef": "",
+   "hasOwnerRef": false,
+   "name": "ntl_stage1_pool_union.parquet",
+   "hasName": true,
+   "creationDate": "2026-12-07T17:07:39.261Z",
+   "description": "",
+   "hasDescription": false,
+   "fileType": "",
+   "hasFileType": false,
+   "url": "",
+   "hasUrl": false,
+   "totalBytes": 170689744,
+   "columns": []
+  }
+ ]
+}
