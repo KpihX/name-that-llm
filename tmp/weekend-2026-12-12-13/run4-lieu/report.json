@@ -1,0 +1,1 @@
+{"run":"run4","host":"lieu","gpu":"RTX 3090 24GB","launched":"2026-12-13T14:04:24+01:00","finished":"2026-12-13T17:11+01:00","rows":2699,"train_as_test_BA":0.9618,"note":"inflated, not comparable to CV 0.751648 / LB 0.696","comp_stack":"done 3118s exit 0","gsq":"scored 2699 rows","v1":"applied, 809 blended, changed 2.63%","skipped":"none except tfidf zero-weight"}

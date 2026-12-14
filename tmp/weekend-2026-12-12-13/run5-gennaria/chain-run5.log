@@ -1,0 +1,10 @@
+[2026-12-13 18:17:11] fetch modèles extra démarré
+[18:17:11] === model qwen-lm/qwen2.5/Transformers/7b/1 (manifeste 15242804690 o) -> /tmp/ntl-repro-v8/models-extra/qwen2.5/Transformers/7b/1
+[18:25:42] OK modèle qwen-lm/qwen2.5/Transformers/7b/1 extrait dans /tmp/ntl-repro-v8/models-extra/qwen2.5/Transformers/7b/1 (extrait 15242804690 o, somme fichiers manifeste 15242804690 o)
+[18:25:42] === model qwen-lm/qwen-3/Transformers/4b-base/1 (manifeste 8056508540 o) -> /tmp/ntl-repro-v8/models-extra/qwen-3/Transformers/4b-base/1
+[18:30:18] OK modèle qwen-lm/qwen-3/Transformers/4b-base/1 extrait dans /tmp/ntl-repro-v8/models-extra/qwen-3/Transformers/4b-base/1 (extrait 8056508540 o, somme fichiers manifeste 8056508540 o)
+[18:30:18] TERMINÉ : 2 ok, 0 échecs
+[2026-12-13 18:30:18] fetch terminé (exit 0) — vérification configs
+[2026-12-13 18:30:18] modèles extra OK
+[2026-12-13 18:31:37] x_run_v8_gennaria.sh exit 0
+[2026-12-13 18:31:37] run5 lancé

@@ -1,0 +1,18 @@
+[2026-12-13 13:29:47] fetch modèles extra démarré
+[13:29:47] === model qwen-lm/qwen2.5/Transformers/7b/1 (manifeste 15242804690 o) -> /tmp/ntl-repro-v8/models-extra/qwen2.5/Transformers/7b/1
+[13:39:09] OK modèle qwen-lm/qwen2.5/Transformers/7b/1 extrait dans /tmp/ntl-repro-v8/models-extra/qwen2.5/Transformers/7b/1 (extrait 15242804690 o, somme fichiers manifeste 15242804690 o)
+[13:39:09] === model qwen-lm/qwen-3/Transformers/4b-base/1 (manifeste 8056508540 o) -> /tmp/ntl-repro-v8/models-extra/qwen-3/Transformers/4b-base/1
+[13:43:50] OK modèle qwen-lm/qwen-3/Transformers/4b-base/1 extrait dans /tmp/ntl-repro-v8/models-extra/qwen-3/Transformers/4b-base/1 (extrait 8056508540 o, somme fichiers manifeste 8056508540 o)
+[13:43:50] TERMINÉ : 2 ok, 0 échecs
+[2026-12-13 13:43:50] fetch terminé (exit 0) — vérification configs
+[2026-12-13 13:43:50] modèles extra OK
+[2026-12-13 13:43:58] x_run_v8.sh exit 3
+[2026-12-13 13:43:58] GPU occupé — attente 5 min
+[2026-12-13 13:49:05] x_run_v8.sh exit 3
+[2026-12-13 13:49:05] GPU occupé — attente 5 min
+[2026-12-13 13:54:11] x_run_v8.sh exit 3
+[2026-12-13 13:54:11] GPU occupé — attente 5 min
+[2026-12-13 13:59:18] x_run_v8.sh exit 3
+[2026-12-13 13:59:18] GPU occupé — attente 5 min
+[2026-12-13 14:04:24] x_run_v8.sh exit 0
+[2026-12-13 14:04:24] run4 lancé

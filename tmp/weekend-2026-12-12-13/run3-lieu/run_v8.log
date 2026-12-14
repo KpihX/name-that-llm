@@ -1,0 +1,645 @@
+FAST_COMMIT False
+svc pool rows 348023
+external rows 24443 matched_clean rows 24443
+B8         /Data/ntl-repro-v8/kaggle/input/qwen-3/Transformers/8b-base/1
+B14        /Data/ntl-repro-v8/kaggle/input/qwen-3/Transformers/14b-base/1
+B25_14     /Data/ntl-repro-v8/kaggle/input/qwen2.5/Transformers/14b/1
+BL         /tmp/llama-3.1/8b
+N14B       /Data/ntl-repro-v8/kaggle/input/ntl-handwriting-blend/lora_qwen3_14b
+Q25_14     /Data/ntl-repro-v8/kaggle/input/ntl-handwriting-blend/lora_qwen25_14b
+OQ1        /Data/ntl-repro-v8/kaggle/input/ntl-q14-lora
+OQ4        /Data/ntl-repro-v8/kaggle/input/ntl-q14-lora-v4
+NATIVE     /Data/ntl-repro-v8/kaggle/input/ntl-olmo2-native24-final-inference-assets/ntl-native-q8-multidepth-fivefold-0679
+NATIVE_BASE /Data/ntl-repro-v8/kaggle/input/qwen-3-embedding/Transformers/8b/1
+PREFIT     /tmp/ntl-repro-v8/temp/ntl666-prefit
+GSQ_ASSETS /Data/ntl-repro-v8/kaggle/input/ntl-olmo2-native24-final-inference-assets
+DEB        /tmp/ntl-repro-v8/working/deberta_v3_large
+setup 9 s
+Overwriting pipe.py
+Overwriting gauss.py
+Overwriting atlas_infer.py
+Overwriting native_q8.py
+Overwriting ntl660_readout.py
+Overwriting gsq_infer_model.py
+Overwriting gsq_infer_layers.py
+Overwriting delta_turing.py
+Overwriting adapter.py
+Overwriting gsq_infer.py
+Overwriting gsq_stage.py
+Overwriting qwen_groups.py
+Overwriting infer.py
+Overwriting comp_stack.py
+comp_stack find_checkpoint patché (shards réels, hors embedding)
+train (2699, 4)  test (2699, 2)  gpus 1  smoke False
+extra passages: 45602 rows, 3167 prompts
+stylegram groups: 2699 rows | singletons 35  2-3: 41  4-18: 2560  >18: 63
+  + stylegram            weight 1.516 on 2699 rows  (497s)
+claude gate: 749 official + 4998 API rows
+gpt gate: 750 official + 15649 extra rows
+gemini gate: 600 official + 6928 extra rows
+glm gate: 300 official + 4669 extra rows
+  + stylometry_lgb       weight 0.063 on 2699 rows  (625s)
+[glm9b] glm4 hidden 4096 parts [(8, 'mean'), (3, 'mean'), (24, 'mean')]
+
+Loading weights:   0%|          | 0/327 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/327 [00:00<01:46,  3.05it/s]
+Loading weights:   3%|▎         | 10/327 [00:00<00:11, 28.61it/s]
+Loading weights:   8%|▊         | 25/327 [00:00<00:04, 62.71it/s]
+Loading weights:  12%|█▏        | 38/327 [00:00<00:03, 80.63it/s]
+Loading weights:  16%|█▌        | 51/327 [00:00<00:02, 92.55it/s]
+Loading weights:  20%|█▉        | 64/327 [00:00<00:02, 100.88it/s]
+Loading weights:  24%|██▎       | 77/327 [00:00<00:02, 107.30it/s]
+Loading weights:  28%|██▊       | 90/327 [00:01<00:02, 112.65it/s]
+Loading weights:  31%|███       | 102/327 [00:01<00:01, 113.58it/s]
+Loading weights:  35%|███▌      | 116/327 [00:01<00:01, 119.34it/s]
+Loading weights:  39%|███▉      | 129/327 [00:01<00:01, 121.60it/s]
+Loading weights:  43%|████▎     | 142/327 [00:01<00:01, 122.74it/s]
+Loading weights:  47%|████▋     | 155/327 [00:01<00:01, 123.31it/s]
+Loading weights:  51%|█████▏    | 168/327 [00:01<00:01, 123.06it/s]
+Loading weights:  56%|█████▌    | 183/327 [00:01<00:01, 130.33it/s]
+Loading weights:  60%|██████    | 197/327 [00:01<00:00, 131.83it/s]
+Loading weights:  65%|██████▍   | 211/327 [00:02<00:00, 124.46it/s]
+Loading weights:  69%|██████▊   | 224/327 [00:02<00:00, 125.49it/s]
+Loading weights:  72%|███████▏  | 237/327 [00:02<00:00, 126.74it/s]
+Loading weights:  76%|███████▋  | 250/327 [00:02<00:00, 126.45it/s]
+Loading weights:  80%|████████  | 263/327 [00:02<00:00, 127.05it/s]
+Loading weights:  84%|████████▍ | 276/327 [00:02<00:00, 108.88it/s]
+Loading weights:  89%|████████▊ | 290/327 [00:02<00:00, 115.19it/s]
+Loading weights:  92%|█████████▏| 302/327 [00:02<00:00, 116.39it/s]
+Loading weights:  97%|█████████▋| 316/327 [00:02<00:00, 121.52it/s]
+Loading weights: 100%|██████████| 327/327 [00:02<00:00, 111.47it/s]
+test groups (content + GLM L24): 2699 rows | singletons 91  2-3: 78  4-18: 2511  >18: 19
+  glm9b: plain head has weight 0 in the 0.563 blend, not fitted
+  + glm9b_twin           weight 0.165 on 2589 rows  (868s)
+  gauss_glm9b_L8: d 384, shrinkage e/p 0.065/0.1133, lam pct [0.058, 0.295, 4.322, 32.774]
+  + gauss_glm9b_L8       weight 0.165 on 2589 rows  (869s)
+[q3_8b] qwen3 hidden 4096 parts [(7, 'mean'), (22, 'mean')]
+
+Loading weights:   0%|          | 0/255 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/255 [00:00<02:02,  2.07it/s]
+Loading weights:  10%|▉         | 25/255 [00:00<00:04, 50.70it/s]
+Loading weights:  14%|█▍        | 36/255 [00:00<00:03, 62.18it/s]
+Loading weights:  18%|█▊        | 47/255 [00:00<00:02, 69.60it/s]
+Loading weights:  23%|██▎       | 58/255 [00:00<00:02, 75.51it/s]
+Loading weights:  27%|██▋       | 69/255 [00:01<00:02, 80.89it/s]
+Loading weights:  31%|███▏      | 80/255 [00:01<00:02, 80.35it/s]
+Loading weights:  36%|███▌      | 92/255 [00:01<00:01, 82.24it/s]
+Loading weights:  40%|████      | 103/255 [00:01<00:01, 88.86it/s]
+Loading weights:  44%|████▍     | 113/255 [00:01<00:01, 90.21it/s]
+Loading weights:  49%|████▊     | 124/255 [00:01<00:01, 91.81it/s]
+Loading weights:  53%|█████▎    | 135/255 [00:01<00:01, 89.05it/s]
+Loading weights:  57%|█████▋    | 146/255 [00:01<00:01, 91.46it/s]
+Loading weights:  62%|██████▏   | 157/255 [00:02<00:01, 91.05it/s]
+Loading weights:  66%|██████▌   | 168/255 [00:02<00:00, 91.10it/s]
+Loading weights:  70%|███████   | 179/255 [00:02<00:00, 90.94it/s]
+Loading weights:  75%|███████▍  | 190/255 [00:02<00:00, 90.52it/s]
+Loading weights:  79%|███████▉  | 201/255 [00:02<00:00, 91.31it/s]
+Loading weights:  83%|████████▎ | 212/255 [00:02<00:00, 90.70it/s]
+Loading weights:  87%|████████▋ | 223/255 [00:02<00:00, 90.89it/s]
+Loading weights:  92%|█████████▏| 234/255 [00:02<00:00, 91.00it/s]
+Loading weights:  96%|█████████▌| 245/255 [00:03<00:00, 91.03it/s]
+Loading weights: 100%|██████████| 255/255 [00:03<00:00, 82.43it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /Data/ntl-repro-v8/kaggle/input/qwen-3/Transformers/8b-base/1
+Key                                                    | Status     |  | 
+-------------------------------------------------------+------------+--+-
+model.layers.{23...35}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+lm_head.weight                                         | UNEXPECTED |  | 
+model.layers.{23...35}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{23...35}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{23...35}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{23...35}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+model.layers.{23...35}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{23...35}.mlp.up_proj.weight              | UNEXPECTED |  | 
+model.layers.{23...35}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.{23...35}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+model.layers.{23...35}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{23...35}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  q3_8b: plain head has weight 0 in the 0.563 blend, not fitted
+  + q3_8b_twin           weight 0.329 on 2589 rows  (1088s)
+  gauss_q3_8b_L22: d 384, shrinkage e/p 0.0507/0.2555, lam pct [0.268, 0.904, 7.5, 29.275]
+  + gauss_q3_8b_L22      weight 0.329 on 2589 rows  (1089s)
+[q25_7b] qwen2 hidden 3584 parts [(6, 'mean'), (20, 'mean')]
+Traceback (most recent call last):
+  File "/tmp/ntl-repro-v8/comp_stack.py", line 678, in <module>
+    cache = extract_parts(key, parts + extra_parts, decoder_loader(model_type, hidden, max(L for L, _ in parts + extra_parts) + 1))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ntl-repro-v8/comp_stack.py", line 610, in extract_parts
+    model, tok, decoder, bs = loader()
+                              ^^^^^^^^
+  File "/tmp/ntl-repro-v8/comp_stack.py", line 622, in load
+    assert path, f'no {model_type} checkpoint with hidden size {hidden} under /Data/ntl-repro-v8/kaggle/input'
+           ^^^^
+AssertionError: no qwen2 checkpoint with hidden size 3584 under /Data/ntl-repro-v8/kaggle/input
+comp stack exit code 1 wall 1092 s
+[      0s] train 2699 test 2699
+[     33s] test clusters 375 sizes [0, 119, 43, 30, 29, 8, 5, 7, 3, 5, 4, 5, 2, 4, 10, 2, 6, 11, 82]
+
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/398 [00:00<03:16,  2.03it/s]
+Loading weights:   6%|▋         | 25/398 [00:00<00:06, 55.42it/s]
+Loading weights:  10%|█         | 40/398 [00:00<00:04, 72.27it/s]
+Loading weights:  13%|█▎        | 53/398 [00:00<00:04, 82.42it/s]
+Loading weights:  17%|█▋        | 66/398 [00:00<00:03, 84.25it/s]
+Loading weights:  19%|█▉        | 77/398 [00:01<00:03, 87.70it/s]
+Loading weights:  22%|██▏       | 88/398 [00:01<00:03, 90.94it/s]
+Loading weights:  25%|██▌       | 100/398 [00:01<00:03, 98.22it/s]
+Loading weights:  28%|██▊       | 112/398 [00:01<00:02, 103.99it/s]
+Loading weights:  31%|███       | 124/398 [00:01<00:03, 91.24it/s] 
+Loading weights:  34%|███▍      | 135/398 [00:01<00:02, 92.18it/s]
+Loading weights:  37%|███▋      | 146/398 [00:01<00:02, 93.95it/s]
+Loading weights:  39%|███▉      | 157/398 [00:01<00:02, 94.92it/s]
+Loading weights:  42%|████▏     | 168/398 [00:02<00:02, 95.47it/s]
+Loading weights:  45%|████▍     | 179/398 [00:02<00:02, 95.09it/s]
+Loading weights:  48%|████▊     | 190/398 [00:02<00:02, 96.25it/s]
+Loading weights:  51%|█████     | 201/398 [00:02<00:02, 96.17it/s]
+Loading weights:  53%|█████▎    | 212/398 [00:02<00:01, 98.15it/s]
+Loading weights:  56%|█████▌    | 223/398 [00:02<00:01, 96.65it/s]
+Loading weights:  59%|█████▉    | 234/398 [00:02<00:01, 96.20it/s]
+Loading weights:  62%|██████▏   | 245/398 [00:02<00:01, 91.23it/s]
+Loading weights:  64%|██████▍   | 256/398 [00:02<00:01, 90.99it/s]
+Loading weights:  67%|██████▋   | 267/398 [00:03<00:01, 90.04it/s]
+Loading weights:  70%|██████▉   | 277/398 [00:03<00:01, 90.89it/s]
+Loading weights:  73%|███████▎  | 289/398 [00:03<00:01, 88.41it/s]
+Loading weights:  75%|███████▌  | 300/398 [00:03<00:01, 88.42it/s]
+Loading weights:  78%|███████▊  | 311/398 [00:03<00:01, 86.36it/s]
+Loading weights:  81%|████████  | 322/398 [00:03<00:00, 87.84it/s]
+Loading weights:  84%|████████▎ | 333/398 [00:03<00:00, 89.61it/s]
+Loading weights:  86%|████████▋ | 344/398 [00:03<00:00, 90.25it/s]
+Loading weights:  89%|████████▉ | 355/398 [00:04<00:00, 89.10it/s]
+Loading weights:  92%|█████████▏| 366/398 [00:04<00:00, 91.40it/s]
+Loading weights:  95%|█████████▍| 377/398 [00:04<00:00, 89.92it/s]
+Loading weights:  97%|█████████▋| 388/398 [00:04<00:00, 88.78it/s]
+Loading weights: 100%|██████████| 398/398 [00:04<00:00, 88.21it/s]
+qwen_groups: 2699 rows, dim 4096, 0 OOM retries, 129 s
+[    200s] qwen groups 183 clusters (tf-idf 375 ) rows in groups of 2..18: qwen 0.992 tf-idf 0.956
+[    200s] tfidf skipped (zero ensemble weight)
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+[    208s] prefit core votes loaded {'svc4': 73.52, 'tfidf': 5.12, 'distort': 1.97}
+[    208s] l24 q14v5
+
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/299 [00:00<03:40,  1.35it/s]
+Loading weights:   7%|▋         | 20/299 [00:00<00:08, 31.77it/s]
+Loading weights:  10%|█         | 31/299 [00:01<00:06, 41.75it/s]
+Loading weights:  14%|█▎        | 41/299 [00:01<00:05, 44.45it/s]
+Loading weights:  16%|█▋        | 49/299 [00:01<00:05, 42.83it/s]
+Loading weights:  19%|█▉        | 58/299 [00:01<00:04, 48.69it/s]
+Loading weights:  22%|██▏       | 66/299 [00:01<00:04, 51.13it/s]
+Loading weights:  24%|██▍       | 73/299 [00:01<00:04, 52.78it/s]
+Loading weights:  27%|██▋       | 80/299 [00:01<00:04, 47.99it/s]
+Loading weights:  30%|███       | 91/299 [00:02<00:03, 53.56it/s]
+Loading weights:  33%|███▎      | 100/299 [00:02<00:03, 60.12it/s]
+Loading weights:  36%|███▌      | 107/299 [00:02<00:03, 52.30it/s]
+Loading weights:  38%|███▊      | 113/299 [00:02<00:03, 49.80it/s]
+Loading weights:  41%|████▏     | 124/299 [00:02<00:03, 49.14it/s]
+Loading weights:  45%|████▌     | 135/299 [00:02<00:03, 51.45it/s]
+Loading weights:  48%|████▊     | 143/299 [00:03<00:02, 56.81it/s]
+Loading weights:  50%|█████     | 150/299 [00:03<00:02, 52.34it/s]
+Loading weights:  53%|█████▎    | 157/299 [00:03<00:02, 52.09it/s]
+Loading weights:  55%|█████▌    | 165/299 [00:03<00:02, 53.41it/s]
+Loading weights:  57%|█████▋    | 171/299 [00:03<00:02, 50.61it/s]
+Loading weights:  60%|█████▉    | 179/299 [00:03<00:02, 53.76it/s]
+Loading weights:  63%|██████▎   | 187/299 [00:03<00:01, 59.38it/s]
+Loading weights:  65%|██████▍   | 194/299 [00:04<00:01, 53.56it/s]
+Loading weights:  67%|██████▋   | 201/299 [00:04<00:01, 53.03it/s]
+Loading weights:  70%|███████   | 210/299 [00:04<00:01, 60.60it/s]
+Loading weights:  73%|███████▎  | 217/299 [00:04<00:01, 54.46it/s]
+Loading weights:  75%|███████▍  | 223/299 [00:04<00:01, 52.30it/s]
+Loading weights:  77%|███████▋  | 231/299 [00:04<00:01, 58.12it/s]
+Loading weights:  80%|███████▉  | 238/299 [00:04<00:01, 53.24it/s]
+Loading weights:  82%|████████▏ | 245/299 [00:05<00:01, 53.13it/s]
+Loading weights:  85%|████████▍ | 253/299 [00:05<00:00, 56.79it/s]
+Loading weights:  87%|████████▋ | 259/299 [00:05<00:00, 50.71it/s]
+Loading weights:  89%|████████▉ | 267/299 [00:05<00:00, 53.29it/s]
+Loading weights:  92%|█████████▏| 276/299 [00:05<00:00, 61.17it/s]
+Loading weights:  95%|█████████▍| 283/299 [00:05<00:00, 53.52it/s]
+Loading weights:  97%|█████████▋| 289/299 [00:05<00:00, 45.84it/s]
+Loading weights: 100%|██████████| 299/299 [00:05<00:00, 50.60it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /Data/ntl-repro-v8/kaggle/input/qwen-3/Transformers/14b-base/1
+Key                                                    | Status     |  | 
+-------------------------------------------------------+------------+--+-
+model.layers.{27...39}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{27...39}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+model.layers.{27...39}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{27...39}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{27...39}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.{27...39}.mlp.up_proj.weight              | UNEXPECTED |  | 
+model.layers.{27...39}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{27...39}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{27...39}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+model.layers.{27...39}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+lm_head.weight                                         | UNEXPECTED |  | 
+model.layers.{27...39}.post_attention_layernorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[    378s]   l24 q14v5: adapter q14v5_f0 done (bf16 redo batches 0)
+[    541s]   l24 q14v5: adapter q14v5_f1 done (bf16 redo batches 0)
+[    703s]   l24 q14v5: adapter q14v5_f2 done (bf16 redo batches 0)
+[    865s]   l24 q14v5: adapter q14v5_f3 done (bf16 redo batches 0)
+[   1027s]   l24 q14v5: adapter q14v5_f4 done (bf16 redo batches 0)
+[   1351s]   l24 q14v5: adapter q14v5 done (bf16 redo batches 0)
+[   1357s]   gaussian head q14v5: 2677 grouped test rows, weight 0.7
+[   1357s] q14v5 done gpu0:0.0GB
+[   1357s] l24 q8v5
+
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/266 [00:00<01:52,  2.36it/s]
+Loading weights:   6%|▌         | 16/266 [00:00<00:06, 38.73it/s]
+Loading weights:  10%|█         | 27/266 [00:00<00:04, 56.39it/s]
+Loading weights:  16%|█▌        | 42/266 [00:00<00:02, 80.74it/s]
+Loading weights:  20%|██        | 54/266 [00:00<00:02, 90.75it/s]
+Loading weights:  25%|██▍       | 66/266 [00:00<00:02, 87.68it/s]
+Loading weights:  30%|███       | 80/266 [00:01<00:02, 87.87it/s]
+Loading weights:  35%|███▍      | 93/266 [00:01<00:01, 96.15it/s]
+Loading weights:  39%|███▉      | 104/266 [00:01<00:01, 98.54it/s]
+Loading weights:  43%|████▎     | 115/266 [00:01<00:01, 100.02it/s]
+Loading weights:  47%|████▋     | 126/266 [00:01<00:01, 101.91it/s]
+Loading weights:  52%|█████▏    | 137/266 [00:01<00:01, 101.19it/s]
+Loading weights:  57%|█████▋    | 151/266 [00:01<00:01, 111.85it/s]
+Loading weights:  61%|██████▏   | 163/266 [00:01<00:00, 109.95it/s]
+Loading weights:  66%|██████▌   | 175/266 [00:02<00:00, 111.19it/s]
+Loading weights:  70%|███████   | 187/266 [00:02<00:00, 103.30it/s]
+Loading weights:  74%|███████▍  | 198/266 [00:02<00:00, 104.45it/s]
+Loading weights:  80%|███████▉  | 212/266 [00:02<00:00, 104.44it/s]
+Loading weights:  84%|████████▍ | 223/266 [00:02<00:00, 104.26it/s]
+Loading weights:  88%|████████▊ | 234/266 [00:02<00:00, 105.09it/s]
+Loading weights:  92%|█████████▏| 245/266 [00:02<00:00, 105.21it/s]
+Loading weights:  96%|█████████▌| 256/266 [00:02<00:00, 100.42it/s]
+Loading weights: 100%|██████████| 266/266 [00:02<00:00, 92.97it/s] 
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /Data/ntl-repro-v8/kaggle/input/qwen-3/Transformers/8b-base/1
+Key                                                    | Status     |  | 
+-------------------------------------------------------+------------+--+-
+model.layers.{24...35}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+model.layers.{24...35}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{24...35}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{24...35}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{24...35}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.{24...35}.mlp.up_proj.weight              | UNEXPECTED |  | 
+model.layers.{24...35}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{24...35}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{24...35}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+model.layers.{24...35}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+lm_head.weight                                         | UNEXPECTED |  | 
+model.layers.{24...35}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[   1449s]   l24 q8v5: adapter q8v5_f0 done (bf16 redo batches 0)
+[   1538s]   l24 q8v5: adapter q8v5_f1 done (bf16 redo batches 0)
+[   1626s]   l24 q8v5: adapter q8v5_f2 done (bf16 redo batches 0)
+[   1715s]   l24 q8v5: adapter q8v5_f3 done (bf16 redo batches 0)
+[   1803s]   l24 q8v5: adapter q8v5_f4 done (bf16 redo batches 0)
+[   1980s]   l24 q8v5: adapter q8v5 done (bf16 redo batches 0)
+[   1984s]   gaussian head q8v5: 2677 grouped test rows, weight 0.44
+[   1984s] q8v5 done gpu0:0.0GB
+[   1984s] l24 ll8v5
+
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/218 [00:00<01:26,  2.52it/s]
+Loading weights:   6%|▌         | 12/218 [00:00<00:06, 30.97it/s]
+Loading weights:  10%|▉         | 21/218 [00:00<00:04, 41.80it/s]
+Loading weights:  14%|█▍        | 30/218 [00:00<00:03, 50.30it/s]
+Loading weights:  18%|█▊        | 39/218 [00:00<00:03, 54.73it/s]
+Loading weights:  22%|██▏       | 48/218 [00:01<00:02, 58.00it/s]
+Loading weights:  26%|██▌       | 57/218 [00:01<00:02, 60.04it/s]
+Loading weights:  30%|███       | 66/218 [00:01<00:02, 61.25it/s]
+Loading weights:  34%|███▍      | 75/218 [00:01<00:02, 61.43it/s]
+Loading weights:  39%|███▊      | 84/218 [00:01<00:02, 63.00it/s]
+Loading weights:  43%|████▎     | 93/218 [00:01<00:02, 62.29it/s]
+Loading weights:  47%|████▋     | 102/218 [00:01<00:01, 60.54it/s]
+Loading weights:  51%|█████     | 111/218 [00:02<00:01, 60.87it/s]
+Loading weights:  55%|█████▌    | 120/218 [00:02<00:01, 62.65it/s]
+Loading weights:  59%|█████▉    | 129/218 [00:02<00:01, 61.96it/s]
+Loading weights:  63%|██████▎   | 138/218 [00:02<00:01, 62.25it/s]
+Loading weights:  67%|██████▋   | 147/218 [00:02<00:01, 62.64it/s]
+Loading weights:  72%|███████▏  | 156/218 [00:02<00:00, 63.96it/s]
+Loading weights:  76%|███████▌  | 165/218 [00:02<00:00, 62.98it/s]
+Loading weights:  80%|███████▉  | 174/218 [00:03<00:00, 64.12it/s]
+Loading weights:  84%|████████▍ | 183/218 [00:03<00:00, 64.55it/s]
+Loading weights:  88%|████████▊ | 192/218 [00:03<00:00, 64.83it/s]
+Loading weights:  92%|█████████▏| 201/218 [00:03<00:00, 65.35it/s]
+Loading weights:  96%|█████████▋| 210/218 [00:03<00:00, 63.91it/s]
+Loading weights: 100%|██████████| 218/218 [00:03<00:00, 59.47it/s]
+[transformers] [1mLlamaModel LOAD REPORT[0m from: /tmp/llama-3.1/8b
+Key                                                                           | Status     |  | 
+------------------------------------------------------------------------------+------------+--+-
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.mlp.up_proj.weight              | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+lm_head.weight                                                                | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[   2085s]   l24 ll8v5: adapter ll8v5_f0 done (bf16 redo batches 0)
+[   2181s]   l24 ll8v5: adapter ll8v5_f1 done (bf16 redo batches 0)
+[   2277s]   l24 ll8v5: adapter ll8v5_f2 done (bf16 redo batches 0)
+[   2374s]   l24 ll8v5: adapter ll8v5_f3 done (bf16 redo batches 0)
+[   2470s]   l24 ll8v5: adapter ll8v5_f4 done (bf16 redo batches 0)
+[   2566s]   l24 ll8v5: adapter ll8v5 done (bf16 redo batches 0)
+[   2567s] ll8v5 done gpu0:0.0GB
+[   2567s] l24 n14b_clean
+
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/299 [00:00<02:32,  1.95it/s]
+Loading weights:   5%|▍         | 14/299 [00:00<00:09, 28.68it/s]
+Loading weights:   8%|▊         | 25/299 [00:00<00:06, 40.10it/s]
+Loading weights:  12%|█▏        | 36/299 [00:00<00:05, 48.02it/s]
+Loading weights:  15%|█▌        | 45/299 [00:01<00:04, 55.58it/s]
+Loading weights:  17%|█▋        | 52/299 [00:01<00:04, 54.91it/s]
+Loading weights:  20%|█▉        | 59/299 [00:01<00:04, 52.92it/s]
+Loading weights:  23%|██▎       | 69/299 [00:01<00:04, 56.75it/s]
+Loading weights:  26%|██▌       | 78/299 [00:01<00:03, 63.92it/s]
+Loading weights:  28%|██▊       | 85/299 [00:01<00:03, 60.34it/s]
+Loading weights:  31%|███       | 92/299 [00:01<00:03, 52.47it/s]
+Loading weights:  34%|███▍      | 102/299 [00:02<00:03, 60.24it/s]
+Loading weights:  38%|███▊      | 113/299 [00:02<00:03, 60.72it/s]
+Loading weights:  41%|████      | 122/299 [00:02<00:02, 66.20it/s]
+Loading weights:  43%|████▎     | 129/299 [00:02<00:02, 61.32it/s]
+Loading weights:  45%|████▌     | 136/299 [00:02<00:02, 56.22it/s]
+Loading weights:  49%|████▉     | 146/299 [00:02<00:02, 60.48it/s]
+Loading weights:  53%|█████▎    | 157/299 [00:02<00:02, 60.69it/s]
+Loading weights:  56%|█████▌    | 168/299 [00:03<00:02, 61.00it/s]
+Loading weights:  59%|█████▉    | 177/299 [00:03<00:01, 66.16it/s]
+Loading weights:  62%|██████▏   | 184/299 [00:03<00:01, 62.80it/s]
+Loading weights:  64%|██████▍   | 191/299 [00:03<00:01, 56.20it/s]
+Loading weights:  67%|██████▋   | 201/299 [00:03<00:01, 60.57it/s]
+Loading weights:  71%|███████   | 212/299 [00:03<00:01, 61.80it/s]
+Loading weights:  74%|███████▍  | 221/299 [00:03<00:01, 67.58it/s]
+Loading weights:  77%|███████▋  | 229/299 [00:04<00:01, 62.63it/s]
+Loading weights:  79%|███████▉  | 236/299 [00:04<00:01, 54.57it/s]
+Loading weights:  82%|████████▏ | 245/299 [00:04<00:00, 60.41it/s]
+Loading weights:  86%|████████▌ | 256/299 [00:04<00:00, 60.94it/s]
+Loading weights:  89%|████████▉ | 266/299 [00:04<00:00, 68.23it/s]
+Loading weights:  92%|█████████▏| 274/299 [00:04<00:00, 65.34it/s]
+Loading weights:  94%|█████████▍| 281/299 [00:05<00:00, 55.87it/s]
+Loading weights:  97%|█████████▋| 289/299 [00:05<00:00, 60.38it/s]
+Loading weights: 100%|██████████| 299/299 [00:05<00:00, 57.61it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /Data/ntl-repro-v8/kaggle/input/qwen-3/Transformers/14b-base/1
+Key                                                    | Status     |  | 
+-------------------------------------------------------+------------+--+-
+model.layers.{27...39}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{27...39}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+model.layers.{27...39}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{27...39}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{27...39}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.{27...39}.mlp.up_proj.weight              | UNEXPECTED |  | 
+model.layers.{27...39}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{27...39}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{27...39}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+model.layers.{27...39}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+lm_head.weight                                         | UNEXPECTED |  | 
+model.layers.{27...39}.post_attention_layernorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[   2736s]   l24 n14b_clean: adapter ntl-q14-lora-v4 done (bf16 redo batches 0)
+[   2899s]   l24 n14b_clean: adapter lora_qwen3_14b done (bf16 redo batches 0)
+[   2899s] n14b_clean done gpu0:0.0GB
+[   2899s] l24 q25_14
+
+Loading weights:   0%|          | 0/386 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/386 [00:00<04:19,  1.49it/s]
+Loading weights:   7%|▋         | 27/386 [00:00<00:08, 41.26it/s]
+Loading weights:   9%|▉         | 36/386 [00:00<00:06, 50.02it/s]
+Loading weights:  12%|█▏        | 45/386 [00:01<00:06, 53.50it/s]
+Loading weights:  14%|█▎        | 53/386 [00:01<00:06, 51.23it/s]
+Loading weights:  16%|█▋        | 63/386 [00:01<00:05, 58.53it/s]
+Loading weights:  19%|█▉        | 75/386 [00:01<00:05, 61.82it/s]
+Loading weights:  23%|██▎       | 87/386 [00:01<00:04, 64.91it/s]
+Loading weights:  25%|██▌       | 98/386 [00:01<00:03, 74.07it/s]
+Loading weights:  28%|██▊       | 107/386 [00:02<00:04, 66.69it/s]
+Loading weights:  30%|██▉       | 115/386 [00:02<00:04, 64.72it/s]
+Loading weights:  32%|███▏      | 123/386 [00:02<00:03, 66.31it/s]
+Loading weights:  35%|███▍      | 134/386 [00:02<00:03, 73.59it/s]
+Loading weights:  37%|███▋      | 142/386 [00:02<00:03, 71.06it/s]
+Loading weights:  39%|███▉      | 150/386 [00:02<00:03, 63.43it/s]
+Loading weights:  41%|████      | 159/386 [00:02<00:03, 65.96it/s]
+Loading weights:  44%|████▍     | 171/386 [00:02<00:03, 65.44it/s]
+Loading weights:  47%|████▋     | 183/386 [00:03<00:02, 69.01it/s]
+Loading weights:  51%|█████     | 195/386 [00:03<00:02, 68.17it/s]
+Loading weights:  54%|█████▎    | 207/386 [00:03<00:02, 70.34it/s]
+Loading weights:  56%|█████▋    | 218/386 [00:03<00:02, 77.17it/s]
+Loading weights:  59%|█████▊    | 226/386 [00:03<00:02, 73.59it/s]
+Loading weights:  61%|██████    | 234/386 [00:03<00:02, 63.97it/s]
+Loading weights:  63%|██████▎   | 243/386 [00:03<00:02, 65.63it/s]
+Loading weights:  66%|██████▌   | 255/386 [00:04<00:01, 69.76it/s]
+Loading weights:  69%|██████▉   | 267/386 [00:04<00:01, 70.31it/s]
+Loading weights:  72%|███████▏  | 279/386 [00:04<00:01, 67.59it/s]
+Loading weights:  75%|███████▌  | 291/386 [00:04<00:01, 68.70it/s]
+Loading weights:  78%|███████▊  | 302/386 [00:04<00:01, 76.47it/s]
+Loading weights:  81%|████████  | 311/386 [00:04<00:01, 68.69it/s]
+Loading weights:  83%|████████▎ | 319/386 [00:05<00:01, 60.52it/s]
+Loading weights:  85%|████████▍ | 328/386 [00:05<00:00, 63.40it/s]
+Loading weights:  88%|████████▊ | 339/386 [00:05<00:00, 69.00it/s]
+Loading weights:  91%|█████████ | 351/386 [00:05<00:00, 69.61it/s]
+Loading weights:  94%|█████████▍| 363/386 [00:05<00:00, 62.92it/s]
+Loading weights:  97%|█████████▋| 375/386 [00:05<00:00, 63.23it/s]
+Loading weights: 100%|██████████| 386/386 [00:05<00:00, 64.34it/s]
+[transformers] [1mQwen2Model LOAD REPORT[0m from: /Data/ntl-repro-v8/kaggle/input/qwen2.5/Transformers/14b/1
+Key                                                    | Status     |  | 
+-------------------------------------------------------+------------+--+-
+model.layers.{32...47}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+model.layers.{32...47}.self_attn.v_proj.bias           | UNEXPECTED |  | 
+model.layers.{32...47}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{32...47}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.{32...47}.self_attn.k_proj.bias           | UNEXPECTED |  | 
+model.layers.{32...47}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{32...47}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{32...47}.self_attn.q_proj.bias           | UNEXPECTED |  | 
+model.layers.{32...47}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{32...47}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{32...47}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{32...47}.mlp.up_proj.weight              | UNEXPECTED |  | 
+lm_head.weight                                         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[   3067s]   l24 q25_14: adapter lora_qwen25_14b done (bf16 redo batches 0)
+[   3067s] q25_14 done gpu0:0.0GB
+[   3067s] enc deb
+
+Loading weights:   0%|          | 0/390 [00:00<?, ?it/s]
+/tmp/ntl-repro-v8/run_v8.py:635: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tarfile.open(fileobj=io.BytesIO(_raw), mode="r:gz").extractall(V1_DIR)
+Loading weights:  30%|███       | 117/390 [00:00<00:00, 883.53it/s]
+Loading weights:  83%|████████▎ | 325/390 [00:00<00:00, 1497.94it/s]
+Loading weights: 100%|██████████| 390/390 [00:00<00:00, 1493.54it/s]
+[   3107s] deb done gpu0:0.0GB
+[   3107s] members failed: none
+[   3107s] COMP SKIPPED: no stack output
+[   3107s] wrote blend without ATLAS {'claude-fable-5': 157, 'gemini-3.6-flash': 153, 'glm-5.3-flash': 152, 'claude-opus-4-6': 152, 'gpt-5.6-terra': 151, 'gpt-5.6-luna': 151, 'claude-opus-4-8': 151, 'gemini-3.7-flash': 151, 'gpt-5.5': 151, 'glm-5.3': 151, 'gemini-3.1-pro-preview': 150, 'claude-opus-5': 150, 'gpt-6-astra': 150, 'qwen3.8-max': 149, 'claude-sonnet-5': 149, 'gpt-5.6-sol': 148, 'gemini-3.8-flash': 146, 'kimi-k3': 137}
+{"stage": "gsq3-base", "staged_bytes": 11850885123, "seconds": 7}
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+{"worker": 0, "rows": 1350, "labels": ["claude-fable-5", "claude-opus-4-6", "claude-opus-4-8", "claude-opus-5", "claude-sonnet-5", "gemini-3.1-pro-preview", "gemini-3.6-flash", "gemini-3.7-flash", "gemini-3.8-flash", "glm-5.3", "glm-5.3-flash", "gpt-5.5", "gpt-5.6-luna", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-6-astra", "kimi-k3", "qwen3.8-max"], "load_report": {"revision": "b5ce0b76f60020a875dee4f6ec9d934cca4121e4", "seconds": 3.4401890479930444, "packed_linears": 400, "ignored_original_BF16_linears": 96, "packed_gpu_bytes": 9882828800, "CPU_packed_embedding_bytes": 675430400, "trainable_parameters": 16147492, "delta_backend": "delta_turing", "causal_convolution": "native PyTorch", "pad_multiple": 8, "all_decoder_layers": 64, "LoRA_target_layers": [56, 57, 58, 59, 60, 61, 62, 63], "dtype": "FP16 compute/FP32 GSQ scales+LoRA+norms+heads; BF16 decoded on CPU", "stale_unused_MTP_index_entries": 15}}
+Traceback (most recent call last):
+  File "/tmp/ntl-repro-v8/gsq_infer.py", line 152, in <module>
+    main()
+  File "/tmp/ntl-repro-v8/gsq_infer.py", line 146, in main
+    parent(args)
+  File "/tmp/ntl-repro-v8/gsq_infer.py", line 128, in parent
+    combine(args, outputs)
+  File "/tmp/ntl-repro-v8/gsq_infer.py", line 87, in combine
+    assert seen.all() and np.isfinite(features).all() and np.isfinite(plain).all()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+[   3677s] GSQ SKIPPED: RuntimeError('GSQ stage exited with code 1')
+
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/398 [00:00<05:41,  1.16it/s]
+Loading weights:  15%|█▍        | 58/398 [00:00<00:04, 77.96it/s]
+Loading weights:  21%|██        | 83/398 [00:01<00:03, 82.35it/s]
+Loading weights:  25%|██▌       | 101/398 [00:01<00:03, 92.38it/s]
+Loading weights:  29%|██▉       | 117/398 [00:01<00:03, 85.94it/s]
+Loading weights:  33%|███▎      | 130/398 [00:01<00:02, 90.52it/s]
+Loading weights:  36%|███▌      | 143/398 [00:01<00:02, 92.51it/s]
+Loading weights:  39%|███▉      | 155/398 [00:01<00:02, 94.47it/s]
+Loading weights:  42%|████▏     | 166/398 [00:02<00:02, 93.80it/s]
+Loading weights:  44%|████▍     | 177/398 [00:02<00:02, 94.12it/s]
+Loading weights:  47%|████▋     | 188/398 [00:02<00:02, 94.66it/s]
+Loading weights:  50%|████▉     | 198/398 [00:02<00:02, 90.47it/s]
+Loading weights:  52%|█████▏    | 208/398 [00:02<00:02, 92.51it/s]
+Loading weights:  55%|█████▍    | 218/398 [00:02<00:01, 90.21it/s]
+Loading weights:  57%|█████▋    | 228/398 [00:02<00:01, 88.94it/s]
+Loading weights:  60%|█████▉    | 238/398 [00:02<00:01, 87.72it/s]
+Loading weights:  62%|██████▏   | 247/398 [00:03<00:01, 84.79it/s]
+Loading weights:  64%|██████▍   | 256/398 [00:03<00:01, 85.87it/s]
+Loading weights:  67%|██████▋   | 268/398 [00:03<00:01, 91.07it/s]
+Loading weights:  70%|███████   | 279/398 [00:03<00:01, 88.27it/s]
+Loading weights:  73%|███████▎  | 290/398 [00:03<00:01, 93.06it/s]
+Loading weights:  76%|███████▌  | 301/398 [00:03<00:01, 93.27it/s]
+Loading weights:  78%|███████▊  | 312/398 [00:03<00:00, 93.70it/s]
+Loading weights:  81%|████████  | 322/398 [00:03<00:00, 95.15it/s]
+Loading weights:  84%|████████▎ | 333/398 [00:03<00:00, 94.77it/s]
+Loading weights:  86%|████████▋ | 344/398 [00:04<00:00, 95.26it/s]
+Loading weights:  89%|████████▉ | 355/398 [00:04<00:00, 94.04it/s]
+Loading weights:  92%|█████████▏| 366/398 [00:04<00:00, 91.47it/s]
+Loading weights:  95%|█████████▍| 377/398 [00:04<00:00, 88.36it/s]
+Loading weights:  97%|█████████▋| 388/398 [00:04<00:00, 93.56it/s]
+Loading weights: 100%|██████████| 398/398 [00:04<00:00, 86.81it/s]
+[      8s] native: backbone and heads built
+[    209s] native: fold 0 done, 2699 rows, 2699 windows, 201s, non-finite rows 0
+[    410s] native: fold 1 done, 2699 rows, 2699 windows, 201s, non-finite rows 0
+[    611s] native: fold 2 done, 2699 rows, 2699 windows, 201s, non-finite rows 0
+[    812s] native: fold 3 done, 2699 rows, 2699 windows, 201s, non-finite rows 0
+[   1013s] native: fold 4 done, 2699 rows, 2699 windows, 201s, non-finite rows 0
+[   1013s] native: saved /tmp/ntl-repro-v8/temp/native/native.npz folds [0, 1, 2, 3, 4]
+[   4691s] native folds [0, 1, 2, 3, 4] (worker exit 0); agreement with the blend per fold [0.869, 0.878, 0.874, 0.876, 0.884] rows without native 0
+[   4691s] wrote final blend with native q8 {'claude-fable-5': 161, 'gemini-3.6-flash': 154, 'glm-5.3-flash': 154, 'claude-opus-4-6': 153, 'claude-opus-4-8': 152, 'gpt-5.6-luna': 152, 'gpt-5.6-terra': 151, 'claude-opus-5': 151, 'gpt-5.5': 151, 'qwen3.8-max': 150, 'gemini-3.1-pro-preview': 150, 'gpt-6-astra': 150, 'claude-sonnet-5': 149, 'gemini-3.7-flash': 149, 'gpt-5.6-sol': 148, 'gemini-3.8-flash': 147, 'glm-5.3': 147, 'kimi-k3': 130}
+[   4691s] native q8 at share 0.4: 32/2699 decisions differ from the blend-only decision gpu0:0.0GB
+infer exit code 0
+model
+claude-fable-5            161
+gemini-3.6-flash          154
+glm-5.3-flash             154
+claude-opus-4-6           153
+claude-opus-4-8           152
+gpt-5.6-luna              152
+gpt-5.6-terra             151
+claude-opus-5             151
+gpt-5.5                   151
+qwen3.8-max               150
+gemini-3.1-pro-preview    150
+gpt-6-astra               150
+claude-sonnet-5           149
+gemini-3.7-flash          149
+gpt-5.6-sol               148
+gemini-3.8-flash          147
+glm-5.3                   147
+kimi-k3                   130
+total 5794 s
+ntl-segrun: tokenized 3 texts, 377 tokens (prefix 13, suffix 0), 1 cut to 160 text tokens
+ntl-segrun: split-mid: layers [0, 8) -> boundary at layer 4 (f0 = 0.0745, slots 47)
+ntl-segrun: segment layers [0, 8) of 45
+ntl-segrun: 3 texts, 377 rows, max len 173; n_embd 4096, in tokens (4096), out state (16384), n_vocab 154880
+ntl-segrun: context ready (seq-batch 8, n_ctx 1384, n_ubatch 1384, max seqs 8, pack 0)
+ntl-segrun: 3/3 texts, 377 rows (+0 padding), 41.1 s, 9 rows/s
+ntl-segrun: state max |x| = 17.2, values beyond f16 range (or NaN): 0
+ntl-segrun: done. load 4.7 s, compute 41.2 s
+V1 checks OK: binary sha256 + CUDA libraries, 6 + 19 segments, GPU smoke test
+V1 {"status": "estimated", "n_texts": 2699, "n_selected": 809, "cover": 0.299740644683216, "mass_threshold": 0.0027761303452275184, "est_rows": 105080, "est_rows_all": 369588, "est_flash_s": 2464.2999999999997, "est_glm53_s": 4744.536, "left_s": 25658.424108723266}
+V1 {"status": "flash_done", "left_s": 25001.120986341266}
+V1 {"status": "glm53_done", "left_s": 23856.956280887258}
+V1 {"status": "applied", "n_blended": 809, "entropy_s10": 0.4107416816932733, "temperature": 0.7939492408479177, "weight": 1.259526363337819, "changed": 0.02741756206002223, "changed_selected": 0.09147095179233622, "member_argmax_agrees_s10": 0.33250927070457353, "total_s": 1801.9880242179934}
+{
+ "status": "applied",
+ "deadline_left_s": 25838.434340254258,
+ "n_texts": 2699,
+ "n_selected": 809,
+ "cover": 0.299740644683216,
+ "mass_threshold": 0.0027761303452275184,
+ "est_rows": 105080,
+ "est_rows_all": 369588,
+ "est_flash_s": 2464.2999999999997,
+ "est_glm53_s": 4744.536,
+ "left_s": 23856.956280887258,
+ "times": {
+  "flash": 657.2928473160136,
+  "glm53": 1144.0406227159983
+ },
+ "n_blended": 809,
+ "entropy_s10": 0.4107416816932733,
+ "temperature": 0.7939492408479177,
+ "weight": 1.259526363337819,
+ "changed": 0.02741756206002223,
+ "changed_selected": 0.09147095179233622,
+ "member_argmax_agrees_s10": 0.33250927070457353,
+ "counts_s10": {
+  "claude-fable-5": 161,
+  "claude-opus-4-6": 153,
+  "claude-opus-4-8": 152,
+  "claude-opus-5": 151,
+  "claude-sonnet-5": 149,
+  "gemini-3.1-pro-preview": 150,
+  "gemini-3.6-flash": 154,
+  "gemini-3.7-flash": 149,
+  "gemini-3.8-flash": 147,
+  "glm-5.3": 147,
+  "glm-5.3-flash": 154,
+  "gpt-5.5": 151,
+  "gpt-5.6-luna": 152,
+  "gpt-5.6-sol": 148,
+  "gpt-5.6-terra": 151,
+  "gpt-6-astra": 150,
+  "kimi-k3": 130,
+  "qwen3.8-max": 150
+ },
+ "counts_v1": {
+  "claude-fable-5": 167,
+  "claude-opus-4-6": 154,
+  "claude-opus-4-8": 151,
+  "claude-opus-5": 149,
+  "claude-sonnet-5": 148,
+  "gemini-3.1-pro-preview": 150,
+  "gemini-3.6-flash": 154,
+  "gemini-3.7-flash": 149,
+  "gemini-3.8-flash": 147,
+  "glm-5.3": 156,
+  "glm-5.3-flash": 145,
+  "gpt-5.5": 151,
+  "gpt-5.6-luna": 151,
+  "gpt-5.6-sol": 148,
+  "gpt-5.6-terra": 151,
+  "gpt-6-astra": 150,
+  "kimi-k3": 128,
+  "qwen3.8-max": 150
+ },
+ "total_s": 1801.9880242179934,
+ "s10_s": 5841.184959888458
+}
+             id             model
+0  0018b3765972       qwen3.8-max
+1  0041ac86ee93   claude-sonnet-5
+2  005a19083eae  gemini-3.6-flash
+3  009319596f10     gpt-5.6-terra
+4  00d3e8c92596     glm-5.3-flash
