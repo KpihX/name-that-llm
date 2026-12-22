@@ -1,0 +1,10 @@
+config.json 788
+generation_config.json 132
+model-00001-of-00004.safetensors 4974636944
+model-00002-of-00004.safetensors 4991447808
+model-00003-of-00004.safetensors 4970460032
+model-00004-of-00004.safetensors 1405169256
+model.safetensors.index.json 29836
+special_tokens_map.json 1020
+tokenizer.json 2057451
+tokenizer_config.json 4126

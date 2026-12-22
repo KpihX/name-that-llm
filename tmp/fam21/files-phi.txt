@@ -1,0 +1,11 @@
+added_tokens.json 249
+config.json 2504
+generation_config.json 168
+merges.txt 2418348
+model-00001-of-00002.safetensors 4903637712
+model-00002-of-00002.safetensors 2768428504
+model.safetensors.index.json 16273
+special_tokens_map.json 587
+tokenizer.json 15524095
+tokenizer_config.json 2932
+vocab.json 3910310
